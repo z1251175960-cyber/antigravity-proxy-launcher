@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.9 - 2026-12-20
+
+- Added machine-readable `diagnose.ps1 -AsJson` output.
+- Redacted persistent proxy variable values from normal diagnostics; only presence is reported.
+
 ## 0.2.8 - 2026-12-20
 
 - Hardened proxy URL validation by rejecting paths, queries, fragments, and non-loopback auto targets.

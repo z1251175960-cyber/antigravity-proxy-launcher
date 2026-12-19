@@ -14,7 +14,8 @@
 [CmdletBinding()]
 param(
     [string]$Proxy = 'Auto',
-    [switch]$AllowRemoteProxy
+    [switch]$AllowRemoteProxy,
+    [switch]$AsJson
 )
 
 $ErrorActionPreference = 'Stop'
@@ -24,7 +25,7 @@ $selected = $null
 try {
     $selected = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy
     $Proxy = $selected.Uri.AbsoluteUri.TrimEnd('/')
-    Write-Host "== Selected proxy $Proxy ($($selected.Source))"
+    if (-not $AsJson) { Write-Host "== Selected proxy $Proxy ($($selected.Source))" }
 } catch {
     Write-Warning "No verified proxy available: $($_.Exception.Message)"
     $Proxy = $null
@@ -38,6 +39,10 @@ if (-not (Test-Path $curl)) { throw "curl.exe not found (ships with Windows 10 1
 # "direct" forces no proxy at all; "proxy" forces the given proxy.
 function Test-Endpoint([string]$label, [string[]]$extra) {
     $code = & $curl -s -o NUL -w "%{http_code}" --max-time 8 -X POST -d "x=1" @extra $url 2>$null
+    $exitCode = $LASTEXITCODE
+    $ok = [bool]($code -and $code -ne "000")
+    $script:endpointResults += [pscustomobject]@{ label = $label; ok = $ok; httpStatus = [string]$code; curlExitCode = $exitCode }
+    if ($AsJson) { return $ok }
     if ($code -and $code -ne "000") {
         # 400 invalid_request == the server answered, the network path works
         Write-Host ("  {0,-8} OK   HTTP {1} (server reachable)" -f $label, $code) -ForegroundColor Green
@@ -47,36 +52,60 @@ function Test-Endpoint([string]$label, [string[]]$extra) {
     return $false
 }
 
-Write-Host "== POST $url"
+$script:endpointResults = @()
+if (-not $AsJson) { Write-Host "== POST $url" }
 $direct  = Test-Endpoint "direct" @("--noproxy", "*")
 if ($Proxy) {
     $proxied = Test-Endpoint "proxy"  @("-x", $Proxy)
 } else {
     $proxied = $false
-    Write-Host "  proxy    FAIL no verified proxy URL" -ForegroundColor Red
+    $script:endpointResults += [pscustomobject]@{ label = 'proxy'; ok = $false; httpStatus = ''; curlExitCode = $null; detail = 'no verified proxy URL' }
+    if (-not $AsJson) { Write-Host "  proxy    FAIL no verified proxy URL" -ForegroundColor Red }
 }
 
-Write-Host "`n== Persistent proxy variables (User / Machine scope)"
-foreach ($n in "HTTP_PROXY","HTTPS_PROXY","ALL_PROXY") {
-    foreach ($scope in "User","Machine") {
-        $v = [Environment]::GetEnvironmentVariable($n, $scope)
-        Write-Host ("  {0,-12} {1,-8} {2}" -f $n, $scope, $(if ($v) { $v } else { "<not set>" }))
+$procs = Get-CimInstance Win32_Process -Filter "Name='Antigravity.exe' OR Name LIKE 'language_server%'" -ErrorAction SilentlyContinue
+$processRows = @()
+if ($procs) {
+    $processRows = @($procs | ForEach-Object {
+        $parent = Get-CimInstance Win32_Process -Filter "ProcessId=$($_.ParentProcessId)" -ErrorAction SilentlyContinue
+        [pscustomobject]@{ name = $_.Name; pid = $_.ProcessId; parent = if ($parent) { $parent.Name } else { '?' } }
+    } | Select-Object -First 12)
+}
+
+$persistent = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY') | ForEach-Object {
+    $name = $_
+    [pscustomobject]@{
+        name = $name
+        userPresent = [bool][Environment]::GetEnvironmentVariable($name, 'User')
+        machinePresent = [bool][Environment]::GetEnvironmentVariable($name, 'Machine')
     }
 }
+
+$verdict = if (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } elseif ($direct) { 'direct_works' } else { 'direct_and_proxy_failed' }
+if ($AsJson) {
+    [pscustomobject]@{
+        url = $url
+        selectedProxy = $Proxy
+        selectedProxySource = if ($selected) { $selected.Source } else { $null }
+        endpointResults = $script:endpointResults
+        persistentProxyVariables = $persistent
+        processes = $processRows
+        verdict = $verdict
+    } | ConvertTo-Json -Depth 6
+    return
+}
+
+Write-Host "`n== Persistent proxy variables (presence only; values are intentionally redacted)"
+$persistent | ForEach-Object { Write-Host ("  {0,-12} User={1,-5} Machine={2,-5}" -f $_.name, $_.userPresent, $_.machinePresent) }
 Write-Host "`n== Antigravity processes"
-$procs = Get-CimInstance Win32_Process -Filter "Name='Antigravity.exe' OR Name LIKE 'language_server%'" -ErrorAction SilentlyContinue
-if ($procs) {
-    $procs | ForEach-Object {
-        $parent = Get-CimInstance Win32_Process -Filter "ProcessId=$($_.ParentProcessId)" -ErrorAction SilentlyContinue
-        Write-Host ("  {0,-28} pid {1,-6} parent {2}" -f $_.Name, $_.ProcessId, $(if ($parent) { $parent.Name } else { "?" }))
-    } | Select-Object -First 12
-} else { Write-Host "  (not running)" }
+if ($processRows) { $processRows | ForEach-Object { Write-Host ("  {0,-28} pid {1,-6} parent {2}" -f $_.name, $_.pid, $_.parent) } }
+else { Write-Host "  (not running)" }
 
 Write-Host "`n== Verdict"
-if (-not $direct -and $proxied) {
+if ($verdict -eq 'direct_blocked_proxy_works') {
     Write-Host "  Direct connection is blocked but the proxy works." -ForegroundColor Yellow
     Write-Host "  -> This is exactly the case the launcher fixes. Run install.ps1, quit Antigravity, relaunch from the new shortcut." -ForegroundColor Yellow
-} elseif ($direct) {
+} elseif ($verdict -eq 'direct_works') {
     Write-Host "  Direct connection works - the sign-in error is probably not a network block." -ForegroundColor Green
 } else {
     Write-Host "  Proxy also failed. Check that your proxy client is running and -Proxy has the right port." -ForegroundColor Red

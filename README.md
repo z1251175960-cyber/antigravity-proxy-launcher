@@ -32,6 +32,8 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\instal
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Get-AntigravityProxyStatus.ps1 -AsJson
 ```
 
+诊断脚本也支持 `-AsJson`；诊断输出默认只报告用户/机器代理变量是否存在，不显示变量值、Cookie、OAuth 或代理凭据。
+
 默认快捷方式名为 `Antigravity (Auto Proxy).lnk`；删除该新增入口：
 
 ```powershell
