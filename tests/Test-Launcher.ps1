@@ -116,5 +116,9 @@ $statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
 $statusJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -AsJson | ConvertFrom-Json
 Assert ($statusJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'status version reporting'
 Assert ($null -ne $statusJson.persistentProxyVariables) 'status persistent proxy summary'
+$manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
+$manifestJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript | ConvertFrom-Json
+Assert ($manifestJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'release manifest version'
+Assert (@($manifestJson.files).Count -gt 5) 'release manifest file inventory'
 
 Write-Host 'All launcher tests passed.' -ForegroundColor Green

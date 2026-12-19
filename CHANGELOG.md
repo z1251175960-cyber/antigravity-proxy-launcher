@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.10 - 2026-12-20
+
+- Added reproducible SHA-256 release manifest generation.
+- Added the ten-version enhancement-series release checklist and final regression coverage.
+
 ## 0.2.9 - 2026-12-20
 
 - Added machine-readable `diagnose.ps1 -AsJson` output.

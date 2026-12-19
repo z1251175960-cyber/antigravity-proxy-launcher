@@ -1,3 +1,4 @@
 *.bak
 *.test.vbs
 launcher.local.json
+release-manifest.json

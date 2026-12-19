@@ -34,6 +34,12 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Get-An
 
 诊断脚本也支持 `-AsJson`；诊断输出默认只报告用户/机器代理变量是否存在，不显示变量值、Cookie、OAuth 或代理凭据。
 
+生成当前源码清单（默认只输出 JSON，不写入仓库）：
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\New-ReleaseManifest.ps1
+```
+
 默认快捷方式名为 `Antigravity (Auto Proxy).lnk`；删除该新增入口：
 
 ```powershell
