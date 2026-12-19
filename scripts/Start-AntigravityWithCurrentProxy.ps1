@@ -6,6 +6,7 @@ param(
     [string]$ArgumentsJson = '',
     [int]$StartupTimeoutSeconds = 20,
     [int]$ProxyTimeoutMilliseconds = 1500,
+    [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [string]$ConfigPath = '',
     [switch]$NoConfig,
     [switch]$ValidateOnly,
@@ -28,6 +29,7 @@ if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath
 if (-not $PSBoundParameters.ContainsKey('Arguments')) { $Arguments = $config.Arguments }
 if (-not $PSBoundParameters.ContainsKey('StartupTimeoutSeconds')) { $StartupTimeoutSeconds = $config.StartupTimeoutSeconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
+if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
 if ($config.SkipWindowCheck) { $SkipWindowCheck = $true }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 $useChromiumProxy = $config.UseChromiumProxy -and -not $NoChromiumProxy
@@ -42,6 +44,9 @@ if ($StartupTimeoutSeconds -lt 1 -or $StartupTimeoutSeconds -gt 300) {
 }
 if ($ProxyTimeoutMilliseconds -lt 100 -or $ProxyTimeoutMilliseconds -gt 10000) {
     throw 'ProxyTimeoutMilliseconds must be between 100 and 10000.'
+}
+if ([string]::IsNullOrWhiteSpace($ChromiumBypassList) -or $ChromiumBypassList -match '["\r\n]') {
+    throw 'ChromiumBypassList must be non-empty and must not contain quotes or newlines.'
 }
 
 # Validation-only mode is intentionally usable when Antigravity is running or
@@ -66,7 +71,7 @@ if ($ValidateOnly) {
     return
 }
 
-$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -UseChromiumProxy:$useChromiumProxy
+$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$useChromiumProxy
 try {
     $startedId = $started.Id
     $deadline = [DateTime]::UtcNow.AddSeconds($StartupTimeoutSeconds)

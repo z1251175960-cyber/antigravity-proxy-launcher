@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.4 - 2026-12-20
+
+- Added validated `ChromiumBypassList` configuration and CLI support while retaining the safe loopback default.
+- The launcher rejects quote/newline injection in the Chromium bypass value and reports the effective non-secret policy in status output.
+
 ## 0.4.3 - 2026-12-20
 
 - Expanded safe executable discovery to common `Antigravity IDE` variants and Windows App Paths registry entries.

@@ -4,6 +4,7 @@ param(
     [string]$AppPath = '',
     [string]$ConfigPath = '',
     [int]$ProxyTimeoutMilliseconds = 1500,
+    [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [switch]$NoConfig,
     [switch]$AllowRemoteProxy,
     [switch]$AsJson
@@ -25,6 +26,7 @@ try {
 if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
 if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
 if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
+if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 
 $app = $null
@@ -59,6 +61,7 @@ $status = [pscustomobject]@{
     antigravityProcessCount  = $processes.Count
     allowRemoteProxy         = [bool]$AllowRemoteProxy
     useChromiumProxy         = [bool]$config.UseChromiumProxy
+    chromiumBypassList       = $ChromiumBypassList
     persistentProxyVariables = @('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY') | ForEach-Object {
         [pscustomobject]@{ name = $_; userOrMachineValuePresent = [bool]([Environment]::GetEnvironmentVariable($_, 'User') -or [Environment]::GetEnvironmentVariable($_, 'Machine')) }
     }

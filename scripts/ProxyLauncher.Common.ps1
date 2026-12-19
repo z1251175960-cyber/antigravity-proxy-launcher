@@ -75,6 +75,7 @@ function Read-LauncherConfig {
         SkipWindowCheck      = $false
         AllowRemoteProxy     = $false
         UseChromiumProxy     = $true
+        ChromiumBypassList   = 'localhost;127.0.0.1;::1'
     }
     if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
         return [pscustomobject]$defaults
@@ -100,6 +101,12 @@ function Read-LauncherConfig {
     }
     foreach ($name in 'AppPath', 'Arguments') {
         if ($defaults[$name] -isnot [string]) { throw "Configuration field $name must be a string." }
+    }
+    if ($defaults.ChromiumBypassList -isnot [string] -or [string]::IsNullOrWhiteSpace($defaults.ChromiumBypassList)) {
+        throw 'Configuration field ChromiumBypassList must be a non-empty string.'
+    }
+    if ($defaults.ChromiumBypassList -match '["\r\n]') {
+        throw 'Configuration field ChromiumBypassList must not contain quotes or newlines.'
     }
     foreach ($name in 'StartupTimeoutSeconds', 'ProxyTimeoutMilliseconds') {
         if ($defaults[$name] -isnot [int] -and $defaults[$name] -isnot [long]) {
@@ -532,6 +539,7 @@ function New-AntigravityStartInfo {
         [Parameter(Mandatory)] [string]$ProxyUrl,
         [string]$Arguments = '',
         [AllowEmptyCollection()] [string[]]$ArgumentList = @(),
+        [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
         [switch]$UseChromiumProxy
     )
 
@@ -551,7 +559,7 @@ function New-AntigravityStartInfo {
             $effectiveArguments = "--proxy-server=$ProxyUrl $effectiveArguments".Trim()
         }
         if ($effectiveArguments -notmatch '(^|\s)--proxy-bypass-list(?:=|\s)') {
-            $effectiveArguments = "--proxy-bypass-list=localhost;127.0.0.1;::1 $effectiveArguments".Trim()
+            $effectiveArguments = "--proxy-bypass-list=$ChromiumBypassList $effectiveArguments".Trim()
         }
     }
     $psi.Arguments = $effectiveArguments
@@ -573,9 +581,10 @@ function Start-AntigravityWithProxy {
         [Parameter(Mandatory)] [string]$ProxyUrl,
         [string]$Arguments = '',
         [AllowEmptyCollection()] [string[]]$ArgumentList = @(),
+        [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
         [switch]$UseChromiumProxy
     )
 
-    $psi = New-AntigravityStartInfo -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -ArgumentList $ArgumentList -UseChromiumProxy:$UseChromiumProxy
+    $psi = New-AntigravityStartInfo -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -ArgumentList $ArgumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$UseChromiumProxy
     return [System.Diagnostics.Process]::Start($psi)
 }
