@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.8 - 2026-12-20
+
+- Added offline regression coverage for the example configuration and release-manifest exclusion/relative-path rules.
+- Added `docs/TESTING.md` with reproducible Windows PowerShell 5.1/7 and release-gate commands.
+
 ## 0.4.7 - 2026-12-20
 
 - Hardened the dynamic shortcut installer with shared executable discovery, safe Windows argument quoting, and non-overwriting `.bak`, `.bak.1`, ... backups.

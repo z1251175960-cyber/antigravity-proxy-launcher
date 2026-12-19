@@ -64,6 +64,8 @@ foreach ($file in Get-ChildItem (Join-Path $root 'scripts') -Filter '*.ps1' -Fil
 }
 
 Write-Host '[2/6] Antigravity path validation'
+$exampleConfig = Get-Content -LiteralPath (Join-Path $root 'launcher.example.json') -Raw | ConvertFrom-Json
+Assert ($exampleConfig.SchemaVersion -eq 1 -and $exampleConfig.ProxyTimeoutMilliseconds -eq 1500 -and $exampleConfig.ChromiumBypassList) 'example configuration schema'
 $foundApp = $null
 try { $foundApp = Find-AntigravityPath } catch { Write-Host '  Antigravity is not installed in this test environment; using a fixture.' }
 $fixtureApp = $null
@@ -210,6 +212,9 @@ $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
 $manifestJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript | ConvertFrom-Json
 Assert ($manifestJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'release manifest version'
 Assert (@($manifestJson.files).Count -gt 5) 'release manifest file inventory'
+Assert (-not (@($manifestJson.files).path -contains 'launcher.local.json')) 'manifest must exclude local configuration'
+Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '(^|/)output(/|$)' })) 'manifest must exclude output artifacts'
+Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '^[A-Za-z]:' })) 'manifest paths must be relative'
 $diagnoseScript = Join-Path $root 'scripts\diagnose.ps1'
 $savedErrorActionPreference = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'

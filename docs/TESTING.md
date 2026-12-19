@@ -1,0 +1,20 @@
+# Testing and release verification
+
+The project is intentionally dependency-light and can be checked with the Windows-inbox Windows PowerShell 5.1 or with PowerShell 7.
+
+## Regression suite
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Launcher.ps1
+pwsh.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Launcher.ps1
+```
+
+The suite checks PowerShell parsing, offline configuration and URL validation, Windows argument quoting, process-only environment inheritance, local HTTP CONNECT/SOCKS5 fixtures, manifest boundaries, and live proxy discovery when a supported proxy is present. Live checks are informational when no proxy is available.
+
+## Release gate
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Release.ps1 -ExpectedVersion (Get-Content .\VERSION).Trim()
+```
+
+The gate runs the regression suite, `git diff --check`, semantic version checks, and repository-relative SHA-256 manifest validation. Use `-ManifestPath` only for an output path outside the repository or an intentionally ignored export directory.
