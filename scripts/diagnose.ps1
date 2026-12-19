@@ -15,11 +15,21 @@
 param(
     [string]$Proxy = 'Auto',
     [switch]$AllowRemoteProxy,
-    [switch]$AsJson
+    [switch]$AsJson,
+    [string]$EndpointUrl = 'https://oauth2.googleapis.com/token',
+    [int]$RequestTimeoutSeconds = 8
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+
+try { $endpoint = [Uri]$EndpointUrl } catch { throw "EndpointUrl is not a valid absolute URL: $EndpointUrl" }
+if (-not $endpoint.IsAbsoluteUri -or $endpoint.Scheme -ne 'https' -or [string]::IsNullOrWhiteSpace($endpoint.Host)) {
+    throw 'EndpointUrl must be an absolute HTTPS URL.'
+}
+if ($RequestTimeoutSeconds -lt 1 -or $RequestTimeoutSeconds -gt 60) {
+    throw 'RequestTimeoutSeconds must be between 1 and 60.'
+}
 
 $selected = $null
 try {
@@ -31,14 +41,14 @@ try {
     $Proxy = $null
 }
 
-$url = "https://oauth2.googleapis.com/token"
+$url = $endpoint.AbsoluteUri
 $curl = Join-Path $env:WINDIR "System32\curl.exe"
 if (-not (Test-Path $curl)) { throw "curl.exe not found (ships with Windows 10 1803+)." }
 
 # curl ignores the Windows system proxy, exactly like Go's net/http in language_server.exe.
 # "direct" forces no proxy at all; "proxy" forces the given proxy.
 function Test-Endpoint([string]$label, [string[]]$extra) {
-    $code = & $curl -s -o NUL -w "%{http_code}" --max-time 8 -X POST -d "x=1" @extra $url 2>$null
+    $code = & $curl -s -o NUL -w "%{http_code}" --max-time $RequestTimeoutSeconds -X POST -d "x=1" @extra $url 2>$null
     $exitCode = $LASTEXITCODE
     $ok = [bool]($code -and $code -ne "000")
     $script:endpointResults += [pscustomobject]@{ label = $label; ok = $ok; httpStatus = [string]$code; curlExitCode = $exitCode }
@@ -85,6 +95,7 @@ $verdict = if (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } else
 if ($AsJson) {
     [pscustomobject]@{
         url = $url
+        requestTimeoutSeconds = $RequestTimeoutSeconds
         selectedProxy = $Proxy
         selectedProxySource = if ($selected) { $selected.Source } else { $null }
         endpointResults = $script:endpointResults

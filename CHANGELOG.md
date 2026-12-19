@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.6 - 2026-12-20
+
+- Added bounded `-RequestTimeoutSeconds` and an explicit HTTPS `-EndpointUrl` to `diagnose.ps1`.
+- JSON diagnostics now identify the tested endpoint and timeout while retaining the no-credential probe behavior.
+
 ## 0.4.5 - 2026-12-20
 
 - Added `Start-AntigravityWithCurrentProxy.ps1 -AsJson` for automation-friendly validation and launch output.

@@ -200,5 +200,15 @@ $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
 $manifestJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript | ConvertFrom-Json
 Assert ($manifestJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'release manifest version'
 Assert (@($manifestJson.files).Count -gt 5) 'release manifest file inventory'
+$diagnoseScript = Join-Path $root 'scripts\diagnose.ps1'
+$savedErrorActionPreference = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+try {
+    $diagnoseFailure = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $diagnoseScript -EndpointUrl 'http://example.invalid/token' -AsJson 2>&1)
+    $diagnoseExitCode = $LASTEXITCODE
+} finally {
+    $ErrorActionPreference = $savedErrorActionPreference
+}
+Assert ($diagnoseExitCode -ne 0 -and ($diagnoseFailure -join "`n") -match 'HTTPS') 'diagnose must reject non-HTTPS endpoints'
 
 Write-Host 'All launcher tests passed.' -ForegroundColor Green
