@@ -122,6 +122,16 @@ Assert ($jsonArgs.Count -eq 3 -and $jsonArgs[1] -eq 'C:\Program Files\Antigravit
 $jsonRejected = $false
 try { ConvertFrom-LauncherArgumentsJson -Json '["--ok",3]' | Out-Null } catch { $jsonRejected = $true }
 Assert $jsonRejected 'JSON argument list must reject non-string values'
+$backupRoot = Join-Path ([IO.Path]::GetTempPath()) "antigravity-backup-test-$PID.lnk"
+try {
+    $backupPath = Get-UniqueBackupPath -TargetPath $backupRoot
+    Assert ($backupPath -eq "$backupRoot.bak") 'first shortcut backup path'
+    Set-Content -LiteralPath $backupPath -Value 'existing' -Encoding ASCII
+    $backupPath2 = Get-UniqueBackupPath -TargetPath $backupRoot
+    Assert ($backupPath2 -eq "$backupRoot.bak.1") 'backup path must not overwrite existing backup'
+} finally {
+    Get-ChildItem -LiteralPath ([IO.Path]::GetDirectoryName($backupRoot)) -Filter (([IO.Path]::GetFileName($backupRoot)) + '.bak*') -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+}
 $netstatFixture = ConvertFrom-NetstatListenerLine -Line '  TCP    127.0.0.1:7897      0.0.0.0:0      LISTENING       1234'
 Assert ($netstatFixture.LocalAddress -eq '127.0.0.1' -and $netstatFixture.LocalPort -eq 7897 -and $netstatFixture.OwningProcess -eq 1234) 'netstat listener fallback parsing'
 $rejected = $false

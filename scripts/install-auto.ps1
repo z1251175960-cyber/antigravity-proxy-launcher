@@ -1,14 +1,15 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [string]$ShortcutName = 'Antigravity (Auto Proxy).lnk',
-    [string]$AppPath = (Join-Path $env:LOCALAPPDATA 'Programs\Antigravity\Antigravity.exe'),
+    [string]$AppPath = '',
     [switch]$ReplaceExisting
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
 $launcher = Join-Path $PSScriptRoot 'Start-AntigravityWithCurrentProxy.ps1'
 if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) { throw "Launcher not found: $launcher" }
-if (-not (Test-Path -LiteralPath $AppPath -PathType Leaf)) { throw "Antigravity.exe not found: $AppPath" }
+$AppPath = Find-AntigravityPath -ExplicitPath $AppPath
 
 $desktop = [Environment]::GetFolderPath('Desktop')
 $shortcut = Join-Path $desktop $ShortcutName
@@ -18,10 +19,14 @@ if ((Test-Path -LiteralPath $shortcut) -and -not $ReplaceExisting) {
 
 if ($PSCmdlet.ShouldProcess($shortcut, 'Create dynamic-proxy Antigravity shortcut')) {
     $wsh = New-Object -ComObject WScript.Shell
-    if (Test-Path -LiteralPath $shortcut) { Copy-Item -LiteralPath $shortcut -Destination "$shortcut.bak" -Force }
+    if (Test-Path -LiteralPath $shortcut) {
+        $backupPath = Get-UniqueBackupPath -TargetPath $shortcut
+        Copy-Item -LiteralPath $shortcut -Destination $backupPath
+        Write-Host "[i] Existing shortcut backed up to: $backupPath"
+    }
     $s = $wsh.CreateShortcut($shortcut)
     $s.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
-    $s.Arguments = '-NoLogo -NoProfile -ExecutionPolicy Bypass -File "' + $launcher + '" -Proxy Auto'
+    $s.Arguments = Join-WindowsCommandLineArguments -ArgumentList @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $launcher, '-Proxy', 'Auto')
     $s.WorkingDirectory = Split-Path -Path $launcher -Parent
     $s.IconLocation = "$AppPath,0"
     $s.Description = 'Antigravity with a verified per-process local proxy'

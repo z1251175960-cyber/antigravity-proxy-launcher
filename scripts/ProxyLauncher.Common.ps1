@@ -514,6 +514,19 @@ function Join-WindowsCommandLineArguments {
     return (($ArgumentList | ForEach-Object { ConvertTo-WindowsCommandLineArgument $_ }) -join ' ')
 }
 
+function Get-UniqueBackupPath {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string]$TargetPath)
+
+    $candidate = "$TargetPath.bak"
+    if (-not (Test-Path -LiteralPath $candidate)) { return $candidate }
+    for ($index = 1; $index -le 1000; $index++) {
+        $candidate = "$TargetPath.bak.$index"
+        if (-not (Test-Path -LiteralPath $candidate)) { return $candidate }
+    }
+    throw "Unable to allocate a non-overwriting backup path for $TargetPath."
+}
+
 function ConvertFrom-LauncherArgumentsJson {
     [CmdletBinding()]
     param([AllowEmptyString()] [string]$Json = '')

@@ -18,7 +18,8 @@ if ($existing.Arguments -notlike '*Start-AntigravityWithCurrentProxy.ps1*') {
 if ($PSCmdlet.ShouldProcess($shortcut, 'Remove dynamic-proxy Antigravity shortcut')) {
     Remove-Item -LiteralPath $shortcut -Force
     Write-Host "[+] Removed: $shortcut"
-    if (Test-Path -LiteralPath "$shortcut.bak") {
-        Write-Host "[i] Backup retained: $shortcut.bak"
-    }
+    $backupDirectory = Split-Path -Path $shortcut -Parent
+    $backupName = (Split-Path -Path $shortcut -Leaf) + '.bak*'
+    $backups = @(Get-ChildItem -LiteralPath $backupDirectory -Filter $backupName -File -ErrorAction SilentlyContinue)
+    if ($backups) { Write-Host ("[i] Backups retained: " + (($backups | ForEach-Object FullName) -join ', ')) }
 }

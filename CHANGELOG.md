@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.7 - 2026-12-20
+
+- Hardened the dynamic shortcut installer with shared executable discovery, safe Windows argument quoting, and non-overwriting `.bak`, `.bak.1`, ... backups.
+- Uninstall now reports all retained backup variants instead of assuming a single backup filename.
+
 ## 0.4.6 - 2026-12-20
 
 - Added bounded `-RequestTimeoutSeconds` and an explicit HTTPS `-EndpointUrl` to `diagnose.ps1`.
