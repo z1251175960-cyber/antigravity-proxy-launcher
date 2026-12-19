@@ -41,10 +41,14 @@ try {
     Set-Content -LiteralPath $tempConfig -Value '{"Proxy":"http://127.0.0.1:7890","StartupTimeoutSeconds":30}' -Encoding UTF8
     $loaded = Read-LauncherConfig -Path $tempConfig
     Assert ($loaded.Proxy -eq 'http://127.0.0.1:7890' -and $loaded.StartupTimeoutSeconds -eq 30) 'configuration loading'
-    Set-Content -LiteralPath $tempConfig -Value '{"unknown":true}' -Encoding UTF8
+    Set-Content -LiteralPath $tempConfig -Value '{"UseChromiumProxy":false,"unknown":true}' -Encoding UTF8
     $configRejected = $false
     try { Read-LauncherConfig -Path $tempConfig | Out-Null } catch { $configRejected = $true }
     Assert $configRejected 'unknown configuration field must be rejected'
+    Set-Content -LiteralPath $tempConfig -Value '{"Proxy":"http://127.0.0.1:7890","UseChromiumProxy":false}' -Encoding UTF8
+    $statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+    $configuredStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy 'http://127.0.0.1:7890' -ConfigPath $tempConfig -AsJson | ConvertFrom-Json
+    Assert ($configuredStatus.configLoaded -and $configuredStatus.useChromiumProxy -eq $false) 'status should load and report launcher configuration'
 } finally {
     if (Test-Path -LiteralPath $tempConfig) { Remove-Item -LiteralPath $tempConfig -Force }
 }

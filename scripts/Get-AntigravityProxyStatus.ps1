@@ -3,12 +3,27 @@ param(
     [string]$Proxy = 'Auto',
     [string]$AppPath = '',
     [string]$ConfigPath = '',
+    [switch]$NoConfig,
     [switch]$AllowRemoteProxy,
     [switch]$AsJson
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+
+$configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
+if (-not $ConfigPath) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
+$config = $null
+$configError = $null
+try {
+    $config = if ($NoConfig) { Read-LauncherConfig -Path '' } else { Read-LauncherConfig -Path $ConfigPath }
+} catch {
+    $configError = $_.Exception.Message
+    $config = Read-LauncherConfig -Path ''
+}
+if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
+if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
+if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 
 $app = $null
 $appError = $null
@@ -26,6 +41,9 @@ $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
 $status = [pscustomobject]@{
     timestampUtc             = [DateTime]::UtcNow.ToString('o')
     version                  = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\VERSION') -Raw).Trim()
+    configPath               = if ($NoConfig) { $null } else { $ConfigPath }
+    configLoaded             = [bool](-not $configError -and -not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf))
+    configError              = $configError
     appPath                  = $app
     appFound                 = [bool]$app
     appError                 = $appError
@@ -35,6 +53,8 @@ $status = [pscustomobject]@{
     proxyProtocolOk          = if ($protocol) { [bool]$protocol.Ok } else { $false }
     proxyError               = $proxyError
     antigravityProcessCount  = $processes.Count
+    allowRemoteProxy         = [bool]$AllowRemoteProxy
+    useChromiumProxy         = [bool]$config.UseChromiumProxy
     persistentProxyVariables = @('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY') | ForEach-Object {
         [pscustomobject]@{ name = $_; userOrMachineValuePresent = [bool]([Environment]::GetEnvironmentVariable($_, 'User') -or [Environment]::GetEnvironmentVariable($_, 'Machine')) }
     }

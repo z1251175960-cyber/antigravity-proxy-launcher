@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.6 - 2026-12-20
+
+- Made `Get-AntigravityProxyStatus.ps1` load the same local configuration as the launcher, with explicit CLI values taking precedence.
+- Added safe configuration status fields and invalid-config reporting without exposing proxy credentials.
+
 ## 0.3.5 - 2026-12-20
 
 - Added `Get-ProxyListenerValidation` with structured reason, owner, protocol, and port fields for troubleshooting.
