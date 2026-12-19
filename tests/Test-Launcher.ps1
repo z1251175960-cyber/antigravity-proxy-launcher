@@ -96,4 +96,9 @@ try {
     Write-Warning "No live proxy was available; static tests still passed: $($_.Exception.Message)"
 }
 
+$statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+$statusJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -AsJson | ConvertFrom-Json
+Assert ($statusJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'status version reporting'
+Assert ($null -ne $statusJson.persistentProxyVariables) 'status persistent proxy summary'
+
 Write-Host 'All launcher tests passed.' -ForegroundColor Green

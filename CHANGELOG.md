@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.6 - 2026-12-20
+
+- Added `Get-AntigravityProxyStatus.ps1` for safe human-readable or JSON diagnostics.
+- Status output reports only whether persistent proxy variables exist, never their values.
+
 ## 0.2.5 - 2026-12-20
 
 - Added Windows command-line quoting helpers for arguments containing spaces, quotes, or trailing backslashes.

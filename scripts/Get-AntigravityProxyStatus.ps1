@@ -1,0 +1,44 @@
+[CmdletBinding()]
+param(
+    [string]$Proxy = 'Auto',
+    [string]$AppPath = '',
+    [string]$ConfigPath = '',
+    [switch]$AllowRemoteProxy,
+    [switch]$AsJson
+)
+
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+
+$app = $null
+$appError = $null
+try { $app = Find-AntigravityPath -ExplicitPath $AppPath } catch { $appError = $_.Exception.Message }
+
+$candidate = $null
+$proxyError = $null
+$protocol = $null
+try {
+    $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy
+    $protocol = Test-ProxyProtocol -Candidate $candidate
+} catch { $proxyError = $_.Exception.Message }
+
+$processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
+$status = [pscustomobject]@{
+    timestampUtc             = [DateTime]::UtcNow.ToString('o')
+    version                  = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\VERSION') -Raw).Trim()
+    appPath                  = $app
+    appFound                 = [bool]$app
+    appError                 = $appError
+    proxyUrl                 = if ($candidate) { $candidate.Uri.AbsoluteUri.TrimEnd('/') } else { $null }
+    proxySource              = if ($candidate) { $candidate.Source } else { $null }
+    proxyProtocol            = if ($protocol) { $protocol.Protocol } else { $null }
+    proxyProtocolOk          = if ($protocol) { [bool]$protocol.Ok } else { $false }
+    proxyError               = $proxyError
+    antigravityProcessCount  = $processes.Count
+    persistentProxyVariables = @('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY') | ForEach-Object {
+        [pscustomobject]@{ name = $_; userOrMachineValuePresent = [bool]([Environment]::GetEnvironmentVariable($_, 'User') -or [Environment]::GetEnvironmentVariable($_, 'Machine')) }
+    }
+    healthy                  = [bool]($app -and $candidate -and $protocol -and $protocol.Ok)
+}
+
+if ($AsJson) { $status | ConvertTo-Json -Depth 5 } else { $status | Format-List }

@@ -26,6 +26,12 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\instal
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-auto.ps1
 ```
 
+查看不启动软件的结构化状态：
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Get-AntigravityProxyStatus.ps1 -AsJson
+```
+
 默认快捷方式名为 `Antigravity (Auto Proxy).lnk`；删除该新增入口：
 
 ```powershell
