@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.4 - 2026-12-20
+
+- Added Chromium/Electron `--proxy-server` and loopback `--proxy-bypass-list` flags by default.
+- Added `-NoChromiumProxy` and `UseChromiumProxy` configuration for compatibility fallback.
+
 ## 0.2.3 - 2026-12-20
 
 - Added active HTTP CONNECT and SOCKS5 no-auth handshakes after TCP/process validation.

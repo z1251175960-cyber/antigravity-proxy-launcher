@@ -46,6 +46,7 @@ function Read-LauncherConfig {
         StartupTimeoutSeconds = 20
         SkipWindowCheck      = $false
         AllowRemoteProxy     = $false
+        UseChromiumProxy     = $true
     }
     if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
         return [pscustomobject]$defaults
@@ -72,7 +73,7 @@ function Read-LauncherConfig {
     if ($defaults.StartupTimeoutSeconds -lt 1 -or $defaults.StartupTimeoutSeconds -gt 300) {
         throw 'Configuration field StartupTimeoutSeconds must be between 1 and 300.'
     }
-    foreach ($name in 'SkipWindowCheck', 'AllowRemoteProxy') {
+    foreach ($name in 'SkipWindowCheck', 'AllowRemoteProxy', 'UseChromiumProxy') {
         if ($defaults[$name] -isnot [bool]) { throw "Configuration field $name must be true or false." }
     }
     return [pscustomobject]$defaults
@@ -296,12 +297,13 @@ function Get-ProcessNoProxyValue {
     return (($values | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique) -join ',')
 }
 
-function Start-AntigravityWithProxy {
+function New-AntigravityStartInfo {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)] [string]$AppPath,
         [Parameter(Mandatory)] [string]$ProxyUrl,
-        [string]$Arguments = ''
+        [string]$Arguments = '',
+        [switch]$UseChromiumProxy
     )
 
     $psi = [System.Diagnostics.ProcessStartInfo]::new()
@@ -309,7 +311,16 @@ function Start-AntigravityWithProxy {
     # Windows PowerShell 5.1 has an ambiguous parameter set for
     # Split-Path -LiteralPath -Parent; the path is already resolved here.
     $psi.WorkingDirectory = Split-Path -Path $AppPath -Parent
-    $psi.Arguments = $Arguments
+    $effectiveArguments = $Arguments.Trim()
+    if ($UseChromiumProxy) {
+        if ($effectiveArguments -notmatch '(^|\s)--proxy-server(?:=|\s)') {
+            $effectiveArguments = "--proxy-server=$ProxyUrl $effectiveArguments".Trim()
+        }
+        if ($effectiveArguments -notmatch '(^|\s)--proxy-bypass-list(?:=|\s)') {
+            $effectiveArguments = "--proxy-bypass-list=localhost;127.0.0.1;::1 $effectiveArguments".Trim()
+        }
+    }
+    $psi.Arguments = $effectiveArguments
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true
     foreach ($name in 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy') {
@@ -318,5 +329,18 @@ function Start-AntigravityWithProxy {
     $noProxy = Get-ProcessNoProxyValue
     $psi.EnvironmentVariables['NO_PROXY'] = $noProxy
     $psi.EnvironmentVariables['no_proxy'] = $noProxy
+    return $psi
+}
+
+function Start-AntigravityWithProxy {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [string]$AppPath,
+        [Parameter(Mandatory)] [string]$ProxyUrl,
+        [string]$Arguments = '',
+        [switch]$UseChromiumProxy
+    )
+
+    $psi = New-AntigravityStartInfo -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -UseChromiumProxy:$UseChromiumProxy
     return [System.Diagnostics.Process]::Start($psi)
 }

@@ -43,6 +43,9 @@ $local = ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:7890'
 Assert ($local.Host -eq '127.0.0.1' -and $local.Port -eq 7890) 'local proxy URL parsing'
 $socks = ConvertTo-ProxyUri -Proxy 'socks5://127.0.0.1:7891'
 Assert ($socks.Scheme -eq 'socks5' -and $socks.Port -eq 7891) 'SOCKS5 proxy URL parsing'
+$startInfo = New-AntigravityStartInfo -AppPath 'C:\Example App\Antigravity.exe' -ProxyUrl 'http://127.0.0.1:7890' -Arguments '--sample-flag' -UseChromiumProxy
+Assert ($startInfo.Arguments -match '--proxy-server=http://127\.0\.0\.1:7890') 'Chromium proxy flag missing'
+Assert ($startInfo.Arguments -match '--proxy-bypass-list=localhost;127\.0\.0\.1;::1') 'Chromium loopback bypass missing'
 $rejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
 Assert $rejected 'remote proxy must be rejected by default'

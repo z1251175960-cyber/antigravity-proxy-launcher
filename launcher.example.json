@@ -4,5 +4,6 @@
   "Arguments": "",
   "StartupTimeoutSeconds": 20,
   "SkipWindowCheck": false,
-  "AllowRemoteProxy": false
+  "AllowRemoteProxy": false,
+  "UseChromiumProxy": true
 }

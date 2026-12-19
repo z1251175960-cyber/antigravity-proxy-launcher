@@ -8,7 +8,8 @@ param(
     [switch]$NoConfig,
     [switch]$ValidateOnly,
     [switch]$SkipWindowCheck,
-    [switch]$AllowRemoteProxy
+    [switch]$AllowRemoteProxy,
+    [switch]$NoChromiumProxy
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,6 +27,7 @@ if (-not $PSBoundParameters.ContainsKey('Arguments')) { $Arguments = $config.Arg
 if (-not $PSBoundParameters.ContainsKey('StartupTimeoutSeconds')) { $StartupTimeoutSeconds = $config.StartupTimeoutSeconds }
 if ($config.SkipWindowCheck) { $SkipWindowCheck = $true }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
+$useChromiumProxy = $config.UseChromiumProxy -and -not $NoChromiumProxy
 
 if ($StartupTimeoutSeconds -lt 1 -or $StartupTimeoutSeconds -gt 300) {
     throw 'StartupTimeoutSeconds must be between 1 and 300.'
@@ -45,7 +47,7 @@ if ($ValidateOnly) {
     return
 }
 
-$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments
+$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -UseChromiumProxy:$useChromiumProxy
 try {
     $startedId = $started.Id
     $deadline = [DateTime]::UtcNow.AddSeconds($StartupTimeoutSeconds)
