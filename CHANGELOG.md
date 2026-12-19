@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.1 - 2026-12-20
+
+- Added safe Antigravity executable discovery across common user, Program Files, and x86 installation paths.
+- Explicit `-AppPath` values must be absolute and end in `Antigravity.exe`.
+
 ## 0.2.0 - 2026-12-20
 
 - Connected the local working tree to the upstream GitHub repository.

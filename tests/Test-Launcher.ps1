@@ -10,7 +10,7 @@ function Assert([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw "ASSERT FAILED: $Message" }
 }
 
-Write-Host '[1/5] PowerShell parse checks'
+Write-Host '[1/6] PowerShell parse checks'
 foreach ($file in Get-ChildItem (Join-Path $root 'scripts') -Filter '*.ps1' -File) {
     $tokens = $null
     $errors = $null
@@ -18,7 +18,14 @@ foreach ($file in Get-ChildItem (Join-Path $root 'scripts') -Filter '*.ps1' -Fil
     Assert ($errors.Count -eq 0) "$($file.Name): $($errors | ForEach-Object Message -join '; ')"
 }
 
-Write-Host '[2/5] Proxy URL validation'
+Write-Host '[2/6] Antigravity path validation'
+$foundApp = Find-AntigravityPath
+Assert ([IO.Path]::GetFileName($foundApp) -ieq 'Antigravity.exe') 'automatic app discovery'
+$pathRejected = $false
+try { Find-AntigravityPath -ExplicitPath 'relative\Antigravity.exe' | Out-Null } catch { $pathRejected = $true }
+Assert $pathRejected 'relative app path must be rejected'
+
+Write-Host '[3/6] Proxy URL validation'
 $local = ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:7890'
 Assert ($local.Host -eq '127.0.0.1' -and $local.Port -eq 7890) 'local proxy URL parsing'
 $socks = ConvertTo-ProxyUri -Proxy 'socks5://127.0.0.1:7891'
@@ -27,7 +34,7 @@ $rejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
 Assert $rejected 'remote proxy must be rejected by default'
 
-Write-Host '[3/5] NO_PROXY preservation'
+Write-Host '[4/6] NO_PROXY preservation'
 $noProxy = Get-ProcessNoProxyValue
 Assert ($noProxy -match '(^|,)localhost(,|$)') 'localhost missing from NO_PROXY'
 Assert ($noProxy -match '(^|,)127\.0\.0\.1(,|$)') '127.0.0.1 missing from NO_PROXY'
@@ -42,7 +49,7 @@ try {
     else { $env:NO_PROXY = $oldNoProxy }
 }
 
-Write-Host '[4/5] Environment injection without parent mutation'
+Write-Host '[5/6] Environment injection without parent mutation'
 $before = [Environment]::GetEnvironmentVariable('HTTP_PROXY', 'Process')
 $output = Join-Path ([IO.Path]::GetTempPath()) "antigravity-launch-test-$PID.txt"
 try {
@@ -57,7 +64,7 @@ try {
     if (Test-Path -LiteralPath $output) { Remove-Item -LiteralPath $output -Force }
 }
 
-Write-Host '[5/5] Live auto-discovery (informational)'
+Write-Host '[6/6] Live auto-discovery (informational)'
 try {
     $allCandidates = @(Get-ProxyCandidates)
     foreach ($socksCandidate in ($allCandidates | Where-Object Source -match 'socks-port')) {

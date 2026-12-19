@@ -2,6 +2,39 @@ Set-StrictMode -Version Latest
 
 $script:ProxyProcessNamePattern = '^(verge-mihomo|mihomo|mihomo-windows.*|clash|clash-meta|clash-verge|xray|xray-windows.*|v2ray|sing-box|v2rayN)$'
 
+function Find-AntigravityPath {
+    [CmdletBinding()]
+    param([string]$ExplicitPath = '')
+
+    if ($ExplicitPath) {
+        if (-not [IO.Path]::IsPathRooted($ExplicitPath)) {
+            throw 'AppPath must be an absolute path to Antigravity.exe.'
+        }
+        if ([IO.Path]::GetFileName($ExplicitPath) -ine 'Antigravity.exe') {
+            throw 'AppPath must point to Antigravity.exe.'
+        }
+        if (-not (Test-Path -LiteralPath $ExplicitPath -PathType Leaf)) {
+            throw "Antigravity.exe not found: $ExplicitPath"
+        }
+        return (Get-Item -LiteralPath $ExplicitPath).FullName
+    }
+
+    $candidates = @(
+        (Join-Path $env:LOCALAPPDATA 'Programs\antigravity\Antigravity.exe'),
+        (Join-Path $env:LOCALAPPDATA 'Programs\Antigravity\Antigravity.exe'),
+        (Join-Path $env:ProgramFiles 'Antigravity\Antigravity.exe')
+    )
+    if (${env:ProgramFiles(x86)}) {
+        $candidates += Join-Path ${env:ProgramFiles(x86)} 'Antigravity\Antigravity.exe'
+    }
+    foreach ($candidate in ($candidates | Select-Object -Unique)) {
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+            return (Get-Item -LiteralPath $candidate).FullName
+        }
+    }
+    throw 'Antigravity.exe not found. Pass -AppPath with an absolute path.'
+}
+
 function ConvertTo-ProxyUri {
     [CmdletBinding()]
     param(

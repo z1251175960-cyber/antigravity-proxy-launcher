@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Proxy = 'Auto',
-    [string]$AppPath = (Join-Path $env:LOCALAPPDATA 'Programs\Antigravity\Antigravity.exe'),
+    [string]$AppPath = '',
     [string]$Arguments = '',
     [int]$StartupTimeoutSeconds = 20,
     [switch]$ValidateOnly,
@@ -15,10 +15,7 @@ $ErrorActionPreference = 'Stop'
 if ($StartupTimeoutSeconds -lt 1 -or $StartupTimeoutSeconds -gt 300) {
     throw 'StartupTimeoutSeconds must be between 1 and 300.'
 }
-if (-not (Test-Path -LiteralPath $AppPath -PathType Leaf)) {
-    throw "Antigravity.exe not found: $AppPath"
-}
-$AppPath = (Resolve-Path -LiteralPath $AppPath).Path
+$AppPath = Find-AntigravityPath -ExplicitPath $AppPath
 
 if (-not $ValidateOnly -and (Get-Process -Name Antigravity -ErrorAction SilentlyContinue)) {
     throw 'Antigravity is already running. Close it completely and retry. This launcher will not force-close it.'
