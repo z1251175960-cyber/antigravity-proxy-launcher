@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.9 - 2026-12-20
+
+- Extended GitHub Actions to run the suite under Windows PowerShell 5.1 and PowerShell 7.
+- Added a dependent release-gate job covering syntax-safe diffs, semantic versioning, tests, and release-manifest boundaries.
+
 ## 0.4.8 - 2026-12-20
 
 - Added offline regression coverage for the example configuration and release-manifest exclusion/relative-path rules.

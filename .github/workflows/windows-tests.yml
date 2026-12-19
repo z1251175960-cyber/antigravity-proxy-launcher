@@ -10,9 +10,23 @@ permissions:
 jobs:
   powershell:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Run offline and live-safe tests
-        shell: pwsh
+      - name: Run offline and live-safe tests (${{ matrix.shell }})
+        shell: ${{ matrix.shell }}
         run: ./tests/Test-Launcher.ps1
+
+  release-gate:
+    runs-on: windows-latest
+    needs: powershell
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run release gate
+        shell: pwsh
+        run: ./scripts/Test-Release.ps1 -ExpectedVersion (Get-Content ./VERSION).Trim()
