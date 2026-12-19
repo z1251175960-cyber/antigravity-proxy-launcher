@@ -44,6 +44,7 @@ $status = [pscustomobject]@{
     timestampUtc             = [DateTime]::UtcNow.ToString('o')
     version                  = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\VERSION') -Raw).Trim()
     configPath               = if ($NoConfig) { $null } else { $ConfigPath }
+    configSchemaVersion      = $config.SchemaVersion
     configLoaded             = [bool](-not $configError -and -not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf))
     configError              = $configError
     proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds

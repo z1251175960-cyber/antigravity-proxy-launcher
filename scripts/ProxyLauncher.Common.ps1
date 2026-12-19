@@ -52,6 +52,7 @@ function Read-LauncherConfig {
     param([string]$Path)
 
     $defaults = [ordered]@{
+        SchemaVersion         = 1
         Proxy                = 'Auto'
         AppPath              = ''
         Arguments            = ''
@@ -73,6 +74,12 @@ function Read-LauncherConfig {
     foreach ($property in $inputConfig.PSObject.Properties) {
         if ($property.Name -notin $allowed) { throw "Unknown launcher configuration field '$($property.Name)'." }
         $defaults[$property.Name] = $property.Value
+    }
+    if ($defaults.SchemaVersion -isnot [int] -and $defaults.SchemaVersion -isnot [long]) {
+        throw 'Configuration field SchemaVersion must be an integer.'
+    }
+    if ($defaults.SchemaVersion -ne 1) {
+        throw "Unsupported launcher configuration schema version '$($defaults.SchemaVersion)'."
     }
     if ($defaults.Proxy -isnot [string] -or [string]::IsNullOrWhiteSpace($defaults.Proxy)) {
         throw 'Configuration field Proxy must be a non-empty string.'

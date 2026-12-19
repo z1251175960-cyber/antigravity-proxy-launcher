@@ -83,17 +83,21 @@ if ($fixtureDir -and (Test-Path -LiteralPath $fixtureDir)) { Remove-Item -Litera
 
 $tempConfig = Join-Path ([IO.Path]::GetTempPath()) "antigravity-config-test-$PID.json"
 try {
-    Set-Content -LiteralPath $tempConfig -Value '{"Proxy":"http://127.0.0.1:7890","StartupTimeoutSeconds":30,"ProxyTimeoutMilliseconds":2500}' -Encoding UTF8
+    Set-Content -LiteralPath $tempConfig -Value '{"SchemaVersion":1,"Proxy":"http://127.0.0.1:7890","StartupTimeoutSeconds":30,"ProxyTimeoutMilliseconds":2500}' -Encoding UTF8
     $loaded = Read-LauncherConfig -Path $tempConfig
     Assert ($loaded.Proxy -eq 'http://127.0.0.1:7890' -and $loaded.StartupTimeoutSeconds -eq 30 -and $loaded.ProxyTimeoutMilliseconds -eq 2500) 'configuration loading'
     Set-Content -LiteralPath $tempConfig -Value '{"UseChromiumProxy":false,"unknown":true}' -Encoding UTF8
     $configRejected = $false
     try { Read-LauncherConfig -Path $tempConfig | Out-Null } catch { $configRejected = $true }
     Assert $configRejected 'unknown configuration field must be rejected'
-    Set-Content -LiteralPath $tempConfig -Value '{"Proxy":"http://127.0.0.1:7890","UseChromiumProxy":false,"ProxyTimeoutMilliseconds":2500}' -Encoding UTF8
+    Set-Content -LiteralPath $tempConfig -Value '{"SchemaVersion":1,"Proxy":"http://127.0.0.1:7890","UseChromiumProxy":false,"ProxyTimeoutMilliseconds":2500}' -Encoding UTF8
     $statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
     $configuredStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy 'http://127.0.0.1:7890' -ConfigPath $tempConfig -AsJson | ConvertFrom-Json
-    Assert ($configuredStatus.configLoaded -and $configuredStatus.useChromiumProxy -eq $false -and $configuredStatus.proxyTimeoutMilliseconds -eq 2500) 'status should load and report launcher configuration'
+    Assert ($configuredStatus.configLoaded -and $configuredStatus.configSchemaVersion -eq 1 -and $configuredStatus.useChromiumProxy -eq $false -and $configuredStatus.proxyTimeoutMilliseconds -eq 2500) 'status should load and report launcher configuration'
+    Set-Content -LiteralPath $tempConfig -Value '{"SchemaVersion":2}' -Encoding UTF8
+    $schemaRejected = $false
+    try { Read-LauncherConfig -Path $tempConfig | Out-Null } catch { $schemaRejected = $true }
+    Assert $schemaRejected 'unsupported configuration schema must be rejected'
 } finally {
     if (Test-Path -LiteralPath $tempConfig) { Remove-Item -LiteralPath $tempConfig -Force }
 }

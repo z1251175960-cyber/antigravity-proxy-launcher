@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.0 - 2026-12-20
+
+- Added versioned launcher configuration with `SchemaVersion: 1` and explicit rejection of unsupported schemas.
+- Existing configurations without the field remain compatible and continue to use schema version 1 defaults.
+
 ## 0.3.10 - 2026-12-20
 
 - Added `scripts/Test-Release.ps1` to run the regression suite, syntax-safe diff checks, semantic version validation, and release-manifest validation as one gate.
