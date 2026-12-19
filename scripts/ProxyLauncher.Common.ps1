@@ -35,6 +35,49 @@ function Find-AntigravityPath {
     throw 'Antigravity.exe not found. Pass -AppPath with an absolute path.'
 }
 
+function Read-LauncherConfig {
+    [CmdletBinding()]
+    param([string]$Path)
+
+    $defaults = [ordered]@{
+        Proxy                = 'Auto'
+        AppPath              = ''
+        Arguments            = ''
+        StartupTimeoutSeconds = 20
+        SkipWindowCheck      = $false
+        AllowRemoteProxy     = $false
+    }
+    if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        return [pscustomobject]$defaults
+    }
+
+    try { $inputConfig = Get-Content -LiteralPath $Path -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop }
+    catch { throw "Invalid launcher configuration '$Path': $($_.Exception.Message)" }
+    if ($null -eq $inputConfig) { throw "Launcher configuration is empty: $Path" }
+
+    $allowed = @($defaults.Keys)
+    foreach ($property in $inputConfig.PSObject.Properties) {
+        if ($property.Name -notin $allowed) { throw "Unknown launcher configuration field '$($property.Name)'." }
+        $defaults[$property.Name] = $property.Value
+    }
+    if ($defaults.Proxy -isnot [string] -or [string]::IsNullOrWhiteSpace($defaults.Proxy)) {
+        throw 'Configuration field Proxy must be a non-empty string.'
+    }
+    foreach ($name in 'AppPath', 'Arguments') {
+        if ($defaults[$name] -isnot [string]) { throw "Configuration field $name must be a string." }
+    }
+    if ($defaults.StartupTimeoutSeconds -isnot [int] -and $defaults.StartupTimeoutSeconds -isnot [long]) {
+        throw 'Configuration field StartupTimeoutSeconds must be an integer.'
+    }
+    if ($defaults.StartupTimeoutSeconds -lt 1 -or $defaults.StartupTimeoutSeconds -gt 300) {
+        throw 'Configuration field StartupTimeoutSeconds must be between 1 and 300.'
+    }
+    foreach ($name in 'SkipWindowCheck', 'AllowRemoteProxy') {
+        if ($defaults[$name] -isnot [bool]) { throw "Configuration field $name must be true or false." }
+    }
+    return [pscustomobject]$defaults
+}
+
 function ConvertTo-ProxyUri {
     [CmdletBinding()]
     param(

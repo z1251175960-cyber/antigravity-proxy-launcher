@@ -1,0 +1,8 @@
+{
+  "Proxy": "Auto",
+  "AppPath": "",
+  "Arguments": "",
+  "StartupTimeoutSeconds": 20,
+  "SkipWindowCheck": false,
+  "AllowRemoteProxy": false
+}

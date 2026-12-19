@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.2 - 2026-12-20
+
+- Added optional, strictly validated `launcher.local.json` configuration.
+- Added `launcher.example.json`; local configuration is ignored and never committed.
+- CLI parameters remain higher priority than configuration values.
+
 ## 0.2.1 - 2026-12-20
 
 - Added safe Antigravity executable discovery across common user, Program Files, and x86 installation paths.

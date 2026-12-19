@@ -4,6 +4,8 @@ param(
     [string]$AppPath = '',
     [string]$Arguments = '',
     [int]$StartupTimeoutSeconds = 20,
+    [string]$ConfigPath = '',
+    [switch]$NoConfig,
     [switch]$ValidateOnly,
     [switch]$SkipWindowCheck,
     [switch]$AllowRemoteProxy
@@ -11,6 +13,19 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+
+$configWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
+if (-not $ConfigPath) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
+$config = if ($NoConfig) { Read-LauncherConfig -Path '' } else { Read-LauncherConfig -Path $ConfigPath }
+if (-not $NoConfig -and -not (Test-Path -LiteralPath $ConfigPath) -and $configWasExplicit) {
+    throw "Launcher configuration not found: $ConfigPath"
+}
+if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
+if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
+if (-not $PSBoundParameters.ContainsKey('Arguments')) { $Arguments = $config.Arguments }
+if (-not $PSBoundParameters.ContainsKey('StartupTimeoutSeconds')) { $StartupTimeoutSeconds = $config.StartupTimeoutSeconds }
+if ($config.SkipWindowCheck) { $SkipWindowCheck = $true }
+if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 
 if ($StartupTimeoutSeconds -lt 1 -or $StartupTimeoutSeconds -gt 300) {
     throw 'StartupTimeoutSeconds must be between 1 and 300.'

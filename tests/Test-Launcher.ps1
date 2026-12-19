@@ -25,6 +25,19 @@ $pathRejected = $false
 try { Find-AntigravityPath -ExplicitPath 'relative\Antigravity.exe' | Out-Null } catch { $pathRejected = $true }
 Assert $pathRejected 'relative app path must be rejected'
 
+$tempConfig = Join-Path ([IO.Path]::GetTempPath()) "antigravity-config-test-$PID.json"
+try {
+    Set-Content -LiteralPath $tempConfig -Value '{"Proxy":"http://127.0.0.1:7890","StartupTimeoutSeconds":30}' -Encoding UTF8
+    $loaded = Read-LauncherConfig -Path $tempConfig
+    Assert ($loaded.Proxy -eq 'http://127.0.0.1:7890' -and $loaded.StartupTimeoutSeconds -eq 30) 'configuration loading'
+    Set-Content -LiteralPath $tempConfig -Value '{"unknown":true}' -Encoding UTF8
+    $configRejected = $false
+    try { Read-LauncherConfig -Path $tempConfig | Out-Null } catch { $configRejected = $true }
+    Assert $configRejected 'unknown configuration field must be rejected'
+} finally {
+    if (Test-Path -LiteralPath $tempConfig) { Remove-Item -LiteralPath $tempConfig -Force }
+}
+
 Write-Host '[3/6] Proxy URL validation'
 $local = ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:7890'
 Assert ($local.Host -eq '127.0.0.1' -and $local.Port -eq 7890) 'local proxy URL parsing'
