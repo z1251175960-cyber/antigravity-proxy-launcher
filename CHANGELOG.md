@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.3 - 2026-12-20
+
+- Added fallback discovery for loopback listeners owned by a recognized proxy process when a runtime YAML is unavailable.
+- Fallback candidates remain subject to the existing listener ownership and active protocol handshake checks.
+
 ## 0.3.2 - 2026-12-20
 
 - Normalized `localhost` matching case-insensitively and handled bracketed IPv6 loopback consistently.

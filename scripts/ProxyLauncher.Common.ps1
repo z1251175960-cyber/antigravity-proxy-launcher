@@ -246,6 +246,26 @@ function Get-ProxyCandidates {
         }
     }
 
+    # A running proxy may expose a port without leaving a readable Clash YAML
+    # file (portable builds, v2rayN profiles, and generated runtime configs are
+    # common examples).  Add only loopback listeners owned by a recognized
+    # proxy process; Resolve-LocalProxy still performs the active protocol
+    # handshake before accepting one.
+    try {
+        $runtimeListeners = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
+            Where-Object { $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1') })
+        foreach ($listener in $runtimeListeners) {
+            $owner = Get-Process -Id $listener.OwningProcess -ErrorAction SilentlyContinue
+            if (-not $owner -or $owner.ProcessName -notmatch $script:ProxyProcessNamePattern) { continue }
+            foreach ($scheme in 'http', 'socks5') {
+                $candidate = New-ProxyCandidate -Value "${scheme}://127.0.0.1:$($listener.LocalPort)" -Source "Active listener: $($owner.ProcessName)/$($listener.LocalPort)"
+                if ($candidate) { $result += $candidate }
+            }
+        }
+    } catch {
+        Write-Verbose "Active proxy listener discovery unavailable: $($_.Exception.Message)"
+    }
+
     $seen = @{}
     foreach ($candidate in $result) {
         $key = $candidate.Uri.AbsoluteUri.TrimEnd('/').ToLowerInvariant()
