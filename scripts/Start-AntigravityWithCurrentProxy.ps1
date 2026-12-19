@@ -10,6 +10,7 @@ param(
     [string]$ConfigPath = '',
     [switch]$NoConfig,
     [switch]$ValidateOnly,
+    [switch]$AsJson,
     [switch]$SkipWindowCheck,
     [switch]$AllowRemoteProxy,
     [switch]$NoChromiumProxy
@@ -64,10 +65,22 @@ if ($ValidateOnly) {
 
 $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds
 $proxyUrl = $candidate.Uri.AbsoluteUri.TrimEnd('/')
-Write-Output "PROXY_URL=$proxyUrl"
-Write-Output "PROXY_SOURCE=$($candidate.Source); PORT=$($candidate.Port)"
+$validationOutput = [ordered]@{
+    version = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\VERSION') -Raw).Trim()
+    proxyUrl = $proxyUrl
+    proxySource = $candidate.Source
+    proxyPort = $candidate.Port
+    validateOnly = [bool]$ValidateOnly
+    chromiumProxyEnabled = [bool]$useChromiumProxy
+    appPath = if ($AppPath) { $AppPath } else { $null }
+}
+if (-not $AsJson) {
+    Write-Output "PROXY_URL=$proxyUrl"
+    Write-Output "PROXY_SOURCE=$($candidate.Source); PORT=$($candidate.Port)"
+}
 
 if ($ValidateOnly) {
+    if ($AsJson) { $validationOutput | ConvertTo-Json -Depth 4 }
     return
 }
 
@@ -93,7 +106,13 @@ try {
     if (-not $SkipWindowCheck -and -not $window) {
         throw "Antigravity did not create a visible window within $StartupTimeoutSeconds seconds (PID $startedId)."
     }
-    Write-Output "ANTIGRAVITY_PID=$startedId; PROCESS_ONLY_PROXY=$proxyUrl"
+    if ($AsJson) {
+        $validationOutput.validateOnly = $false
+        $validationOutput.pid = $startedId
+        $validationOutput | ConvertTo-Json -Depth 4
+    } else {
+        Write-Output "ANTIGRAVITY_PID=$startedId; PROCESS_ONLY_PROXY=$proxyUrl"
+    }
 } finally {
     $started.Dispose()
 }

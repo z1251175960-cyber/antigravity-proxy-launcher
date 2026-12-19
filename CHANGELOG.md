@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.5 - 2026-12-20
+
+- Added `Start-AntigravityWithCurrentProxy.ps1 -AsJson` for automation-friendly validation and launch output.
+- JSON mode keeps stdout machine-readable and includes only non-secret proxy metadata, effective policy, and optional PID.
+
 ## 0.4.4 - 2026-12-20
 
 - Added validated `ChromiumBypassList` configuration and CLI support while retaining the safe loopback default.
