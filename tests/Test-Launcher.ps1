@@ -120,6 +120,8 @@ Assert ($jsonArgs.Count -eq 3 -and $jsonArgs[1] -eq 'C:\Program Files\Antigravit
 $jsonRejected = $false
 try { ConvertFrom-LauncherArgumentsJson -Json '["--ok",3]' | Out-Null } catch { $jsonRejected = $true }
 Assert $jsonRejected 'JSON argument list must reject non-string values'
+$netstatFixture = ConvertFrom-NetstatListenerLine -Line '  TCP    127.0.0.1:7897      0.0.0.0:0      LISTENING       1234'
+Assert ($netstatFixture.LocalAddress -eq '127.0.0.1' -and $netstatFixture.LocalPort -eq 7897 -and $netstatFixture.OwningProcess -eq 1234) 'netstat listener fallback parsing'
 $rejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
 Assert $rejected 'remote proxy must be rejected by default'

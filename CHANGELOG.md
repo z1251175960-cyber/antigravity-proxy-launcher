@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.2 - 2026-12-20
+
+- Added a `netstat.exe` fallback for Windows environments where `Get-NetTCPConnection` is unavailable.
+- Listener diagnostics now retain the listener count, addresses, owner PID, and owner process name to make discovery failures actionable.
+
 ## 0.4.1 - 2026-12-20
 
 - Fixed `-AllowRemoteProxy` so an explicit remote endpoint must complete the selected HTTP or SOCKS5 handshake instead of being trusted solely because it is reachable as an address.

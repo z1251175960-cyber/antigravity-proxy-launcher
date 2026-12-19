@@ -213,6 +213,58 @@ function Test-ProxyProtocol {
     }
 }
 
+function ConvertFrom-NetstatListenerLine {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string]$Line)
+
+    if ($Line -notmatch '^\s*TCP\s+(?<local>\S+)\s+\S+\s+LISTENING\s+(?<pid>\d+)\s*$') { return $null }
+    $local = $Matches.local
+    $separator = $local.LastIndexOf(':')
+    if ($separator -lt 1) { return $null }
+    $address = $local.Substring(0, $separator).Trim('[', ']')
+    $port = 0
+    if (-not [int]::TryParse($local.Substring($separator + 1), [ref]$port) -or $port -lt 1 -or $port -gt 65535) { return $null }
+    [pscustomobject]@{
+        LocalAddress = $address
+        LocalPort = $port
+        OwningProcess = [int]$Matches.pid
+    }
+}
+
+function Get-LocalTcpListeners {
+    [CmdletBinding()]
+    param([int]$LocalPort = 0)
+
+    try {
+        $rows = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
+            Where-Object {
+                $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1', '::ffff:127.0.0.1') -and
+                ($LocalPort -eq 0 -or $_.LocalPort -eq $LocalPort)
+            } |
+            ForEach-Object {
+                [pscustomobject]@{
+                    LocalAddress = [string]$_.LocalAddress
+                    LocalPort = [int]$_.LocalPort
+                    OwningProcess = [int]$_.OwningProcess
+                }
+            })
+        return $rows
+    } catch {
+        Write-Verbose "Get-NetTCPConnection unavailable: $($_.Exception.Message)"
+    }
+
+    $netstat = Get-Command netstat.exe -ErrorAction SilentlyContinue
+    if (-not $netstat) { throw 'Neither Get-NetTCPConnection nor netstat.exe is available.' }
+    $fallback = @(& $netstat.Source -ano -p tcp 2>$null | ForEach-Object {
+        ConvertFrom-NetstatListenerLine -Line ([string]$_)
+    } | Where-Object {
+        $_ -and $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1', '::ffff:127.0.0.1') -and
+        ($LocalPort -eq 0 -or $_.LocalPort -eq $LocalPort)
+    })
+    if (-not $fallback) { throw 'No loopback TCP listeners were returned by netstat.exe.' }
+    return $fallback
+}
+
 function Get-ProxyCandidates {
     [CmdletBinding()]
     param()
@@ -269,8 +321,7 @@ function Get-ProxyCandidates {
     # proxy process; Resolve-LocalProxy still performs the active protocol
     # handshake before accepting one.
     try {
-        $runtimeListeners = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
-            Where-Object { $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1') })
+        $runtimeListeners = @(Get-LocalTcpListeners)
         foreach ($listener in $runtimeListeners) {
             $owner = Get-Process -Id $listener.OwningProcess -ErrorAction SilentlyContinue
             if (-not $owner -or $owner.ProcessName -notmatch $script:ProxyProcessNamePattern) { continue }
@@ -306,6 +357,9 @@ function Get-ProxyListenerValidation {
         Detail = ''
         Reason = ''
         OwnerProcessName = $null
+        OwnerProcessId = $null
+        ListenerCount = 0
+        ListenerAddresses = @()
         Port = $Candidate.Port
     }
     if (-not (Test-IsLocalProxyHost -HostName $Candidate.Uri.Host)) {
@@ -315,10 +369,8 @@ function Get-ProxyListenerValidation {
     }
     $listeners = @()
     try {
-        $listeners = @(Get-NetTCPConnection -State Listen -LocalPort $Candidate.Port -ErrorAction Stop |
-            Where-Object { $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1') })
+        $listeners = @(Get-LocalTcpListeners -LocalPort $Candidate.Port)
     } catch {
-        Write-Verbose "Get-NetTCPConnection unavailable: $($_.Exception.Message)"
         $base.Reason = 'listener_api_unavailable'
         $base.Detail = $_.Exception.Message
         return [pscustomobject]$base
@@ -329,6 +381,8 @@ function Get-ProxyListenerValidation {
         $base.Detail = 'No loopback listener was found on the candidate port.'
         return [pscustomobject]$base
     }
+    $base.ListenerCount = @($listeners).Count
+    $base.ListenerAddresses = @($listeners | ForEach-Object { $_.LocalAddress } | Select-Object -Unique)
     $recognizedOwner = $false
     $lastProtocol = $null
     foreach ($listener in $listeners) {
@@ -338,6 +392,7 @@ function Get-ProxyListenerValidation {
         }
         $recognizedOwner = $true
         $base.OwnerProcessName = if ($owner) { $owner.ProcessName } else { $null }
+        $base.OwnerProcessId = [int]$listener.OwningProcess
         $protocol = Test-ProxyProtocol -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds
         if ($protocol.Ok) {
             $base.Ok = $true
