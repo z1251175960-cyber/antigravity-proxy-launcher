@@ -2,6 +2,16 @@ Set-StrictMode -Version Latest
 
 $script:ProxyProcessNamePattern = '^(verge-mihomo|mihomo|mihomo-windows.*|clash|clash-meta|clash-verge|xray|xray-windows.*|v2ray|sing-box|v2rayN)$'
 
+function Test-IsLocalProxyHost {
+    param([Parameter(Mandatory)] [string]$HostName)
+    if ($HostName -eq 'localhost') { return $true }
+    $address = $null
+    if ([Net.IPAddress]::TryParse($HostName.Trim('[', ']'), [ref]$address)) {
+        return [Net.IPAddress]::IsLoopback($address)
+    }
+    return $false
+}
+
 function Find-AntigravityPath {
     [CmdletBinding()]
     param([string]$ExplicitPath = '')
@@ -109,7 +119,10 @@ function ConvertTo-ProxyUri {
     if ($uri.UserInfo) {
         throw 'Proxy credentials are not accepted by this launcher; keep credentials out of process arguments and files.'
     }
-    if (-not $AllowRemote -and $uri.Host -notin @('localhost', '127.0.0.1', '::1')) {
+    if ($uri.AbsolutePath -ne '/' -or $uri.Query -or $uri.Fragment) {
+        throw 'Proxy URL must not contain a path, query, or fragment.'
+    }
+    if (-not $AllowRemote -and -not (Test-IsLocalProxyHost -HostName $uri.Host)) {
         throw "Only a local proxy is accepted by default: $Proxy (use -AllowRemoteProxy only when intended)."
     }
     return $uri
@@ -142,7 +155,8 @@ function Test-ProxyProtocol {
 
     $client = [System.Net.Sockets.TcpClient]::new()
     try {
-        $pending = $client.ConnectAsync('127.0.0.1', $Candidate.Port)
+        $connectHost = if ($Candidate.Uri.Host -eq 'localhost') { '127.0.0.1' } elseif ($Candidate.Uri.Host -match ':') { '::1' } else { $Candidate.Uri.Host }
+        $pending = $client.ConnectAsync($connectHost, $Candidate.Port)
         if (-not $pending.Wait($TimeoutMilliseconds) -or -not $client.Connected) {
             return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; Detail = 'TCP connect failed' }
         }
@@ -247,7 +261,7 @@ function Test-ProxyListener {
         [switch]$AllowUnknownOwner
     )
 
-    if ($Candidate.Uri.Host -notin @('localhost', '127.0.0.1', '::1')) { return $false }
+    if (-not (Test-IsLocalProxyHost -HostName $Candidate.Uri.Host)) { return $false }
     $listeners = @()
     try {
         $listeners = @(Get-NetTCPConnection -State Listen -LocalPort $Candidate.Port -ErrorAction Stop |

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.8 - 2026-12-20
+
+- Hardened proxy URL validation by rejecting paths, queries, fragments, and non-loopback auto targets.
+- Corrected IPv6 loopback (`[::1]`) recognition and protocol probe routing.
+
 ## 0.2.7 - 2026-12-20
 
 - Added a Windows GitHub Actions workflow for PowerShell syntax and safe launcher regression tests.
