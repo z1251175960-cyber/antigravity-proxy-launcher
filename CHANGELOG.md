@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.2 - 2026-12-20
+
+- Normalized `localhost` matching case-insensitively and handled bracketed IPv6 loopback consistently.
+- Rejected proxy ports outside the valid TCP range before listener or protocol checks.
+
 ## 0.3.1 - 2026-12-20
 
 - Made `Start-AntigravityWithCurrentProxy.ps1 -ValidateOnly` independent of Antigravity installation and process state.

@@ -54,6 +54,7 @@ $local = ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:7890'
 Assert ($local.Host -eq '127.0.0.1' -and $local.Port -eq 7890) 'local proxy URL parsing'
 $ipv6 = ConvertTo-ProxyUri -Proxy 'http://[::1]:7890'
 Assert (Test-IsLocalProxyHost -HostName $ipv6.Host) 'IPv6 loopback proxy URL parsing'
+Assert (Test-IsLocalProxyHost -HostName 'LOCALHOST') 'localhost matching should be case-insensitive'
 $socks = ConvertTo-ProxyUri -Proxy 'socks5://127.0.0.1:7891'
 Assert ($socks.Scheme -eq 'socks5' -and $socks.Port -eq 7891) 'SOCKS5 proxy URL parsing'
 $startInfo = New-AntigravityStartInfo -AppPath 'C:\Example App\Antigravity.exe' -ProxyUrl 'http://127.0.0.1:7890' -Arguments '--sample-flag' -UseChromiumProxy
@@ -64,6 +65,9 @@ Assert ($quoted -eq '--user-data-dir "C:\Program Files\Antigravity" "a\"b"') 'Wi
 $rejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
 Assert $rejected 'remote proxy must be rejected by default'
+$portRejected = $false
+try { ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:65536' | Out-Null } catch { $portRejected = $true }
+Assert $portRejected 'out-of-range proxy port must be rejected'
 $pathRejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:7890/path' | Out-Null } catch { $pathRejected = $true }
 Assert $pathRejected 'proxy URL path must be rejected'

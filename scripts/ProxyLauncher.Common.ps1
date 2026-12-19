@@ -4,9 +4,11 @@ $script:ProxyProcessNamePattern = '^(verge-mihomo|mihomo|mihomo-windows.*|clash|
 
 function Test-IsLocalProxyHost {
     param([Parameter(Mandatory)] [string]$HostName)
-    if ($HostName -eq 'localhost') { return $true }
+    $normalized = $HostName.Trim()
+    if ($normalized -ieq 'localhost') { return $true }
     $address = $null
-    if ([Net.IPAddress]::TryParse($HostName.Trim('[', ']'), [ref]$address)) {
+    if ($normalized -match '^\[(?<ipv6>[^\[\]]+)\]$') { $normalized = $Matches.ipv6 }
+    if ([Net.IPAddress]::TryParse($normalized, [ref]$address)) {
         return [Net.IPAddress]::IsLoopback($address)
     }
     return $false
@@ -110,7 +112,7 @@ function ConvertTo-ProxyUri {
     }
 
     try { $uri = [Uri]$value } catch { throw "Invalid proxy URL: $Proxy" }
-    if (-not $uri.IsAbsoluteUri -or [string]::IsNullOrWhiteSpace($uri.Host) -or $uri.Port -lt 1) {
+    if (-not $uri.IsAbsoluteUri -or [string]::IsNullOrWhiteSpace($uri.Host) -or $uri.Port -lt 1 -or $uri.Port -gt 65535) {
         throw "Proxy URL must include a host and port: $Proxy"
     }
     if ($uri.Scheme -notin @('http', 'https', 'socks5', 'socks5h')) {
