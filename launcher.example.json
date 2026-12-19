@@ -3,6 +3,7 @@
   "AppPath": "",
   "Arguments": "",
   "StartupTimeoutSeconds": 20,
+  "ProxyTimeoutMilliseconds": 1500,
   "SkipWindowCheck": false,
   "AllowRemoteProxy": false,
   "UseChromiumProxy": true

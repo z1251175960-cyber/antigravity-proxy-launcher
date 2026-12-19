@@ -56,6 +56,7 @@ function Read-LauncherConfig {
         AppPath              = ''
         Arguments            = ''
         StartupTimeoutSeconds = 20
+        ProxyTimeoutMilliseconds = 1500
         SkipWindowCheck      = $false
         AllowRemoteProxy     = $false
         UseChromiumProxy     = $true
@@ -79,11 +80,16 @@ function Read-LauncherConfig {
     foreach ($name in 'AppPath', 'Arguments') {
         if ($defaults[$name] -isnot [string]) { throw "Configuration field $name must be a string." }
     }
-    if ($defaults.StartupTimeoutSeconds -isnot [int] -and $defaults.StartupTimeoutSeconds -isnot [long]) {
-        throw 'Configuration field StartupTimeoutSeconds must be an integer.'
+    foreach ($name in 'StartupTimeoutSeconds', 'ProxyTimeoutMilliseconds') {
+        if ($defaults[$name] -isnot [int] -and $defaults[$name] -isnot [long]) {
+            throw "Configuration field $name must be an integer."
+        }
     }
     if ($defaults.StartupTimeoutSeconds -lt 1 -or $defaults.StartupTimeoutSeconds -gt 300) {
         throw 'Configuration field StartupTimeoutSeconds must be between 1 and 300.'
+    }
+    if ($defaults.ProxyTimeoutMilliseconds -lt 100 -or $defaults.ProxyTimeoutMilliseconds -gt 10000) {
+        throw 'Configuration field ProxyTimeoutMilliseconds must be between 100 and 10000.'
     }
     foreach ($name in 'SkipWindowCheck', 'AllowRemoteProxy', 'UseChromiumProxy') {
         if ($defaults[$name] -isnot [bool]) { throw "Configuration field $name must be true or false." }
@@ -360,18 +366,23 @@ function Resolve-LocalProxy {
     [CmdletBinding()]
     param(
         [string]$Proxy = 'Auto',
-        [switch]$AllowRemoteProxy
+        [switch]$AllowRemoteProxy,
+        [int]$TimeoutMilliseconds = 1500
     )
+
+    if ($TimeoutMilliseconds -lt 100 -or $TimeoutMilliseconds -gt 10000) {
+        throw 'TimeoutMilliseconds must be between 100 and 10000.'
+    }
 
     if ($Proxy -and $Proxy -ne 'Auto') {
         $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
         $candidate = [pscustomobject]@{ Uri = $uri; Source = 'Explicit -Proxy'; Port = $uri.Port }
-        if ($AllowRemoteProxy -or (Test-ProxyListener -Candidate $candidate)) { return $candidate }
+        if ($AllowRemoteProxy -or (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds)) { return $candidate }
         throw "Proxy listener is not reachable or is not owned by a recognized proxy process: $($uri.AbsoluteUri)"
     }
 
     foreach ($candidate in (Get-ProxyCandidates)) {
-        if (Test-ProxyListener -Candidate $candidate) { return $candidate }
+        if (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds) { return $candidate }
     }
     throw 'No verified local proxy listener found. Start Clash/v2rayN/Mihomo and retry, or pass -Proxy explicitly.'
 }

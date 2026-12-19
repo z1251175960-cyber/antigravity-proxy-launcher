@@ -5,6 +5,7 @@ param(
     [string]$Arguments = '',
     [string]$ArgumentsJson = '',
     [int]$StartupTimeoutSeconds = 20,
+    [int]$ProxyTimeoutMilliseconds = 1500,
     [string]$ConfigPath = '',
     [switch]$NoConfig,
     [switch]$ValidateOnly,
@@ -26,6 +27,7 @@ if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
 if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
 if (-not $PSBoundParameters.ContainsKey('Arguments')) { $Arguments = $config.Arguments }
 if (-not $PSBoundParameters.ContainsKey('StartupTimeoutSeconds')) { $StartupTimeoutSeconds = $config.StartupTimeoutSeconds }
+if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
 if ($config.SkipWindowCheck) { $SkipWindowCheck = $true }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 $useChromiumProxy = $config.UseChromiumProxy -and -not $NoChromiumProxy
@@ -37,6 +39,9 @@ $argumentList = if ($ArgumentsJson) { ConvertFrom-LauncherArgumentsJson -Json $A
 
 if ($StartupTimeoutSeconds -lt 1 -or $StartupTimeoutSeconds -gt 300) {
     throw 'StartupTimeoutSeconds must be between 1 and 300.'
+}
+if ($ProxyTimeoutMilliseconds -lt 100 -or $ProxyTimeoutMilliseconds -gt 10000) {
+    throw 'ProxyTimeoutMilliseconds must be between 100 and 10000.'
 }
 
 # Validation-only mode is intentionally usable when Antigravity is running or
@@ -52,7 +57,7 @@ if ($ValidateOnly) {
     }
 }
 
-$candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy
+$candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds
 $proxyUrl = $candidate.Uri.AbsoluteUri.TrimEnd('/')
 Write-Output "PROXY_URL=$proxyUrl"
 Write-Output "PROXY_SOURCE=$($candidate.Source); PORT=$($candidate.Port)"

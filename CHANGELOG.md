@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.8 - 2026-12-20
+
+- Added bounded `ProxyTimeoutMilliseconds` configuration and CLI support for listener/protocol validation.
+- Status diagnostics now report the effective timeout, and the example configuration documents the new field.
+
 ## 0.3.7 - 2026-12-20
 
 - Added `-ArgumentsJson` for a safe public JSON-array argument interface that avoids PowerShell array/position binding surprises.

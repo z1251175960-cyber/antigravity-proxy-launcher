@@ -3,6 +3,7 @@ param(
     [string]$Proxy = 'Auto',
     [string]$AppPath = '',
     [string]$ConfigPath = '',
+    [int]$ProxyTimeoutMilliseconds = 1500,
     [switch]$NoConfig,
     [switch]$AllowRemoteProxy,
     [switch]$AsJson
@@ -23,6 +24,7 @@ try {
 }
 if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
 if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
+if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 
 $app = $null
@@ -33,7 +35,7 @@ $candidate = $null
 $proxyError = $null
 $protocol = $null
 try {
-    $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy
+    $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds
     $protocol = Test-ProxyProtocol -Candidate $candidate
 } catch { $proxyError = $_.Exception.Message }
 
@@ -44,6 +46,7 @@ $status = [pscustomobject]@{
     configPath               = if ($NoConfig) { $null } else { $ConfigPath }
     configLoaded             = [bool](-not $configError -and -not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf))
     configError              = $configError
+    proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
     appPath                  = $app
     appFound                 = [bool]$app
     appError                 = $appError
