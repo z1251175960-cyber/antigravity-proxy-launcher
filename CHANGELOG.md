@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.5 - 2026-12-20
+
+- Added `Get-ProxyListenerValidation` with structured reason, owner, protocol, and port fields for troubleshooting.
+- Kept `Test-ProxyListener` as a boolean compatibility wrapper over the detailed result.
+
 ## 0.3.4 - 2026-12-20
 
 - Honored the Windows Internet Settings `ProxyEnable` flag instead of probing a disabled registry proxy.

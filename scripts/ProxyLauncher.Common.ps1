@@ -279,7 +279,7 @@ function Get-ProxyCandidates {
     }
 }
 
-function Test-ProxyListener {
+function Get-ProxyListenerValidation {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)] [pscustomobject]$Candidate,
@@ -287,28 +287,73 @@ function Test-ProxyListener {
         [switch]$AllowUnknownOwner
     )
 
-    if (-not (Test-IsLocalProxyHost -HostName $Candidate.Uri.Host)) { return $false }
+    $base = [ordered]@{
+        Ok = $false
+        Protocol = $Candidate.Uri.Scheme
+        Detail = ''
+        Reason = ''
+        OwnerProcessName = $null
+        Port = $Candidate.Port
+    }
+    if (-not (Test-IsLocalProxyHost -HostName $Candidate.Uri.Host)) {
+        $base.Reason = 'non_local_host'
+        $base.Detail = 'Local listener validation only accepts loopback hosts.'
+        return [pscustomobject]$base
+    }
     $listeners = @()
     try {
         $listeners = @(Get-NetTCPConnection -State Listen -LocalPort $Candidate.Port -ErrorAction Stop |
             Where-Object { $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1') })
     } catch {
         Write-Verbose "Get-NetTCPConnection unavailable: $($_.Exception.Message)"
+        $base.Reason = 'listener_api_unavailable'
+        $base.Detail = $_.Exception.Message
+        return [pscustomobject]$base
     }
 
     if (-not $listeners) {
-        return $false
+        $base.Reason = 'no_listener'
+        $base.Detail = 'No loopback listener was found on the candidate port.'
+        return [pscustomobject]$base
     }
+    $recognizedOwner = $false
+    $lastProtocol = $null
     foreach ($listener in $listeners) {
         $owner = Get-Process -Id $listener.OwningProcess -ErrorAction SilentlyContinue
         if (-not $AllowUnknownOwner -and (-not $owner -or $owner.ProcessName -notmatch $script:ProxyProcessNamePattern)) {
             continue
         }
+        $recognizedOwner = $true
+        $base.OwnerProcessName = if ($owner) { $owner.ProcessName } else { $null }
         $protocol = Test-ProxyProtocol -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds
-        if ($protocol.Ok) { return $true }
+        if ($protocol.Ok) {
+            $base.Ok = $true
+            $base.Reason = 'validated'
+            $base.Detail = $protocol.Detail
+            $base.Protocol = $protocol.Protocol
+            return [pscustomobject]$base
+        }
+        $lastProtocol = $protocol
         Write-Verbose "Proxy candidate $($Candidate.Uri) failed protocol validation: $($protocol.Detail)"
     }
-    return $false
+    if (-not $recognizedOwner) {
+        $base.Reason = 'unrecognized_owner'
+        $base.Detail = 'No listener on the port belongs to a recognized proxy process.'
+    } else {
+        $base.Reason = 'protocol_rejected'
+        $base.Detail = if ($lastProtocol) { $lastProtocol.Detail } else { 'Proxy protocol validation failed.' }
+    }
+    return [pscustomobject]$base
+}
+
+function Test-ProxyListener {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [pscustomobject]$Candidate,
+        [int]$TimeoutMilliseconds = 1500,
+        [switch]$AllowUnknownOwner
+    )
+    return [bool](Get-ProxyListenerValidation -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner).Ok
 }
 
 function Resolve-LocalProxy {

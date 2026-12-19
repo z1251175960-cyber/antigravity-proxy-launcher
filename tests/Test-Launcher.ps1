@@ -71,6 +71,12 @@ Assert $portRejected 'out-of-range proxy port must be rejected'
 $pathRejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:7890/path' | Out-Null } catch { $pathRejected = $true }
 Assert $pathRejected 'proxy URL path must be rejected'
+$remoteValidation = Get-ProxyListenerValidation -Candidate ([pscustomobject]@{
+    Uri = ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' -AllowRemote
+    Source = 'test'
+    Port = 8080
+})
+Assert (-not $remoteValidation.Ok -and $remoteValidation.Reason -eq 'non_local_host') 'listener validation should explain remote rejection'
 
 Write-Host '[4/6] NO_PROXY preservation'
 $noProxy = Get-ProcessNoProxyValue
