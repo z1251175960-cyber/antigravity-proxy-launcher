@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.4 - 2026-12-20
+
+- Honored the Windows Internet Settings `ProxyEnable` flag instead of probing a disabled registry proxy.
+- Accepted common `socks=`, `socks5=`, and `socks5h=` proxy mappings while retaining credential-free URL validation.
+
 ## 0.3.3 - 2026-12-20
 
 - Added fallback discovery for loopback listeners owned by a recognized proxy process when a runtime YAML is unavailable.

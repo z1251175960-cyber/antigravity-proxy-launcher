@@ -206,12 +206,16 @@ function Get-ProxyCandidates {
 
     $result = [System.Collections.Generic.List[object]]::new()
     $settings = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
-    if ($settings) {
+    $proxyEnabled = $true
+    if ($settings -and $settings.PSObject.Properties.Name -contains 'ProxyEnable') {
+        $proxyEnabled = [bool]$settings.ProxyEnable
+    }
+    if ($settings -and $proxyEnabled) {
         $raw = [string]$settings.ProxyServer
         if (-not [string]::IsNullOrWhiteSpace($raw)) {
             foreach ($part in ($raw -split ';')) {
                 $item = $part.Trim()
-                if ($item -match '^(?<kind>https?|socks5h?)=(?<value>.+)$') {
+                if ($item -match '^(?<kind>https?|socks(?:5h?)?)=(?<value>.+)$') {
                     $value = $Matches.value
                     if ($Matches.kind -match '^socks' -and $value -notmatch '^[a-z][a-z0-9+.-]*://') {
                         $value = "socks5://$value"
