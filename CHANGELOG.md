@@ -60,3 +60,7 @@ All notable changes to this project are documented here.
 - Injected proxy variables directly into the Antigravity child process without changing persistent system or user settings.
 - Added diagnostics, tests, and an optional standalone desktop shortcut.
 
+## 0.3.0 - 2026-12-20
+
+- Published the two-series maintenance roadmap for the downstream enhancement fork.
+- Documented the upstream review baseline and the 20-version verification policy.
