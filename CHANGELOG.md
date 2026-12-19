@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.10 - 2026-12-20
+
+- Added `scripts/Test-Release.ps1` to run the regression suite, syntax-safe diff checks, semantic version validation, and release-manifest validation as one gate.
+- The gate can optionally write a manifest outside the repository without adding generated release files to source control.
+
 ## 0.3.9 - 2026-12-20
 
 - Added deterministic local HTTP CONNECT and SOCKS5 protocol fixtures to the regression suite.
