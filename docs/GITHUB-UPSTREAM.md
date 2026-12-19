@@ -8,6 +8,13 @@
 - 读取时间：2026-12-19
 - 本地上游快照：`E:\codexpro\output\antigravity-github-connect-20261219\upstream`
 
+## 当前发布 fork
+
+- Repository: `https://github.com/z1251175960-cyber/antigravity-proxy-launcher`
+- 本地 `origin`：上述 fork；本地 `upstream`：原始仓库。
+- 已推送主分支：`main`，当前提交包含十个小版本系列 `v0.2.1`–`v0.2.10`。
+- 已创建正式 GitHub Release：`v0.2.10`。
+
 ## 已合入本地工作区的上游内容
 
 - `SKILL.md`
@@ -27,4 +34,4 @@
 
 ## 发布边界
 
-本次只读取 GitHub 并更新本机工作区，没有向 GitHub 提交、推送、创建分支或修改远端 Issue/PR。后续若要发布，先审查本地差异并取得明确的提交/推送授权。
+原始上游仓库只有读取权限，因此没有直接修改 `gdSHAY` 的仓库；在用户明确授权后已创建并推送到当前用户的 fork。未修改原始仓库的 Issue/PR。
