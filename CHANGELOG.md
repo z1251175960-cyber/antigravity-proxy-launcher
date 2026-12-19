@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.7 - 2026-12-20
+
+- Added a Windows GitHub Actions workflow for PowerShell syntax and safe launcher regression tests.
+- Tests no longer require Antigravity or a live proxy to be installed on the runner; live checks remain informational when unavailable.
+
 ## 0.2.6 - 2026-12-20
 
 - Added `Get-AntigravityProxyStatus.ps1` for safe human-readable or JSON diagnostics.

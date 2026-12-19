@@ -19,11 +19,22 @@ foreach ($file in Get-ChildItem (Join-Path $root 'scripts') -Filter '*.ps1' -Fil
 }
 
 Write-Host '[2/6] Antigravity path validation'
-$foundApp = Find-AntigravityPath
-Assert ([IO.Path]::GetFileName($foundApp) -ieq 'Antigravity.exe') 'automatic app discovery'
+$foundApp = $null
+try { $foundApp = Find-AntigravityPath } catch { Write-Host '  Antigravity is not installed in this test environment; using a fixture.' }
+$fixtureApp = $null
+$fixtureDir = $null
+if (-not $foundApp) {
+    $fixtureDir = Join-Path ([IO.Path]::GetTempPath()) "antigravity-fixture-$PID"
+    New-Item -ItemType Directory -Path $fixtureDir -Force | Out-Null
+    $fixtureApp = Join-Path $fixtureDir 'Antigravity.exe'
+    Set-Content -LiteralPath $fixtureApp -Value 'fixture' -Encoding ASCII
+    $foundApp = Find-AntigravityPath -ExplicitPath $fixtureApp
+}
+Assert ([IO.Path]::GetFileName($foundApp) -ieq 'Antigravity.exe') 'app path resolution'
 $pathRejected = $false
 try { Find-AntigravityPath -ExplicitPath 'relative\Antigravity.exe' | Out-Null } catch { $pathRejected = $true }
 Assert $pathRejected 'relative app path must be rejected'
+if ($fixtureDir -and (Test-Path -LiteralPath $fixtureDir)) { Remove-Item -LiteralPath $fixtureDir -Recurse -Force }
 
 $tempConfig = Join-Path ([IO.Path]::GetTempPath()) "antigravity-config-test-$PID.json"
 try {
