@@ -8,22 +8,27 @@ permissions:
   contents: read
 
 jobs:
-  powershell:
+  powershell-51:
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shell: [powershell, pwsh]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Run offline and live-safe tests (${{ matrix.shell }})
-        shell: ${{ matrix.shell }}
+      - name: Run offline and live-safe tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: ./tests/Test-Launcher.ps1
+
+  powershell-7:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run offline and live-safe tests (PowerShell 7)
+        shell: pwsh
         run: ./tests/Test-Launcher.ps1
 
   release-gate:
     runs-on: windows-latest
-    needs: powershell
+    needs: [powershell-51, powershell-7]
     steps:
       - name: Checkout
         uses: actions/checkout@v4

@@ -227,3 +227,4 @@ try {
 Assert ($diagnoseExitCode -ne 0 -and ($diagnoseFailure -join "`n") -match 'HTTPS') 'diagnose must reject non-HTTPS endpoints'
 
 Write-Host 'All launcher tests passed.' -ForegroundColor Green
+exit 0
