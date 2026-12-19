@@ -19,6 +19,22 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File `
   -ValidateOnly
 ```
 
+自动化场景可让启动器只输出 JSON（不会启动软件时也不会要求 Antigravity 已安装）：
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File `
+  ".\scripts\Start-AntigravityWithCurrentProxy.ps1" `
+  -ValidateOnly -AsJson
+```
+
+需要安全传入含空格/引号的参数时，使用 JSON 字符串数组，避免 `powershell.exe -File` 的多 token 位置绑定：
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File `
+  ".\scripts\Start-AntigravityWithCurrentProxy.ps1" `
+  -ArgumentsJson '["--user-data-dir","C:\\Users\\me\\Antigravity"]'
+```
+
 如需桌面入口但不想覆盖原版入口，可先预览再创建动态代理快捷方式：
 
 ```powershell
@@ -51,8 +67,11 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninst
 - Windows 当前代理提示；
 - Clash Verge 的运行配置中的 `mixed-port`、`port`、`socks-port`；
 - 本机 TCP 监听、代理进程归属和 TCP 连接是否同时成立。
+- 若代理配置文件不可读，还会从受支持代理进程拥有的本机监听中补充候选；`Get-NetTCPConnection` 不可用时回退到 `netstat.exe`。
 
 只有 `verge-mihomo`、`mihomo`、`clash`、`xray`、`v2ray`、`sing-box`、`v2rayN` 等代理进程占用的本机监听才会被采用。默认拒绝远端代理和带凭据的代理 URL。
+
+可选的 `launcher.local.json` 使用 `SchemaVersion: 1`；其中 `ProxyTimeoutMilliseconds` 默认 1500，`ChromiumBypassList` 默认 `localhost;127.0.0.1;::1`。显式 `-Proxy`、`-AppPath`、`-Arguments` 等命令行参数优先于配置。显式使用 `-AllowRemoteProxy` 时仍必须通过 HTTP CONNECT 或 SOCKS5 握手。
 
 ## 上游固定 VBS 方案
 
@@ -75,5 +94,15 @@ powershell.exe -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1
 - `NO_PROXY` 保留当前进程已有值，并确保 `localhost`、`127.0.0.1`、`::1` 直连。
 - 不强制关闭已经运行的 Antigravity；单实例程序必须先完全退出再启动。
 - 当前启动器只负责代理传递和本机网络路径验证，不证明账号、OAuth、上游服务或模型可用性。
+
+## 测试与发布
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Launcher.ps1
+pwsh.exe -NoLogo -NoProfile -NonInteractive -File .\tests\Test-Launcher.ps1
+pwsh.exe -NoLogo -NoProfile -NonInteractive -File .\scripts\Test-Release.ps1 -ExpectedVersion (Get-Content .\VERSION).Trim()
+```
+
+完整测试说明见 [`docs/TESTING.md`](docs/TESTING.md)，当前上游复核与 fork 边界见 [`docs/GITHUB-UPSTREAM.md`](docs/GITHUB-UPSTREAM.md)。
 
 上游连接记录和已读取提交见 [`docs/GITHUB-UPSTREAM.md`](docs/GITHUB-UPSTREAM.md)。

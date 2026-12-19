@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.10 - 2026-12-20
+
+- Finalized the second ten-version series and documented the complete 20-version maintenance rollout.
+- Refreshed upstream/fork records, user documentation, testing instructions, and the v0.4.10 release checklist.
+
 ## 0.4.9 - 2026-12-20
 
 - Extended GitHub Actions to run the suite under Windows PowerShell 5.1 and PowerShell 7.

@@ -5,15 +5,15 @@
 - Repository: `https://github.com/gdSHAY/antigravity-proxy-launcher.git`
 - Branch: `main`
 - 已读取提交：`2e91fe4af33b40e42eb12eec076d91963779f20b`
-- 读取时间：2026-12-19
+- 读取时间：2026-12-20
 - 本地上游快照：`E:\codexpro\output\antigravity-github-connect-20261219\upstream`
 
 ## 当前发布 fork
 
 - Repository: `https://github.com/z1251175960-cyber/antigravity-proxy-launcher`
 - 本地 `origin`：上述 fork；本地 `upstream`：原始仓库。
-- 已推送主分支：`main`，当前提交包含十个小版本系列 `v0.2.1`–`v0.2.10`。
-- 已创建正式 GitHub Release：`v0.2.10`。
+- 已推送主分支：`main`，当前提交包含 `v0.2.1`–`v0.2.10`、`v0.3.0`–`v0.3.10`、`v0.4.0`–`v0.4.9`；本次收尾为 `v0.4.10`。
+- `v0.2.10` 已创建正式 GitHub Release；本次收尾将同步创建 `v0.4.10` 正式 Release。
 
 ## 已合入本地工作区的上游内容
 
@@ -31,7 +31,12 @@
 - `scripts\Start-AntigravityWithCurrentProxy.ps1`：默认 `-Proxy Auto`，每次启动重新读取当前代理；只向 Antigravity 子进程注入代理环境，不修改当前 PowerShell、用户环境变量或系统代理。
 - 支持 `-ValidateOnly`、`-Arguments`、启动超时和显式本机代理 URL。
 - `scripts\install-auto.ps1` 可创建独立的动态代理桌面入口；默认不覆盖原版快捷方式，`uninstall-auto.ps1` 只移除新增入口。
+- v0.3/v0.4 系列新增了监听枚举与 `netstat.exe` 回退、结构化状态/启动 JSON、严格配置 schema、可配置验证超时和 Chromium bypass、JSON 参数列表、协议夹具、发布门禁、PowerShell 5.1/7 CI 矩阵及不覆盖旧文件的快捷方式备份。
 
 ## 发布边界
 
 原始上游仓库只有读取权限，因此没有直接修改 `gdSHAY` 的仓库；在用户明确授权后已创建并推送到当前用户的 fork。未修改原始仓库的 Issue/PR。
+
+## 2026-12-20 上游复核
+
+再次执行 `git fetch upstream --prune` 后，上游仍停留在 `2e91fe4`，没有待合并的新提交。下游差异以运行代码和测试为准，未把上游的 CRLF 维护提交误判为功能更新。

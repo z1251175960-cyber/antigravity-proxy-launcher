@@ -43,6 +43,18 @@ After launching through this project's launcher:
 
 The launcher sets the variables inside its own `wscript.exe` process (`WScript.Shell.Environment("PROCESS")`) and then starts `Antigravity.exe`, which - together with `language_server.exe` - inherits them. `NO_PROXY=localhost,127.0.0.1,::1` keeps local UI ↔ backend traffic direct. Nothing is written to the registry or to user/system environment variables, so git, npm, pip and everything else are untouched.
 
+## Downstream Windows enhancements
+
+This fork keeps the upstream VBS launcher and adds a PowerShell launcher that discovers and actively validates the current local proxy. It supports Clash/V2Ray-style runtime listener discovery, process ownership checks, HTTP CONNECT/SOCKS5 handshakes, registry App Paths executable discovery, per-process environment injection, Chromium proxy flags, strict `launcher.local.json` schema validation, structured JSON diagnostics, safe JSON argument lists, and a PowerShell 5.1/7 regression suite. Explicit `-AllowRemoteProxy` endpoints are still required to complete a protocol handshake.
+
+For machine-readable validation:
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-AntigravityWithCurrentProxy.ps1 -ValidateOnly -AsJson
+```
+
+See [`docs/TESTING.md`](./docs/TESTING.md) for the release gate and [`docs/GITHUB-UPSTREAM.md`](./docs/GITHUB-UPSTREAM.md) for the upstream/fork boundary.
+
 ## 📥 Install
 
 ```powershell
