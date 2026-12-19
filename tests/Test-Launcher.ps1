@@ -135,6 +135,9 @@ $remoteValidation = Get-ProxyListenerValidation -Candidate ([pscustomobject]@{
     Port = 8080
 })
 Assert (-not $remoteValidation.Ok -and $remoteValidation.Reason -eq 'non_local_host') 'listener validation should explain remote rejection'
+$remoteProtocolRejected = $false
+try { Resolve-LocalProxy -Proxy 'http://example.invalid:8080' -AllowRemoteProxy -TimeoutMilliseconds 100 | Out-Null } catch { $remoteProtocolRejected = $_.Exception.Message -match 'Remote proxy protocol validation failed' }
+Assert $remoteProtocolRejected 'remote proxy mode must still validate the protocol'
 Assert (Test-ProtocolFixture -Scheme http) 'HTTP CONNECT protocol fixture'
 Assert (Test-ProtocolFixture -Scheme socks5) 'SOCKS5 protocol fixture'
 

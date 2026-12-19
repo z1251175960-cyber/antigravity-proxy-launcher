@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.1 - 2026-12-20
+
+- Fixed `-AllowRemoteProxy` so an explicit remote endpoint must complete the selected HTTP or SOCKS5 handshake instead of being trusted solely because it is reachable as an address.
+- Kept local process ownership checks for the default mode and preserved credential-free proxy URL handling.
+
 ## 0.4.0 - 2026-12-20
 
 - Added versioned launcher configuration with `SchemaVersion: 1` and explicit rejection of unsupported schemas.

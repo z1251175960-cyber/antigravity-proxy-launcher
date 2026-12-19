@@ -384,7 +384,12 @@ function Resolve-LocalProxy {
     if ($Proxy -and $Proxy -ne 'Auto') {
         $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
         $candidate = [pscustomobject]@{ Uri = $uri; Source = 'Explicit -Proxy'; Port = $uri.Port }
-        if ($AllowRemoteProxy -or (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds)) { return $candidate }
+        if ($AllowRemoteProxy) {
+            $protocol = Test-ProxyProtocol -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds
+            if ($protocol.Ok) { return $candidate }
+            throw "Remote proxy protocol validation failed: $($protocol.Detail)"
+        }
+        if (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds) { return $candidate }
         throw "Proxy listener is not reachable or is not owned by a recognized proxy process: $($uri.AbsoluteUri)"
     }
 
