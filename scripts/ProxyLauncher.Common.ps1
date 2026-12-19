@@ -1,0 +1,203 @@
+Set-StrictMode -Version Latest
+
+$script:ProxyProcessNamePattern = '^(verge-mihomo|mihomo|mihomo-windows.*|clash|clash-meta|clash-verge|xray|xray-windows.*|v2ray|sing-box|v2rayN)$'
+
+function ConvertTo-ProxyUri {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)]
+        [string]$Proxy,
+
+        [switch]$AllowRemote
+    )
+
+    $value = $Proxy.Trim()
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        throw 'Proxy URL is empty.'
+    }
+    if ($value -match '"') {
+        throw 'Proxy URL must not contain double quotes.'
+    }
+    if ($value -notmatch '^[a-z][a-z0-9+.-]*://') {
+        $value = "http://$value"
+    }
+
+    try { $uri = [Uri]$value } catch { throw "Invalid proxy URL: $Proxy" }
+    if (-not $uri.IsAbsoluteUri -or [string]::IsNullOrWhiteSpace($uri.Host) -or $uri.Port -lt 1) {
+        throw "Proxy URL must include a host and port: $Proxy"
+    }
+    if ($uri.Scheme -notin @('http', 'https', 'socks5', 'socks5h')) {
+        throw "Unsupported proxy scheme '$($uri.Scheme)'. Use http, https, socks5, or socks5h."
+    }
+    if ($uri.UserInfo) {
+        throw 'Proxy credentials are not accepted by this launcher; keep credentials out of process arguments and files.'
+    }
+    if (-not $AllowRemote -and $uri.Host -notin @('localhost', '127.0.0.1', '::1')) {
+        throw "Only a local proxy is accepted by default: $Proxy (use -AllowRemoteProxy only when intended)."
+    }
+    return $uri
+}
+
+function New-ProxyCandidate {
+    param(
+        [Parameter(Mandatory)] [string]$Value,
+        [Parameter(Mandatory)] [string]$Source
+    )
+
+    try {
+        $uri = ConvertTo-ProxyUri -Proxy $Value
+        return [pscustomobject]@{
+            Uri    = $uri
+            Source = $Source
+            Port   = $uri.Port
+        }
+    } catch {
+        Write-Verbose "Ignoring proxy candidate '$Value' from ${Source}: $($_.Exception.Message)"
+    }
+}
+
+function Get-ProxyCandidates {
+    [CmdletBinding()]
+    param()
+
+    $result = [System.Collections.Generic.List[object]]::new()
+    $settings = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
+    if ($settings) {
+        $raw = [string]$settings.ProxyServer
+        if (-not [string]::IsNullOrWhiteSpace($raw)) {
+            foreach ($part in ($raw -split ';')) {
+                $item = $part.Trim()
+                if ($item -match '^(?<kind>https?|socks5h?)=(?<value>.+)$') {
+                    $value = $Matches.value
+                    if ($Matches.kind -match '^socks' -and $value -notmatch '^[a-z][a-z0-9+.-]*://') {
+                        $value = "socks5://$value"
+                    }
+                    $candidate = New-ProxyCandidate -Value $value -Source "Windows proxy ($($Matches.kind))"
+                    if ($candidate) { $result += $candidate }
+                } elseif ($item) {
+                    $candidate = New-ProxyCandidate -Value $item -Source 'Windows proxy'
+                    if ($candidate) { $result += $candidate }
+                }
+            }
+        }
+    }
+
+    $configPaths = @(
+        (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\clash-verge.yaml'),
+        (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\config.yaml'),
+        (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\verge.yaml')
+    ) | Select-Object -Unique
+
+    foreach ($path in $configPaths) {
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { continue }
+        try { $text = Get-Content -LiteralPath $path -Raw -ErrorAction Stop } catch { continue }
+        foreach ($key in 'mixed-port', 'port', 'socks-port') {
+            $pattern = '(?m)^\s*' + [regex]::Escape($key) + ':\s*([0-9]{1,5})\s*(?:#.*)?$'
+            $match = [regex]::Match($text, $pattern)
+            if ($match.Success) {
+                $scheme = if ($key -eq 'socks-port') { 'socks5' } else { 'http' }
+                $candidate = New-ProxyCandidate -Value "${scheme}://127.0.0.1:$($match.Groups[1].Value)" -Source "Clash runtime: $([IO.Path]::GetFileName($path))/$key"
+                if ($candidate) { $result += $candidate }
+            }
+        }
+    }
+
+    $seen = @{}
+    foreach ($candidate in $result) {
+        $key = $candidate.Uri.AbsoluteUri.TrimEnd('/').ToLowerInvariant()
+        if ($seen.ContainsKey($key)) { continue }
+        $seen[$key] = $true
+        $candidate
+    }
+}
+
+function Test-ProxyListener {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [pscustomobject]$Candidate,
+        [int]$TimeoutMilliseconds = 1500,
+        [switch]$AllowUnknownOwner
+    )
+
+    if ($Candidate.Uri.Host -notin @('localhost', '127.0.0.1', '::1')) { return $false }
+    $listeners = @()
+    try {
+        $listeners = @(Get-NetTCPConnection -State Listen -LocalPort $Candidate.Port -ErrorAction Stop |
+            Where-Object { $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1') })
+    } catch {
+        Write-Verbose "Get-NetTCPConnection unavailable: $($_.Exception.Message)"
+    }
+
+    if (-not $listeners) {
+        return $false
+    }
+    foreach ($listener in $listeners) {
+        $owner = Get-Process -Id $listener.OwningProcess -ErrorAction SilentlyContinue
+        if (-not $AllowUnknownOwner -and (-not $owner -or $owner.ProcessName -notmatch $script:ProxyProcessNamePattern)) {
+            continue
+        }
+        $client = [System.Net.Sockets.TcpClient]::new()
+        try {
+            $pending = $client.ConnectAsync('127.0.0.1', $Candidate.Port)
+            if ($pending.Wait($TimeoutMilliseconds) -and $client.Connected) {
+                return $true
+            }
+        } catch {
+            Write-Verbose "Proxy candidate $($Candidate.Uri) is unavailable: $($_.Exception.Message)"
+        } finally {
+            $client.Dispose()
+        }
+    }
+    return $false
+}
+
+function Resolve-LocalProxy {
+    [CmdletBinding()]
+    param(
+        [string]$Proxy = 'Auto',
+        [switch]$AllowRemoteProxy
+    )
+
+    if ($Proxy -and $Proxy -ne 'Auto') {
+        $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
+        $candidate = [pscustomobject]@{ Uri = $uri; Source = 'Explicit -Proxy'; Port = $uri.Port }
+        if ($AllowRemoteProxy -or (Test-ProxyListener -Candidate $candidate)) { return $candidate }
+        throw "Proxy listener is not reachable or is not owned by a recognized proxy process: $($uri.AbsoluteUri)"
+    }
+
+    foreach ($candidate in (Get-ProxyCandidates)) {
+        if (Test-ProxyListener -Candidate $candidate) { return $candidate }
+    }
+    throw 'No verified local proxy listener found. Start Clash/v2rayN/Mihomo and retry, or pass -Proxy explicitly.'
+}
+
+function Get-ProcessNoProxyValue {
+    $existing = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
+    $values = @('localhost', '127.0.0.1', '::1') + @(([string]$existing) -split ',')
+    return (($values | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique) -join ',')
+}
+
+function Start-AntigravityWithProxy {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [string]$AppPath,
+        [Parameter(Mandatory)] [string]$ProxyUrl,
+        [string]$Arguments = ''
+    )
+
+    $psi = [System.Diagnostics.ProcessStartInfo]::new()
+    $psi.FileName = $AppPath
+    # Windows PowerShell 5.1 has an ambiguous parameter set for
+    # Split-Path -LiteralPath -Parent; the path is already resolved here.
+    $psi.WorkingDirectory = Split-Path -Path $AppPath -Parent
+    $psi.Arguments = $Arguments
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    foreach ($name in 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy') {
+        $psi.EnvironmentVariables[$name] = $ProxyUrl
+    }
+    $noProxy = Get-ProcessNoProxyValue
+    $psi.EnvironmentVariables['NO_PROXY'] = $noProxy
+    $psi.EnvironmentVariables['no_proxy'] = $noProxy
+    return [System.Diagnostics.Process]::Start($psi)
+}

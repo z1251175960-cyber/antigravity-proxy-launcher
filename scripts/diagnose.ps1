@@ -12,7 +12,23 @@
   powershell -ExecutionPolicy Bypass -File .\diagnose.ps1 -Proxy http://127.0.0.1:7890
 #>
 [CmdletBinding()]
-param([string]$Proxy = "http://127.0.0.1:7890")
+param(
+    [string]$Proxy = 'Auto',
+    [switch]$AllowRemoteProxy
+)
+
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+
+$selected = $null
+try {
+    $selected = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy
+    $Proxy = $selected.Uri.AbsoluteUri.TrimEnd('/')
+    Write-Host "== Selected proxy $Proxy ($($selected.Source))"
+} catch {
+    Write-Warning "No verified proxy available: $($_.Exception.Message)"
+    $Proxy = $null
+}
 
 $url = "https://oauth2.googleapis.com/token"
 $curl = Join-Path $env:WINDIR "System32\curl.exe"
@@ -33,7 +49,12 @@ function Test-Endpoint([string]$label, [string[]]$extra) {
 
 Write-Host "== POST $url"
 $direct  = Test-Endpoint "direct" @("--noproxy", "*")
-$proxied = Test-Endpoint "proxy"  @("-x", $Proxy)
+if ($Proxy) {
+    $proxied = Test-Endpoint "proxy"  @("-x", $Proxy)
+} else {
+    $proxied = $false
+    Write-Host "  proxy    FAIL no verified proxy URL" -ForegroundColor Red
+}
 
 Write-Host "`n== Persistent proxy variables (User / Machine scope)"
 foreach ($n in "HTTP_PROXY","HTTPS_PROXY","ALL_PROXY") {

@@ -1,0 +1,72 @@
+[CmdletBinding()]
+param()
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$common = Join-Path $root 'scripts\ProxyLauncher.Common.ps1'
+. $common
+
+function Assert([bool]$Condition, [string]$Message) {
+    if (-not $Condition) { throw "ASSERT FAILED: $Message" }
+}
+
+Write-Host '[1/5] PowerShell parse checks'
+foreach ($file in Get-ChildItem (Join-Path $root 'scripts') -Filter '*.ps1' -File) {
+    $tokens = $null
+    $errors = $null
+    [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+    Assert ($errors.Count -eq 0) "$($file.Name): $($errors | ForEach-Object Message -join '; ')"
+}
+
+Write-Host '[2/5] Proxy URL validation'
+$local = ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:7890'
+Assert ($local.Host -eq '127.0.0.1' -and $local.Port -eq 7890) 'local proxy URL parsing'
+$socks = ConvertTo-ProxyUri -Proxy 'socks5://127.0.0.1:7891'
+Assert ($socks.Scheme -eq 'socks5' -and $socks.Port -eq 7891) 'SOCKS5 proxy URL parsing'
+$rejected = $false
+try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
+Assert $rejected 'remote proxy must be rejected by default'
+
+Write-Host '[3/5] NO_PROXY preservation'
+$noProxy = Get-ProcessNoProxyValue
+Assert ($noProxy -match '(^|,)localhost(,|$)') 'localhost missing from NO_PROXY'
+Assert ($noProxy -match '(^|,)127\.0\.0\.1(,|$)') '127.0.0.1 missing from NO_PROXY'
+Assert ($noProxy -split ',' -contains '::1') '::1 missing from NO_PROXY'
+$oldNoProxy = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
+try {
+    $env:NO_PROXY = 'example.test'
+    $preserved = Get-ProcessNoProxyValue
+    Assert ($preserved -split ',' -contains 'example.test') 'existing NO_PROXY entry was lost'
+} finally {
+    if ($null -eq $oldNoProxy) { Remove-Item Env:NO_PROXY -ErrorAction SilentlyContinue }
+    else { $env:NO_PROXY = $oldNoProxy }
+}
+
+Write-Host '[4/5] Environment injection without parent mutation'
+$before = [Environment]::GetEnvironmentVariable('HTTP_PROXY', 'Process')
+$output = Join-Path ([IO.Path]::GetTempPath()) "antigravity-launch-test-$PID.txt"
+try {
+    $args = '/d /c echo %HTTP_PROXY%>"' + $output + '"'
+    $child = $null
+    $child = Start-AntigravityWithProxy -AppPath $env:ComSpec -ProxyUrl 'http://127.0.0.1:7890' -Arguments $args
+    if (-not $child.WaitForExit(5000)) { throw 'test child did not exit' }
+    Assert ((Get-Content -LiteralPath $output -Raw).Trim() -eq 'http://127.0.0.1:7890') 'child did not inherit HTTP_PROXY'
+    Assert ([Environment]::GetEnvironmentVariable('HTTP_PROXY', 'Process') -eq $before) 'parent HTTP_PROXY changed'
+} finally {
+    if ($child) { $child.Dispose() }
+    if (Test-Path -LiteralPath $output) { Remove-Item -LiteralPath $output -Force }
+}
+
+Write-Host '[5/5] Live auto-discovery (informational)'
+try {
+    $allCandidates = @(Get-ProxyCandidates)
+    foreach ($socksCandidate in ($allCandidates | Where-Object Source -match 'socks-port')) {
+        Assert ($socksCandidate.Uri.Scheme -eq 'socks5') 'Clash socks-port must remain a SOCKS5 candidate'
+    }
+    $candidate = Resolve-LocalProxy
+    Write-Host "  $($candidate.Uri.AbsoluteUri) from $($candidate.Source)"
+} catch {
+    Write-Warning "No live proxy was available; static tests still passed: $($_.Exception.Message)"
+}
+
+Write-Host 'All launcher tests passed.' -ForegroundColor Green
