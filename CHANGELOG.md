@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.3 - 2026-12-20
+
+- Added active HTTP CONNECT and SOCKS5 no-auth handshakes after TCP/process validation.
+- Refused proxy listeners that are open but not usable for the selected protocol.
+
 ## 0.2.2 - 2026-12-20
 
 - Added optional, strictly validated `launcher.local.json` configuration.

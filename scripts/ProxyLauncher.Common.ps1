@@ -132,6 +132,57 @@ function New-ProxyCandidate {
     }
 }
 
+function Test-ProxyProtocol {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [pscustomobject]$Candidate,
+        [int]$TimeoutMilliseconds = 1500
+    )
+
+    $client = [System.Net.Sockets.TcpClient]::new()
+    try {
+        $pending = $client.ConnectAsync('127.0.0.1', $Candidate.Port)
+        if (-not $pending.Wait($TimeoutMilliseconds) -or -not $client.Connected) {
+            return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; Detail = 'TCP connect failed' }
+        }
+        $stream = $client.GetStream()
+        $stream.ReadTimeout = $TimeoutMilliseconds
+        $stream.WriteTimeout = $TimeoutMilliseconds
+
+        if ($Candidate.Uri.Scheme -in @('socks5', 'socks5h')) {
+            $hello = [byte[]](5, 1, 0)
+            $stream.Write($hello, 0, $hello.Length)
+            $reply = New-Object byte[] 2
+            $read = $stream.Read($reply, 0, 2)
+            if ($read -eq 2 -and $reply[0] -eq 5 -and $reply[1] -eq 0) {
+                return [pscustomobject]@{ Ok = $true; Protocol = 'socks5'; Detail = 'SOCKS5 no-auth handshake succeeded' }
+            }
+            if ($read -eq 2 -and $reply[0] -eq 5 -and $reply[1] -eq 2) {
+                return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; Detail = 'SOCKS5 requires credentials' }
+            }
+            return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; Detail = 'SOCKS5 handshake rejected' }
+        }
+
+        $request = "CONNECT www.googleapis.com:443 HTTP/1.1`r`nHost: www.googleapis.com:443`r`nProxy-Connection: Keep-Alive`r`n`r`n"
+        $bytes = [Text.Encoding]::ASCII.GetBytes($request)
+        $stream.Write($bytes, 0, $bytes.Length)
+        $buffer = New-Object byte[] 512
+        $read = $stream.Read($buffer, 0, $buffer.Length)
+        $line = if ($read -gt 0) { [Text.Encoding]::ASCII.GetString($buffer, 0, $read).Split("`r`n")[0] } else { '' }
+        if ($line -match '^HTTP/\d\.\d\s+200\b') {
+            return [pscustomobject]@{ Ok = $true; Protocol = 'http'; Detail = $line }
+        }
+        if ($line -match '^HTTP/\d\.\d\s+407\b') {
+            return [pscustomobject]@{ Ok = $false; Protocol = 'http'; Detail = 'HTTP proxy requires credentials (407)' }
+        }
+        return [pscustomobject]@{ Ok = $false; Protocol = 'http'; Detail = if ($line) { $line } else { 'HTTP CONNECT response missing' } }
+    } catch {
+        return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; Detail = $_.Exception.Message }
+    } finally {
+        $client.Dispose()
+    }
+}
+
 function Get-ProxyCandidates {
     [CmdletBinding()]
     param()
@@ -212,17 +263,9 @@ function Test-ProxyListener {
         if (-not $AllowUnknownOwner -and (-not $owner -or $owner.ProcessName -notmatch $script:ProxyProcessNamePattern)) {
             continue
         }
-        $client = [System.Net.Sockets.TcpClient]::new()
-        try {
-            $pending = $client.ConnectAsync('127.0.0.1', $Candidate.Port)
-            if ($pending.Wait($TimeoutMilliseconds) -and $client.Connected) {
-                return $true
-            }
-        } catch {
-            Write-Verbose "Proxy candidate $($Candidate.Uri) is unavailable: $($_.Exception.Message)"
-        } finally {
-            $client.Dispose()
-        }
+        $protocol = Test-ProxyProtocol -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds
+        if ($protocol.Ok) { return $true }
+        Write-Verbose "Proxy candidate $($Candidate.Uri) failed protocol validation: $($protocol.Detail)"
     }
     return $false
 }

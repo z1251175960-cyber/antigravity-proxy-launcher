@@ -84,6 +84,8 @@ try {
         Assert ($socksCandidate.Uri.Scheme -eq 'socks5') 'Clash socks-port must remain a SOCKS5 candidate'
     }
     $candidate = Resolve-LocalProxy
+    $protocol = Test-ProxyProtocol -Candidate $candidate
+    Assert $protocol.Ok "live proxy protocol handshake failed: $($protocol.Detail)"
     Write-Host "  $($candidate.Uri.AbsoluteUri) from $($candidate.Source)"
 } catch {
     Write-Warning "No live proxy was available; static tests still passed: $($_.Exception.Message)"
