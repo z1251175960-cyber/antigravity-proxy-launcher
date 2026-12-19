@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.5 - 2026-12-20
+
+- Added Windows command-line quoting helpers for arguments containing spaces, quotes, or trailing backslashes.
+- Added an internal `ArgumentList` path while retaining the public raw `Arguments` compatibility path.
+
 ## 0.2.4 - 2026-12-20
 
 - Added Chromium/Electron `--proxy-server` and loopback `--proxy-bypass-list` flags by default.

@@ -297,14 +297,53 @@ function Get-ProcessNoProxyValue {
     return (($values | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique) -join ',')
 }
 
+function ConvertTo-WindowsCommandLineArgument {
+    [CmdletBinding()]
+    param([AllowEmptyString()] [string]$Value)
+
+    if ($Value -notmatch '[\s"]' -and $Value.Length -gt 0) { return $Value }
+    $builder = [Text.StringBuilder]::new()
+    [void]$builder.Append('"')
+    $slashes = 0
+    foreach ($character in $Value.ToCharArray()) {
+        if ($character -eq '\') {
+            $slashes++
+            continue
+        }
+        if ($character -eq '"') {
+            [void]$builder.Append(('\' * (($slashes * 2) + 1)))
+            [void]$builder.Append('"')
+            $slashes = 0
+            continue
+        }
+        if ($slashes) { [void]$builder.Append(('\' * $slashes)); $slashes = 0 }
+        [void]$builder.Append($character)
+    }
+    if ($slashes) { [void]$builder.Append(('\' * ($slashes * 2))) }
+    [void]$builder.Append('"')
+    return $builder.ToString()
+}
+
+function Join-WindowsCommandLineArguments {
+    [CmdletBinding()]
+    param([AllowEmptyCollection()] [string[]]$ArgumentList = @())
+    return (($ArgumentList | ForEach-Object { ConvertTo-WindowsCommandLineArgument $_ }) -join ' ')
+}
+
 function New-AntigravityStartInfo {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)] [string]$AppPath,
         [Parameter(Mandatory)] [string]$ProxyUrl,
         [string]$Arguments = '',
+        [AllowEmptyCollection()] [string[]]$ArgumentList = @(),
         [switch]$UseChromiumProxy
     )
+
+    if ($Arguments -and $ArgumentList.Count) {
+        throw 'Pass either Arguments or ArgumentList, not both.'
+    }
+    if ($ArgumentList.Count) { $Arguments = Join-WindowsCommandLineArguments -ArgumentList $ArgumentList }
 
     $psi = [System.Diagnostics.ProcessStartInfo]::new()
     $psi.FileName = $AppPath
@@ -338,9 +377,10 @@ function Start-AntigravityWithProxy {
         [Parameter(Mandatory)] [string]$AppPath,
         [Parameter(Mandatory)] [string]$ProxyUrl,
         [string]$Arguments = '',
+        [AllowEmptyCollection()] [string[]]$ArgumentList = @(),
         [switch]$UseChromiumProxy
     )
 
-    $psi = New-AntigravityStartInfo -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -UseChromiumProxy:$UseChromiumProxy
+    $psi = New-AntigravityStartInfo -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -ArgumentList $ArgumentList -UseChromiumProxy:$UseChromiumProxy
     return [System.Diagnostics.Process]::Start($psi)
 }
