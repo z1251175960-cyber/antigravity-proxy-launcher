@@ -415,6 +415,24 @@ function Join-WindowsCommandLineArguments {
     return (($ArgumentList | ForEach-Object { ConvertTo-WindowsCommandLineArgument $_ }) -join ' ')
 }
 
+function ConvertFrom-LauncherArgumentsJson {
+    [CmdletBinding()]
+    param([AllowEmptyString()] [string]$Json = '')
+
+    if ([string]::IsNullOrWhiteSpace($Json)) { return @() }
+    try { $parsed = $Json | ConvertFrom-Json -ErrorAction Stop }
+    catch { throw "ArgumentsJson must be a JSON array of strings: $($_.Exception.Message)" }
+    if ($null -eq $parsed -or $parsed -is [string] -or $parsed -isnot [System.Collections.IEnumerable]) {
+        throw 'ArgumentsJson must be a JSON array of strings.'
+    }
+    $values = @()
+    foreach ($item in @($parsed)) {
+        if ($item -isnot [string]) { throw 'ArgumentsJson must contain only strings.' }
+        $values += [string]$item
+    }
+    return $values
+}
+
 function New-AntigravityStartInfo {
     [CmdletBinding()]
     param(

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.7 - 2026-12-20
+
+- Added `-ArgumentsJson` for a safe public JSON-array argument interface that avoids PowerShell array/position binding surprises.
+- Rejects malformed JSON and non-string argument items before starting Antigravity.
+
 ## 0.3.6 - 2026-12-20
 
 - Made `Get-AntigravityProxyStatus.ps1` load the same local configuration as the launcher, with explicit CLI values taking precedence.

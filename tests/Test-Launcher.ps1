@@ -66,6 +66,11 @@ Assert ($startInfo.Arguments -match '--proxy-server=http://127\.0\.0\.1:7890') '
 Assert ($startInfo.Arguments -match '--proxy-bypass-list=localhost;127\.0\.0\.1;::1') 'Chromium loopback bypass missing'
 $quoted = Join-WindowsCommandLineArguments -ArgumentList @('--user-data-dir', 'C:\Program Files\Antigravity', 'a"b')
 Assert ($quoted -eq '--user-data-dir "C:\Program Files\Antigravity" "a\"b"') 'Windows argument quoting'
+$jsonArgs = ConvertFrom-LauncherArgumentsJson -Json '["--user-data-dir","C:\\Program Files\\Antigravity","plain"]'
+Assert ($jsonArgs.Count -eq 3 -and $jsonArgs[1] -eq 'C:\Program Files\Antigravity') 'JSON argument list parsing'
+$jsonRejected = $false
+try { ConvertFrom-LauncherArgumentsJson -Json '["--ok",3]' | Out-Null } catch { $jsonRejected = $true }
+Assert $jsonRejected 'JSON argument list must reject non-string values'
 $rejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
 Assert $rejected 'remote proxy must be rejected by default'

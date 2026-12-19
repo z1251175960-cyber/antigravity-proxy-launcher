@@ -3,6 +3,7 @@ param(
     [string]$Proxy = 'Auto',
     [string]$AppPath = '',
     [string]$Arguments = '',
+    [string]$ArgumentsJson = '',
     [int]$StartupTimeoutSeconds = 20,
     [string]$ConfigPath = '',
     [switch]$NoConfig,
@@ -28,6 +29,11 @@ if (-not $PSBoundParameters.ContainsKey('StartupTimeoutSeconds')) { $StartupTime
 if ($config.SkipWindowCheck) { $SkipWindowCheck = $true }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 $useChromiumProxy = $config.UseChromiumProxy -and -not $NoChromiumProxy
+
+if ($Arguments -and $ArgumentsJson) {
+    throw 'Pass either -Arguments or -ArgumentsJson, not both.'
+}
+$argumentList = if ($ArgumentsJson) { ConvertFrom-LauncherArgumentsJson -Json $ArgumentsJson } else { @() }
 
 if ($StartupTimeoutSeconds -lt 1 -or $StartupTimeoutSeconds -gt 300) {
     throw 'StartupTimeoutSeconds must be between 1 and 300.'
@@ -55,7 +61,7 @@ if ($ValidateOnly) {
     return
 }
 
-$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -UseChromiumProxy:$useChromiumProxy
+$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -UseChromiumProxy:$useChromiumProxy
 try {
     $startedId = $started.Id
     $deadline = [DateTime]::UtcNow.AddSeconds($StartupTimeoutSeconds)
