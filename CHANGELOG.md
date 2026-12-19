@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.9 - 2026-12-20
+
+- Added deterministic local HTTP CONNECT and SOCKS5 protocol fixtures to the regression suite.
+- Protocol tests now cover successful handshakes without requiring Antigravity or a user proxy to be installed in CI.
+
 ## 0.3.8 - 2026-12-20
 
 - Added bounded `ProxyTimeoutMilliseconds` configuration and CLI support for listener/protocol validation.

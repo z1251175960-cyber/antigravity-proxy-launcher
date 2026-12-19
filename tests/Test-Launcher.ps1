@@ -10,6 +10,51 @@ function Assert([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw "ASSERT FAILED: $Message" }
 }
 
+function Test-ProtocolFixture {
+    param([ValidateSet('http', 'socks5')] [string]$Scheme)
+    $port = Get-Random -Minimum 20000 -Maximum 45000
+    $job = Start-Job -ArgumentList $port, $Scheme -ScriptBlock {
+        param($port, $scheme)
+        $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Parse('127.0.0.1'), $port)
+        try {
+            $listener.Start()
+            $client = $listener.AcceptTcpClient()
+            try {
+                $stream = $client.GetStream()
+                $buffer = New-Object byte[] 2048
+                $null = $stream.Read($buffer, 0, $buffer.Length)
+                if ($scheme -eq 'http') {
+                    $response = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 200 Connection Established`r`n`r`n")
+                } else {
+                    $response = [byte[]](5, 0)
+                }
+                $stream.Write($response, 0, $response.Length)
+            } finally { $client.Dispose() }
+        } finally { $listener.Stop() }
+    }
+    try {
+        # Give the isolated job time to bind before the first ConnectAsync;
+        # otherwise a short protocol timeout can consume its one connection
+        # during process startup.
+        Start-Sleep -Milliseconds 500
+        $candidate = [pscustomobject]@{
+            Uri = [Uri]::new("${Scheme}://127.0.0.1:$port")
+            Source = 'test fixture'
+            Port = $port
+        }
+        $result = $null
+        for ($attempt = 0; $attempt -lt 20; $attempt++) {
+            $result = Test-ProxyProtocol -Candidate $candidate -TimeoutMilliseconds 500
+            if ($result.Ok) { return $true }
+            Start-Sleep -Milliseconds 50
+        }
+        throw "Protocol fixture failed for $Scheme`: $($result.Detail)"
+    } finally {
+        Stop-Job -Job $job -ErrorAction SilentlyContinue
+        Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+    }
+}
+
 Write-Host '[1/6] PowerShell parse checks'
 foreach ($file in Get-ChildItem (Join-Path $root 'scripts') -Filter '*.ps1' -File) {
     $tokens = $null
@@ -86,6 +131,8 @@ $remoteValidation = Get-ProxyListenerValidation -Candidate ([pscustomobject]@{
     Port = 8080
 })
 Assert (-not $remoteValidation.Ok -and $remoteValidation.Reason -eq 'non_local_host') 'listener validation should explain remote rejection'
+Assert (Test-ProtocolFixture -Scheme http) 'HTTP CONNECT protocol fixture'
+Assert (Test-ProtocolFixture -Scheme socks5) 'SOCKS5 protocol fixture'
 
 Write-Host '[4/6] NO_PROXY preservation'
 $noProxy = Get-ProcessNoProxyValue
