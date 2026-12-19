@@ -34,10 +34,24 @@ function Find-AntigravityPath {
     $candidates = @(
         (Join-Path $env:LOCALAPPDATA 'Programs\antigravity\Antigravity.exe'),
         (Join-Path $env:LOCALAPPDATA 'Programs\Antigravity\Antigravity.exe'),
+        (Join-Path $env:LOCALAPPDATA 'Programs\Antigravity IDE\Antigravity.exe'),
+        (Join-Path $env:LOCALAPPDATA 'Programs\antigravity-ide\Antigravity.exe'),
         (Join-Path $env:ProgramFiles 'Antigravity\Antigravity.exe')
     )
     if (${env:ProgramFiles(x86)}) {
         $candidates += Join-Path ${env:ProgramFiles(x86)} 'Antigravity\Antigravity.exe'
+    }
+    foreach ($registryPath in @(
+        'HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\Antigravity.exe',
+        'HKLM:\Software\Microsoft\Windows\CurrentVersion\App Paths\Antigravity.exe',
+        'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths\Antigravity.exe'
+    )) {
+        try {
+            $registryApp = [string](Get-ItemPropertyValue -LiteralPath $registryPath -Name '(default)' -ErrorAction Stop)
+            if ($registryApp) { $candidates += $registryApp.Trim().Trim('"') }
+        } catch {
+            Write-Verbose "Antigravity App Paths lookup skipped for ${registryPath}: $($_.Exception.Message)"
+        }
     }
     foreach ($candidate in ($candidates | Select-Object -Unique)) {
         if (Test-Path -LiteralPath $candidate -PathType Leaf) {

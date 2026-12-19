@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.4.3 - 2026-12-20
+
+- Expanded safe executable discovery to common `Antigravity IDE` variants and Windows App Paths registry entries.
+- Registry-derived paths remain subject to the same absolute-path, filename, and existing-file checks as explicit paths.
+
 ## 0.4.2 - 2026-12-20
 
 - Added a `netstat.exe` fallback for Windows environments where `Get-NetTCPConnection` is unavailable.
