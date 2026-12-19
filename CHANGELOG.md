@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.3.1 - 2026-12-20
+
+- Made `Start-AntigravityWithCurrentProxy.ps1 -ValidateOnly` independent of Antigravity installation and process state.
+- Explicit app paths remain validated when supplied, while ordinary proxy-only checks no longer fail because the app is already running.
+
 ## 0.2.10 - 2026-12-20
 
 - Added reproducible SHA-256 release manifest generation.

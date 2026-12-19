@@ -32,10 +32,18 @@ $useChromiumProxy = $config.UseChromiumProxy -and -not $NoChromiumProxy
 if ($StartupTimeoutSeconds -lt 1 -or $StartupTimeoutSeconds -gt 300) {
     throw 'StartupTimeoutSeconds must be between 1 and 300.'
 }
-$AppPath = Find-AntigravityPath -ExplicitPath $AppPath
 
-if (-not $ValidateOnly -and (Get-Process -Name Antigravity -ErrorAction SilentlyContinue)) {
-    throw 'Antigravity is already running. Close it completely and retry. This launcher will not force-close it.'
+# Validation-only mode is intentionally usable when Antigravity is running or
+# not installed yet. It validates the network path without turning a harmless
+# proxy check into an application-discovery failure. A supplied AppPath is
+# still checked so typos are caught when the caller explicitly asks for it.
+if ($ValidateOnly) {
+    if ($AppPath) { $AppPath = Find-AntigravityPath -ExplicitPath $AppPath }
+} else {
+    $AppPath = Find-AntigravityPath -ExplicitPath $AppPath
+    if (Get-Process -Name Antigravity -ErrorAction SilentlyContinue) {
+        throw 'Antigravity is already running. Close it completely and retry. This launcher will not force-close it.'
+    }
 }
 
 $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy
