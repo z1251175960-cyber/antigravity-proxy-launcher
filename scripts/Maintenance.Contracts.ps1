@@ -2092,3 +2092,9 @@ function Get-V36HttpContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'Http contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V37DiscoveryOrderPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

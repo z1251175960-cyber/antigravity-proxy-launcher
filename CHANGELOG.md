@@ -2296,3 +2296,7 @@ All notable changes to this project are documented here.
 ## 36.0.10 - 2026-12-21
 
 - Added contract coverage for HTTP status parsing and protocol error taxonomy.
+
+## 37.0.1 - 2026-12-21
+
+- Added presence coverage for discovery source ordering and deterministic deduplication.
