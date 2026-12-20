@@ -3016,3 +3016,7 @@ All notable changes to this project are documented here.
 ## 54.0.10 - 2026-12-21
 
 - Added contract coverage for Actions job graph and required dependency checks.
+
+## 55.0.1 - 2026-12-21
+
+- Added presence coverage for workflow concurrency and cancellation policy.

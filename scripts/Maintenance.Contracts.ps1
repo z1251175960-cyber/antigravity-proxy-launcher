@@ -3208,3 +3208,9 @@ function Get-V54JobGraphContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'JobGraph contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V55ConcurrencyPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}
