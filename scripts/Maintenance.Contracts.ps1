@@ -2166,3 +2166,9 @@ function Get-V38ListenerSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Listener contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V38ListenerCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
