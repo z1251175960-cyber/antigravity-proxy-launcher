@@ -685,4 +685,5 @@ $contract = Get-V61TroubleshootingContract -Version '32.0.1'; Assert-Maintenance
 Assert-Maintenance (Test-V62VerifyGuidePresence -Value 'present') 'Added presence coverage for verification guide host coverage and command order.'
 $summary = Get-V62VerifyGuideSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for verification guide host coverage and command order.'
 Assert-Maintenance ((ConvertTo-V62VerifyGuideCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for verification guide host coverage and command order.'
+Assert-Maintenance ((Get-V62VerifyGuideCount -Values @('a','b','c')) -eq 3) 'Added count coverage for verification guide host coverage and command order.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
