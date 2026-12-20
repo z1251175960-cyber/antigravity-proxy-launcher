@@ -2264,3 +2264,7 @@ All notable changes to this project are documented here.
 ## 36.0.2 - 2026-12-21
 
 - Added summary coverage for HTTP status parsing and protocol error taxonomy.
+
+## 36.0.3 - 2026-12-21
+
+- Added canonical coverage for HTTP status parsing and protocol error taxonomy.

@@ -2042,3 +2042,9 @@ function Get-V36HttpSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Http contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V36HttpCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
