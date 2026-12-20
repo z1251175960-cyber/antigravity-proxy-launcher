@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.0 - 2026-12-20
+
+- Opened the v1.2 discovery/regression series after closing v1.1.
+- Kept upstream read-only and fork-only publication provenance unchanged.
+
 ## 1.1.10 - 2026-12-20
 
 - Closed the v1.1 transport/status series with release verification guidance.
