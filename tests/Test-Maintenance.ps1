@@ -33,4 +33,6 @@ $safeSummary = Get-SafeConfigurationSummary -Config ([pscustomobject]@{ SchemaVe
 Assert-Maintenance ($safeSummary.proxySelection -eq 'auto' -and $safeSummary.schemaVersion -eq 1 -and -not $safeSummary.hasArgumentsJson) 'safe configuration summary'
 $example = Get-Content -LiteralPath (Join-Path $root 'launcher.example.json') -Raw | ConvertFrom-Json
 Assert-Maintenance (Test-LauncherExampleContract -Config $example) 'launcher example contract'
+$httpStatus = ConvertFrom-HttpProxyStatusLine -Line 'HTTP/1.1 407 Proxy Authentication Required'
+Assert-Maintenance ($httpStatus.code -eq 407 -and $httpStatus.reason -eq 'Proxy Authentication Required') 'HTTP status line parser'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

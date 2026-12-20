@@ -927,3 +927,7 @@ All notable changes to this project are documented here.
 ## 2.0.10 - 2026-12-20
 
 - Closed the v2 configuration-contract series with an example contract.
+
+## 3.0.1 - 2026-12-20
+
+- Added a structured HTTP proxy status-line parser.

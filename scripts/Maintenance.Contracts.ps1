@@ -68,3 +68,10 @@ function Test-LauncherExampleContract {
     param([Parameter(Mandatory)]$Config)
     return [bool]($Config.SchemaVersion -eq 1 -and $Config.Proxy -and $Config.ProxyTimeoutMilliseconds -gt 0 -and $Config.ChromiumBypassList)
 }
+
+function ConvertFrom-HttpProxyStatusLine {
+    param([Parameter(Mandatory)][string]$Line)
+    $match = [regex]::Match($Line.Trim(), '^HTTP/\d(?:\.\d)?\s+(?<code>\d{3})(?:\s+(?<reason>.*))?$')
+    if (-not $match.Success) { throw 'Invalid HTTP status line.' }
+    [pscustomobject]@{ code = [int]$match.Groups['code'].Value; reason = $match.Groups['reason'].Value.Trim() }
+}
