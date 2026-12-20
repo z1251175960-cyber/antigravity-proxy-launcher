@@ -3530,3 +3530,9 @@ function Get-V60ReadmeSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Readme contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V60ReadmeCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

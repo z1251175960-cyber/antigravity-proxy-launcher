@@ -664,4 +664,5 @@ Assert-Maintenance ((Get-V59DocsParityFingerprint -Value ([pscustomobject]@{ bet
 $contract = Get-V59DocsParityContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for documentation parity and release heading contracts.'
 Assert-Maintenance (Test-V60ReadmePresence -Value 'present') 'Added presence coverage for README command inventory and usage discoverability.'
 $summary = Get-V60ReadmeSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for README command inventory and usage discoverability.'
+Assert-Maintenance ((ConvertTo-V60ReadmeCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for README command inventory and usage discoverability.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
