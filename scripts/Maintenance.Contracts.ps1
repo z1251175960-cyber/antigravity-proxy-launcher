@@ -1918,3 +1918,9 @@ function Get-V34TlsSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Tls contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V34TlsCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
