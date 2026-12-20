@@ -2154,3 +2154,9 @@ function Get-V37DiscoveryOrderContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'DiscoveryOrder contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V38ListenerPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

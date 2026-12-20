@@ -442,4 +442,5 @@ Assert-Maintenance ((Test-V37DiscoveryOrderSafeText -Value 'safe-text') -and -no
 $label = Get-V37DiscoveryOrderLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for discovery source ordering and deterministic deduplication.'
 Assert-Maintenance ((Get-V37DiscoveryOrderFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for discovery source ordering and deterministic deduplication.'
 $contract = Get-V37DiscoveryOrderContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for discovery source ordering and deterministic deduplication.'
+Assert-Maintenance (Test-V38ListenerPresence -Value 'present') 'Added presence coverage for listener lifecycle, PID validation, and stale process handling.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
