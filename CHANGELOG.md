@@ -3116,3 +3116,7 @@ All notable changes to this project are documented here.
 ## 57.0.5 - 2026-12-21
 
 - Added shape coverage for branch alignment and fork-only publication.
+
+## 57.0.6 - 2026-12-21
+
+- Added bounded coverage for branch alignment and fork-only publication.
