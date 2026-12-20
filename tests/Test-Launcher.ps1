@@ -262,6 +262,9 @@ Assert ($workflowCheck.missing.Count -eq 0) 'workflow policy requirements'
 $healthScript = Join-Path $root 'scripts\Get-RepositoryHealth.ps1'
 $health = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $healthScript -AsJson | ConvertFrom-Json
 Assert ($health.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -and $health.trackedFileCount -gt 5 -and $health.head) 'repository health summary'
+$metadataScript = Join-Path $root 'scripts\Test-ReleaseMetadata.ps1'
+$releaseMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $metadataScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -AsJson | ConvertFrom-Json
+Assert ($releaseMetadata.versionMatches -and $releaseMetadata.changelogEntry -and $releaseMetadata.tagName) 'release metadata summary'
 $oldNoProxy = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
 try {
     $env:NO_PROXY = 'example.test'

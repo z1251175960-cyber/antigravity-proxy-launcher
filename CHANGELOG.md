@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.9 - 2026-12-20
+
+- Added `Test-ReleaseMetadata.ps1` to validate the semantic version, matching changelog entry, local tag metadata, and optional tag-to-HEAD relationship without fetching the network.
+- Release metadata checks distinguish a missing tag from a non-annotated or stale tag and produce machine-readable JSON.
+
 ## 0.8.8 - 2026-12-20
 
 - Extended the compatibility regression suite to verify that minimal legacy `launcher.local.json` files still receive schema-1 defaults.
