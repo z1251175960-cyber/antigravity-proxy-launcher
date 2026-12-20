@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.5 - 2026-12-20
+
+- Added executable-path evidence to supported proxy-process ownership checks while preserving compatibility when Windows denies path inspection.
+- Listener diagnostics now report the owner executable path and whether the path/name check was verified.
+
 ## 0.5.4 - 2026-12-20
 
 - Added safe parsing for quoted numeric Clash `mixed-port`, `port`, and `socks-port` values.

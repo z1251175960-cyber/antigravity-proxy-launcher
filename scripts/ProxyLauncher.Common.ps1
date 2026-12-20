@@ -335,6 +335,29 @@ function Get-LocalTcpListeners {
     return $fallback
 }
 
+function Get-ProxyOwnerEvidence {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [int]$ProcessId)
+
+    $process = Get-Process -Id $ProcessId -ErrorAction SilentlyContinue
+    if (-not $process) {
+        return [pscustomobject]@{ ProcessId = $ProcessId; ProcessName = $null; ExecutablePath = $null; NameMatched = $false; PathMatched = $false; Recognized = $false; Reason = 'process_not_found' }
+    }
+    $path = $null
+    try { $path = $process.Path } catch { Write-Verbose "Cannot read executable path for PID ${ProcessId}: $($_.Exception.Message)" }
+    $nameMatched = $process.ProcessName -match $script:ProxyProcessNamePattern
+    $pathMatched = if ($path) { [IO.Path]::GetFileNameWithoutExtension($path) -ieq $process.ProcessName } else { $true }
+    [pscustomobject]@{
+        ProcessId = $ProcessId
+        ProcessName = $process.ProcessName
+        ExecutablePath = $path
+        NameMatched = [bool]$nameMatched
+        PathMatched = [bool]$pathMatched
+        Recognized = [bool]($nameMatched -and $pathMatched)
+        Reason = if (-not $nameMatched) { 'process_name_not_allowed' } elseif (-not $pathMatched) { 'executable_name_mismatch' } elseif (-not $path) { 'name_allowed_path_unavailable' } else { 'name_and_path_match' }
+    }
+}
+
 function Get-ProxyCandidates {
     [CmdletBinding()]
     param()
@@ -395,10 +418,10 @@ function Get-ProxyCandidates {
     try {
         $runtimeListeners = @(Get-LocalTcpListeners)
         foreach ($listener in $runtimeListeners) {
-            $owner = Get-Process -Id $listener.OwningProcess -ErrorAction SilentlyContinue
-            if (-not $owner -or $owner.ProcessName -notmatch $script:ProxyProcessNamePattern) { continue }
+            $ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $listener.OwningProcess
+            if (-not $ownerEvidence.Recognized) { continue }
             foreach ($scheme in 'http', 'socks5') {
-                $candidate = New-ProxyCandidate -Value "${scheme}://127.0.0.1:$($listener.LocalPort)" -Source "Active listener: $($owner.ProcessName)/$($listener.LocalPort)"
+                $candidate = New-ProxyCandidate -Value "${scheme}://127.0.0.1:$($listener.LocalPort)" -Source "Active listener: $($ownerEvidence.ProcessName)/$($listener.LocalPort)"
                 if ($candidate) { $result += $candidate }
             }
         }
@@ -431,6 +454,8 @@ function Get-ProxyListenerValidation {
         Reason = ''
         OwnerProcessName = $null
         OwnerProcessId = $null
+        OwnerExecutablePath = $null
+        OwnerPathVerified = $false
         ListenerCount = 0
         ListenerAddresses = @()
         Port = $Candidate.Port
@@ -459,13 +484,15 @@ function Get-ProxyListenerValidation {
     $recognizedOwner = $false
     $lastProtocol = $null
     foreach ($listener in $listeners) {
-        $owner = Get-Process -Id $listener.OwningProcess -ErrorAction SilentlyContinue
-        if (-not $AllowUnknownOwner -and (-not $owner -or $owner.ProcessName -notmatch $script:ProxyProcessNamePattern)) {
+        $ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $listener.OwningProcess
+        if (-not $AllowUnknownOwner -and -not $ownerEvidence.Recognized) {
             continue
         }
         $recognizedOwner = $true
-        $base.OwnerProcessName = if ($owner) { $owner.ProcessName } else { $null }
+        $base.OwnerProcessName = $ownerEvidence.ProcessName
         $base.OwnerProcessId = [int]$listener.OwningProcess
+        $base.OwnerExecutablePath = $ownerEvidence.ExecutablePath
+        $base.OwnerPathVerified = [bool]$ownerEvidence.PathMatched
         $protocol = Test-ProxyProtocol -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds
         if ($protocol.Ok) {
             $base.Ok = $true

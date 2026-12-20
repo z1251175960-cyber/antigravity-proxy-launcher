@@ -148,6 +148,8 @@ $netstatV6Fixture = ConvertFrom-NetstatListenerLine -Line '  TCPv6  [::1]:7898  
 Assert ($netstatV6Fixture.LocalAddress -eq '::1' -and $netstatV6Fixture.LocalPort -eq 7898 -and $netstatV6Fixture.OwningProcess -eq 2345) 'netstat IPv6 listener fallback parsing'
 $netstatInvalid = ConvertFrom-NetstatListenerLine -Line '  UDP    127.0.0.1:7897      *:*'
 Assert ($null -eq $netstatInvalid) 'netstat parser must reject non-TCP rows'
+$ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $PID
+Assert ($ownerEvidence.ProcessId -eq $PID -and $ownerEvidence.Reason -ne 'process_not_found') 'proxy owner evidence lookup'
 Assert ((ConvertFrom-ClashPortValue -Value '"7897"') -eq 7897) 'quoted Clash port parsing'
 Assert ((ConvertFrom-ClashPortValue -Value "'7898'") -eq 7898) 'single-quoted Clash port parsing'
 Assert ($null -eq (ConvertFrom-ClashPortValue -Value '70000')) 'invalid Clash port range'
