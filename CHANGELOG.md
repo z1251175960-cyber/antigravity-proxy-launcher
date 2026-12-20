@@ -3504,3 +3504,7 @@ All notable changes to this project are documented here.
 ## 67.0.2 - 2026-12-21
 
 - Added summary coverage for timeout policy and deadline propagation.
+
+## 67.0.3 - 2026-12-21
+
+- Added canonical coverage for timeout policy and deadline propagation.

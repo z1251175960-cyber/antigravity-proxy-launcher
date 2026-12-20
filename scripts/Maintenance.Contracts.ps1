@@ -3964,3 +3964,9 @@ function Get-V67TimeoutSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Timeout contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V67TimeoutCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

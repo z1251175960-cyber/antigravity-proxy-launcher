@@ -734,4 +734,5 @@ Assert-Maintenance ((Get-V66OutputBudgetFingerprint -Value ([pscustomobject]@{ b
 $contract = Get-V66OutputBudgetContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for bounded output records and deterministic summaries.'
 Assert-Maintenance (Test-V67TimeoutPresence -Value 'present') 'Added presence coverage for timeout policy and deadline propagation.'
 $summary = Get-V67TimeoutSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for timeout policy and deadline propagation.'
+Assert-Maintenance ((ConvertTo-V67TimeoutCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for timeout policy and deadline propagation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
