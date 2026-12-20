@@ -2538,3 +2538,9 @@ function Get-V44MigrationSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Migration contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V44MigrationCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

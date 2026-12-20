@@ -504,4 +504,5 @@ Assert-Maintenance ((Get-V43DiagnosticsFingerprint -Value ([pscustomobject]@{ be
 $contract = Get-V43DiagnosticsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for diagnostic output safety and secret redaction.'
 Assert-Maintenance (Test-V44MigrationPresence -Value 'present') 'Added presence coverage for configuration migration and compatibility markers.'
 $summary = Get-V44MigrationSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for configuration migration and compatibility markers.'
+Assert-Maintenance ((ConvertTo-V44MigrationCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for configuration migration and compatibility markers.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
