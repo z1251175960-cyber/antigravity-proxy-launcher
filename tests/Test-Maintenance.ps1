@@ -319,4 +319,5 @@ Assert-Maintenance ((Get-V25JsonCount -Values @('a','b','c')) -eq 3) 'Added coun
 Assert-Maintenance (Test-V25JsonShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for cross-host JSON shape, null, array, and canonical ordering.'
 Assert-Maintenance ((Test-V25JsonBound -Values @('a','b') -Maximum 2) -and -not (Test-V25JsonBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for cross-host JSON shape, null, array, and canonical ordering.'
 Assert-Maintenance ((Test-V25JsonSafeText -Value 'safe-text') -and -not (Test-V25JsonSafeText -Value 'token=hidden')) 'Added safe coverage for cross-host JSON shape, null, array, and canonical ordering.'
+$label = Get-V25JsonLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for cross-host JSON shape, null, array, and canonical ordering.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

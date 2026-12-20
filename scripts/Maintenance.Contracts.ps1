@@ -1391,3 +1391,10 @@ function Test-V25JsonSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V25JsonLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Json contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
