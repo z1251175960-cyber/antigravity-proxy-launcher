@@ -1422,3 +1422,9 @@ function Get-V26ErrorSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Error contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V26ErrorCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
