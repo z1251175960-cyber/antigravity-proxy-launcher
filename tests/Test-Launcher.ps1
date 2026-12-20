@@ -111,6 +111,7 @@ try {
     $statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
     $configuredStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy 'http://127.0.0.1:7890' -ConfigPath $tempConfig -AsJson | ConvertFrom-Json
     Assert ($configuredStatus.configLoaded -and $configuredStatus.configSchemaVersion -eq 1 -and $configuredStatus.useChromiumProxy -eq $false -and $configuredStatus.proxyTimeoutMilliseconds -eq 2500 -and $configuredStatus.proxyProbeTarget -eq 'example.test:8443' -and $configuredStatus.chromiumBypassList -eq 'localhost;example.test') 'status should load and report launcher configuration'
+    Assert ($configuredStatus.proxyProbeTargetNormalized -eq 'example.test:8443' -and $configuredStatus.proxyProbeTargetInput -eq 'example.test:8443') 'status should retain normalized probe target metadata'
     Set-Content -LiteralPath $tempConfig -Value '{"SchemaVersion":2}' -Encoding UTF8
     $schemaRejected = $false
     try { Read-LauncherConfig -Path $tempConfig | Out-Null } catch { $schemaRejected = $true }

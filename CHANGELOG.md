@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.5 - 2026-12-20
+
+- Status JSON now keeps both the caller/configuration probe target and its
+  normalized form, making IPv6 compression and hostname lower-casing explicit.
+- Existing `proxyProbeTarget` output remains compatible and continues to carry
+  the effective target string.
+
 ## 0.9.4 - 2026-12-20
 
 - Added monotonic elapsed-millisecond measurements to discovery reports and
