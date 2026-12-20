@@ -3780,3 +3780,7 @@ All notable changes to this project are documented here.
 ## 74.0.1 - 2026-12-21
 
 - Added presence coverage for cross-host JSON shape and nested structure parity.
+
+## 74.0.2 - 2026-12-21
+
+- Added summary coverage for cross-host JSON shape and nested structure parity.

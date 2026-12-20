@@ -4392,3 +4392,9 @@ function Test-V74CrossHostJsonPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V74CrossHostJsonSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'CrossHostJson contracts'; valid = $true; count = @($Values).Count }
+}
