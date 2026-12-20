@@ -4212,3 +4212,9 @@ function Get-V71ErrorContextSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'ErrorContext contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V71ErrorContextCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
