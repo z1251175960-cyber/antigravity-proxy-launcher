@@ -214,4 +214,5 @@ Assert-Maintenance ((Get-V14ProtocolFingerprint -Value ([pscustomobject]@{ beta 
 $contract = Get-V14ProtocolContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 Assert-Maintenance (Test-V15DiscoveryPresence -Value 'present') 'Added presence coverage for candidate discovery, deduplication, and limits.'
 $summary = Get-V15DiscoverySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for candidate discovery, deduplication, and limits.'
+Assert-Maintenance ((ConvertTo-V15DiscoveryCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for candidate discovery, deduplication, and limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

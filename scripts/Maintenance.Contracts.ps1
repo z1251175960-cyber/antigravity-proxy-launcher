@@ -740,3 +740,9 @@ function Get-V15DiscoverySummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Discovery contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V15DiscoveryCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
