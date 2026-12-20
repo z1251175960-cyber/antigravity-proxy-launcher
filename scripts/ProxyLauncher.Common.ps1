@@ -100,6 +100,23 @@ function Get-LauncherErrorCode {
     }
 }
 
+function Get-LauncherConfigurationErrorContext {
+    [CmdletBinding()]
+    param([AllowEmptyString()] [string]$Message = '')
+
+    if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
+    switch -Regex ($Message) {
+        '(?i)unknown launcher configuration field' { return 'unknown_field' }
+        '(?i)schema version' { return 'schema_version' }
+        '(?i)ProxyProbeTarget' { return 'probe_target' }
+        '(?i)ChromiumBypassList' { return 'bypass_list' }
+        '(?i)Proxy URL|proxy scheme|proxy credentials|field Proxy' { return 'proxy_value' }
+        '(?i)Configuration field' { return 'field_type_or_range' }
+        '(?i)empty' { return 'empty_configuration' }
+        default { return 'configuration_parse_error' }
+    }
+}
+
 function Assert-ProxyTimeoutMilliseconds {
     [CmdletBinding()]
     param([int]$TimeoutMilliseconds = 1500)
@@ -277,6 +294,7 @@ function Get-LauncherConfigMetadata {
         proxyProbeTarget = $null
         error = $null
         errorCode = $null
+        errorContext = $null
     }
     if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
         return [pscustomobject]$result
@@ -303,6 +321,7 @@ function Get-LauncherConfigMetadata {
     } catch {
         $result.error = $_.Exception.Message
         $result.errorCode = Get-LauncherErrorCode -Message $result.error
+        $result.errorContext = Get-LauncherConfigurationErrorContext -Message $result.error
     }
     return [pscustomobject]$result
 }

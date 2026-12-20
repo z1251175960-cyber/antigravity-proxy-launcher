@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.6 - 2026-12-20
+
+- Added a bounded configuration error context category for metadata and status
+  JSON, avoiding another copy of potentially sensitive raw input.
+
 ## 1.3.5 - 2026-12-20
 
 - Probe-target errors now take precedence over the generic configuration error

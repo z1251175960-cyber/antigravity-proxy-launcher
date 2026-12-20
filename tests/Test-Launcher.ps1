@@ -143,9 +143,9 @@ try {
     Assert (-not $probeInvalidMetadata.loaded -and $probeInvalidMetadata.errorCode -eq 'probe_target_invalid') 'probe target metadata error code'
     Set-Content -LiteralPath $tempConfig -Value '{"unknown":true}' -Encoding UTF8
     $invalidMetadata = Get-LauncherConfigMetadata -Path $tempConfig
-    Assert (-not $invalidMetadata.loaded -and $invalidMetadata.errorCode -eq 'configuration_invalid') 'configuration metadata should expose a stable error code'
+    Assert (-not $invalidMetadata.loaded -and $invalidMetadata.errorCode -eq 'configuration_invalid' -and $invalidMetadata.errorContext -eq 'unknown_field') 'configuration metadata should expose a stable error context'
     $invalidStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy 'http://127.0.0.1:1' -ConfigPath $tempConfig -AsJson | ConvertFrom-Json
-    Assert ($invalidStatus.configErrorCode -eq 'configuration_invalid') 'status should expose a stable configuration error code'
+    Assert ($invalidStatus.configErrorCode -eq 'configuration_invalid' -and $invalidStatus.configErrorContext -eq 'unknown_field') 'status should expose a stable configuration error context'
 } finally {
     if (Test-Path -LiteralPath $tempConfig) { Remove-Item -LiteralPath $tempConfig -Force }
 }
