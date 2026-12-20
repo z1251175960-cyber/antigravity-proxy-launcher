@@ -1524,3 +1524,7 @@ All notable changes to this project are documented here.
 ## 17.0.7 - 2026-12-21
 
 - Added safe coverage for proxy environment and deterministic NO_PROXY handling.
+
+## 17.0.8 - 2026-12-21
+
+- Added label coverage for proxy environment and deterministic NO_PROXY handling.
