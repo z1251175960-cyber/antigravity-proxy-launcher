@@ -2656,3 +2656,7 @@ All notable changes to this project are documented here.
 ## 45.0.10 - 2026-12-21
 
 - Added contract coverage for configuration defaults and safe fallback values.
+
+## 46.0.1 - 2026-12-21
+
+- Added presence coverage for CLI argument quoting and argument-vector fidelity.
