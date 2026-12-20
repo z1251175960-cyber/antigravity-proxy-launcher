@@ -368,4 +368,5 @@ Assert-Maintenance ((ConvertTo-V30MaintenanceCanonicalKey -Value '  MIXED-Key  '
 Assert-Maintenance ((Get-V30MaintenanceCount -Values @('a','b','c')) -eq 3) 'Added count coverage for maintenance-run receipts, dual-host checks, and operability.'
 Assert-Maintenance (Test-V30MaintenanceShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for maintenance-run receipts, dual-host checks, and operability.'
 Assert-Maintenance ((Test-V30MaintenanceBound -Values @('a','b') -Maximum 2) -and -not (Test-V30MaintenanceBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for maintenance-run receipts, dual-host checks, and operability.'
+Assert-Maintenance ((Test-V30MaintenanceSafeText -Value 'safe-text') -and -not (Test-V30MaintenanceSafeText -Value 'token=hidden')) 'Added safe coverage for maintenance-run receipts, dual-host checks, and operability.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
