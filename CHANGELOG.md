@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.4 - 2026-12-20
+
+- Extended `Get-LauncherErrorCode` with stable categories for TLS handshake,
+  proxy timeout, and TCP connect failures.
+- The mapping remains non-secret and additive to the existing human-readable
+  error details.
+
 ## 1.1.3 - 2026-12-20
 
 - Added additive `TransportScheme`/`transportScheme` metadata to protocol,

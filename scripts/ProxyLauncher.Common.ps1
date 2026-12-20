@@ -89,6 +89,9 @@ function Get-LauncherErrorCode {
         '^No verified local proxy listener found' { return 'proxy_not_found' }
         '^Proxy listener is not reachable' { return 'proxy_listener_invalid' }
         '^Remote proxy protocol validation failed' { return 'proxy_protocol_invalid' }
+        '(?i)tls_handshake_failed|TLS handshake|SSL|certificate' { return 'proxy_tls_failed' }
+        '(?i)probe_timeout|timed out|timeout' { return 'proxy_timeout' }
+        '(?i)tcp_connect_failed|TCP connect failed' { return 'proxy_tcp_connect_failed' }
         '^(Invalid|Unknown|Unsupported) launcher configuration|^Launcher configuration' { return 'configuration_invalid' }
         'ProxyProbeTarget' { return 'probe_target_invalid' }
         'ChromiumBypassList' { return 'bypass_list_invalid' }

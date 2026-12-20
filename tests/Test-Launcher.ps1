@@ -229,6 +229,9 @@ Assert ($launcherResult.proxySources.Count -eq 2 -and $launcherResult.validateOn
 Assert ($launcherResult.proxyTransportScheme -eq $null) 'launcher result should keep optional transport metadata null by default'
 Assert ((Get-LauncherErrorCode -Message 'No verified local proxy listener found.') -eq 'proxy_not_found') 'stable proxy error code'
 Assert ((Get-LauncherErrorCode -Message 'ProxyProbeTarget must be a host:port pair.') -eq 'probe_target_invalid') 'stable probe error code'
+Assert ((Get-LauncherErrorCode -Message 'tls_handshake_failed') -eq 'proxy_tls_failed') 'stable TLS error code'
+Assert ((Get-LauncherErrorCode -Message 'probe_timeout') -eq 'proxy_timeout') 'stable proxy timeout error code'
+Assert ((Get-LauncherErrorCode -Message 'tcp_connect_failed') -eq 'proxy_tcp_connect_failed') 'stable TCP connect error code'
 Assert ($null -eq (Get-LauncherErrorCode -Message '')) 'empty launcher error code'
 Assert ((Get-LauncherErrorCode -Message 'unexpected failure') -eq 'launcher_error') 'unknown launcher error code'
 $timeoutRejected = $false
