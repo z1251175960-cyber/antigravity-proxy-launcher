@@ -2348,3 +2348,7 @@ All notable changes to this project are documented here.
 ## 38.0.3 - 2026-12-21
 
 - Added canonical coverage for listener lifecycle, PID validation, and stale process handling.
+
+## 38.0.4 - 2026-12-21
+
+- Added count coverage for listener lifecycle, PID validation, and stale process handling.
