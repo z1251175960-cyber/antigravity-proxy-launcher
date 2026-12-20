@@ -255,4 +255,5 @@ $contract = Get-V18StatusContract -Version '12.0.1'; Assert-Maintenance ($contra
 Assert-Maintenance (Test-V19ManifestPresence -Value 'present') 'Added presence coverage for deterministic release manifest and digest integrity.'
 $summary = Get-V19ManifestSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for deterministic release manifest and digest integrity.'
 Assert-Maintenance ((ConvertTo-V19ManifestCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for deterministic release manifest and digest integrity.'
+Assert-Maintenance ((Get-V19ManifestCount -Values @('a','b','c')) -eq 3) 'Added count coverage for deterministic release manifest and digest integrity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
