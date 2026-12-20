@@ -2684,3 +2684,7 @@ All notable changes to this project are documented here.
 ## 46.0.7 - 2026-12-21
 
 - Added safe coverage for CLI argument quoting and argument-vector fidelity.
+
+## 46.0.8 - 2026-12-21
+
+- Added label coverage for CLI argument quoting and argument-vector fidelity.
