@@ -607,4 +607,5 @@ $summary = Get-V54JobGraphSummary -Values @('a','b'); Assert-Maintenance ($summa
 Assert-Maintenance ((ConvertTo-V54JobGraphCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for Actions job graph and required dependency checks.'
 Assert-Maintenance ((Get-V54JobGraphCount -Values @('a','b','c')) -eq 3) 'Added count coverage for Actions job graph and required dependency checks.'
 Assert-Maintenance (Test-V54JobGraphShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for Actions job graph and required dependency checks.'
+Assert-Maintenance ((Test-V54JobGraphBound -Values @('a','b') -Maximum 2) -and -not (Test-V54JobGraphBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for Actions job graph and required dependency checks.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
