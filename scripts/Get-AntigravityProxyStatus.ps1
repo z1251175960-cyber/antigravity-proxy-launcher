@@ -68,6 +68,11 @@ if (-not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
     try { $resolvedConfigPath = (Resolve-Path -LiteralPath $ConfigPath -ErrorAction Stop).Path } catch { $resolvedConfigPath = $null }
 }
 $healthScope = if ($SkipAppCheck) { 'proxy_only' } else { 'app_and_proxy' }
+$healthCriteria = if ($SkipAppCheck) { @('proxy_protocol') } else { @('antigravity_app', 'proxy_protocol') }
+$healthChecks = [pscustomobject]@{
+    antigravityApp = [bool]$app
+    proxyProtocol = [bool]($candidate -and $protocol -and $protocol.Ok)
+}
 $healthy = if ($SkipAppCheck) { [bool]($candidate -and $protocol -and $protocol.Ok) } else { [bool]($app -and $candidate -and $protocol -and $protocol.Ok) }
 $status = [pscustomobject]@{
     resultSchemaVersion       = 1
@@ -106,6 +111,8 @@ $status = [pscustomobject]@{
     useChromiumProxy         = [bool]$config.UseChromiumProxy
     chromiumBypassList       = $ChromiumBypassList
     healthScope              = $healthScope
+    healthCriteria           = $healthCriteria
+    healthChecks             = $healthChecks
     persistentProxyVariables = @('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY') | ForEach-Object {
         [pscustomobject]@{ name = $_; userOrMachineValuePresent = [bool]([Environment]::GetEnvironmentVariable($_, 'User') -or [Environment]::GetEnvironmentVariable($_, 'Machine')) }
     }

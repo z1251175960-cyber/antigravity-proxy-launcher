@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.5 - 2026-12-20
+
+- Added explicit `healthCriteria` and `healthChecks` metadata to status JSON.
+- `-SkipAppCheck` now reports only the proxy protocol criterion, while the
+  default scope reports both app discovery and proxy protocol checks.
+
 ## 1.2.4 - 2026-12-20
 
 - Canonicalized `NO_PROXY` tokens with case-insensitive deduplication and
