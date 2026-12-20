@@ -3944,3 +3944,7 @@ All notable changes to this project are documented here.
 ## 78.0.2 - 2026-12-21
 
 - Added summary coverage for cross-command integration receipts and consistency.
+
+## 78.0.3 - 2026-12-21
+
+- Added canonical coverage for cross-command integration receipts and consistency.

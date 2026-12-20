@@ -4646,3 +4646,9 @@ function Get-V78IntegrationReceiptSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'IntegrationReceipt contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V78IntegrationReceiptCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
