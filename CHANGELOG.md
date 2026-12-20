@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.3 - 2026-12-20
+
+- Added `protocolStatusCode` metadata to protocol, listener-validation,
+  discovery, and status JSON for HTTP proxy responses.
+- The field remains null for SOCKS5 and transport-level failures.
+
 ## 1.2.2 - 2026-12-20
 
 - Added an offline SOCKS5 `0x02` authentication-required fixture.

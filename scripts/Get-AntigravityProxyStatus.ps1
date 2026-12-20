@@ -96,6 +96,7 @@ $status = [pscustomobject]@{
     proxyProtocol            = if ($protocol) { $protocol.Protocol } else { $null }
     proxyTransportScheme     = if ($protocol) { $protocol.TransportScheme } else { if ($candidate) { $candidate.Uri.Scheme } else { $null } }
     proxyProtocolCode        = if ($protocol) { $protocol.Code } else { $null }
+    proxyProtocolStatusCode = if ($protocol) { $protocol.StatusCode } else { $null }
     proxyProtocolOk          = if ($protocol) { [bool]$protocol.Ok } else { $false }
     proxyError               = $proxyError
     proxyErrorCode           = Get-LauncherErrorCode -Message $proxyError

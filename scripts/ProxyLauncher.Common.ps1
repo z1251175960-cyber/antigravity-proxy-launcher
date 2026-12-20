@@ -403,7 +403,7 @@ function Test-ProxyProtocol {
         $connectHost = if ($Candidate.Uri.Host -eq 'localhost') { '127.0.0.1' } elseif ($Candidate.Uri.Host -match ':') { '::1' } else { $Candidate.Uri.Host }
         $pending = $client.ConnectAsync($connectHost, $Candidate.Port)
         if (-not $pending.Wait($TimeoutMilliseconds) -or -not $client.Connected) {
-            return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; TransportScheme = $Candidate.Uri.Scheme; Code = 'tcp_connect_failed'; Detail = 'TCP connect failed' }
+            return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = 'tcp_connect_failed'; Detail = 'TCP connect failed' }
         }
         $stream = $client.GetStream()
         $stream.ReadTimeout = $TimeoutMilliseconds
@@ -427,25 +427,27 @@ function Test-ProxyProtocol {
             $reply = Read-ProxyExactBytes -Stream $stream -Count 2
             $read = $reply.Length
             if ($read -eq 2 -and $reply[0] -eq 5 -and $reply[1] -eq 0) {
-                return [pscustomobject]@{ Ok = $true; Protocol = 'socks5'; TransportScheme = $Candidate.Uri.Scheme; Code = 'ok'; Detail = 'SOCKS5 no-auth handshake succeeded' }
+                return [pscustomobject]@{ Ok = $true; Protocol = 'socks5'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = 'ok'; Detail = 'SOCKS5 no-auth handshake succeeded' }
             }
             if ($read -eq 2 -and $reply[0] -eq 5 -and $reply[1] -eq 2) {
-                return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; TransportScheme = $Candidate.Uri.Scheme; Code = 'socks5_auth_required'; Detail = 'SOCKS5 requires credentials' }
+                return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = 'socks5_auth_required'; Detail = 'SOCKS5 requires credentials' }
             }
-            return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; TransportScheme = $Candidate.Uri.Scheme; Code = 'socks5_handshake_rejected'; Detail = 'SOCKS5 handshake rejected' }
+            return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = 'socks5_handshake_rejected'; Detail = 'SOCKS5 handshake rejected' }
         }
 
         $request = "CONNECT $ConnectTarget HTTP/1.1`r`nHost: $ConnectTarget`r`nProxy-Connection: Keep-Alive`r`n`r`n"
         $bytes = [Text.Encoding]::ASCII.GetBytes($request)
         $stream.Write($bytes, 0, $bytes.Length)
         $line = Read-ProxyStatusLine -Stream $stream -MaxBytes 4096
-        if ($line -match '^HTTP/\d\.\d\s+200\b') {
-            return [pscustomobject]@{ Ok = $true; Protocol = 'http'; TransportScheme = $Candidate.Uri.Scheme; Code = 'ok'; Detail = $line }
+        $httpStatusCode = $null
+        if ($line -match '^HTTP/\d\.\d\s+(?<status>\d{3})\b') { $httpStatusCode = [int]$Matches.status }
+        if ($httpStatusCode -eq 200) {
+            return [pscustomobject]@{ Ok = $true; Protocol = 'http'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $httpStatusCode; Code = 'ok'; Detail = $line }
         }
-        if ($line -match '^HTTP/\d\.\d\s+407\b') {
-            return [pscustomobject]@{ Ok = $false; Protocol = 'http'; TransportScheme = $Candidate.Uri.Scheme; Code = 'http_auth_required'; Detail = 'HTTP proxy requires credentials (407)' }
+        if ($httpStatusCode -eq 407) {
+            return [pscustomobject]@{ Ok = $false; Protocol = 'http'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $httpStatusCode; Code = 'http_auth_required'; Detail = 'HTTP proxy requires credentials (407)' }
         }
-        return [pscustomobject]@{ Ok = $false; Protocol = 'http'; TransportScheme = $Candidate.Uri.Scheme; Code = if ($line) { 'http_connect_rejected' } else { 'http_response_missing' }; Detail = if ($line) { $line } else { 'HTTP CONNECT response missing' } }
+        return [pscustomobject]@{ Ok = $false; Protocol = 'http'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $httpStatusCode; Code = if ($line) { 'http_connect_rejected' } else { 'http_response_missing' }; Detail = if ($line) { $line } else { 'HTTP CONNECT response missing' } }
     } catch {
         $detail = $_.Exception.Message
         $code = 'probe_exception'
@@ -454,7 +456,7 @@ function Test-ProxyProtocol {
         } elseif ($detail -match '(?i)timed out|timeout') {
             $code = 'probe_timeout'
         }
-        return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; TransportScheme = $Candidate.Uri.Scheme; Code = $code; Detail = $detail }
+        return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = $code; Detail = $detail }
     } finally {
         $client.Dispose()
     }
@@ -722,6 +724,7 @@ function Get-ProxyListenerValidation {
         Protocol = $Candidate.Uri.Scheme
         TransportScheme = $Candidate.Uri.Scheme
         ProtocolCode = $null
+        ProtocolStatusCode = $null
         Detail = ''
         Reason = ''
         OwnerProcessName = $null
@@ -773,6 +776,7 @@ function Get-ProxyListenerValidation {
             $base.Protocol = $protocol.Protocol
             $base.TransportScheme = $protocol.TransportScheme
             $base.ProtocolCode = $protocol.Code
+            $base.ProtocolStatusCode = $protocol.StatusCode
             return [pscustomobject]$base
         }
         $lastProtocol = $protocol
@@ -784,6 +788,7 @@ function Get-ProxyListenerValidation {
     } else {
         $base.Reason = 'protocol_rejected'
         $base.ProtocolCode = if ($lastProtocol) { $lastProtocol.Code } else { $null }
+        $base.ProtocolStatusCode = if ($lastProtocol) { $lastProtocol.StatusCode } else { $null }
         $base.Detail = if ($lastProtocol) { $lastProtocol.Detail } else { 'Proxy protocol validation failed.' }
     }
     return [pscustomobject]$base
@@ -831,6 +836,7 @@ function Get-ProxyDiscoveryReport {
             protocol = $validation.Protocol
             transportScheme = $validation.TransportScheme
             protocolCode = $validation.ProtocolCode
+            protocolStatusCode = $validation.ProtocolStatusCode
             validationReason = $validation.Reason
             elapsedMilliseconds = [int][Math]::Min([int]::MaxValue, $attemptClock.ElapsedMilliseconds)
             validation = $validation
