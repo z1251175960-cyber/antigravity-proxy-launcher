@@ -53,4 +53,6 @@ Assert-Maintenance (Test-DiscoveryLimit -Value 256) 'maximum discovery limit'
 Assert-Maintenance (-not (Test-DiscoveryLimit -Value 257)) 'discovery limit overflow'
 $discoverySummary = Get-DiscoveryOutcomeSummary -Attempts @([pscustomobject]@{ ok = $true }, [pscustomobject]@{ ok = $false })
 Assert-Maintenance ($discoverySummary.attemptCount -eq 2 -and $discoverySummary.successCount -eq 1 -and $discoverySummary.failureCount -eq 1) 'discovery outcome summary'
+$envMap = ConvertTo-ProcessEnvironmentMap -ProxyUrl 'http://127.0.0.1:7890' -NoProxy 'localhost'
+Assert-Maintenance ($envMap.HTTP_PROXY -eq 'http://127.0.0.1:7890' -and $envMap.NO_PROXY -eq 'localhost') 'process environment map'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

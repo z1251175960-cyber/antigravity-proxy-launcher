@@ -131,3 +131,8 @@ function Get-DiscoveryOutcomeSummary {
     param([Parameter(Mandatory)][object[]]$Attempts)
     [pscustomobject]@{ attemptCount = @($Attempts).Count; successCount = @($Attempts | Where-Object { $_.ok }).Count; failureCount = @($Attempts | Where-Object { -not $_.ok }).Count }
 }
+
+function ConvertTo-ProcessEnvironmentMap {
+    param([Parameter(Mandatory)][string]$ProxyUrl, [string]$NoProxy = '')
+    @{ HTTP_PROXY = $ProxyUrl; HTTPS_PROXY = $ProxyUrl; ALL_PROXY = $ProxyUrl; NO_PROXY = $NoProxy }
+}
