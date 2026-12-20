@@ -2452,3 +2452,9 @@ function Get-V42HealthLabel {
  $text = if ($null -eq $Value) { '' } else { [string]$Value }
  [pscustomobject]@{ domain = 'Health contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
 }
+
+function Get-V42HealthFingerprint {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value)
+ return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
+}
