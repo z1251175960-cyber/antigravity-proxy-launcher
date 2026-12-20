@@ -2036,3 +2036,9 @@ function Test-V36HttpPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V36HttpSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Http contracts'; valid = $true; count = @($Values).Count }
+}
