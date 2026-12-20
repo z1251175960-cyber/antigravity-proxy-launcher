@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$Root = '',
-    [string]$OutputPath = ''
+    [string]$OutputPath = '',
+    [switch]$IncludeGeneratedAtUtc
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,11 +27,20 @@ $files = @(Get-ChildItem -LiteralPath $Root -Recurse -File | Where-Object {
     }
 }
 $manifest = [pscustomobject]@{
-    schemaVersion = 1
+    schemaVersion = 2
+    deterministic = [bool](-not $IncludeGeneratedAtUtc)
+    rootName = Split-Path $Root -Leaf
     version = $version
-    generatedAtUtc = [DateTime]::UtcNow.ToString('o')
+    generatedAtUtc = if ($IncludeGeneratedAtUtc) { [DateTime]::UtcNow.ToString('o') } else { $null }
+    fileCount = @($files).Count
+    contentSha256 = $null
     files = @($files | Sort-Object path)
 }
+$canonical = (($manifest.files | ForEach-Object { '{0}|{1}|{2}' -f $_.path, $_.bytes, $_.sha256 }) -join "`n") + "`n"
+$digest = [Security.Cryptography.SHA256]::Create()
+try {
+    $manifest.contentSha256 = ([BitConverter]::ToString($digest.ComputeHash([Text.Encoding]::UTF8.GetBytes($canonical))).Replace('-', '').ToLowerInvariant())
+} finally { $digest.Dispose() }
 $json = $manifest | ConvertTo-Json -Depth 5
 if ($OutputPath) {
     $parent = Split-Path -Path $OutputPath -Parent

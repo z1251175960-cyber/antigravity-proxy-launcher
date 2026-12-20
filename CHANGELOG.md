@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.8 - 2026-12-20
+
+- Upgraded release manifests to schema 2 with file count, root name, and a
+  deterministic content digest over the sorted file inventory.
+- Generated timestamps are now opt-in via `-IncludeGeneratedAtUtc`; default
+  manifests are reproducible while retaining the optional timestamp for human
+  exports.
+
 ## 1.0.7 - 2026-12-20
 
 - Added a stable JSON error envelope for `Start-AntigravityWithCurrentProxy.ps1
