@@ -177,4 +177,6 @@ $finalProvenance = Get-FinalProvenanceInventory -Health ([pscustomobject]@{ orig
 Assert-Maintenance ($finalProvenance.origin -eq 'o' -and $finalProvenance.relation -eq 'ahead') 'final provenance inventory'
 $receipt = Get-ReproducibilityReceipt -Version '11.0.7' -Commit 'abc' -Hosts @('powershell','pwsh')
 Assert-Maintenance ($receipt.reproducible -and $receipt.hostCount -eq 2) 'reproducibility receipt'
+$artifactReceipt = Get-ReleaseArtifactReceipt -Artifacts @([pscustomobject]@{ sha256 = 'abc' }, [pscustomobject]@{ sha256 = 'def' })
+Assert-Maintenance ($artifactReceipt.count -eq 2 -and $artifactReceipt.allHasHash) 'release artifact receipt'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

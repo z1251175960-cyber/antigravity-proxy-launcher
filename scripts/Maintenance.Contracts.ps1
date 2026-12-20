@@ -527,3 +527,8 @@ function Get-ReproducibilityReceipt {
     param([string]$Version, [string]$Commit, [string[]]$Hosts)
     [pscustomobject]@{ version = $Version; commit = $Commit; hostCount = @($Hosts).Count; reproducible = [bool]($Version -and $Commit -and @($Hosts).Count -gt 0) }
 }
+
+function Get-ReleaseArtifactReceipt {
+    param([Parameter(Mandatory)][object[]]$Artifacts)
+    [pscustomobject]@{ count = @($Artifacts).Count; allHasHash = [bool](@($Artifacts | Where-Object { -not $_.sha256 }).Count -eq 0) }
+}

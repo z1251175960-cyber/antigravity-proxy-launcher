@@ -1275,3 +1275,7 @@ All notable changes to this project are documented here.
 ## 11.0.7 - 2026-12-20
 
 - Added a reproducibility receipt projection.
+
+## 11.0.8 - 2026-12-20
+
+- Added final artifact hash receipt validation.
