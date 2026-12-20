@@ -12,8 +12,8 @@
 
 - Repository: `https://github.com/z1251175960-cyber/antigravity-proxy-launcher`
 - 本地 `origin`：上述 fork；本地 `upstream`：原始仓库。
-- 已推送主分支：`main`，当前提交包含 `v0.2.1`–`v0.2.10`、`v0.3.0`–`v0.3.10`、`v0.4.0`–`v0.4.9`；本次收尾为 `v0.4.10`。
-- `v0.2.10` 已创建正式 GitHub Release；本次收尾将同步创建 `v0.4.10` 正式 Release。
+- 已推送主分支：`main`，当前提交包含 `v0.2.1`–`v0.2.10`、`v0.3.0`–`v0.3.10`、`v0.4.0`–`v0.4.10`、`v0.5.0`–`v0.5.10` 和 `v0.6.0`–`v0.6.10`。
+- `v0.2.10`、`v0.4.10` 已创建正式 GitHub Release；`v0.6.10` 将在本轮推送完成后同步创建正式 Release。
 
 ## 已合入本地工作区的上游内容
 
@@ -32,11 +32,12 @@
 - 支持 `-ValidateOnly`、`-Arguments`、启动超时和显式本机代理 URL。
 - `scripts\install-auto.ps1` 可创建独立的动态代理桌面入口；默认不覆盖原版快捷方式，`uninstall-auto.ps1` 只移除新增入口。
 - v0.3/v0.4 系列新增了监听枚举与 `netstat.exe` 回退、结构化状态/启动 JSON、严格配置 schema、可配置验证超时和 Chromium bypass、JSON 参数列表、协议夹具、发布门禁、PowerShell 5.1/7 CI 矩阵及不覆盖旧文件的快捷方式备份。
+- v0.5/v0.6 系列进一步覆盖了分片握手、稳定协议错误码、IPv6/netstat 和 quoted Clash 端口解析、代理所有者可执行文件证据、候选来源聚合、可配置探测目标、Windows `ProxyOverride` 到 `NO_PROXY` 的安全继承、受限文件读取和锁重试、结构化启动结果、`NO_PROXY` 规范化、快捷方式 `WhatIf`/元数据检查、紧凑状态摘要、离线 workflow 检查，以及清洁树/tag 发布门禁。
 
 ## 发布边界
 
 原始上游仓库只有读取权限，因此没有直接修改 `gdSHAY` 的仓库；在用户明确授权后已创建并推送到当前用户的 fork。未修改原始仓库的 Issue/PR。
 
-## 2026-12-20 上游复核
+## 2026-12-20 上游复核与 v0.6.10 发布
 
-再次执行 `git fetch upstream --prune` 后，上游仍停留在 `2e91fe4`，没有待合并的新提交。下游差异以运行代码和测试为准，未把上游的 CRLF 维护提交误判为功能更新。
+再次执行 `git fetch upstream --prune` 后，上游仍停留在 `2e91fe4`，没有待合并的新提交。下游差异以运行代码和测试为准，未把上游的 CRLF 维护提交误判为功能更新。`v0.6.10` 收尾了本轮 20 个增量版本（`v0.5.1`–`v0.5.10` 与 `v0.6.1`–`v0.6.10`）；完整验证记录见 [`RELEASE-0.6.10.md`](RELEASE-0.6.10.md)。

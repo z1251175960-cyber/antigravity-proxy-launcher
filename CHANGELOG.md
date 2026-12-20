@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.10 - 2026-12-20
+
+- Finalized the second downstream maintenance round with the current upstream snapshot, release documentation, and reproducible verification instructions.
+- Added a release receipt that records the upstream baseline, fork commit/tag, test matrix, manifest scope, and the boundary between verified local behavior and unavailable external services.
+- Kept the release gate, workflow check, and SHA-256 manifest generation suitable for offline verification without committing generated artifacts or local credentials.
+
 ## 0.6.9 - 2026-12-20
 
 - Extended the release gate with optional clean-tree and annotated-tag-to-HEAD verification.
