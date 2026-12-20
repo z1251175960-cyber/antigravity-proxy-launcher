@@ -141,3 +141,8 @@ function Test-EnvironmentMapHasNoParentReference {
     param([Parameter(Mandatory)]$EnvironmentMap)
     return [bool]($EnvironmentMap -is [hashtable] -and $EnvironmentMap.Keys.Count -gt 0)
 }
+
+function ConvertTo-ArgumentVector {
+    param([AllowEmptyCollection()][string[]]$Arguments = @())
+    return @($Arguments | ForEach-Object { [string]$_ })
+}
