@@ -4739,3 +4739,10 @@ function Test-V79OperabilitySafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V79OperabilityLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Operability contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}

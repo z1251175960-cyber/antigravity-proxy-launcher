@@ -859,4 +859,5 @@ Assert-Maintenance ((Get-V79OperabilityCount -Values @('a','b','c')) -eq 3) 'Add
 Assert-Maintenance (Test-V79OperabilityShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for operability receipts and maintenance-run summaries.'
 Assert-Maintenance ((Test-V79OperabilityBound -Values @('a','b') -Maximum 2) -and -not (Test-V79OperabilityBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for operability receipts and maintenance-run summaries.'
 Assert-Maintenance ((Test-V79OperabilitySafeText -Value 'safe-text') -and -not (Test-V79OperabilitySafeText -Value 'token=hidden')) 'Added safe coverage for operability receipts and maintenance-run summaries.'
+$label = Get-V79OperabilityLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for operability receipts and maintenance-run summaries.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
