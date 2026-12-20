@@ -1540,3 +1540,9 @@ function Test-V28PerformancePresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V28PerformanceSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Performance contracts'; valid = $true; count = @($Values).Count }
+}
