@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.3 - 2026-12-20
+
+- Hardened `netstat.exe` parsing for `TCPv6`, bracketed IPv6 addresses, and localized/listening state variants.
+- Added IPv4, IPv6, and invalid-row parser regression cases.
+
 ## 0.5.2 - 2026-12-20
 
 - Added stable protocol outcome codes such as `tcp_connect_failed`, `http_auth_required`, and `socks5_handshake_rejected`.

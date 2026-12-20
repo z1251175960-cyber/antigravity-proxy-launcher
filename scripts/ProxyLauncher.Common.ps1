@@ -274,7 +274,7 @@ function ConvertFrom-NetstatListenerLine {
     [CmdletBinding()]
     param([Parameter(Mandatory)] [string]$Line)
 
-    if ($Line -notmatch '^\s*TCP\s+(?<local>\S+)\s+\S+\s+LISTENING\s+(?<pid>\d+)\s*$') { return $null }
+    if ($Line -notmatch '^\s*TCP(?:v6)?\s+(?<local>\S+)\s+\S+\s+(?:LISTENING|LISTEN|正在侦听|侦听)\s+(?<pid>\d+)\s*$') { return $null }
     $local = $Matches.local
     $separator = $local.LastIndexOf(':')
     if ($separator -lt 1) { return $null }
