@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.0 - 2026-12-20
+
+- Opened the deterministic-operations and release-quality series for the second half of the 20-increment round.
+- Preserved the `v0.7` diagnostics behavior while recording the `v0.8.1`–`v0.8.10` compatibility scope.
+
 ## 0.7.10 - 2026-12-20
 
 - Closed the `v0.7` series with release verification documentation covering the diagnostics and input-quality changes.
