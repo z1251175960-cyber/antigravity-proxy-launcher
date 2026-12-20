@@ -137,4 +137,5 @@ Assert-Maintenance ($maintenanceReport.version -eq '8.0.9' -and $maintenanceRepo
 $provenance = Get-ProvenanceSummary -Health ([pscustomobject]@{ originUrl = 'o'; upstreamUrl = 'u'; upstreamRelation = 'ahead'; remoteProvenance = 'origin_and_upstream' })
 Assert-Maintenance ($provenance.provenance -eq 'origin_and_upstream' -and $provenance.relation -eq 'ahead') 'provenance summary'
 Assert-Maintenance ((Get-PowerShellEdition) -in @('Desktop','Core')) 'PowerShell edition'
+Assert-Maintenance (Test-ParserDiagnostics -Errors @()) 'parser diagnostics clean'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

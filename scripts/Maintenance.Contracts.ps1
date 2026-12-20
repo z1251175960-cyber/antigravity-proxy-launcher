@@ -394,3 +394,8 @@ function Get-ProvenanceSummary {
 function Get-PowerShellEdition {
     return [string]$PSVersionTable.PSEdition
 }
+
+function Test-ParserDiagnostics {
+    param([AllowNull()]$Errors)
+    return [bool](@($Errors).Count -eq 0)
+}

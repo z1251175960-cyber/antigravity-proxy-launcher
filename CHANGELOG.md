@@ -1171,3 +1171,7 @@ All notable changes to this project are documented here.
 ## 9.0.1 - 2026-12-20
 
 - Added PowerShell edition reporting.
+
+## 9.0.2 - 2026-12-20
+
+- Added parser diagnostic status validation.
