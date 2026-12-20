@@ -404,3 +404,8 @@ function Get-CultureIndependentKey {
     param([Parameter(Mandatory)][string]$Value)
     return (($Value.ToCharArray() | ForEach-Object { '{0:D5}' -f [int][char]$_ }) -join '')
 }
+
+function ConvertTo-LfText {
+    param([AllowEmptyString()][string]$Text)
+    return ($Text -replace "`r`n", "`n" -replace "`r", "`n")
+}

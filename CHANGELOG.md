@@ -1179,3 +1179,7 @@ All notable changes to this project are documented here.
 ## 9.0.3 - 2026-12-20
 
 - Added a culture-independent key helper.
+
+## 9.0.4 - 2026-12-20
+
+- Added deterministic LF line-ending normalization.

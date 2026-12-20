@@ -139,4 +139,5 @@ Assert-Maintenance ($provenance.provenance -eq 'origin_and_upstream' -and $prove
 Assert-Maintenance ((Get-PowerShellEdition) -in @('Desktop','Core')) 'PowerShell edition'
 Assert-Maintenance (Test-ParserDiagnostics -Errors @()) 'parser diagnostics clean'
 Assert-Maintenance ((Get-CultureIndependentKey -Value 'A10') -ne (Get-CultureIndependentKey -Value 'A2')) 'culture-independent key'
+Assert-Maintenance ((ConvertTo-LfText -Text "a`r`nb") -eq "a`nb") 'LF text normalization'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
