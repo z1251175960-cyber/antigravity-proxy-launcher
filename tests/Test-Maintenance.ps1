@@ -862,4 +862,5 @@ Assert-Maintenance ((Test-V79OperabilitySafeText -Value 'safe-text') -and -not (
 $label = Get-V79OperabilityLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for operability receipts and maintenance-run summaries.'
 Assert-Maintenance ((Get-V79OperabilityFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for operability receipts and maintenance-run summaries.'
 $contract = Get-V79OperabilityContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for operability receipts and maintenance-run summaries.'
+Assert-Maintenance (Test-V80ReproducibilityPresence -Value 'present') 'Added presence coverage for dual-host reproducibility and deterministic evidence.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

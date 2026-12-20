@@ -4016,3 +4016,7 @@ All notable changes to this project are documented here.
 ## 79.0.10 - 2026-12-21
 
 - Added contract coverage for operability receipts and maintenance-run summaries.
+
+## 80.0.1 - 2026-12-21
+
+- Added presence coverage for dual-host reproducibility and deterministic evidence.
