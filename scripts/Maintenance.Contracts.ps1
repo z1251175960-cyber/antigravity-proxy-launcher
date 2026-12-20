@@ -3282,3 +3282,9 @@ function Get-V56RemoteSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Remote contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V56RemoteCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
