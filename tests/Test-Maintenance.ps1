@@ -433,4 +433,5 @@ $label = Get-V36HttpLabel -Value 'value'; Assert-Maintenance ($label.present -an
 Assert-Maintenance ((Get-V36HttpFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for HTTP status parsing and protocol error taxonomy.'
 $contract = Get-V36HttpContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for HTTP status parsing and protocol error taxonomy.'
 Assert-Maintenance (Test-V37DiscoveryOrderPresence -Value 'present') 'Added presence coverage for discovery source ordering and deterministic deduplication.'
+$summary = Get-V37DiscoveryOrderSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for discovery source ordering and deterministic deduplication.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

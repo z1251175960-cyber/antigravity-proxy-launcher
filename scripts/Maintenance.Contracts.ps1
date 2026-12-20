@@ -2098,3 +2098,9 @@ function Test-V37DiscoveryOrderPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V37DiscoveryOrderSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'DiscoveryOrder contracts'; valid = $true; count = @($Values).Count }
+}

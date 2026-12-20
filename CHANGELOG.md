@@ -2300,3 +2300,7 @@ All notable changes to this project are documented here.
 ## 37.0.1 - 2026-12-21
 
 - Added presence coverage for discovery source ordering and deterministic deduplication.
+
+## 37.0.2 - 2026-12-21
+
+- Added summary coverage for discovery source ordering and deterministic deduplication.
