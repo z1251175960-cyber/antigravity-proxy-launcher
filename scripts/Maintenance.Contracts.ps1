@@ -3059,3 +3059,9 @@ function Test-V52TagBound {
  param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
  return [bool](@($Values).Count -le $Maximum)
 }
+
+function Test-V52TagSafeText {
+ [CmdletBinding()]
+ param([AllowEmptyString()] [string]$Value = '')
+ return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
+}
