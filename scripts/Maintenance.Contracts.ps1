@@ -283,3 +283,8 @@ function Test-CleanTreeText {
     param([AllowEmptyString()][string]$StatusText)
     return [bool][string]::IsNullOrWhiteSpace($StatusText)
 }
+
+function Get-ReleaseGateSummary {
+    param([Parameter(Mandatory)]$Gate)
+    [pscustomobject]@{ version = [string]$Gate.version; tests = [string]$Gate.tests; cleanTreeRequired = [bool]$Gate.cleanTreeRequired; tagVerified = [bool]$Gate.tagVerified }
+}
