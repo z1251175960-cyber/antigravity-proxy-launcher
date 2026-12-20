@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.7 - 2026-12-20
+
+- Release metadata now reports whether a tag is annotated and exposes its
+  subject for audit-friendly verification.
+- `-RequireTag` continues to reject lightweight or non-HEAD tags.
+
 ## 1.2.6 - 2026-12-20
 
 - Added regression coverage for the opt-in timestamped release manifest mode.

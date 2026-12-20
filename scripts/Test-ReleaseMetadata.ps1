@@ -15,12 +15,14 @@ $changelog = Get-Content -LiteralPath (Join-Path $root 'CHANGELOG.md') -Raw
 $git = Get-Command git.exe -ErrorAction SilentlyContinue
 $tagCommit = $null
 $tagType = $null
+$tagSubject = $null
 $headCommit = $null
 if ($git) {
     & $git.Source -C $root show-ref --verify --quiet "refs/tags/$TagName" 2>$null
     if ($LASTEXITCODE -eq 0) {
         try { $tagCommit = ((& $git.Source -C $root rev-parse --verify "refs/tags/$TagName^{commit}" 2>$null) -join '').Trim() } catch { $tagCommit = $null }
         try { $tagType = ((& $git.Source -C $root cat-file -t "refs/tags/$TagName" 2>$null) -join '').Trim() } catch { $tagType = $null }
+        try { $tagSubject = ((& $git.Source -C $root for-each-ref '--format=%(subject)' "refs/tags/$TagName" 2>$null) -join '').Trim() } catch { $tagSubject = $null }
     }
     try { $headCommit = ((& $git.Source -C $root rev-parse HEAD 2>$null) -join '').Trim() } catch { $headCommit = $null }
 }
@@ -30,6 +32,8 @@ $result = [pscustomobject]@{
     tagName = $TagName
     tagExists = [bool]$tagCommit
     tagType = if ($tagType) { $tagType } else { $null }
+    tagAnnotated = [bool]($tagType -eq 'tag')
+    tagSubject = if ($tagSubject) { $tagSubject } else { $null }
     tagCommit = if ($tagCommit) { $tagCommit } else { $null }
     headCommit = if ($headCommit) { $headCommit } else { $null }
     tagMatchesHead = [bool]($tagCommit -and $headCommit -and $tagCommit -eq $headCommit)
