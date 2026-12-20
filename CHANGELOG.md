@@ -3808,3 +3808,7 @@ All notable changes to this project are documented here.
 ## 74.0.8 - 2026-12-21
 
 - Added label coverage for cross-host JSON shape and nested structure parity.
+
+## 74.0.9 - 2026-12-21
+
+- Added fingerprint coverage for cross-host JSON shape and nested structure parity.
