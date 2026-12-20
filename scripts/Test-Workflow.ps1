@@ -28,15 +28,22 @@ $required = @(
     './tests/Test-Launcher.ps1'
 )
 $missing = @($required | Where-Object { $text -notmatch [regex]::Escape($_) })
+$requiredJobs = @('powershell-51', 'powershell-7', 'release-gate')
+$missingJobs = @($requiredJobs | Where-Object { $text -notmatch "(?m)^\s{2}$([regex]::Escape($_)):\s*$" })
+$releaseGateNeedsBoth = $text -match 'needs:\s*\[powershell-51,\s*powershell-7\]'
 $dynamicShell = $text -match 'shell:\s*\$\{\{'
 $unsafeTrigger = $text -match '(?m)^\s*pull_request_target\s*:'
 $result = [pscustomobject]@{
     path = $WorkflowPath
     valid = [bool]($missing.Count -eq 0 -and -not $dynamicShell)
     missing = $missing
+    requiredJobs = $requiredJobs
+    missingJobs = $missingJobs
+    releaseGateNeedsBoth = $releaseGateNeedsBoth
     dynamicShellExpression = $dynamicShell
     unsafeTrigger = $unsafeTrigger
 }
 if ($unsafeTrigger) { $result.valid = $false }
+if ($missingJobs.Count -gt 0 -or -not $releaseGateNeedsBoth) { $result.valid = $false }
 if (-not $result.valid) { throw ($result | ConvertTo-Json -Depth 4 -Compress) }
 $result | ConvertTo-Json -Depth 4

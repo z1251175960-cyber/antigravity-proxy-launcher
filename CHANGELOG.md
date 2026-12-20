@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.8 - 2026-12-20
+
+- Workflow validation now reports required job presence and the release-gate
+  dependency relationship as structured fields.
+- The static policy still avoids dynamic shell expressions and unsafe
+  `pull_request_target` triggers.
+
 ## 1.2.7 - 2026-12-20
 
 - Release metadata now reports whether a tag is annotated and exposes its
