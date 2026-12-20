@@ -399,4 +399,5 @@ Assert-Maintenance ((Get-V33SocksCount -Values @('a','b','c')) -eq 3) 'Added cou
 Assert-Maintenance (Test-V33SocksShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for SOCKS5 method negotiation and authentication fixtures.'
 Assert-Maintenance ((Test-V33SocksBound -Values @('a','b') -Maximum 2) -and -not (Test-V33SocksBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for SOCKS5 method negotiation and authentication fixtures.'
 Assert-Maintenance ((Test-V33SocksSafeText -Value 'safe-text') -and -not (Test-V33SocksSafeText -Value 'token=hidden')) 'Added safe coverage for SOCKS5 method negotiation and authentication fixtures.'
+$label = Get-V33SocksLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for SOCKS5 method negotiation and authentication fixtures.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
