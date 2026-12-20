@@ -425,4 +425,5 @@ $contract = Get-V35Ipv6Contract -Version '32.0.1'; Assert-Maintenance ($contract
 Assert-Maintenance (Test-V36HttpPresence -Value 'present') 'Added presence coverage for HTTP status parsing and protocol error taxonomy.'
 $summary = Get-V36HttpSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for HTTP status parsing and protocol error taxonomy.'
 Assert-Maintenance ((ConvertTo-V36HttpCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for HTTP status parsing and protocol error taxonomy.'
+Assert-Maintenance ((Get-V36HttpCount -Values @('a','b','c')) -eq 3) 'Added count coverage for HTTP status parsing and protocol error taxonomy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
