@@ -670,4 +670,5 @@ Assert-Maintenance (Test-V60ReadmeShape -Value ([pscustomobject]@{ alpha = 1; be
 Assert-Maintenance ((Test-V60ReadmeBound -Values @('a','b') -Maximum 2) -and -not (Test-V60ReadmeBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for README command inventory and usage discoverability.'
 Assert-Maintenance ((Test-V60ReadmeSafeText -Value 'safe-text') -and -not (Test-V60ReadmeSafeText -Value 'token=hidden')) 'Added safe coverage for README command inventory and usage discoverability.'
 $label = Get-V60ReadmeLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for README command inventory and usage discoverability.'
+Assert-Maintenance ((Get-V60ReadmeFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for README command inventory and usage discoverability.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
