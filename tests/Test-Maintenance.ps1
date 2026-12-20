@@ -383,4 +383,5 @@ $label = Get-V31FinalLabel -Value 'value'; Assert-Maintenance ($label.present -a
 Assert-Maintenance ((Get-V31FinalFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for final reproducibility, delivery, and release integration.'
 $contract = Get-V31FinalContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for final reproducibility, delivery, and release integration.'
 Assert-Maintenance (Test-V32AuthPresence -Value 'present') 'Added presence coverage for HTTP proxy authentication fixtures and rejection handling.'
+$summary = Get-V32AuthSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for HTTP proxy authentication fixtures and rejection handling.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
