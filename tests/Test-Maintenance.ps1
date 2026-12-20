@@ -781,4 +781,5 @@ Assert-Maintenance ((Test-V71ErrorContextBound -Values @('a','b') -Maximum 2) -a
 Assert-Maintenance ((Test-V71ErrorContextSafeText -Value 'safe-text') -and -not (Test-V71ErrorContextSafeText -Value 'token=hidden')) 'Added safe coverage for stable error contexts and machine-readable codes.'
 $label = Get-V71ErrorContextLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for stable error contexts and machine-readable codes.'
 Assert-Maintenance ((Get-V71ErrorContextFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for stable error contexts and machine-readable codes.'
+$contract = Get-V71ErrorContextContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for stable error contexts and machine-readable codes.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
