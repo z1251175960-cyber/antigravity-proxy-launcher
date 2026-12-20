@@ -4522,3 +4522,9 @@ function Get-V76CanonicalOrderSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'CanonicalOrder contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V76CanonicalOrderCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
