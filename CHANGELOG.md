@@ -1167,3 +1167,7 @@ All notable changes to this project are documented here.
 ## 8.0.10 - 2026-12-20
 
 - Closed the v8 repository provenance series.
+
+## 9.0.1 - 2026-12-20
+
+- Added PowerShell edition reporting.

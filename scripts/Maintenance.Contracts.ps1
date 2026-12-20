@@ -390,3 +390,7 @@ function Get-ProvenanceSummary {
     param([Parameter(Mandatory)]$Health)
     [pscustomobject]@{ originUrl = $Health.originUrl; upstreamUrl = $Health.upstreamUrl; relation = $Health.upstreamRelation; provenance = $Health.remoteProvenance }
 }
+
+function Get-PowerShellEdition {
+    return [string]$PSVersionTable.PSEdition
+}
