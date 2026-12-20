@@ -2372,3 +2372,7 @@ All notable changes to this project are documented here.
 ## 38.0.9 - 2026-12-21
 
 - Added fingerprint coverage for listener lifecycle, PID validation, and stale process handling.
+
+## 38.0.10 - 2026-12-21
+
+- Added contract coverage for listener lifecycle, PID validation, and stale process handling.
