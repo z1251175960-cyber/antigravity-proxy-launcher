@@ -17,3 +17,8 @@ function Test-IsSemanticVersion {
     param([AllowNull()] [string]$Value)
     return [bool]($Value -and $Value -match '^\d+\.\d+\.\d+$')
 }
+
+function Get-LauncherConfigFieldNames {
+    param([Parameter(Mandatory)]$Config)
+    return @($Config.PSObject.Properties.Name | Sort-Object)
+}
