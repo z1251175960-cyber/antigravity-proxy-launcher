@@ -1564,3 +1564,7 @@ All notable changes to this project are documented here.
 ## 18.0.7 - 2026-12-21
 
 - Added safe coverage for status, health scope, and diagnostic projections.
+
+## 18.0.8 - 2026-12-21
+
+- Added label coverage for status, health scope, and diagnostic projections.

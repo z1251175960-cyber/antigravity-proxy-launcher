@@ -249,4 +249,5 @@ Assert-Maintenance ((Get-V18StatusCount -Values @('a','b','c')) -eq 3) 'Added co
 Assert-Maintenance (Test-V18StatusShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for status, health scope, and diagnostic projections.'
 Assert-Maintenance ((Test-V18StatusBound -Values @('a','b') -Maximum 2) -and -not (Test-V18StatusBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for status, health scope, and diagnostic projections.'
 Assert-Maintenance ((Test-V18StatusSafeText -Value 'safe-text') -and -not (Test-V18StatusSafeText -Value 'token=hidden')) 'Added safe coverage for status, health scope, and diagnostic projections.'
+$label = Get-V18StatusLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for status, health scope, and diagnostic projections.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

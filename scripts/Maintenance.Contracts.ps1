@@ -957,3 +957,10 @@ function Test-V18StatusSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V18StatusLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Status contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
