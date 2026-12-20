@@ -2224,3 +2224,7 @@ All notable changes to this project are documented here.
 ## 35.0.2 - 2026-12-21
 
 - Added summary coverage for IPv6 authority parsing and address canonicalization.
+
+## 35.0.3 - 2026-12-21
+
+- Added canonical coverage for IPv6 authority parsing and address canonicalization.

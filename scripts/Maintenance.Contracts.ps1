@@ -1980,3 +1980,9 @@ function Get-V35Ipv6Summary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Ipv6 contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V35Ipv6CanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
