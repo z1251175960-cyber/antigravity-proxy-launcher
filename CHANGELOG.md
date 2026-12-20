@@ -3988,3 +3988,7 @@ All notable changes to this project are documented here.
 ## 79.0.3 - 2026-12-21
 
 - Added canonical coverage for operability receipts and maintenance-run summaries.
+
+## 79.0.4 - 2026-12-21
+
+- Added count coverage for operability receipts and maintenance-run summaries.

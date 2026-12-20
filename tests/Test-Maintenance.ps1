@@ -855,4 +855,5 @@ $contract = Get-V78IntegrationReceiptContract -Version '32.0.1'; Assert-Maintena
 Assert-Maintenance (Test-V79OperabilityPresence -Value 'present') 'Added presence coverage for operability receipts and maintenance-run summaries.'
 $summary = Get-V79OperabilitySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for operability receipts and maintenance-run summaries.'
 Assert-Maintenance ((ConvertTo-V79OperabilityCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for operability receipts and maintenance-run summaries.'
+Assert-Maintenance ((Get-V79OperabilityCount -Values @('a','b','c')) -eq 3) 'Added count coverage for operability receipts and maintenance-run summaries.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
