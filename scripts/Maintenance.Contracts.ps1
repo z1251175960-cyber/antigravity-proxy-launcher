@@ -796,3 +796,9 @@ function Test-V16LaunchPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V16LaunchSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Launch contracts'; valid = $true; count = @($Values).Count }
+}

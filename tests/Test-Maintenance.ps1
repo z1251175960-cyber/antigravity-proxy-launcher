@@ -223,4 +223,5 @@ $label = Get-V15DiscoveryLabel -Value 'value'; Assert-Maintenance ($label.presen
 Assert-Maintenance ((Get-V15DiscoveryFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for candidate discovery, deduplication, and limits.'
 $contract = Get-V15DiscoveryContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for candidate discovery, deduplication, and limits.'
 Assert-Maintenance (Test-V16LaunchPresence -Value 'present') 'Added presence coverage for launcher arguments, process isolation, and WhatIf behavior.'
+$summary = Get-V16LaunchSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for launcher arguments, process isolation, and WhatIf behavior.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

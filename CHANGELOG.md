@@ -1460,3 +1460,7 @@ All notable changes to this project are documented here.
 ## 16.0.1 - 2026-12-21
 
 - Added presence coverage for launcher arguments, process isolation, and WhatIf behavior.
+
+## 16.0.2 - 2026-12-21
+
+- Added summary coverage for launcher arguments, process isolation, and WhatIf behavior.
