@@ -367,8 +367,9 @@ $healthScript = Join-Path $root 'scripts\Get-RepositoryHealth.ps1'
 $health = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $healthScript -AsJson | ConvertFrom-Json
 Assert ($health.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -and $health.trackedFileCount -gt 5 -and $health.head) 'repository health summary'
 Assert ($health.PSObject.Properties.Name -contains 'headTags' -and $health.PSObject.Properties.Name -contains 'upstreamRelation' -and $health.upstreamRelation -in @('in_sync', 'ahead', 'behind', 'diverged', 'unavailable')) 'repository health relation metadata'
+Assert ($health.PSObject.Properties.Name -contains 'originUrl' -and $health.PSObject.Properties.Name -contains 'upstreamUrl' -and $health.remoteProvenance -in @('origin_and_upstream', 'origin_only', 'unavailable')) 'repository remote provenance metadata'
 if ($health.upstreamAvailable) {
-    Assert ($health.originAvailable -and $health.aheadOfUpstream -ge 1 -and $health.behindUpstream -ge 0) 'repository health should report upstream divergence when the ref exists'
+    Assert ($health.originAvailable -and $health.originUrl -and $health.upstreamUrl -and $health.remoteProvenance -eq 'origin_and_upstream' -and $health.aheadOfUpstream -ge 1 -and $health.behindUpstream -ge 0) 'repository health should report upstream divergence when the ref exists'
 } else {
     Assert ($null -eq $health.upstreamHead -and $null -eq $health.aheadOfUpstream -and $null -eq $health.behindUpstream) 'repository health should tolerate an absent optional upstream ref'
 }

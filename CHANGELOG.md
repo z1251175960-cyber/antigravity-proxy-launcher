@@ -36,6 +36,11 @@ All notable changes to this project are documented here.
 - Added per-job workflow timeouts and static checks that keep CI permissions
   read-only.
 
+## 1.3.17 - 2026-12-20
+
+- Repository health JSON now reports origin/upstream remote URLs and an
+  explicit remote-provenance state.
+
 ## 1.3.10 - 2026-12-20
 
 - Expanded offline listener-parser coverage for localized LISTEN output,

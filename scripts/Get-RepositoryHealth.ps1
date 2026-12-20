@@ -28,6 +28,8 @@ $dirty = @(& $git.Source -C $Root status --porcelain 2>$null)
 $tags = @(& $git.Source -C $Root tag --list 'v*' 2>$null)
 $upstreamHead = Invoke-GitText @('rev-parse', 'upstream/main')
 $originHead = Invoke-GitText @('rev-parse', 'origin/main')
+$originUrl = Invoke-GitText @('remote', 'get-url', 'origin')
+$upstreamUrl = Invoke-GitText @('remote', 'get-url', 'upstream')
 $headTags = @(& $git.Source -C $Root tag --points-at HEAD 2>$null)
 $behindUpstream = $null
 $aheadOfUpstream = $null
@@ -43,6 +45,9 @@ elseif ($aheadOfUpstream -eq 0 -and $behindUpstream -eq 0) { 'in_sync' }
 elseif ($aheadOfUpstream -gt 0 -and $behindUpstream -eq 0) { 'ahead' }
 elseif ($aheadOfUpstream -eq 0 -and $behindUpstream -gt 0) { 'behind' }
 else { 'diverged' }
+$remoteProvenance = if ($originUrl -and $upstreamUrl) { 'origin_and_upstream' }
+elseif ($originUrl) { 'origin_only' }
+else { 'unavailable' }
 $result = [pscustomobject]@{
     root = $Root
     version = Get-LauncherVersion -Root $Root
@@ -54,6 +59,9 @@ $result = [pscustomobject]@{
     aheadOfUpstream = $aheadOfUpstream
     originHead = if ($originHead) { $originHead } else { $null }
     originAvailable = [bool]$originHead
+    originUrl = if ($originUrl) { $originUrl } else { $null }
+    upstreamUrl = if ($upstreamUrl) { $upstreamUrl } else { $null }
+    remoteProvenance = $remoteProvenance
     cleanTree = [bool]($dirty.Count -eq 0)
     dirtyCount = $dirty.Count
     trackedFileCount = @(& $git.Source -C $Root ls-files 2>$null).Count
