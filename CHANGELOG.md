@@ -2188,3 +2188,7 @@ All notable changes to this project are documented here.
 ## 34.0.3 - 2026-12-21
 
 - Added canonical coverage for TLS server names and certificate diagnostics.
+
+## 34.0.4 - 2026-12-21
+
+- Added count coverage for TLS server names and certificate diagnostics.

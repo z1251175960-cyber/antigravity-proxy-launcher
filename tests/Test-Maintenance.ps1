@@ -405,4 +405,5 @@ $contract = Get-V33SocksContract -Version '32.0.1'; Assert-Maintenance ($contrac
 Assert-Maintenance (Test-V34TlsPresence -Value 'present') 'Added presence coverage for TLS server names and certificate diagnostics.'
 $summary = Get-V34TlsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for TLS server names and certificate diagnostics.'
 Assert-Maintenance ((ConvertTo-V34TlsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for TLS server names and certificate diagnostics.'
+Assert-Maintenance ((Get-V34TlsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for TLS server names and certificate diagnostics.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
