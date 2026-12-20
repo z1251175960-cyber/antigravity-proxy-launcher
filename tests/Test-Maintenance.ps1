@@ -585,4 +585,5 @@ $contract = Get-V51ReleaseMetaContract -Version '32.0.1'; Assert-Maintenance ($c
 Assert-Maintenance (Test-V52TagPresence -Value 'present') 'Added presence coverage for annotated tag provenance and commit alignment.'
 $summary = Get-V52TagSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for annotated tag provenance and commit alignment.'
 Assert-Maintenance ((ConvertTo-V52TagCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for annotated tag provenance and commit alignment.'
+Assert-Maintenance ((Get-V52TagCount -Values @('a','b','c')) -eq 3) 'Added count coverage for annotated tag provenance and commit alignment.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
