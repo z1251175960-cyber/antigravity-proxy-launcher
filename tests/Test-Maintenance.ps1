@@ -199,4 +199,5 @@ Assert-Maintenance ((Get-V13ProxyUriCount -Values @('a','b','c')) -eq 3) 'Added 
 Assert-Maintenance (Test-V13ProxyUriShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for proxy URI, authority, and IPv6 normalization.'
 Assert-Maintenance ((Test-V13ProxyUriBound -Values @('a','b') -Maximum 2) -and -not (Test-V13ProxyUriBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for proxy URI, authority, and IPv6 normalization.'
 Assert-Maintenance ((Test-V13ProxyUriSafeText -Value 'safe-text') -and -not (Test-V13ProxyUriSafeText -Value 'token=hidden')) 'Added safe coverage for proxy URI, authority, and IPv6 normalization.'
+$label = Get-V13ProxyUriLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for proxy URI, authority, and IPv6 normalization.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
