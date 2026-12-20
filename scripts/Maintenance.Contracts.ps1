@@ -4175,3 +4175,9 @@ function Test-V70UriValidationBound {
  param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
  return [bool](@($Values).Count -le $Maximum)
 }
+
+function Test-V70UriValidationSafeText {
+ [CmdletBinding()]
+ param([AllowEmptyString()] [string]$Value = '')
+ return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
+}
