@@ -267,6 +267,9 @@ function Get-LauncherConfigMetadata {
         loaded = $false
         schemaVersion = 1
         proxySelection = $null
+        proxyEndpoint = $null
+        proxyIdentity = $null
+        proxyTransportScheme = $null
         allowRemoteProxy = $null
         useChromiumProxy = $null
         proxyProbeTarget = $null
@@ -285,6 +288,13 @@ function Get-LauncherConfigMetadata {
         $result.loaded = $true
         $result.schemaVersion = $config.SchemaVersion
         $result.proxySelection = if ($config.Proxy -eq 'Auto') { 'auto' } else { 'explicit' }
+        if ($config.Proxy -ne 'Auto') {
+            $configuredUri = ConvertTo-ProxyUri -Proxy $config.Proxy -AllowRemote:$config.AllowRemoteProxy
+            $configuredCandidate = [pscustomobject]@{ Uri = $configuredUri; Source = 'Configuration'; Sources = @('Configuration'); Port = $configuredUri.Port }
+            $result.proxyEndpoint = ConvertTo-ProxyEndpointDisplay -Uri $configuredUri
+            $result.proxyIdentity = Get-ProxyCandidateIdentity -Candidate $configuredCandidate
+            $result.proxyTransportScheme = $configuredUri.Scheme
+        }
         $result.allowRemoteProxy = [bool]$config.AllowRemoteProxy
         $result.useChromiumProxy = [bool]$config.UseChromiumProxy
         $result.proxyProbeTarget = ConvertTo-ProxyProbeTarget -Target $config.ProxyProbeTarget

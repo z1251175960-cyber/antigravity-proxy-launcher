@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.15 - 2026-12-20
+
+- Configuration metadata now reports the canonical explicit proxy endpoint,
+  identity, and transport scheme without performing a network probe.
+- Auto proxy selection keeps these fields null until a candidate is selected.
+
 ## 1.2.14 - 2026-12-20
 
 - Bounded discovery report work with a `MaxCandidates` limit (default 256).
