@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.8 - 2026-12-20
+
+- Extended configuration metadata with a redacted effective policy summary:
+  auto/explicit selection, remote-proxy permission, Chromium proxy state, and
+  normalized probe target.
+- Proxy URL values and credentials remain excluded from metadata output.
+
 ## 0.9.7 - 2026-12-20
 
 - Made an empty `netstat.exe` listener result a valid empty observation instead

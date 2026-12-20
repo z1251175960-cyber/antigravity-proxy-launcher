@@ -99,7 +99,7 @@ try {
     $loaded = Read-LauncherConfig -Path $tempConfig
     Assert ($loaded.Proxy -eq 'http://127.0.0.1:7890' -and $loaded.StartupTimeoutSeconds -eq 30 -and $loaded.ProxyTimeoutMilliseconds -eq 2500) 'configuration loading'
     $metadata = Get-LauncherConfigMetadata -Path $tempConfig
-    Assert ($metadata.exists -and $metadata.loaded -and $metadata.bytes -gt 0 -and $metadata.schemaVersion -eq 1 -and $metadata.lastWriteTimeUtc) 'configuration metadata'
+    Assert ($metadata.exists -and $metadata.loaded -and $metadata.bytes -gt 0 -and $metadata.schemaVersion -eq 1 -and $metadata.lastWriteTimeUtc -and $metadata.proxySelection -eq 'explicit' -and $metadata.useChromiumProxy) 'configuration metadata'
     Set-Content -LiteralPath $tempConfig -Value '{"Proxy":"Auto"}' -Encoding UTF8
     $legacyConfig = Read-LauncherConfig -Path $tempConfig
     Assert ($legacyConfig.SchemaVersion -eq 1 -and $legacyConfig.ProxyTimeoutMilliseconds -eq 1500 -and $legacyConfig.ChromiumBypassList -eq 'localhost;127.0.0.1;::1') 'legacy configuration defaults'

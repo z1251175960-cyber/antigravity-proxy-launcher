@@ -254,6 +254,10 @@ function Get-LauncherConfigMetadata {
         lastWriteTimeUtc = $null
         loaded = $false
         schemaVersion = 1
+        proxySelection = $null
+        allowRemoteProxy = $null
+        useChromiumProxy = $null
+        proxyProbeTarget = $null
         error = $null
     }
     if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
@@ -267,6 +271,10 @@ function Get-LauncherConfigMetadata {
         $config = Read-LauncherConfig -Path $Path
         $result.loaded = $true
         $result.schemaVersion = $config.SchemaVersion
+        $result.proxySelection = if ($config.Proxy -eq 'Auto') { 'auto' } else { 'explicit' }
+        $result.allowRemoteProxy = [bool]$config.AllowRemoteProxy
+        $result.useChromiumProxy = [bool]$config.UseChromiumProxy
+        $result.proxyProbeTarget = ConvertTo-ProxyProbeTarget -Target $config.ProxyProbeTarget
     } catch {
         $result.error = $_.Exception.Message
     }
