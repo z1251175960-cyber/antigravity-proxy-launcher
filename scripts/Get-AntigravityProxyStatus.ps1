@@ -63,12 +63,17 @@ if ($IncludeDiscoveryReport) {
 }
 
 $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
+$resolvedConfigPath = $null
+if (-not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
+    try { $resolvedConfigPath = (Resolve-Path -LiteralPath $ConfigPath -ErrorAction Stop).Path } catch { $resolvedConfigPath = $null }
+}
 $status = [pscustomobject]@{
     resultSchemaVersion       = 1
     resultType                = 'status'
     timestampUtc             = [DateTime]::UtcNow.ToString('o')
     version                  = Get-LauncherVersion
     configPath               = if ($NoConfig) { $null } else { $ConfigPath }
+    configPathResolved       = $resolvedConfigPath
     configSchemaVersion      = $config.SchemaVersion
     configLoaded             = [bool](-not $configError -and -not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf))
     configError              = $configError

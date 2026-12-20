@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.4 - 2026-12-20
+
+- Added `configPathResolved` to status output so relative/default paths can be
+  audited against the actual file location.
+- The original `configPath` field remains unchanged for compatibility.
+
 ## 1.0.3 - 2026-12-20
 
 - Added `Get-AntigravityProxyStatus.ps1 -SkipAppCheck` for environments that
