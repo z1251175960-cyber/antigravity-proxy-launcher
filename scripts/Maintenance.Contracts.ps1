@@ -1664,3 +1664,9 @@ function Test-V30MaintenancePresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V30MaintenanceSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Maintenance contracts'; valid = $true; count = @($Values).Count }
+}

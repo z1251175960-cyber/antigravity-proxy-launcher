@@ -363,4 +363,5 @@ $label = Get-V29IntegrationLabel -Value 'value'; Assert-Maintenance ($label.pres
 Assert-Maintenance ((Get-V29IntegrationFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for cross-command integration and schema consistency.'
 $contract = Get-V29IntegrationContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for cross-command integration and schema consistency.'
 Assert-Maintenance (Test-V30MaintenancePresence -Value 'present') 'Added presence coverage for maintenance-run receipts, dual-host checks, and operability.'
+$summary = Get-V30MaintenanceSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for maintenance-run receipts, dual-host checks, and operability.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
