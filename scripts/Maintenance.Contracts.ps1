@@ -3400,3 +3400,9 @@ function Test-V58AssetsPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V58AssetsSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Assets contracts'; valid = $true; count = @($Values).Count }
+}

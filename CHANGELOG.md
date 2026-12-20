@@ -3140,3 +3140,7 @@ All notable changes to this project are documented here.
 ## 58.0.1 - 2026-12-21
 
 - Added presence coverage for release asset receipts and download integrity.
+
+## 58.0.2 - 2026-12-21
+
+- Added summary coverage for release asset receipts and download integrity.

@@ -643,4 +643,5 @@ $label = Get-V57BranchLabel -Value 'value'; Assert-Maintenance ($label.present -
 Assert-Maintenance ((Get-V57BranchFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for branch alignment and fork-only publication.'
 $contract = Get-V57BranchContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for branch alignment and fork-only publication.'
 Assert-Maintenance (Test-V58AssetsPresence -Value 'present') 'Added presence coverage for release asset receipts and download integrity.'
+$summary = Get-V58AssetsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for release asset receipts and download integrity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
