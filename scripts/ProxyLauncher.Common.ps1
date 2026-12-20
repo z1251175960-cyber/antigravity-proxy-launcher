@@ -93,8 +93,8 @@ function Get-LauncherErrorCode {
         '(?i)tls_handshake_failed|TLS handshake|SSL|certificate' { return 'proxy_tls_failed' }
         '(?i)probe_timeout|timed out|timeout' { return 'proxy_timeout' }
         '(?i)tcp_connect_failed|TCP connect failed' { return 'proxy_tcp_connect_failed' }
-        '^(Invalid|Unknown|Unsupported) launcher configuration|^Launcher configuration' { return 'configuration_invalid' }
         'ProxyProbeTarget' { return 'probe_target_invalid' }
+        '^(Invalid|Unknown|Unsupported) launcher configuration|^Launcher configuration' { return 'configuration_invalid' }
         'ChromiumBypassList' { return 'bypass_list_invalid' }
         default { return 'launcher_error' }
     }

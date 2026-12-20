@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.5 - 2026-12-20
+
+- Probe-target errors now take precedence over the generic configuration error
+  family, including when the configuration loader wraps the original message.
+
 ## 1.3.4 - 2026-12-20
 
 - Diagnose JSON now reports safe endpoint scheme/host/port metadata and query

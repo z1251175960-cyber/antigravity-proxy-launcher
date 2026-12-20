@@ -139,6 +139,8 @@ try {
     $probeConfigRejected = $false
     try { Read-LauncherConfig -Path $tempConfig | Out-Null } catch { $probeConfigRejected = $true }
     Assert $probeConfigRejected 'invalid proxy probe target configuration must be rejected'
+    $probeInvalidMetadata = Get-LauncherConfigMetadata -Path $tempConfig
+    Assert (-not $probeInvalidMetadata.loaded -and $probeInvalidMetadata.errorCode -eq 'probe_target_invalid') 'probe target metadata error code'
     Set-Content -LiteralPath $tempConfig -Value '{"unknown":true}' -Encoding UTF8
     $invalidMetadata = Get-LauncherConfigMetadata -Path $tempConfig
     Assert (-not $invalidMetadata.loaded -and $invalidMetadata.errorCode -eq 'configuration_invalid') 'configuration metadata should expose a stable error code'
