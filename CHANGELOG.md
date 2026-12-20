@@ -2592,3 +2592,7 @@ All notable changes to this project are documented here.
 ## 44.0.4 - 2026-12-21
 
 - Added count coverage for configuration migration and compatibility markers.
+
+## 44.0.5 - 2026-12-21
+
+- Added shape coverage for configuration migration and compatibility markers.

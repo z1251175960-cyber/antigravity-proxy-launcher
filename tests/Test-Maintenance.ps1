@@ -506,4 +506,5 @@ Assert-Maintenance (Test-V44MigrationPresence -Value 'present') 'Added presence 
 $summary = Get-V44MigrationSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for configuration migration and compatibility markers.'
 Assert-Maintenance ((ConvertTo-V44MigrationCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for configuration migration and compatibility markers.'
 Assert-Maintenance ((Get-V44MigrationCount -Values @('a','b','c')) -eq 3) 'Added count coverage for configuration migration and compatibility markers.'
+Assert-Maintenance (Test-V44MigrationShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for configuration migration and compatibility markers.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
