@@ -353,7 +353,7 @@ try {
     $launchJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -ValidateOnly -AsJson | ConvertFrom-Json
     Assert ($launchJson.resultSchemaVersion -eq 1 -and $launchJson.resultType -eq 'launcher' -and $launchJson.proxyTransportScheme -eq $candidate.Uri.Scheme -and $launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
     $statusDetailed = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson | ConvertFrom-Json
-    Assert ($null -ne $statusDetailed.proxyListenerValidation -and $statusDetailed.proxyListenerValidation.Ok) 'status listener validation details'
+    Assert ($null -ne $statusDetailed.proxyListenerValidation -and $statusDetailed.proxyListenerValidation.Ok -and $statusDetailed.proxyIdentity -eq (Get-ProxyCandidateIdentity -Candidate $candidate)) 'status listener validation and identity details'
     $proxyOnlyStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -SkipAppCheck -AsJson | ConvertFrom-Json
     Assert ($proxyOnlyStatus.healthScope -eq 'proxy_only' -and $proxyOnlyStatus.healthy) 'skip app check should use proxy-only health semantics'
     $statusWithDiscovery = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson -IncludeDiscoveryReport | ConvertFrom-Json

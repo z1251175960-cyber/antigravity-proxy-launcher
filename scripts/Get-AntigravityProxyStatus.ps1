@@ -89,6 +89,7 @@ $status = [pscustomobject]@{
     appError                 = $appError
     appCheckSkipped          = $appCheckSkipped
     proxyUrl                 = if ($candidate) { ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri } else { $null }
+    proxyIdentity            = if ($candidate) { Get-ProxyCandidateIdentity -Candidate $candidate } else { $null }
     proxySource              = if ($candidate) { $candidate.Source } else { $null }
     proxySources             = if ($candidate) { @($candidate.Sources) } else { @() }
     proxyListenerValidation  = $listenerValidation

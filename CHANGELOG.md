@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.8 - 2026-12-20
+
+- Added the canonical selected proxy identity to status output.
+- The identity follows discovery deduplication rules and is null when no
+  candidate is selected.
+
 ## 1.1.7 - 2026-12-20
 
 - Corrected status health semantics for `-SkipAppCheck`: the result now uses a
