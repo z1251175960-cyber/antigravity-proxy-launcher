@@ -955,3 +955,7 @@ All notable changes to this project are documented here.
 ## 3.0.7 - 2026-12-20
 
 - Added a canonical candidate identity key.
+
+## 3.0.8 - 2026-12-20
+
+- Added deterministic proxy candidate ordering.

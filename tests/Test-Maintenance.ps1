@@ -46,4 +46,6 @@ Assert-Maintenance (Test-ListenerPidText -Value '1234') 'listener PID accepted'
 Assert-Maintenance (-not (Test-ListenerPidText -Value '0x10')) 'malformed listener PID rejected'
 $candidateKey = Get-CandidateIdentityKey -Candidate ([pscustomobject]@{ Uri = [Uri]::new('HTTP://LOCALHOST:7890') })
 Assert-Maintenance ($candidateKey -eq 'http://localhost:7890') 'candidate identity key'
+$sortedCandidates = @(Sort-ProxyCandidatesDeterministic -Candidates @([pscustomobject]@{ Uri = [Uri]::new('http://localhost:7891') }, [pscustomobject]@{ Uri = [Uri]::new('http://localhost:7890') }))
+Assert-Maintenance ((Get-CandidateIdentityKey -Candidate $sortedCandidates[0]) -eq 'http://localhost:7890') 'candidate sorting'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

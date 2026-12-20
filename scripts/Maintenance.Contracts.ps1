@@ -116,3 +116,8 @@ function Get-CandidateIdentityKey {
     $uri = if ($Candidate.Uri) { $Candidate.Uri } else { [Uri]::new([string]$Candidate) }
     return ('{0}://{1}:{2}' -f $uri.Scheme.ToLowerInvariant(), $uri.Host.ToLowerInvariant(), $uri.Port)
 }
+
+function Sort-ProxyCandidatesDeterministic {
+    param([AllowEmptyCollection()][object[]]$Candidates = @())
+    return @($Candidates | Sort-Object @{ Expression = { Get-CandidateIdentityKey -Candidate $_ } })
+}
