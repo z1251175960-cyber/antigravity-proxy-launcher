@@ -3912,3 +3912,7 @@ All notable changes to this project are documented here.
 ## 77.0.4 - 2026-12-21
 
 - Added count coverage for schema compatibility and additive-field policy.
+
+## 77.0.5 - 2026-12-21
+
+- Added shape coverage for schema compatibility and additive-field policy.
