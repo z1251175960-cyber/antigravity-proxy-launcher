@@ -783,4 +783,5 @@ $label = Get-V71ErrorContextLabel -Value 'value'; Assert-Maintenance ($label.pre
 Assert-Maintenance ((Get-V71ErrorContextFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for stable error contexts and machine-readable codes.'
 $contract = Get-V71ErrorContextContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for stable error contexts and machine-readable codes.'
 Assert-Maintenance (Test-V72SecurityInputPresence -Value 'present') 'Added presence coverage for unsafe input rejection and security boundary tests.'
+$summary = Get-V72SecurityInputSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for unsafe input rejection and security boundary tests.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

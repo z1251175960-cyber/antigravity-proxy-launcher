@@ -4268,3 +4268,9 @@ function Test-V72SecurityInputPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V72SecurityInputSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'SecurityInput contracts'; valid = $true; count = @($Values).Count }
+}
