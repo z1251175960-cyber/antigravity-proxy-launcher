@@ -395,4 +395,5 @@ $contract = Get-V32AuthContract -Version '32.0.1'; Assert-Maintenance ($contract
 Assert-Maintenance (Test-V33SocksPresence -Value 'present') 'Added presence coverage for SOCKS5 method negotiation and authentication fixtures.'
 $summary = Get-V33SocksSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for SOCKS5 method negotiation and authentication fixtures.'
 Assert-Maintenance ((ConvertTo-V33SocksCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for SOCKS5 method negotiation and authentication fixtures.'
+Assert-Maintenance ((Get-V33SocksCount -Values @('a','b','c')) -eq 3) 'Added count coverage for SOCKS5 method negotiation and authentication fixtures.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
