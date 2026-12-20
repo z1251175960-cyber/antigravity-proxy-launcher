@@ -4082,3 +4082,9 @@ function Test-V69RedactionPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V69RedactionSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Redaction contracts'; valid = $true; count = @($Values).Count }
+}
