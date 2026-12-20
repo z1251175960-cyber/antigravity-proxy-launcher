@@ -146,3 +146,9 @@ function ConvertTo-ArgumentVector {
     param([AllowEmptyCollection()][string[]]$Arguments = @())
     return @($Arguments | ForEach-Object { [string]$_ })
 }
+
+function Test-ArgumentVector {
+    param([AllowEmptyCollection()][object[]]$Arguments = @())
+    foreach ($argument in $Arguments) { if ($argument -isnot [string]) { return $false } }
+    return $true
+}

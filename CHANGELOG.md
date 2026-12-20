@@ -979,3 +979,7 @@ All notable changes to this project are documented here.
 ## 4.0.3 - 2026-12-20
 
 - Added a stable argument-vector conversion helper.
+
+## 4.0.4 - 2026-12-20
+
+- Added a strict argument-vector validator.

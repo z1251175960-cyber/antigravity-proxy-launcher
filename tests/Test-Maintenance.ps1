@@ -58,4 +58,6 @@ Assert-Maintenance ($envMap.HTTP_PROXY -eq 'http://127.0.0.1:7890' -and $envMap.
 Assert-Maintenance (Test-EnvironmentMapHasNoParentReference -EnvironmentMap (ConvertTo-ProcessEnvironmentMap -ProxyUrl 'http://127.0.0.1:1')) 'environment map isolation'
 $argv = @(ConvertTo-ArgumentVector -Arguments @('--flag','C:\Program Files\Antigravity'))
 Assert-Maintenance ($argv.Count -eq 2 -and $argv[1] -eq 'C:\Program Files\Antigravity') 'argument vector conversion'
+Assert-Maintenance (Test-ArgumentVector -Arguments @('a','b')) 'argument vector accepted'
+Assert-Maintenance (-not (Test-ArgumentVector -Arguments @('a',3))) 'argument vector rejects non-string'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
