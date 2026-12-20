@@ -213,6 +213,9 @@ $overrideValues = @(ConvertFrom-WindowsProxyOverride -Value '<local>;*.example.t
 Assert ($overrideValues -contains 'localhost' -and $overrideValues -contains '*.example.test') 'Windows ProxyOverride conversion'
 $noProxyTokens = @(ConvertFrom-NoProxyValue -Values @('EXAMPLE.test,example.test;*.example.test', '::1'))
 Assert ($noProxyTokens.Count -eq 4 -and $noProxyTokens[0] -eq 'EXAMPLE.test') 'NO_PROXY separator normalization'
+$installScript = Join-Path $root 'scripts\install-auto.ps1'
+$installPreview = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $installScript -WhatIf 2>&1
+Assert ($LASTEXITCODE -eq 0 -and ($installPreview -join "`n") -match 'What if') 'shortcut WhatIf must not require Antigravity'
 $oldNoProxy = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
 try {
     $env:NO_PROXY = 'example.test'

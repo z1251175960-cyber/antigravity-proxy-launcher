@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.5 - 2026-12-20
+
+- Made `install-auto.ps1 -WhatIf` usable on machines without an installed Antigravity executable.
+- Actual shortcut creation still resolves and validates the executable before writing the shortcut icon.
+
 ## 0.6.4 - 2026-12-20
 
 - Normalized `NO_PROXY` from comma/semicolon-separated values with case-insensitive duplicate removal and newline rejection.

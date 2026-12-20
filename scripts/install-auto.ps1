@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
 $launcher = Join-Path $PSScriptRoot 'Start-AntigravityWithCurrentProxy.ps1'
 if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) { throw "Launcher not found: $launcher" }
-$AppPath = Find-AntigravityPath -ExplicitPath $AppPath
+$resolvedAppPath = if ($WhatIfPreference -and -not $AppPath) { $null } else { Find-AntigravityPath -ExplicitPath $AppPath }
 
 $desktop = [Environment]::GetFolderPath('Desktop')
 $shortcut = Join-Path $desktop $ShortcutName
@@ -28,7 +28,7 @@ if ($PSCmdlet.ShouldProcess($shortcut, 'Create dynamic-proxy Antigravity shortcu
     $s.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
     $s.Arguments = Join-WindowsCommandLineArguments -ArgumentList @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $launcher, '-Proxy', 'Auto')
     $s.WorkingDirectory = Split-Path -Path $launcher -Parent
-    $s.IconLocation = "$AppPath,0"
+    if ($resolvedAppPath) { $s.IconLocation = "$resolvedAppPath,0" }
     $s.Description = 'Antigravity with a verified per-process local proxy'
     $s.Save()
     Write-Host "[+] Created: $shortcut"
