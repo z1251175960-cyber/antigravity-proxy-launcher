@@ -228,3 +228,6 @@ All notable changes to this project are documented here.
 
 - Opened the second downstream maintenance round covering protocol correctness, discovery evidence, and operational hardening.
 - Recorded the v0.5/v0.6 scope and compatibility policy after the latest upstream fetch.
+## 0.6.0 - 2026-12-20
+
+- Opened the operational-hardening series for bounded input, deterministic diagnostics, shortcut dry runs, and release verification.
