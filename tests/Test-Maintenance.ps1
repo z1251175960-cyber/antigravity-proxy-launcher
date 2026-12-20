@@ -279,4 +279,5 @@ Assert-Maintenance ((Get-V21WorkflowCount -Values @('a','b','c')) -eq 3) 'Added 
 Assert-Maintenance (Test-V21WorkflowShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for GitHub Actions policy, job graph, and read-only execution.'
 Assert-Maintenance ((Test-V21WorkflowBound -Values @('a','b') -Maximum 2) -and -not (Test-V21WorkflowBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for GitHub Actions policy, job graph, and read-only execution.'
 Assert-Maintenance ((Test-V21WorkflowSafeText -Value 'safe-text') -and -not (Test-V21WorkflowSafeText -Value 'token=hidden')) 'Added safe coverage for GitHub Actions policy, job graph, and read-only execution.'
+$label = Get-V21WorkflowLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for GitHub Actions policy, job graph, and read-only execution.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

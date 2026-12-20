@@ -1684,3 +1684,7 @@ All notable changes to this project are documented here.
 ## 21.0.7 - 2026-12-21
 
 - Added safe coverage for GitHub Actions policy, job graph, and read-only execution.
+
+## 21.0.8 - 2026-12-21
+
+- Added label coverage for GitHub Actions policy, job graph, and read-only execution.
