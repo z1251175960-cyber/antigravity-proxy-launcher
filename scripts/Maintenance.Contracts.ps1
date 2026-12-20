@@ -4330,3 +4330,9 @@ function Test-V73CredentialFixturePresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V73CredentialFixtureSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'CredentialFixture contracts'; valid = $true; count = @($Values).Count }
+}

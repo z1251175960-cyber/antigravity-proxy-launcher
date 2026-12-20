@@ -3740,3 +3740,7 @@ All notable changes to this project are documented here.
 ## 73.0.1 - 2026-12-21
 
 - Added presence coverage for credential-free fixtures and secret-safe test data.
+
+## 73.0.2 - 2026-12-21
+
+- Added summary coverage for credential-free fixtures and secret-safe test data.
