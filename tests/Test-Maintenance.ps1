@@ -751,4 +751,5 @@ Assert-Maintenance ((Test-V68RetryBound -Values @('a','b') -Maximum 2) -and -not
 Assert-Maintenance ((Test-V68RetrySafeText -Value 'safe-text') -and -not (Test-V68RetrySafeText -Value 'token=hidden')) 'Added safe coverage for retry budgets and bounded transient recovery.'
 $label = Get-V68RetryLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for retry budgets and bounded transient recovery.'
 Assert-Maintenance ((Get-V68RetryFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for retry budgets and bounded transient recovery.'
+$contract = Get-V68RetryContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for retry budgets and bounded transient recovery.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
