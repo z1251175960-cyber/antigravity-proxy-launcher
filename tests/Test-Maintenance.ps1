@@ -738,4 +738,5 @@ Assert-Maintenance ((ConvertTo-V67TimeoutCanonicalKey -Value '  MIXED-Key  ') -e
 Assert-Maintenance ((Get-V67TimeoutCount -Values @('a','b','c')) -eq 3) 'Added count coverage for timeout policy and deadline propagation.'
 Assert-Maintenance (Test-V67TimeoutShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for timeout policy and deadline propagation.'
 Assert-Maintenance ((Test-V67TimeoutBound -Values @('a','b') -Maximum 2) -and -not (Test-V67TimeoutBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for timeout policy and deadline propagation.'
+Assert-Maintenance ((Test-V67TimeoutSafeText -Value 'safe-text') -and -not (Test-V67TimeoutSafeText -Value 'token=hidden')) 'Added safe coverage for timeout policy and deadline propagation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
