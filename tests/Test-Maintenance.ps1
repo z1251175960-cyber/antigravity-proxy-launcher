@@ -126,4 +126,6 @@ Assert-Maintenance ((Get-RepositoryDivergenceSummary -Ahead 2).relation -eq 'ahe
 $tagInventory = Get-TagInventorySummary -Tags @('v8.0.3','bad')
 Assert-Maintenance ($tagInventory.count -eq 2 -and $tagInventory.annotatedCandidateCount -eq 1) 'tag inventory summary'
 Assert-Maintenance ((Get-CleanTreeSummary -StatusText '').clean) 'clean tree summary'
+$fetchRecord = Get-UpstreamFetchRecord -Head 'abc'
+Assert-Maintenance ($fetchRecord.remote -eq 'upstream' -and $fetchRecord.fetched) 'upstream fetch record'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

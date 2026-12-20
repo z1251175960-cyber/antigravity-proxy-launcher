@@ -1143,3 +1143,7 @@ All notable changes to this project are documented here.
 ## 8.0.4 - 2026-12-20
 
 - Added clean-tree summary metadata.
+
+## 8.0.5 - 2026-12-20
+
+- Added an upstream fetch receipt projection.

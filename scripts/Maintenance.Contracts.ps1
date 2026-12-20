@@ -360,3 +360,8 @@ function Get-CleanTreeSummary {
     param([AllowEmptyString()][string]$StatusText)
     [pscustomobject]@{ clean = [string]::IsNullOrWhiteSpace($StatusText); dirtyCount = if ([string]::IsNullOrWhiteSpace($StatusText)) { 0 } else { @($StatusText -split "`n").Count } }
 }
+
+function Get-UpstreamFetchRecord {
+    param([string]$Remote = 'upstream', [string]$Head = '')
+    [pscustomobject]@{ remote = $Remote; head = if ($Head) { $Head } else { $null }; fetched = [bool]$Head }
+}
