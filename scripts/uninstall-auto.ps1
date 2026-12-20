@@ -1,14 +1,22 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [string]$ShortcutName = 'Antigravity (Auto Proxy).lnk'
+    [string]$ShortcutName = 'Antigravity (Auto Proxy).lnk',
+    [switch]$AsJson
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
 
 $shortcut = Get-DesktopShortcutPath -ShortcutName $ShortcutName
+$result = [ordered]@{
+    shortcutPath = $shortcut
+    exists = [bool](Test-Path -LiteralPath $shortcut -PathType Leaf)
+    ownedByProject = $false
+    action = 'none'
+    backups = @()
+}
 if (-not (Test-Path -LiteralPath $shortcut)) {
-    Write-Host "[=] Shortcut not found: $shortcut"
+    if ($AsJson) { [pscustomobject]$result | ConvertTo-Json -Depth 4 } else { Write-Host "[=] Shortcut not found: $shortcut" }
     return
 }
 
@@ -17,12 +25,22 @@ $existing = $wsh.CreateShortcut($shortcut)
 if ($existing.Arguments -notlike '*Start-AntigravityWithCurrentProxy.ps1*') {
     throw "Refusing to remove a shortcut not created by this project: $shortcut"
 }
+$result.ownedByProject = $true
 
-if ($PSCmdlet.ShouldProcess($shortcut, 'Remove dynamic-proxy Antigravity shortcut')) {
+if ($AsJson -and $WhatIfPreference) {
+    $result.action = 'would_remove'
+} elseif ($PSCmdlet.ShouldProcess($shortcut, 'Remove dynamic-proxy Antigravity shortcut')) {
     Remove-Item -LiteralPath $shortcut -Force
-    Write-Host "[+] Removed: $shortcut"
+    $result.action = 'removed'
     $backupDirectory = Split-Path -Path $shortcut -Parent
     $backupName = (Split-Path -Path $shortcut -Leaf) + '.bak*'
     $backups = @(Get-ChildItem -LiteralPath $backupDirectory -Filter $backupName -File -ErrorAction SilentlyContinue)
-    if ($backups) { Write-Host ("[i] Backups retained: " + (($backups | ForEach-Object FullName) -join ', ')) }
+    $result.backups = @($backups | ForEach-Object FullName)
+    if (-not $AsJson) {
+        Write-Host "[+] Removed: $shortcut"
+        if ($backups) { Write-Host ("[i] Backups retained: " + (($backups | ForEach-Object FullName) -join ', ')) }
+    }
+} else {
+    $result.action = 'skipped'
 }
+if ($AsJson) { [pscustomobject]$result | ConvertTo-Json -Depth 4 }

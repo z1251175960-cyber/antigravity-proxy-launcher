@@ -249,6 +249,9 @@ Assert ($LASTEXITCODE -eq 0 -and ($installPreview -join "`n") -match 'What if') 
 $shortcutMetadataScript = Join-Path $root 'scripts\Get-ShortcutMetadata.ps1'
 $shortcutMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $shortcutMetadataScript -AsJson | ConvertFrom-Json
 Assert ($null -ne $shortcutMetadata.exists -and $shortcutMetadata.shortcutPath) 'shortcut metadata report'
+$uninstallScript = Join-Path $root 'scripts\uninstall-auto.ps1'
+$uninstallPreview = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $uninstallScript -WhatIf -AsJson | ConvertFrom-Json
+Assert ($uninstallPreview.action -in @('none', 'would_remove') -and $uninstallPreview.shortcutPath) 'structured shortcut removal preview'
 $workflowScript = Join-Path $root 'scripts\Test-Workflow.ps1'
 $workflowCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $workflowScript | ConvertFrom-Json
 Assert ($workflowCheck.valid -and $workflowCheck.dynamicShellExpression -eq $false) 'static workflow check'

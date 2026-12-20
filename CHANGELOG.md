@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.4 - 2026-12-20
+
+- Added `uninstall-auto.ps1 -AsJson` for a machine-readable shortcut removal/dry-run result.
+- JSON dry runs avoid mutating the desktop and report ownership, action, and retained backup metadata without emitting human text.
+
 ## 0.8.3 - 2026-12-20
 
 - Added `Get-DesktopShortcutPath` to reject absolute paths, path separators, invalid filename characters, and non-`.lnk` shortcut names.
