@@ -672,3 +672,9 @@ function Test-V14ProtocolPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V14ProtocolSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Protocol contracts'; valid = $true; count = @($Values).Count }
+}

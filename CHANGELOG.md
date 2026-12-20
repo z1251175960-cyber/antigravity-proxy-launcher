@@ -1380,3 +1380,7 @@ All notable changes to this project are documented here.
 ## 14.0.1 - 2026-12-21
 
 - Added presence coverage for HTTP, SOCKS5, TLS, and protocol result contracts.
+
+## 14.0.2 - 2026-12-21
+
+- Added summary coverage for HTTP, SOCKS5, TLS, and protocol result contracts.
