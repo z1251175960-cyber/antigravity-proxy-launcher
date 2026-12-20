@@ -1050,3 +1050,9 @@ function Get-V20ReleaseSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Release contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V20ReleaseCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
