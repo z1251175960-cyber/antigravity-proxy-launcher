@@ -1602,3 +1602,9 @@ function Test-V29IntegrationPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V29IntegrationSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Integration contracts'; valid = $true; count = @($Values).Count }
+}
