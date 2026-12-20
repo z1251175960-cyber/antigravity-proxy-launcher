@@ -314,7 +314,16 @@ function ConvertTo-ProxyProbeTarget {
     if (-not [int]::TryParse($Matches['port'], [ref]$port) -or $port -lt 1 -or $port -gt 65535) {
         throw 'ProxyProbeTarget port must be between 1 and 65535.'
     }
-    return "$($Matches['host']):$port"
+    $hostText = $Matches['host']
+    if ($hostText.StartsWith('[')) {
+        $address = $null
+        $rawAddress = $hostText.Trim('[', ']')
+        if (-not [Net.IPAddress]::TryParse($rawAddress, [ref]$address)) { throw 'ProxyProbeTarget contains an invalid IPv6 address.' }
+        $hostText = "[$($address.ToString())]"
+    } else {
+        $hostText = $hostText.ToLowerInvariant()
+    }
+    return "${hostText}:$port"
 }
 
 function New-ProxyCandidate {

@@ -188,6 +188,8 @@ $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds 100 -ConnectTar
 Assert ($null -ne $discoveryReport.attempts -and $discoveryReport.candidateCount -ge 0 -and $discoveryReport.timeoutMilliseconds -eq 100) 'proxy discovery report shape'
 $probeTarget = ConvertTo-ProxyProbeTarget -Target 'example.test:8443'
 Assert ($probeTarget -eq 'example.test:8443') 'proxy probe target parsing'
+Assert ((ConvertTo-ProxyProbeTarget -Target 'WWW.Example.TEST:443') -eq 'www.example.test:443') 'proxy probe hostname normalization'
+Assert ((ConvertTo-ProxyProbeTarget -Target '[0000:0000:0000:0000:0000:0000:0000:0001]:443') -eq '[::1]:443') 'proxy probe IPv6 normalization'
 $probeTargetRejected = $false
 try { ConvertTo-ProxyProbeTarget -Target 'https://example.test:8443/path' | Out-Null } catch { $probeTargetRejected = $true }
 Assert $probeTargetRejected 'proxy probe target must reject URL paths'

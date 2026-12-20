@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.2 - 2026-12-20
+
+- Normalized proxy probe hostnames case-insensitively and compressed valid IPv6 probe targets before use.
+- Added regression coverage for uppercase DNS names and expanded IPv6 loopback input.
+
 ## 0.8.1 - 2026-12-20
 
 - Made proxy candidate merging explicitly preserve first-seen discovery order while still aggregating duplicate sources.
