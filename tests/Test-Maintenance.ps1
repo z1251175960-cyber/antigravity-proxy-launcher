@@ -815,4 +815,5 @@ $contract = Get-V74CrossHostJsonContract -Version '32.0.1'; Assert-Maintenance (
 Assert-Maintenance (Test-V75JsonNullPresence -Value 'present') 'Added presence coverage for JSON null and empty-array semantics.'
 $summary = Get-V75JsonNullSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for JSON null and empty-array semantics.'
 Assert-Maintenance ((ConvertTo-V75JsonNullCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for JSON null and empty-array semantics.'
+Assert-Maintenance ((Get-V75JsonNullCount -Values @('a','b','c')) -eq 3) 'Added count coverage for JSON null and empty-array semantics.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
