@@ -1087,3 +1087,7 @@ All notable changes to this project are documented here.
 ## 6.0.10 - 2026-12-20
 
 - Closed the v6 manifest and release-integrity series.
+
+## 7.0.1 - 2026-12-20
+
+- Added required workflow-job detection.

@@ -108,4 +108,5 @@ Assert-Maintenance (Test-CleanTreeText -StatusText '') 'clean tree predicate'
 Assert-Maintenance (-not (Test-CleanTreeText -StatusText ' M file')) 'dirty tree predicate'
 $gateSummary = Get-ReleaseGateSummary -Gate ([pscustomobject]@{ version = '6.0.10'; tests = 'passed'; cleanTreeRequired = $true; tagVerified = $true })
 Assert-Maintenance ($gateSummary.tests -eq 'passed' -and $gateSummary.tagVerified) 'release gate summary'
+Assert-Maintenance (Test-RequiredWorkflowJob -Text "jobs:`n  powershell-51:`n" -JobName 'powershell-51') 'required workflow job'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
