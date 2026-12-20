@@ -29,3 +29,11 @@ function Test-LauncherConfigFieldSet {
     foreach ($name in $actual) { if ($AllowedNames -notcontains $name) { return $false } }
     return $true
 }
+
+function ConvertTo-BoundedInteger {
+    param([Parameter(Mandatory)]$Value, [int]$Minimum = [int]::MinValue, [int]$Maximum = [int]::MaxValue)
+    $number = 0
+    if (-not [int]::TryParse([string]$Value, [Globalization.NumberStyles]::Integer, [Globalization.CultureInfo]::InvariantCulture, [ref]$number)) { throw 'Value must be an integer.' }
+    if ($number -lt $Minimum -or $number -gt $Maximum) { throw 'Value is outside the permitted range.' }
+    return $number
+}

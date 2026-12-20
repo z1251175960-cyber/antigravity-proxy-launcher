@@ -20,4 +20,7 @@ $fieldNames = @(Get-LauncherConfigFieldNames -Config ([pscustomobject]@{ Proxy =
 Assert-Maintenance ($fieldNames -join ',' -eq 'Proxy,SchemaVersion') 'configuration field inventory'
 Assert-Maintenance (Test-LauncherConfigFieldSet -Config ([pscustomobject]@{ Proxy = 'Auto' }) -AllowedNames @('Proxy','SchemaVersion')) 'allowed configuration fields'
 Assert-Maintenance (-not (Test-LauncherConfigFieldSet -Config ([pscustomobject]@{ Unknown = $true }) -AllowedNames @('Proxy'))) 'unknown configuration field'
+Assert-Maintenance ((ConvertTo-BoundedInteger -Value '7' -Minimum 1 -Maximum 10) -eq 7) 'bounded integer conversion'
+$boundedFailed = $false; try { ConvertTo-BoundedInteger -Value 11 -Minimum 1 -Maximum 10 | Out-Null } catch { $boundedFailed = $true }
+Assert-Maintenance $boundedFailed 'bounded integer rejects out-of-range value'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

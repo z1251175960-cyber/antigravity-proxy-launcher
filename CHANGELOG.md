@@ -903,3 +903,7 @@ All notable changes to this project are documented here.
 ## 2.0.4 - 2026-12-20
 
 - Added an explicit configuration field-set validator.
+
+## 2.0.5 - 2026-12-20
+
+- Added culture-independent bounded integer conversion.
