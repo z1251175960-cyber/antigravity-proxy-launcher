@@ -877,4 +877,5 @@ $summary = Get-V81DeliverySummary -Values @('a','b'); Assert-Maintenance ($summa
 Assert-Maintenance ((ConvertTo-V81DeliveryCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for final delivery integration and release closure.'
 Assert-Maintenance ((Get-V81DeliveryCount -Values @('a','b','c')) -eq 3) 'Added count coverage for final delivery integration and release closure.'
 Assert-Maintenance (Test-V81DeliveryShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for final delivery integration and release closure.'
+Assert-Maintenance ((Test-V81DeliveryBound -Values @('a','b') -Maximum 2) -and -not (Test-V81DeliveryBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for final delivery integration and release closure.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
