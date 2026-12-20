@@ -3432,3 +3432,7 @@ All notable changes to this project are documented here.
 ## 65.0.4 - 2026-12-21
 
 - Added count coverage for bounded text reads and input-size limits.
+
+## 65.0.5 - 2026-12-21
+
+- Added shape coverage for bounded text reads and input-size limits.

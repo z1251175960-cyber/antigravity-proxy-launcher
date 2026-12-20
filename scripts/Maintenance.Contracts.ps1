@@ -3852,3 +3852,10 @@ function Get-V65TextBudgetCount {
  param([AllowNull()] [object[]]$Values = @())
  return @($Values).Count
 }
+
+function Test-V65TextBudgetShape {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value,[Parameter(Mandatory)] [string[]]$RequiredNames)
+ foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
+ return $true
+}
