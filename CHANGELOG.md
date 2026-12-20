@@ -1788,3 +1788,7 @@ All notable changes to this project are documented here.
 ## 24.0.3 - 2026-12-21
 
 - Added canonical coverage for bounded filesystem access and path confinement.
+
+## 24.0.4 - 2026-12-21
+
+- Added count coverage for bounded filesystem access and path confinement.
