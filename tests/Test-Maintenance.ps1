@@ -635,4 +635,5 @@ $contract = Get-V56RemoteContract -Version '32.0.1'; Assert-Maintenance ($contra
 Assert-Maintenance (Test-V57BranchPresence -Value 'present') 'Added presence coverage for branch alignment and fork-only publication.'
 $summary = Get-V57BranchSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for branch alignment and fork-only publication.'
 Assert-Maintenance ((ConvertTo-V57BranchCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for branch alignment and fork-only publication.'
+Assert-Maintenance ((Get-V57BranchCount -Values @('a','b','c')) -eq 3) 'Added count coverage for branch alignment and fork-only publication.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
