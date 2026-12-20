@@ -193,6 +193,11 @@ $launcherResult = New-LauncherResult -Version '0.6.2' -ProxyUrl 'http://127.0.0.
 Assert ($launcherResult.proxySources.Count -eq 2 -and $launcherResult.validateOnly) 'structured launcher result helper'
 Assert ((Get-LauncherErrorCode -Message 'No verified local proxy listener found.') -eq 'proxy_not_found') 'stable proxy error code'
 Assert ((Get-LauncherErrorCode -Message 'ProxyProbeTarget must be a host:port pair.') -eq 'probe_target_invalid') 'stable probe error code'
+Assert ($null -eq (Get-LauncherErrorCode -Message '')) 'empty launcher error code'
+Assert ((Get-LauncherErrorCode -Message 'unexpected failure') -eq 'launcher_error') 'unknown launcher error code'
+$failureStatusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+$failureStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $failureStatusScript -Proxy 'http://127.0.0.1:1' -ProxyTimeoutMilliseconds 100 -NoConfig -AsJson | ConvertFrom-Json
+Assert ($failureStatus.proxyErrorCode -eq 'proxy_listener_invalid') 'status structured proxy failure code'
 $rejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
 Assert $rejected 'remote proxy must be rejected by default'

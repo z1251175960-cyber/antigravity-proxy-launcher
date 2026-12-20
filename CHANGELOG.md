@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.9 - 2026-12-20
+
+- Added offline coverage for empty/unknown error-code mapping and a structured status response when an explicit loopback listener is unavailable.
+- The regression suite now verifies both human-readable proxy failure detail and the stable machine-readable `proxyErrorCode`.
+
 ## 0.7.8 - 2026-12-20
 
 - Added `Get-LauncherErrorCode` with stable non-secret categories for proxy discovery, protocol, configuration, probe-target, and bypass-list failures.
