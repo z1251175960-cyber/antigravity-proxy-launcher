@@ -2383,3 +2383,10 @@ function Test-V41LaunchModeSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V41LaunchModeLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'LaunchMode contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
