@@ -118,6 +118,8 @@ function New-LauncherResult {
         [Parameter(Mandatory)] [string]$ProxySource,
         [Parameter(Mandatory)] [int]$ProxyPort,
         [string]$ProxyTransportScheme = '',
+        [string]$ProxyIdentity = '',
+        [int]$ProxySourceCount = 0,
         [bool]$ValidateOnly = $true,
         [bool]$ChromiumProxyEnabled = $true,
         [AllowEmptyCollection()] [string[]]$ProxySources = @(),
@@ -134,6 +136,8 @@ function New-LauncherResult {
         proxySources = @($ProxySources)
         proxyPort = $ProxyPort
         proxyTransportScheme = if ($ProxyTransportScheme) { $ProxyTransportScheme } else { $null }
+        proxyIdentity = if ($ProxyIdentity) { $ProxyIdentity } else { $null }
+        proxySourceCount = $ProxySourceCount
         validateOnly = $ValidateOnly
         chromiumProxyEnabled = $ChromiumProxyEnabled
         proxyProbeTarget = $ProxyProbeTarget

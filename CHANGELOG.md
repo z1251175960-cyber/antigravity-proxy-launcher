@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.12 - 2026-12-20
+
+- Structured launcher results now include the canonical proxy identity and the
+  number of discovery sources merged into the selected candidate.
+- Existing `proxyUrl`, source, port, and transport fields remain unchanged.
+
 ## 1.2.11 - 2026-12-20
 
 - Auto-discovery now considers process proxy variables (`HTTP_PROXY`,
