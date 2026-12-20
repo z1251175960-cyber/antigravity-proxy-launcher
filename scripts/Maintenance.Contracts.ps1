@@ -2204,3 +2204,9 @@ function Get-V38ListenerLabel {
  $text = if ($null -eq $Value) { '' } else { [string]$Value }
  [pscustomobject]@{ domain = 'Listener contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
 }
+
+function Get-V38ListenerFingerprint {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value)
+ return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
+}
