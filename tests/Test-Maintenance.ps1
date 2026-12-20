@@ -205,4 +205,5 @@ $contract = Get-V13ProxyUriContract -Version '12.0.1'; Assert-Maintenance ($cont
 Assert-Maintenance (Test-V14ProtocolPresence -Value 'present') 'Added presence coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 $summary = Get-V14ProtocolSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 Assert-Maintenance ((ConvertTo-V14ProtocolCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
+Assert-Maintenance ((Get-V14ProtocolCount -Values @('a','b','c')) -eq 3) 'Added count coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
