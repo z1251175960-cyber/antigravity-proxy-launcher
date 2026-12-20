@@ -4832,3 +4832,9 @@ function Get-V81DeliverySummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Delivery contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V81DeliveryCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
