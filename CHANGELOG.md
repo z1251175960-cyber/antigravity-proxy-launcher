@@ -9,6 +9,11 @@ All notable changes to this project are documented here.
   integrity, CI policy, provenance, portability, documentation, and final
   integration.
 
+## 2.0.1 - 2026-12-20
+
+- Added the maintenance contract test harness and a reusable optional-text
+  normalization contract.
+
 ## 1.3.11 - 2026-12-20
 
 - Expanded JSON argument-list compatibility tests for empty arrays, escaped

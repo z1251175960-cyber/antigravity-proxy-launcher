@@ -55,6 +55,11 @@ foreach ($testHost in $testHosts) {
     if ($LASTEXITCODE -ne 0) { throw "Launcher tests failed in '$testHost' with exit code $LASTEXITCODE." }
     $testedHosts += $testHost
 }
+$maintenanceTestScript = Join-Path $root 'tests\Test-Maintenance.ps1'
+foreach ($testHost in $testHosts) {
+    & $testHost -NoLogo -NoProfile -ExecutionPolicy Bypass -File $maintenanceTestScript
+    if ($LASTEXITCODE -ne 0) { throw "Maintenance contract tests failed in '$testHost' with exit code $LASTEXITCODE." }
+}
 
 $jsonContract = $null
 if ($RunBothPowerShell) {
