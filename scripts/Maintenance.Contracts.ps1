@@ -223,3 +223,8 @@ function ConvertTo-UtcTimestampText {
     param([Parameter(Mandatory)][DateTime]$Value)
     return $Value.ToUniversalTime().ToString('o', [Globalization.CultureInfo]::InvariantCulture)
 }
+
+function Get-CompactStatusSummary {
+    param([Parameter(Mandatory)]$Status)
+    [pscustomobject]@{ healthy = [bool]$Status.healthy; proxy = [string]$Status.proxyIdentity; scope = [string]$Status.healthScope }
+}
