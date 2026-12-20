@@ -64,6 +64,11 @@ if ($RunBothPowerShell) {
     $jsonContract = $contractJson | ConvertFrom-Json
     if (-not $jsonContract.valid) { throw 'Cross-version JSON contract returned invalid.' }
 }
+$documentationScript = Join-Path $root 'scripts\Test-Documentation.ps1'
+$documentationJson = & $hostExe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $documentationScript -ExpectedVersion $actualVersion -AsJson
+if ($LASTEXITCODE -ne 0) { throw "Documentation consistency check failed with exit code $LASTEXITCODE." }
+$documentation = $documentationJson | ConvertFrom-Json
+if (-not $documentation.valid) { throw 'Documentation consistency check returned invalid.' }
 
 $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
 $manifestJson = & $hostExe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript
@@ -87,6 +92,7 @@ if ($ManifestPath) {
     manifestFiles = @($manifest.files).Count
     manifestPath = if ($ManifestPath) { $ManifestPath } else { $null }
     jsonContract = if ($jsonContract) { 'passed' } else { $null }
+    documentation = 'passed'
     cleanTreeRequired = [bool]$RequireCleanTree
     tagVerified = [bool]$VerifyTag
 } | ConvertTo-Json -Depth 3

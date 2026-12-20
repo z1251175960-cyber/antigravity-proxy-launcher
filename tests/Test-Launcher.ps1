@@ -364,6 +364,9 @@ $contractScript = Join-Path $root 'scripts\Test-JsonContract.ps1'
 $contractCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $contractScript -AsJson | ConvertFrom-Json
 Assert ($contractCheck.valid -and $contractCheck.status.Count -eq 2 -and $contractCheck.launcherError.Count -eq 2) 'cross-PowerShell JSON contract'
 Assert ($contractCheck.status[0].paths.Count -gt $contractCheck.status[0].properties.Count -and $contractCheck.launcherError[0].paths.Count -eq $contractCheck.launcherError[0].properties.Count) 'nested JSON contract paths'
+$documentationScript = Join-Path $root 'scripts\Test-Documentation.ps1'
+$documentationCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $documentationScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -AsJson | ConvertFrom-Json
+Assert ($documentationCheck.valid -and $documentationCheck.releaseDocumentHeading -and $documentationCheck.testingGuideMentionsReleaseGate -and $documentationCheck.testingGuideMentionsBothHosts) 'version and documentation consistency'
 $healthScript = Join-Path $root 'scripts\Get-RepositoryHealth.ps1'
 $health = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $healthScript -AsJson | ConvertFrom-Json
 Assert ($health.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -and $health.trackedFileCount -gt 5 -and $health.head) 'repository health summary'

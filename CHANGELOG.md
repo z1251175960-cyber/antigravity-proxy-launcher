@@ -46,6 +46,11 @@ All notable changes to this project are documented here.
 - Cross-PowerShell JSON contract checks now compare nested object and array
   paths, not only top-level property names.
 
+## 1.3.19 - 2026-12-20
+
+- Added version/documentation consistency checks for release notes, changelog
+  headings, and the testing guide.
+
 ## 1.3.10 - 2026-12-20
 
 - Expanded offline listener-parser coverage for localized LISTEN output,

@@ -23,3 +23,10 @@ For a local cross-version release check, add `-RunBothPowerShell`; it requires
 both `powershell.exe` (Windows PowerShell 5.1) and `pwsh.exe` (PowerShell 7),
 records the tested host paths, and reports `jsonContract: passed` in the gate
 result.
+
+The release gate also checks that `VERSION`, `CHANGELOG.md`, and the matching
+`docs/RELEASE-X.Y.Z.md` heading agree. Run the documentation-only check with:
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Documentation.ps1 -ExpectedVersion (Get-Content .\VERSION).Trim()
+```
