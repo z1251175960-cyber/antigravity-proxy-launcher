@@ -435,4 +435,5 @@ $contract = Get-V36HttpContract -Version '32.0.1'; Assert-Maintenance ($contract
 Assert-Maintenance (Test-V37DiscoveryOrderPresence -Value 'present') 'Added presence coverage for discovery source ordering and deterministic deduplication.'
 $summary = Get-V37DiscoveryOrderSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for discovery source ordering and deterministic deduplication.'
 Assert-Maintenance ((ConvertTo-V37DiscoveryOrderCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for discovery source ordering and deterministic deduplication.'
+Assert-Maintenance ((Get-V37DiscoveryOrderCount -Values @('a','b','c')) -eq 3) 'Added count coverage for discovery source ordering and deterministic deduplication.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
