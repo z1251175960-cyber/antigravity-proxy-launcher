@@ -152,3 +152,11 @@ function Test-ArgumentVector {
     foreach ($argument in $Arguments) { if ($argument -isnot [string]) { return $false } }
     return $true
 }
+
+function Get-ShortcutBackupSequence {
+    param([string]$TargetPath, [AllowEmptyCollection()][string[]]$Existing = @())
+    $candidate = "$TargetPath.bak"
+    if ($Existing -notcontains $candidate) { return $candidate }
+    for ($i = 1; $i -le 1000; $i++) { $candidate = "$TargetPath.bak.$i"; if ($Existing -notcontains $candidate) { return $candidate } }
+    throw 'No backup path available.'
+}

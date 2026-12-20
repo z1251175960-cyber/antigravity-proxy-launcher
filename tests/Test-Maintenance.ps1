@@ -60,4 +60,5 @@ $argv = @(ConvertTo-ArgumentVector -Arguments @('--flag','C:\Program Files\Antig
 Assert-Maintenance ($argv.Count -eq 2 -and $argv[1] -eq 'C:\Program Files\Antigravity') 'argument vector conversion'
 Assert-Maintenance (Test-ArgumentVector -Arguments @('a','b')) 'argument vector accepted'
 Assert-Maintenance (-not (Test-ArgumentVector -Arguments @('a',3))) 'argument vector rejects non-string'
+Assert-Maintenance ((Get-ShortcutBackupSequence -TargetPath 'x.lnk' -Existing @('x.lnk.bak')) -eq 'x.lnk.bak.1') 'shortcut backup sequence'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -983,3 +983,7 @@ All notable changes to this project are documented here.
 ## 4.0.4 - 2026-12-20
 
 - Added a strict argument-vector validator.
+
+## 4.0.5 - 2026-12-20
+
+- Added deterministic shortcut backup sequencing.
