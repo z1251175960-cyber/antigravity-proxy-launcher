@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.10 - 2026-12-20
+
+- Closed the `v0.7` series with release verification documentation covering the diagnostics and input-quality changes.
+- Recorded the reproducible PowerShell 5.1/7, workflow, clean-tree, tag, and manifest verification commands.
+
 ## 0.7.9 - 2026-12-20
 
 - Added offline coverage for empty/unknown error-code mapping and a structured status response when an explicit loopback listener is unavailable.
