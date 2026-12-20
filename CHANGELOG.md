@@ -2160,3 +2160,7 @@ All notable changes to this project are documented here.
 ## 33.0.6 - 2026-12-21
 
 - Added bounded coverage for SOCKS5 method negotiation and authentication fixtures.
+
+## 33.0.7 - 2026-12-21
+
+- Added safe coverage for SOCKS5 method negotiation and authentication fixtures.
