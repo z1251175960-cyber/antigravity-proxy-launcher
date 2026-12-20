@@ -1568,3 +1568,7 @@ All notable changes to this project are documented here.
 ## 18.0.8 - 2026-12-21
 
 - Added label coverage for status, health scope, and diagnostic projections.
+
+## 18.0.9 - 2026-12-21
+
+- Added fingerprint coverage for status, health scope, and diagnostic projections.
