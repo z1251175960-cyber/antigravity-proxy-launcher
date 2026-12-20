@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.1 - 2026-12-20
+
+- Explicit proxy failures now preserve the detailed protocol code when a
+  listener exists but rejects HTTP/SOCKS5 validation.
+- Missing-listener and unrecognized-owner compatibility messages remain
+  unchanged.
+
 ## 1.3.0 - 2026-12-20
 
 - Opened the next downstream maintenance series for validation error context,

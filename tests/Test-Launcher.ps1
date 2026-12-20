@@ -257,6 +257,8 @@ Assert ((Get-LauncherErrorCode -Message 'ProxyProbeTarget must be a host:port pa
 Assert ((Get-LauncherErrorCode -Message 'tls_handshake_failed') -eq 'proxy_tls_failed') 'stable TLS error code'
 Assert ((Get-LauncherErrorCode -Message 'probe_timeout') -eq 'proxy_timeout') 'stable proxy timeout error code'
 Assert ((Get-LauncherErrorCode -Message 'tcp_connect_failed') -eq 'proxy_tcp_connect_failed') 'stable TCP connect error code'
+Assert ((Get-LauncherErrorCode -Message 'Proxy protocol validation failed [http_auth_required]: credentials') -eq 'proxy_auth_required') 'detailed protocol error code'
+Assert ((Get-LauncherErrorCode -Message 'Proxy listener validation failed [listener_api_unavailable]: unavailable') -eq 'proxy_listener_invalid') 'detailed listener error code'
 Assert ($null -eq (Get-LauncherErrorCode -Message '')) 'empty launcher error code'
 Assert ((Get-LauncherErrorCode -Message 'unexpected failure') -eq 'launcher_error') 'unknown launcher error code'
 $timeoutRejected = $false

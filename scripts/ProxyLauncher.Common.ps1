@@ -87,7 +87,7 @@ function Get-LauncherErrorCode {
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
     switch -Regex ($Message) {
         '^No verified local proxy listener found' { return 'proxy_not_found' }
-        '^Proxy listener is not reachable' { return 'proxy_listener_invalid' }
+        '^Proxy listener is not reachable|^Proxy listener validation failed' { return 'proxy_listener_invalid' }
         '^Remote proxy protocol validation failed' { return 'proxy_protocol_invalid' }
         '(?i)http_auth_required|socks5_auth_required|requires credentials' { return 'proxy_auth_required' }
         '(?i)tls_handshake_failed|TLS handshake|SSL|certificate' { return 'proxy_tls_failed' }
@@ -922,8 +922,15 @@ function Resolve-LocalProxy {
             if ($protocol.Ok) { return $candidate }
             throw "Remote proxy protocol validation failed: $($protocol.Detail)"
         }
-        if (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget) { return $candidate }
-        throw "Proxy listener is not reachable or is not owned by a recognized proxy process: $($uri.AbsoluteUri)"
+        $validation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget
+        if ($validation.Ok) { return $candidate }
+        if ($validation.Reason -in @('no_listener', 'unrecognized_owner')) {
+            throw "Proxy listener is not reachable or is not owned by a recognized proxy process: $($uri.AbsoluteUri)"
+        }
+        if ($validation.Reason -eq 'protocol_rejected') {
+            throw "Proxy protocol validation failed [$($validation.ProtocolCode)]: $($validation.Detail)"
+        }
+        throw "Proxy listener validation failed [$($validation.Reason)]: $($validation.Detail)"
     }
 
     foreach ($candidate in (Get-ProxyCandidates)) {
