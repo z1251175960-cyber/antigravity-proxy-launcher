@@ -2548,3 +2548,7 @@ All notable changes to this project are documented here.
 ## 43.0.3 - 2026-12-21
 
 - Added canonical coverage for diagnostic output safety and secret redaction.
+
+## 43.0.4 - 2026-12-21
+
+- Added count coverage for diagnostic output safety and secret redaction.

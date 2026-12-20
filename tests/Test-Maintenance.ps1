@@ -495,4 +495,5 @@ $contract = Get-V42HealthContract -Version '32.0.1'; Assert-Maintenance ($contra
 Assert-Maintenance (Test-V43DiagnosticsPresence -Value 'present') 'Added presence coverage for diagnostic output safety and secret redaction.'
 $summary = Get-V43DiagnosticsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for diagnostic output safety and secret redaction.'
 Assert-Maintenance ((ConvertTo-V43DiagnosticsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for diagnostic output safety and secret redaction.'
+Assert-Maintenance ((Get-V43DiagnosticsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for diagnostic output safety and secret redaction.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
