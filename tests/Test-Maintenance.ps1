@@ -586,4 +586,5 @@ Assert-Maintenance (Test-V52TagPresence -Value 'present') 'Added presence covera
 $summary = Get-V52TagSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for annotated tag provenance and commit alignment.'
 Assert-Maintenance ((ConvertTo-V52TagCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for annotated tag provenance and commit alignment.'
 Assert-Maintenance ((Get-V52TagCount -Values @('a','b','c')) -eq 3) 'Added count coverage for annotated tag provenance and commit alignment.'
+Assert-Maintenance (Test-V52TagShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for annotated tag provenance and commit alignment.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
