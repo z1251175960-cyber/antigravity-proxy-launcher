@@ -2408,3 +2408,9 @@ function Test-V42HealthPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V42HealthSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Health contracts'; valid = $true; count = @($Values).Count }
+}

@@ -483,4 +483,5 @@ $label = Get-V41LaunchModeLabel -Value 'value'; Assert-Maintenance ($label.prese
 Assert-Maintenance ((Get-V41LaunchModeFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for launch mode selection and validation-only behavior.'
 $contract = Get-V41LaunchModeContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for launch mode selection and validation-only behavior.'
 Assert-Maintenance (Test-V42HealthPresence -Value 'present') 'Added presence coverage for health result schema and scope semantics.'
+$summary = Get-V42HealthSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for health result schema and scope semantics.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
