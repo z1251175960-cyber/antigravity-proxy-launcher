@@ -872,6 +872,15 @@ function Get-ProxyDiscoveryReport {
     }
     $acceptedCount = 0
     foreach ($attempt in $attempts) { if ($attempt.accepted) { $acceptedCount++ } }
+    $protocolCodeCounts = @{}
+    foreach ($attempt in $attempts) {
+        if ([string]::IsNullOrWhiteSpace([string]$attempt.protocolCode)) { continue }
+        $code = [string]$attempt.protocolCode
+        if (-not $protocolCodeCounts.ContainsKey($code)) { $protocolCodeCounts[$code] = 0 }
+        $protocolCodeCounts[$code]++
+    }
+    $orderedProtocolCodeCounts = [ordered]@{}
+    foreach ($code in ($protocolCodeCounts.Keys | Sort-Object)) { $orderedProtocolCodeCounts[$code] = $protocolCodeCounts[$code] }
     $reportClock.Stop()
     $attemptArray = $attempts.ToArray()
     $rejectedCount = $candidates.Count - $acceptedCount
@@ -888,6 +897,7 @@ function Get-ProxyDiscoveryReport {
         rejectedCount = $rejectedCount
         hasAcceptedCandidate = [bool]($acceptedCount -gt 0)
         allCandidatesRejected = [bool]($candidates.Count -gt 0 -and $acceptedCount -eq 0)
+        protocolCodeCounts = [pscustomobject]$orderedProtocolCodeCounts
         sourceError = $sourceError
         attempts = $attemptArray
     }

@@ -241,6 +241,7 @@ Assert ($discoveryReport.attempts[0].ordinal -eq 1 -and $discoveryReport.attempt
 }
 Assert ($discoveryReport.elapsedMilliseconds -ge 0) 'discovery report should expose bounded total timing'
 Assert ($discoveryReport.rejectedCount -eq ($discoveryReport.candidateCount - $discoveryReport.acceptedCount) -and $discoveryReport.hasAcceptedCandidate -eq ($discoveryReport.acceptedCount -gt 0)) 'discovery report should expose stable summary fields'
+Assert ($null -ne $discoveryReport.protocolCodeCounts) 'discovery report should expose protocol code aggregation'
 $probeTarget = ConvertTo-ProxyProbeTarget -Target 'example.test:8443'
 Assert ($probeTarget -eq 'example.test:8443') 'proxy probe target parsing'
 Assert ((ConvertTo-ProxyProbeTarget -Target 'WWW.Example.TEST:443') -eq 'www.example.test:443') 'proxy probe hostname normalization'

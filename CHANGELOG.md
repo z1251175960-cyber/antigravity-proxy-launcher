@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.18 - 2026-12-20
+
+- Discovery reports now aggregate protocol failure codes in deterministic key
+  order, making fleet diagnostics easier to consume without re-scanning every
+  attempt.
+
 ## 1.2.17 - 2026-12-20
 
 - Repository health now reports tags pointing at HEAD and a normalized
