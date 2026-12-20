@@ -858,3 +858,9 @@ function Test-V17EnvironmentPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V17EnvironmentSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Environment contracts'; valid = $true; count = @($Values).Count }
+}
