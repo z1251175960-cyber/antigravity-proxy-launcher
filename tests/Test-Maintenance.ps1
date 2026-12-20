@@ -778,4 +778,5 @@ Assert-Maintenance ((ConvertTo-V71ErrorContextCanonicalKey -Value '  MIXED-Key  
 Assert-Maintenance ((Get-V71ErrorContextCount -Values @('a','b','c')) -eq 3) 'Added count coverage for stable error contexts and machine-readable codes.'
 Assert-Maintenance (Test-V71ErrorContextShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for stable error contexts and machine-readable codes.'
 Assert-Maintenance ((Test-V71ErrorContextBound -Values @('a','b') -Maximum 2) -and -not (Test-V71ErrorContextBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for stable error contexts and machine-readable codes.'
+Assert-Maintenance ((Test-V71ErrorContextSafeText -Value 'safe-text') -and -not (Test-V71ErrorContextSafeText -Value 'token=hidden')) 'Added safe coverage for stable error contexts and machine-readable codes.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
