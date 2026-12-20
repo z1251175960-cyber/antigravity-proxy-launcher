@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.2 - 2026-12-20
+
+- Centralized the 100–10000 ms proxy timeout safety bound and applied it to
+  protocol checks, listener validation, discovery reports, and auto-selection.
+- Added regression coverage for both rejected and accepted timeout values.
+
 ## 0.9.1 - 2026-12-20
 
 - Fixed HTTPS proxy validation to negotiate TLS before sending an HTTP CONNECT

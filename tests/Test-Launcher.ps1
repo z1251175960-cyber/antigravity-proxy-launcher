@@ -207,6 +207,10 @@ Assert ((Get-LauncherErrorCode -Message 'No verified local proxy listener found.
 Assert ((Get-LauncherErrorCode -Message 'ProxyProbeTarget must be a host:port pair.') -eq 'probe_target_invalid') 'stable probe error code'
 Assert ($null -eq (Get-LauncherErrorCode -Message '')) 'empty launcher error code'
 Assert ((Get-LauncherErrorCode -Message 'unexpected failure') -eq 'launcher_error') 'unknown launcher error code'
+$timeoutRejected = $false
+try { Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds 99 | Out-Null } catch { $timeoutRejected = $true }
+Assert $timeoutRejected 'proxy timeout helper must reject values below the safety bound'
+Assert ((Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds 500) -eq 500) 'proxy timeout helper should preserve valid values'
 $failureStatusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
 $failureStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $failureStatusScript -Proxy 'http://127.0.0.1:1' -ProxyTimeoutMilliseconds 100 -NoConfig -AsJson | ConvertFrom-Json
 Assert ($failureStatus.proxyErrorCode -eq 'proxy_listener_invalid') 'status structured proxy failure code'

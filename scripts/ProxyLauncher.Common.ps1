@@ -96,6 +96,16 @@ function Get-LauncherErrorCode {
     }
 }
 
+function Assert-ProxyTimeoutMilliseconds {
+    [CmdletBinding()]
+    param([int]$TimeoutMilliseconds = 1500)
+
+    if ($TimeoutMilliseconds -lt 100 -or $TimeoutMilliseconds -gt 10000) {
+        throw 'TimeoutMilliseconds must be between 100 and 10000.'
+    }
+    return $TimeoutMilliseconds
+}
+
 function New-LauncherResult {
     [CmdletBinding()]
     param(
@@ -353,6 +363,7 @@ function Test-ProxyProtocol {
         [string]$ConnectTarget = 'www.googleapis.com:443'
     )
 
+    $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
     $ConnectTarget = ConvertTo-ProxyProbeTarget -Target $ConnectTarget
     $client = [System.Net.Sockets.TcpClient]::new()
     try {
@@ -638,6 +649,7 @@ function Get-ProxyListenerValidation {
         [string]$ConnectTarget = 'www.googleapis.com:443'
     )
 
+    $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
     $base = [ordered]@{
         Ok = $false
         Protocol = $Candidate.Uri.Scheme
@@ -727,6 +739,7 @@ function Get-ProxyDiscoveryReport {
         [switch]$AllowUnknownOwner
     )
 
+    $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
     $attempts = New-Object 'System.Collections.Generic.List[object]'
     $sourceError = $null
     try { $candidates = @(Get-ProxyCandidates) } catch {
@@ -767,9 +780,7 @@ function Resolve-LocalProxy {
         [string]$ConnectTarget = 'www.googleapis.com:443'
     )
 
-    if ($TimeoutMilliseconds -lt 100 -or $TimeoutMilliseconds -gt 10000) {
-        throw 'TimeoutMilliseconds must be between 100 and 10000.'
-    }
+    $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
 
     if ($Proxy -and $Proxy -ne 'Auto') {
         $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
