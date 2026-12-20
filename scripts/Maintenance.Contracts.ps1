@@ -3778,3 +3778,9 @@ function Get-V64FileBudgetSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'FileBudget contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V64FileBudgetCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

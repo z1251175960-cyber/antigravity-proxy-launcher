@@ -704,4 +704,5 @@ Assert-Maintenance ((Get-V63RollbackFingerprint -Value ([pscustomobject]@{ beta 
 $contract = Get-V63RollbackContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for rollback guidance and annotated-tag recovery.'
 Assert-Maintenance (Test-V64FileBudgetPresence -Value 'present') 'Added presence coverage for bounded filesystem enumeration and scan limits.'
 $summary = Get-V64FileBudgetSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for bounded filesystem enumeration and scan limits.'
+Assert-Maintenance ((ConvertTo-V64FileBudgetCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for bounded filesystem enumeration and scan limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
