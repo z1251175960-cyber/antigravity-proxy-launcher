@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.6 - 2026-12-20
+
+- Added `configErrorCode` to status JSON so an invalid optional config is
+  machine-classifiable without parsing the full error text.
+- Status remains diagnostic and continues to fall back to safe defaults after a
+  configuration load failure.
+
 ## 1.1.5 - 2026-12-20
 
 - Added a non-secret `errorCode` to configuration metadata when a local config

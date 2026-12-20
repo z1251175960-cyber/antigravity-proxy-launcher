@@ -77,6 +77,7 @@ $status = [pscustomobject]@{
     configSchemaVersion      = $config.SchemaVersion
     configLoaded             = [bool](-not $configError -and -not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf))
     configError              = $configError
+    configErrorCode           = Get-LauncherErrorCode -Message $configError
     proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
     proxyProbeTarget         = $ProxyProbeTarget
     proxyProbeTargetInput    = $probeTargetInput
