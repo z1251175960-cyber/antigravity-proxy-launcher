@@ -2720,3 +2720,7 @@ All notable changes to this project are documented here.
 ## 47.0.6 - 2026-12-21
 
 - Added bounded coverage for shortcut backup naming and collision avoidance.
+
+## 47.0.7 - 2026-12-21
+
+- Added safe coverage for shortcut backup naming and collision avoidance.

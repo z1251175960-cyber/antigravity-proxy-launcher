@@ -538,4 +538,5 @@ Assert-Maintenance ((ConvertTo-V47BackupCanonicalKey -Value '  MIXED-Key  ') -eq
 Assert-Maintenance ((Get-V47BackupCount -Values @('a','b','c')) -eq 3) 'Added count coverage for shortcut backup naming and collision avoidance.'
 Assert-Maintenance (Test-V47BackupShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for shortcut backup naming and collision avoidance.'
 Assert-Maintenance ((Test-V47BackupBound -Values @('a','b') -Maximum 2) -and -not (Test-V47BackupBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for shortcut backup naming and collision avoidance.'
+Assert-Maintenance ((Test-V47BackupSafeText -Value 'safe-text') -and -not (Test-V47BackupSafeText -Value 'token=hidden')) 'Added safe coverage for shortcut backup naming and collision avoidance.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
