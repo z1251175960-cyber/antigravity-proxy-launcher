@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.6 - 2026-12-20
+
+- Added a canonical proxy candidate identity helper and used it for duplicate
+  merging and discovery reports.
+- Identity normalization is limited to scheme, host, IPv6 formatting, and port;
+  source evidence remains aggregated in first-seen order.
+
 ## 0.9.5 - 2026-12-20
 
 - Status JSON now keeps both the caller/configuration probe target and its

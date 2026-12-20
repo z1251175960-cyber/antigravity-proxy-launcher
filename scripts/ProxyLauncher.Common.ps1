@@ -620,6 +620,17 @@ function Get-ProxyCandidates {
     return Merge-ProxyCandidates -Candidates @($result)
 }
 
+function Get-ProxyCandidateIdentity {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [pscustomobject]$Candidate)
+
+    $hostText = $Candidate.Uri.Host.Trim('[', ']').ToLowerInvariant()
+    $address = $null
+    if ([Net.IPAddress]::TryParse($hostText, [ref]$address)) { $hostText = $address.ToString() }
+    if ($hostText -match ':') { $hostText = "[$hostText]" }
+    return '{0}://{1}:{2}' -f $Candidate.Uri.Scheme.ToLowerInvariant(), $hostText, $Candidate.Uri.Port
+}
+
 function Merge-ProxyCandidates {
     [CmdletBinding()]
     param([AllowEmptyCollection()] [object[]]$Candidates = @())
@@ -627,7 +638,7 @@ function Merge-ProxyCandidates {
     $seen = @{}
     $ordered = New-Object 'System.Collections.Generic.List[object]'
     foreach ($candidate in $Candidates) {
-        $key = $candidate.Uri.AbsoluteUri.TrimEnd('/').ToLowerInvariant()
+        $key = Get-ProxyCandidateIdentity -Candidate $candidate
         if ($seen.ContainsKey($key)) {
             $existing = $seen[$key]
             $existing.Sources = @($existing.Sources + @($candidate.Sources) | Select-Object -Unique)
@@ -753,6 +764,7 @@ function Get-ProxyDiscoveryReport {
         $attemptClock.Stop()
         [void]$attempts.Add([pscustomobject]@{
             proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
+            identity = Get-ProxyCandidateIdentity -Candidate $candidate
             scheme = $candidate.Uri.Scheme
             source = $candidate.Source
             sources = @($candidate.Sources)

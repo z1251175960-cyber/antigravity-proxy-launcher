@@ -188,6 +188,7 @@ $candidateA = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Windows
 $candidateB = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Clash runtime'
 $mergedCandidates = @(Merge-ProxyCandidates -Candidates @($candidateA, $candidateB))
 Assert ($mergedCandidates.Count -eq 1 -and @($mergedCandidates[0].Sources).Count -eq 2) 'duplicate proxy candidates must preserve sources'
+Assert ((Get-ProxyCandidateIdentity -Candidate $candidateA) -eq 'http://127.0.0.1:7897') 'proxy candidate identity should be canonical'
 $orderedCandidates = @(Merge-ProxyCandidates -Candidates @((New-ProxyCandidate -Value 'http://127.0.0.1:7896' -Source 'first'), (New-ProxyCandidate -Value 'http://127.0.0.1:7895' -Source 'second')))
 Assert ($orderedCandidates.Count -eq 2 -and $orderedCandidates[0].Port -eq 7896 -and $orderedCandidates[1].Port -eq 7895) 'proxy candidate order must be deterministic'
 Assert ((ConvertFrom-ClashPortValue -Value '"7897"') -eq 7897) 'quoted Clash port parsing'
@@ -196,7 +197,7 @@ Assert ($null -eq (ConvertFrom-ClashPortValue -Value '70000')) 'invalid Clash po
 $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds 100 -ConnectTarget 'example.test:8443'
 Assert ($null -ne $discoveryReport.attempts -and $discoveryReport.candidateCount -ge 0 -and $discoveryReport.timeoutMilliseconds -eq 100) 'proxy discovery report shape'
 if (@($discoveryReport.attempts).Count -gt 0) {
-    Assert ($discoveryReport.attempts[0].scheme -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'protocolCode' -and $discoveryReport.attempts[0].elapsedMilliseconds -ge 0) 'discovery attempts should expose transport details and timing'
+    Assert ($discoveryReport.attempts[0].scheme -and $discoveryReport.attempts[0].identity -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'protocolCode' -and $discoveryReport.attempts[0].elapsedMilliseconds -ge 0) 'discovery attempts should expose transport details and timing'
 }
 Assert ($discoveryReport.elapsedMilliseconds -ge 0) 'discovery report should expose bounded total timing'
 $probeTarget = ConvertTo-ProxyProbeTarget -Target 'example.test:8443'
