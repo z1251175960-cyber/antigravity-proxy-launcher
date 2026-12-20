@@ -2060,3 +2060,7 @@ All notable changes to this project are documented here.
 ## 31.0.1 - 2026-12-21
 
 - Added presence coverage for final reproducibility, delivery, and release integration.
+
+## 31.0.2 - 2026-12-21
+
+- Added summary coverage for final reproducibility, delivery, and release integration.

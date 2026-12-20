@@ -1726,3 +1726,9 @@ function Test-V31FinalPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V31FinalSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Final contracts'; valid = $true; count = @($Values).Count }
+}
