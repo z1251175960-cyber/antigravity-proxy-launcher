@@ -1360,3 +1360,9 @@ function Get-V25JsonSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Json contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V25JsonCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
