@@ -2972,3 +2972,9 @@ function Get-V51ReleaseMetaSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'ReleaseMeta contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V51ReleaseMetaCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
