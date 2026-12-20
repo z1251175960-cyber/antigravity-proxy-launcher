@@ -255,6 +255,7 @@ Assert ($uninstallPreview.action -in @('none', 'would_remove') -and $uninstallPr
 $workflowScript = Join-Path $root 'scripts\Test-Workflow.ps1'
 $workflowCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $workflowScript | ConvertFrom-Json
 Assert ($workflowCheck.valid -and $workflowCheck.dynamicShellExpression -eq $false) 'static workflow check'
+Assert ($workflowCheck.missing.Count -eq 0) 'workflow policy requirements'
 $oldNoProxy = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
 try {
     $env:NO_PROXY = 'example.test'

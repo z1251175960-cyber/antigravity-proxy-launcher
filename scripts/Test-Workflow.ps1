@@ -11,6 +11,10 @@ $text = Read-BoundedTextFile -Path $WorkflowPath -MaxBytes 262144
 $required = @(
     'name:',
     'on:',
+    'push:',
+    'pull_request:',
+    'permissions:',
+    'contents: read',
     'jobs:',
     'powershell-51:',
     'shell: powershell',
@@ -18,7 +22,8 @@ $required = @(
     'shell: pwsh',
     'release-gate:',
     'needs: [powershell-51, powershell-7]',
-    'actions/checkout@v4'
+    'actions/checkout@v4',
+    './tests/Test-Launcher.ps1'
 )
 $missing = @($required | Where-Object { $text -notmatch [regex]::Escape($_) })
 $dynamicShell = $text -match 'shell:\s*\$\{\{'

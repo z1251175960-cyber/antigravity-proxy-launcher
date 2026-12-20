@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.6 - 2026-12-20
+
+- Expanded the offline workflow check to require explicit push/pull-request triggers, read-only contents permission, and the launcher regression command.
+- Added regression coverage for a complete workflow policy result.
+
 ## 0.8.5 - 2026-12-20
 
 - Hardened release manifest generation so an output path inside the repository is excluded even on repeated runs.
