@@ -1850,3 +1850,9 @@ function Test-V33SocksPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V33SocksSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Socks contracts'; valid = $true; count = @($Values).Count }
+}
