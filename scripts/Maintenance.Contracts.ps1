@@ -802,3 +802,9 @@ function Get-V16LaunchSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Launch contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V16LaunchCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
