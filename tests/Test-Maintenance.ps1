@@ -513,4 +513,5 @@ $label = Get-V44MigrationLabel -Value 'value'; Assert-Maintenance ($label.presen
 Assert-Maintenance ((Get-V44MigrationFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for configuration migration and compatibility markers.'
 $contract = Get-V44MigrationContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for configuration migration and compatibility markers.'
 Assert-Maintenance (Test-V45DefaultsPresence -Value 'present') 'Added presence coverage for configuration defaults and safe fallback values.'
+$summary = Get-V45DefaultsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for configuration defaults and safe fallback values.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

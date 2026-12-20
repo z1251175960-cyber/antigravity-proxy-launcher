@@ -2594,3 +2594,9 @@ function Test-V45DefaultsPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V45DefaultsSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Defaults contracts'; valid = $true; count = @($Values).Count }
+}
