@@ -3388,3 +3388,7 @@ All notable changes to this project are documented here.
 ## 64.0.3 - 2026-12-21
 
 - Added canonical coverage for bounded filesystem enumeration and scan limits.
+
+## 64.0.4 - 2026-12-21
+
+- Added count coverage for bounded filesystem enumeration and scan limits.

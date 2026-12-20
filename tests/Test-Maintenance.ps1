@@ -705,4 +705,5 @@ $contract = Get-V63RollbackContract -Version '32.0.1'; Assert-Maintenance ($cont
 Assert-Maintenance (Test-V64FileBudgetPresence -Value 'present') 'Added presence coverage for bounded filesystem enumeration and scan limits.'
 $summary = Get-V64FileBudgetSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for bounded filesystem enumeration and scan limits.'
 Assert-Maintenance ((ConvertTo-V64FileBudgetCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for bounded filesystem enumeration and scan limits.'
+Assert-Maintenance ((Get-V64FileBudgetCount -Values @('a','b','c')) -eq 3) 'Added count coverage for bounded filesystem enumeration and scan limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
