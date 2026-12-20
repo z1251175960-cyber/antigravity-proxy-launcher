@@ -67,4 +67,6 @@ Assert-Maintenance ((Get-LaunchMode -ValidateOnly) -eq 'validate_only') 'validat
 Assert-Maintenance ((Get-LaunchMode -UseChromiumProxy) -eq 'launch_with_chromium_proxy') 'Chromium launch mode'
 $launchSummary = Get-LaunchResultSummary -Result ([pscustomobject]@{ Ok = $true; Mode = 'validate_only' })
 Assert-Maintenance ($launchSummary.ok -and $launchSummary.mode -eq 'validate_only' -and $null -eq $launchSummary.errorCode) 'launch result summary'
+Assert-Maintenance (Test-WhatIfContract -Action 'would_create') 'WhatIf action contract'
+Assert-Maintenance (-not (Test-WhatIfContract -Action 'remove')) 'unsafe WhatIf action rejected'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

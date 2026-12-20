@@ -999,3 +999,7 @@ All notable changes to this project are documented here.
 ## 4.0.8 - 2026-12-20
 
 - Added safe launcher result summarization.
+
+## 4.0.9 - 2026-12-20
+
+- Added a stable WhatIf action contract.

@@ -177,3 +177,8 @@ function Get-LaunchResultSummary {
     param([Parameter(Mandatory)]$Result)
     [pscustomobject]@{ ok = [bool]$Result.Ok; mode = [string]$Result.Mode; errorCode = if ($Result.ErrorCode) { [string]$Result.ErrorCode } else { $null } }
 }
+
+function Test-WhatIfContract {
+    param([Parameter(Mandatory)][string]$Action)
+    return [bool]($Action -in @('none','would_create','would_remove'))
+}
