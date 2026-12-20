@@ -3328,3 +3328,7 @@ All notable changes to this project are documented here.
 ## 62.0.8 - 2026-12-21
 
 - Added label coverage for verification guide host coverage and command order.
+
+## 62.0.9 - 2026-12-21
+
+- Added fingerprint coverage for verification guide host coverage and command order.
