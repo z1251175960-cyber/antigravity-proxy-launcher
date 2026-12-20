@@ -189,6 +189,14 @@ $listenerSnapshot = @(Get-LocalTcpListeners -LocalPort 65535)
 Assert ($null -ne $listenerSnapshot) 'empty listener snapshots must be safe to enumerate'
 $ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $PID
 Assert ($ownerEvidence.ProcessId -eq $PID -and $ownerEvidence.Reason -ne 'process_not_found') 'proxy owner evidence lookup'
+$windowsHttpsEntry = ConvertFrom-WindowsProxyServerEntry -Value 'https=127.0.0.1:8443'
+Assert ($windowsHttpsEntry.Kind -eq 'https' -and $windowsHttpsEntry.Proxy -eq 'https://127.0.0.1:8443') 'Windows HTTPS proxy scheme must be preserved'
+$windowsSocksEntry = ConvertFrom-WindowsProxyServerEntry -Value 'socks5h=127.0.0.1:1080'
+Assert ($windowsSocksEntry.Kind -eq 'socks5h' -and $windowsSocksEntry.Proxy -eq 'socks5://127.0.0.1:1080') 'Windows SOCKS proxy scheme normalization'
+$windowsPlainEntry = ConvertFrom-WindowsProxyServerEntry -Value '127.0.0.1:7890'
+Assert ($windowsPlainEntry.Kind -eq 'http' -and $windowsPlainEntry.Proxy -eq 'http://127.0.0.1:7890') 'unqualified Windows proxy entries should default to HTTP'
+$windowsUnsafeEntry = ConvertFrom-WindowsProxyServerEntry -Value "https=127.0.0.1:8443`nX"
+Assert ($null -eq $windowsUnsafeEntry) 'Windows proxy entries must reject newlines'
 $candidateA = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Windows proxy'
 $candidateB = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Clash runtime'
 $mergedCandidates = @(Merge-ProxyCandidates -Candidates @($candidateA, $candidateB))

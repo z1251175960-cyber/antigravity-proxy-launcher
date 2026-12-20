@@ -566,6 +566,26 @@ function Get-ProxyOwnerEvidence {
     }
 }
 
+function ConvertFrom-WindowsProxyServerEntry {
+    [CmdletBinding()]
+    param([AllowEmptyString()] [string]$Value = '')
+
+    $clean = $Value.Trim()
+    if (-not $clean -or $clean -match '[\r\n]') { return $null }
+    $kind = 'http'
+    $proxyValue = $clean
+    if ($clean -match '^(?<kind>https?|socks(?:5h?)?)=(?<value>.+)$') {
+        $kind = $Matches.kind.ToLowerInvariant()
+        $proxyValue = $Matches.value.Trim()
+    }
+    if (-not $proxyValue -or $proxyValue -match '[\r\n]') { return $null }
+    if ($proxyValue -notmatch '^[a-z][a-z0-9+.-]*://') {
+        $scheme = if ($kind -match '^socks') { 'socks5' } else { $kind }
+        $proxyValue = "${scheme}://$proxyValue"
+    }
+    [pscustomobject]@{ Kind = $kind; Proxy = $proxyValue }
+}
+
 function Get-ProxyCandidates {
     [CmdletBinding()]
     param()
@@ -580,16 +600,9 @@ function Get-ProxyCandidates {
         $raw = [string]$settings.ProxyServer
         if (-not [string]::IsNullOrWhiteSpace($raw)) {
             foreach ($part in ($raw -split ';')) {
-                $item = $part.Trim()
-                if ($item -match '^(?<kind>https?|socks(?:5h?)?)=(?<value>.+)$') {
-                    $value = $Matches.value
-                    if ($Matches.kind -match '^socks' -and $value -notmatch '^[a-z][a-z0-9+.-]*://') {
-                        $value = "socks5://$value"
-                    }
-                    $candidate = New-ProxyCandidate -Value $value -Source "Windows proxy ($($Matches.kind))"
-                    if ($candidate) { $result += $candidate }
-                } elseif ($item) {
-                    $candidate = New-ProxyCandidate -Value $item -Source 'Windows proxy'
+                $entry = ConvertFrom-WindowsProxyServerEntry -Value $part
+                if ($entry) {
+                    $candidate = New-ProxyCandidate -Value $entry.Proxy -Source "Windows proxy ($($entry.Kind))"
                     if ($candidate) { $result += $candidate }
                 }
             }

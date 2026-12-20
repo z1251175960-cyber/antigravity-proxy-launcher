@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.1 - 2026-12-20
+
+- Added isolated Windows `ProxyServer` entry parsing and preserved the
+  `https=` transport scheme instead of silently downgrading it to HTTP.
+- SOCKS variants are normalized to the supported `socks5` candidate scheme;
+  unqualified entries retain the existing HTTP default.
+
 ## 1.1.0 - 2026-12-20
 
 - Opened the v1.1/v1.2 maintenance round for proxy transport semantics, status
