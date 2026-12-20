@@ -67,6 +67,8 @@ $resolvedConfigPath = $null
 if (-not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
     try { $resolvedConfigPath = (Resolve-Path -LiteralPath $ConfigPath -ErrorAction Stop).Path } catch { $resolvedConfigPath = $null }
 }
+$healthScope = if ($SkipAppCheck) { 'proxy_only' } else { 'app_and_proxy' }
+$healthy = if ($SkipAppCheck) { [bool]($candidate -and $protocol -and $protocol.Ok) } else { [bool]($app -and $candidate -and $protocol -and $protocol.Ok) }
 $status = [pscustomobject]@{
     resultSchemaVersion       = 1
     resultType                = 'status'
@@ -101,10 +103,11 @@ $status = [pscustomobject]@{
     allowRemoteProxy         = [bool]$AllowRemoteProxy
     useChromiumProxy         = [bool]$config.UseChromiumProxy
     chromiumBypassList       = $ChromiumBypassList
+    healthScope              = $healthScope
     persistentProxyVariables = @('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY') | ForEach-Object {
         [pscustomobject]@{ name = $_; userOrMachineValuePresent = [bool]([Environment]::GetEnvironmentVariable($_, 'User') -or [Environment]::GetEnvironmentVariable($_, 'Machine')) }
     }
-    healthy                  = [bool]($app -and $candidate -and $protocol -and $protocol.Ok)
+    healthy                  = $healthy
 }
 
 if ($AsJson) {

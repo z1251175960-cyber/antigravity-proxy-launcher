@@ -354,6 +354,8 @@ try {
     Assert ($launchJson.resultSchemaVersion -eq 1 -and $launchJson.resultType -eq 'launcher' -and $launchJson.proxyTransportScheme -eq $candidate.Uri.Scheme -and $launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
     $statusDetailed = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson | ConvertFrom-Json
     Assert ($null -ne $statusDetailed.proxyListenerValidation -and $statusDetailed.proxyListenerValidation.Ok) 'status listener validation details'
+    $proxyOnlyStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -SkipAppCheck -AsJson | ConvertFrom-Json
+    Assert ($proxyOnlyStatus.healthScope -eq 'proxy_only' -and $proxyOnlyStatus.healthy) 'skip app check should use proxy-only health semantics'
     $statusWithDiscovery = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson -IncludeDiscoveryReport | ConvertFrom-Json
     Assert ($null -ne $statusWithDiscovery.discoveryReport -and $statusWithDiscovery.discoveryReport.candidateCount -ge 0) 'status discovery report'
     $statusCompact = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -Compact
@@ -368,7 +370,7 @@ $statusJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File 
 Assert ($statusJson.resultSchemaVersion -eq 1 -and $statusJson.resultType -eq 'status' -and $statusJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'status version reporting'
 Assert ($null -ne $statusJson.persistentProxyVariables) 'status persistent proxy summary'
 $statusSkipped = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -NoConfig -Proxy 'http://127.0.0.1:1' -SkipAppCheck -AsJson | ConvertFrom-Json
-Assert ($statusSkipped.appCheckSkipped -and -not $statusSkipped.appFound -and $null -eq $statusSkipped.appError) 'status should support skipping optional app discovery'
+Assert ($statusSkipped.appCheckSkipped -and $statusSkipped.healthScope -eq 'proxy_only' -and -not $statusSkipped.appFound -and $null -eq $statusSkipped.appError) 'status should support skipping optional app discovery'
 $startScript = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
 $launcherErrorLines = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy 'http://127.0.0.1:1' -ProxyTimeoutMilliseconds 100 -NoConfig -ValidateOnly -AsJson 2>$null)
 $launcherErrorExit = $LASTEXITCODE

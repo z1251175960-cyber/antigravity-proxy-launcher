@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.7 - 2026-12-20
+
+- Corrected status health semantics for `-SkipAppCheck`: the result now uses a
+  `proxy_only` scope and can be healthy without an installed Antigravity app.
+- Default status checks retain the stricter `app_and_proxy` scope.
+
 ## 1.1.6 - 2026-12-20
 
 - Added `configErrorCode` to status JSON so an invalid optional config is
