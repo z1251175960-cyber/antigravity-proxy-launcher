@@ -3226,3 +3226,9 @@ function ConvertTo-V55ConcurrencyCanonicalKey {
  param([Parameter(Mandatory)] [string]$Value)
  return $Value.Trim().ToLowerInvariant()
 }
+
+function Get-V55ConcurrencyCount {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ return @($Values).Count
+}

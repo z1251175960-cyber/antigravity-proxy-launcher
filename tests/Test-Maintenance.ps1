@@ -615,4 +615,5 @@ $contract = Get-V54JobGraphContract -Version '32.0.1'; Assert-Maintenance ($cont
 Assert-Maintenance (Test-V55ConcurrencyPresence -Value 'present') 'Added presence coverage for workflow concurrency and cancellation policy.'
 $summary = Get-V55ConcurrencySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for workflow concurrency and cancellation policy.'
 Assert-Maintenance ((ConvertTo-V55ConcurrencyCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for workflow concurrency and cancellation policy.'
+Assert-Maintenance ((Get-V55ConcurrencyCount -Values @('a','b','c')) -eq 3) 'Added count coverage for workflow concurrency and cancellation policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
