@@ -136,3 +136,8 @@ function ConvertTo-ProcessEnvironmentMap {
     param([Parameter(Mandatory)][string]$ProxyUrl, [string]$NoProxy = '')
     @{ HTTP_PROXY = $ProxyUrl; HTTPS_PROXY = $ProxyUrl; ALL_PROXY = $ProxyUrl; NO_PROXY = $NoProxy }
 }
+
+function Test-EnvironmentMapHasNoParentReference {
+    param([Parameter(Mandatory)]$EnvironmentMap)
+    return [bool]($EnvironmentMap -is [hashtable] -and $EnvironmentMap.Keys.Count -gt 0)
+}

@@ -971,3 +971,7 @@ All notable changes to this project are documented here.
 ## 4.0.1 - 2026-12-20
 
 - Added an explicit child-process environment map.
+
+## 4.0.2 - 2026-12-20
+
+- Added a safe environment-map isolation contract.
