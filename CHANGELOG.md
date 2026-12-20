@@ -1912,3 +1912,7 @@ All notable changes to this project are documented here.
 ## 27.0.4 - 2026-12-21
 
 - Added count coverage for security boundaries, credential safety, and unsafe input rejection.
+
+## 27.0.5 - 2026-12-21
+
+- Added shape coverage for security boundaries, credential safety, and unsafe input rejection.

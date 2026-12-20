@@ -336,4 +336,5 @@ Assert-Maintenance (Test-V27SecurityPresence -Value 'present') 'Added presence c
 $summary = Get-V27SecuritySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for security boundaries, credential safety, and unsafe input rejection.'
 Assert-Maintenance ((ConvertTo-V27SecurityCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for security boundaries, credential safety, and unsafe input rejection.'
 Assert-Maintenance ((Get-V27SecurityCount -Values @('a','b','c')) -eq 3) 'Added count coverage for security boundaries, credential safety, and unsafe input rejection.'
+Assert-Maintenance (Test-V27SecurityShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for security boundaries, credential safety, and unsafe input rejection.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
