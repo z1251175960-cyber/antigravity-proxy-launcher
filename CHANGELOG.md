@@ -2816,3 +2816,7 @@ All notable changes to this project are documented here.
 ## 49.0.10 - 2026-12-21
 
 - Added contract coverage for repository-relative paths and filesystem confinement.
+
+## 50.0.1 - 2026-12-21
+
+- Added presence coverage for manifest canonical lines and content digest integrity.

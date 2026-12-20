@@ -2898,3 +2898,9 @@ function Get-V49PathContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'Path contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V50DigestPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

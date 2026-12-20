@@ -562,4 +562,5 @@ Assert-Maintenance ((Test-V49PathSafeText -Value 'safe-text') -and -not (Test-V4
 $label = Get-V49PathLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for repository-relative paths and filesystem confinement.'
 Assert-Maintenance ((Get-V49PathFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for repository-relative paths and filesystem confinement.'
 $contract = Get-V49PathContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for repository-relative paths and filesystem confinement.'
+Assert-Maintenance (Test-V50DigestPresence -Value 'present') 'Added presence coverage for manifest canonical lines and content digest integrity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
