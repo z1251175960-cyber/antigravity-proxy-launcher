@@ -26,13 +26,28 @@ function Invoke-GitText([string[]]$Arguments) {
 
 $dirty = @(& $git.Source -C $Root status --porcelain 2>$null)
 $tags = @(& $git.Source -C $Root tag --list 'v*' 2>$null)
+$upstreamHead = Invoke-GitText @('rev-parse', 'upstream/main')
+$originHead = Invoke-GitText @('rev-parse', 'origin/main')
+$behindUpstream = $null
+$aheadOfUpstream = $null
+if ($upstreamHead) {
+    $divergence = Invoke-GitText @('rev-list', '--left-right', '--count', 'upstream/main...HEAD')
+    if ($divergence -match '^\s*(?<behind>\d+)\s+(?<ahead>\d+)\s*$') {
+        $behindUpstream = [int]$Matches.behind
+        $aheadOfUpstream = [int]$Matches.ahead
+    }
+}
 $result = [pscustomobject]@{
     root = $Root
     version = Get-LauncherVersion -Root $Root
     head = Invoke-GitText @('rev-parse', 'HEAD')
     branch = Invoke-GitText @('branch', '--show-current')
-    upstreamHead = Invoke-GitText @('rev-parse', 'upstream/main')
-    originHead = Invoke-GitText @('rev-parse', 'origin/main')
+    upstreamHead = if ($upstreamHead) { $upstreamHead } else { $null }
+    upstreamAvailable = [bool]$upstreamHead
+    behindUpstream = $behindUpstream
+    aheadOfUpstream = $aheadOfUpstream
+    originHead = if ($originHead) { $originHead } else { $null }
+    originAvailable = [bool]$originHead
     cleanTree = [bool]($dirty.Count -eq 0)
     dirtyCount = $dirty.Count
     trackedFileCount = @(& $git.Source -C $Root ls-files 2>$null).Count

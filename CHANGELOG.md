@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.5 - 2026-12-20
+
+- Extended repository health JSON with optional remote availability and
+  `aheadOfUpstream`/`behindUpstream` divergence counts.
+- Missing `upstream/main` remains non-fatal for GitHub checkouts while local
+  branches still report their available origin metadata.
+
 ## 1.0.4 - 2026-12-20
 
 - Added `configPathResolved` to status output so relative/default paths can be
