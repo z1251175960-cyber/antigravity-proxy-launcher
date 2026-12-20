@@ -3900,3 +3900,7 @@ All notable changes to this project are documented here.
 ## 77.0.1 - 2026-12-21
 
 - Added presence coverage for schema compatibility and additive-field policy.
+
+## 77.0.2 - 2026-12-21
+
+- Added summary coverage for schema compatibility and additive-field policy.

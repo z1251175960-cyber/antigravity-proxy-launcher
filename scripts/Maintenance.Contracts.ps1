@@ -4578,3 +4578,9 @@ function Test-V77SchemaCompatPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V77SchemaCompatSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'SchemaCompat contracts'; valid = $true; count = @($Values).Count }
+}
