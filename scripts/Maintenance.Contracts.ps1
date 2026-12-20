@@ -333,3 +333,8 @@ function Get-HostedRunSummary {
     param([Parameter(Mandatory)]$Jobs)
     [pscustomobject]@{ jobCount = @($Jobs).Count; successCount = @($Jobs | Where-Object { $_.conclusion -eq 'success' }).Count; allSuccessful = [bool](@($Jobs).Count -gt 0 -and @($Jobs | Where-Object { $_.conclusion -ne 'success' }).Count -eq 0) }
 }
+
+function Get-WorkflowPolicySummary {
+    param([Parameter(Mandatory)]$Check)
+    [pscustomobject]@{ valid = [bool]$Check.valid; jobs = @($Check.requiredJobs).Count; concurrency = [bool]$Check.concurrencyConfigured; timeouts = [int]$Check.timeoutCount; readOnly = [bool]$Check.readOnlyPermissions }
+}

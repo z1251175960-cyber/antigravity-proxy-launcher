@@ -119,4 +119,6 @@ Assert-Maintenance (-not (Test-UnsafeWorkflowTrigger -Text 'pull_request:')) 'sa
 Assert-Maintenance (Test-BoundedWorkflowText -Text 'name: test' -MaximumBytes 100) 'bounded workflow text'
 $runSummary = Get-HostedRunSummary -Jobs @([pscustomobject]@{ conclusion = 'success' }, [pscustomobject]@{ conclusion = 'success' })
 Assert-Maintenance ($runSummary.allSuccessful -and $runSummary.jobCount -eq 2) 'hosted run summary'
+$policySummary = Get-WorkflowPolicySummary -Check ([pscustomobject]@{ valid = $true; requiredJobs = @('a','b','c'); concurrencyConfigured = $true; timeoutCount = 3; readOnlyPermissions = $true })
+Assert-Maintenance ($policySummary.valid -and $policySummary.timeouts -eq 3 -and $policySummary.readOnly) 'workflow policy summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

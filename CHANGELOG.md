@@ -1123,3 +1123,7 @@ All notable changes to this project are documented here.
 ## 7.0.9 - 2026-12-20
 
 - Added hosted-run job summary projection.
+
+## 7.0.10 - 2026-12-20
+
+- Closed the v7 GitHub Actions policy series.
