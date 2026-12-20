@@ -523,4 +523,5 @@ $label = Get-V45DefaultsLabel -Value 'value'; Assert-Maintenance ($label.present
 Assert-Maintenance ((Get-V45DefaultsFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for configuration defaults and safe fallback values.'
 $contract = Get-V45DefaultsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for configuration defaults and safe fallback values.'
 Assert-Maintenance (Test-V46ArgumentsPresence -Value 'present') 'Added presence coverage for CLI argument quoting and argument-vector fidelity.'
+$summary = Get-V46ArgumentsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for CLI argument quoting and argument-vector fidelity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

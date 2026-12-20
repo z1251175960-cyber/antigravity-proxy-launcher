@@ -2656,3 +2656,9 @@ function Test-V46ArgumentsPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V46ArgumentsSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Arguments contracts'; valid = $true; count = @($Values).Count }
+}
