@@ -744,4 +744,5 @@ Assert-Maintenance ((Get-V67TimeoutFingerprint -Value ([pscustomobject]@{ beta =
 $contract = Get-V67TimeoutContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for timeout policy and deadline propagation.'
 Assert-Maintenance (Test-V68RetryPresence -Value 'present') 'Added presence coverage for retry budgets and bounded transient recovery.'
 $summary = Get-V68RetrySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for retry budgets and bounded transient recovery.'
+Assert-Maintenance ((ConvertTo-V68RetryCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for retry budgets and bounded transient recovery.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

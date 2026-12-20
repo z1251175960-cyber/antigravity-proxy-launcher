@@ -4026,3 +4026,9 @@ function Get-V68RetrySummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Retry contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V68RetryCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
