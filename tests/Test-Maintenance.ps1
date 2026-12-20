@@ -551,4 +551,5 @@ Assert-Maintenance ((Test-V48WhatIfBound -Values @('a','b') -Maximum 2) -and -no
 Assert-Maintenance ((Test-V48WhatIfSafeText -Value 'safe-text') -and -not (Test-V48WhatIfSafeText -Value 'token=hidden')) 'Added safe coverage for WhatIf safety and non-destructive operation contracts.'
 $label = Get-V48WhatIfLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for WhatIf safety and non-destructive operation contracts.'
 Assert-Maintenance ((Get-V48WhatIfFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for WhatIf safety and non-destructive operation contracts.'
+$contract = Get-V48WhatIfContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for WhatIf safety and non-destructive operation contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
