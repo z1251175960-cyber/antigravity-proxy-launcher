@@ -710,4 +710,5 @@ Assert-Maintenance (Test-V64FileBudgetShape -Value ([pscustomobject]@{ alpha = 1
 Assert-Maintenance ((Test-V64FileBudgetBound -Values @('a','b') -Maximum 2) -and -not (Test-V64FileBudgetBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for bounded filesystem enumeration and scan limits.'
 Assert-Maintenance ((Test-V64FileBudgetSafeText -Value 'safe-text') -and -not (Test-V64FileBudgetSafeText -Value 'token=hidden')) 'Added safe coverage for bounded filesystem enumeration and scan limits.'
 $label = Get-V64FileBudgetLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for bounded filesystem enumeration and scan limits.'
+Assert-Maintenance ((Get-V64FileBudgetFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for bounded filesystem enumeration and scan limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -3408,3 +3408,7 @@ All notable changes to this project are documented here.
 ## 64.0.8 - 2026-12-21
 
 - Added label coverage for bounded filesystem enumeration and scan limits.
+
+## 64.0.9 - 2026-12-21
+
+- Added fingerprint coverage for bounded filesystem enumeration and scan limits.
