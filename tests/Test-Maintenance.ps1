@@ -628,4 +628,5 @@ Assert-Maintenance ((ConvertTo-V56RemoteCanonicalKey -Value '  MIXED-Key  ') -eq
 Assert-Maintenance ((Get-V56RemoteCount -Values @('a','b','c')) -eq 3) 'Added count coverage for remote provenance and upstream divergence records.'
 Assert-Maintenance (Test-V56RemoteShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for remote provenance and upstream divergence records.'
 Assert-Maintenance ((Test-V56RemoteBound -Values @('a','b') -Maximum 2) -and -not (Test-V56RemoteBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for remote provenance and upstream divergence records.'
+Assert-Maintenance ((Test-V56RemoteSafeText -Value 'safe-text') -and -not (Test-V56RemoteSafeText -Value 'token=hidden')) 'Added safe coverage for remote provenance and upstream divergence records.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
