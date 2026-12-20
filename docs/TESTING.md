@@ -14,11 +14,12 @@ The suite checks PowerShell parsing, offline configuration and URL validation, W
 ## Release gate
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Release.ps1 -ExpectedVersion (Get-Content .\VERSION).Trim()
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Release.ps1 -ExpectedVersion (Get-Content .\VERSION).Trim() -RunBothPowerShell
 ```
 
-The gate runs the regression suite, `git diff --check`, semantic version checks, and repository-relative SHA-256 manifest validation. The default manifest is deterministic; use `-IncludeGeneratedAtUtc` only for a human-timestamped export. Use `-ManifestPath` only for an output path outside the repository or an intentionally ignored export directory.
+The gate runs the regression suite, `git diff --check`, semantic version checks, cross-PowerShell JSON contract validation, and repository-relative SHA-256 manifest validation. The default manifest is deterministic; use `-IncludeGeneratedAtUtc` only for a human-timestamped export. Use `-ManifestPath` only for an output path outside the repository or an intentionally ignored export directory.
 
 For a local cross-version release check, add `-RunBothPowerShell`; it requires
-both `powershell.exe` (Windows PowerShell 5.1) and `pwsh.exe` (PowerShell 7)
-and records the tested host paths in the JSON result.
+both `powershell.exe` (Windows PowerShell 5.1) and `pwsh.exe` (PowerShell 7),
+records the tested host paths, and reports `jsonContract: passed` in the gate
+result.

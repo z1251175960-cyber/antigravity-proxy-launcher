@@ -47,13 +47,18 @@ The launcher sets the variables inside its own `wscript.exe` process (`WScript.S
 
 This fork keeps the upstream VBS launcher and adds a PowerShell launcher that discovers and actively validates the current local proxy. It supports Clash/V2Ray-style runtime listener discovery, process ownership checks, HTTP CONNECT/SOCKS5 handshakes, registry App Paths executable discovery, per-process environment injection, Chromium proxy flags, strict `launcher.local.json` schema validation, structured JSON diagnostics, safe JSON argument lists, and a PowerShell 5.1/7 regression suite. Explicit `-AllowRemoteProxy` endpoints are still required to complete a protocol handshake.
 
+Current downstream release: `v1.2.19`. Discovery also considers process proxy
+environment variables, while structured status/launcher/diagnose output exposes
+canonical proxy identity and bounded discovery evidence. This fork does not
+claim Antigravity account, OAuth, model, or external provider availability.
+
 For machine-readable validation:
 
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-AntigravityWithCurrentProxy.ps1 -ValidateOnly -AsJson
 ```
 
-See [`docs/TESTING.md`](./docs/TESTING.md) for the release gate and [`docs/GITHUB-UPSTREAM.md`](./docs/GITHUB-UPSTREAM.md) for the upstream/fork boundary.
+See [`docs/TESTING.md`](./docs/TESTING.md) for the cross-version release gate and [`docs/GITHUB-UPSTREAM.md`](./docs/GITHUB-UPSTREAM.md) for the upstream/fork boundary.
 
 ## 📥 Install
 

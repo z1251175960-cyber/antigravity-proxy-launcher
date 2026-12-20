@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.19 - 2026-12-20
+
+- Synchronized Chinese/English operator documentation with the v1.2 release
+  series and its cross-version release evidence workflow.
+
 ## 1.2.18 - 2026-12-20
 
 - Discovery reports now aggregate protocol failure codes in deterministic key

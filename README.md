@@ -1,6 +1,6 @@
 # Antigravity 反重力代理启动器（本机增强版）
 
-当前版本：`1.2.0`。本轮继续保留原始上游只读、个人 fork 发布的边界。
+当前版本：`1.2.19`。本轮继续保留原始上游只读、个人 fork 发布的边界。
 
 本目录已读取并保留 GitHub 上游 `gdSHAY/antigravity-proxy-launcher` 的 VBS 启动器、安装、诊断、卸载和 Agent Skill 文件；本机增强版另外解决了代理端口动态变化的问题。
 
@@ -68,6 +68,7 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninst
 
 - Windows 当前代理提示；
 - Clash Verge 的运行配置中的 `mixed-port`、`port`、`socks-port`；
+- 进程级 `HTTP_PROXY`、`HTTPS_PROXY`、`ALL_PROXY` 环境变量（默认仍只接受回环代理）；
 - 本机 TCP 监听、代理进程归属和 TCP 连接是否同时成立。
 - 若代理配置文件不可读，还会从受支持代理进程拥有的本机监听中补充候选；`Get-NetTCPConnection` 不可用时回退到 `netstat.exe`。
 
@@ -102,9 +103,9 @@ powershell.exe -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Launcher.ps1
 pwsh.exe -NoLogo -NoProfile -NonInteractive -File .\tests\Test-Launcher.ps1
-pwsh.exe -NoLogo -NoProfile -NonInteractive -File .\scripts\Test-Release.ps1 -ExpectedVersion (Get-Content .\VERSION).Trim()
+pwsh.exe -NoLogo -NoProfile -NonInteractive -File .\scripts\Test-Release.ps1 -ExpectedVersion (Get-Content .\VERSION).Trim() -RunBothPowerShell
 ```
 
 完整测试说明见 [`docs/TESTING.md`](docs/TESTING.md)，当前上游复核与 fork 边界见 [`docs/GITHUB-UPSTREAM.md`](docs/GITHUB-UPSTREAM.md)。
 
-上游连接记录和已读取提交见 [`docs/GITHUB-UPSTREAM.md`](docs/GITHUB-UPSTREAM.md)。
+上游连接记录和已读取提交见 [`docs/GITHUB-UPSTREAM.md`](docs/GITHUB-UPSTREAM.md)。跨版本 release gate 还会比较 PowerShell 5.1/7 的 JSON contract；这不等同于账号、OAuth、模型或外部代理服务可用。
