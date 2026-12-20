@@ -2396,3 +2396,7 @@ All notable changes to this project are documented here.
 ## 39.0.5 - 2026-12-21
 
 - Added shape coverage for child process isolation and environment ownership.
+
+## 39.0.6 - 2026-12-21
+
+- Added bounded coverage for child process isolation and environment ownership.
