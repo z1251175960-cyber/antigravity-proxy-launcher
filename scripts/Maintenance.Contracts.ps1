@@ -1794,3 +1794,9 @@ function Get-V32AuthSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Auth contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V32AuthCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
