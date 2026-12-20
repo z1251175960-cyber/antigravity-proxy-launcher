@@ -356,4 +356,5 @@ Assert-Maintenance (Test-V29IntegrationPresence -Value 'present') 'Added presenc
 $summary = Get-V29IntegrationSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for cross-command integration and schema consistency.'
 Assert-Maintenance ((ConvertTo-V29IntegrationCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for cross-command integration and schema consistency.'
 Assert-Maintenance ((Get-V29IntegrationCount -Values @('a','b','c')) -eq 3) 'Added count coverage for cross-command integration and schema consistency.'
+Assert-Maintenance (Test-V29IntegrationShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for cross-command integration and schema consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

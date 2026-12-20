@@ -1992,3 +1992,7 @@ All notable changes to this project are documented here.
 ## 29.0.4 - 2026-12-21
 
 - Added count coverage for cross-command integration and schema consistency.
+
+## 29.0.5 - 2026-12-21
+
+- Added shape coverage for cross-command integration and schema consistency.
