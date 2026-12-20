@@ -180,4 +180,6 @@ Assert-Maintenance ($receipt.reproducible -and $receipt.hostCount -eq 2) 'reprod
 $artifactReceipt = Get-ReleaseArtifactReceipt -Artifacts @([pscustomobject]@{ sha256 = 'abc' }, [pscustomobject]@{ sha256 = 'def' })
 Assert-Maintenance ($artifactReceipt.count -eq 2 -and $artifactReceipt.allHasHash) 'release artifact receipt'
 Assert-Maintenance (Test-FinalDualHostGate -GateResults @([pscustomobject]@{ tests = 'passed' }, [pscustomobject]@{ tests = 'passed' })) 'final dual-host gate'
+$delivery = Get-FinalDeliverySummary -Gate ([pscustomobject]@{ version = '11.0.10'; tests = 'passed' }) -Workflow ([pscustomobject]@{ valid = $true }) -ReleaseUrl 'https://github.com/example/release'
+Assert-Maintenance ($delivery.delivered -and $delivery.version -eq '11.0.10') 'final delivery summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

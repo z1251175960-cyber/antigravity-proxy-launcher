@@ -537,3 +537,8 @@ function Test-FinalDualHostGate {
     param([Parameter(Mandatory)][object[]]$GateResults)
     return [bool](@($GateResults).Count -eq 2 -and @($GateResults | Where-Object { $_.tests -ne 'passed' }).Count -eq 0)
 }
+
+function Get-FinalDeliverySummary {
+    param([Parameter(Mandatory)]$Gate, [Parameter(Mandatory)]$Workflow, [string]$ReleaseUrl = '')
+    [pscustomobject]@{ version = [string]$Gate.version; tests = [string]$Gate.tests; workflowValid = [bool]$Workflow.valid; releaseUrl = $ReleaseUrl; delivered = [bool]($Gate.tests -eq 'passed' -and $Workflow.valid -and $ReleaseUrl) }
+}

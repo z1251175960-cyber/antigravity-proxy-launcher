@@ -1283,3 +1283,7 @@ All notable changes to this project are documented here.
 ## 11.0.9 - 2026-12-20
 
 - Added a final dual-host gate predicate.
+
+## 11.0.10 - 2026-12-20
+
+- Closed the v11 final integration and delivery series.
