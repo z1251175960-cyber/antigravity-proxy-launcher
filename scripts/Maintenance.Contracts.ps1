@@ -734,3 +734,9 @@ function Test-V15DiscoveryPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V15DiscoverySummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Discovery contracts'; valid = $true; count = @($Values).Count }
+}
