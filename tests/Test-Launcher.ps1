@@ -292,6 +292,9 @@ Assert (-not $plainHttpsResult.Ok -and $plainHttpsResult.Code -eq 'tls_handshake
 $httpAuthResult = Test-ProtocolFixture -Scheme http -AuthRequired -PassThru -AllowFailure
 Assert (-not $httpAuthResult.Ok -and $httpAuthResult.Code -eq 'http_auth_required') 'HTTP 407 fixture must classify authentication rejection'
 Assert ((Get-LauncherErrorCode -Message $httpAuthResult.Code) -eq 'proxy_auth_required') 'HTTP authentication rejection must map to stable launcher error code'
+$socksAuthResult = Test-ProtocolFixture -Scheme socks5 -AuthRequired -PassThru -AllowFailure
+Assert (-not $socksAuthResult.Ok -and $socksAuthResult.Code -eq 'socks5_auth_required') 'SOCKS5 auth-required fixture must classify authentication rejection'
+Assert ((Get-LauncherErrorCode -Message $socksAuthResult.Code) -eq 'proxy_auth_required') 'SOCKS5 authentication rejection must map to stable launcher error code'
 
 Write-Host '[4/6] NO_PROXY preservation'
 $noProxy = Get-ProcessNoProxyValue

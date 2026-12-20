@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.2 - 2026-12-20
+
+- Added an offline SOCKS5 `0x02` authentication-required fixture.
+- Kept credentialed proxy URLs rejected and mapped the handshake to the same
+  stable `proxy_auth_required` launcher error family.
+
 ## 1.2.1 - 2026-12-20
 
 - Classified HTTP `407 Proxy Authentication Required` as a stable proxy authentication error.
