@@ -402,4 +402,5 @@ Assert-Maintenance ((Test-V33SocksSafeText -Value 'safe-text') -and -not (Test-V
 $label = Get-V33SocksLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for SOCKS5 method negotiation and authentication fixtures.'
 Assert-Maintenance ((Get-V33SocksFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for SOCKS5 method negotiation and authentication fixtures.'
 $contract = Get-V33SocksContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for SOCKS5 method negotiation and authentication fixtures.'
+Assert-Maintenance (Test-V34TlsPresence -Value 'present') 'Added presence coverage for TLS server names and certificate diagnostics.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
