@@ -821,3 +821,9 @@ function Test-V16LaunchShape {
  foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
  return $true
 }
+
+function Test-V16LaunchBound {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
+ return [bool](@($Values).Count -le $Maximum)
+}
