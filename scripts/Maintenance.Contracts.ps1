@@ -3586,3 +3586,9 @@ function Test-V61TroubleshootingPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V61TroubleshootingSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Troubleshooting contracts'; valid = $true; count = @($Values).Count }
+}

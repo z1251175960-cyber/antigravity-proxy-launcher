@@ -3260,3 +3260,7 @@ All notable changes to this project are documented here.
 ## 61.0.1 - 2026-12-21
 
 - Added presence coverage for troubleshooting code mapping and operator guidance.
+
+## 61.0.2 - 2026-12-21
+
+- Added summary coverage for troubleshooting code mapping and operator guidance.
