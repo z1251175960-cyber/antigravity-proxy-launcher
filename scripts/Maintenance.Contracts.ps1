@@ -4510,3 +4510,9 @@ function Get-V75JsonNullContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'JsonNull contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V76CanonicalOrderPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}
