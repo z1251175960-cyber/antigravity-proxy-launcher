@@ -2576,3 +2576,7 @@ All notable changes to this project are documented here.
 ## 43.0.10 - 2026-12-21
 
 - Added contract coverage for diagnostic output safety and secret redaction.
+
+## 44.0.1 - 2026-12-21
+
+- Added presence coverage for configuration migration and compatibility markers.
