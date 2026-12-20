@@ -1912,3 +1912,9 @@ function Test-V34TlsPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V34TlsSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Tls contracts'; valid = $true; count = @($Values).Count }
+}

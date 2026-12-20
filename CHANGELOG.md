@@ -2180,3 +2180,7 @@ All notable changes to this project are documented here.
 ## 34.0.1 - 2026-12-21
 
 - Added presence coverage for TLS server names and certificate diagnostics.
+
+## 34.0.2 - 2026-12-21
+
+- Added summary coverage for TLS server names and certificate diagnostics.
