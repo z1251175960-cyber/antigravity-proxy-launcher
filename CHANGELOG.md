@@ -3668,3 +3668,7 @@ All notable changes to this project are documented here.
 ## 71.0.3 - 2026-12-21
 
 - Added canonical coverage for stable error contexts and machine-readable codes.
+
+## 71.0.4 - 2026-12-21
+
+- Added count coverage for stable error contexts and machine-readable codes.
