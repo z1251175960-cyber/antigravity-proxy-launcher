@@ -2328,3 +2328,7 @@ All notable changes to this project are documented here.
 ## 37.0.8 - 2026-12-21
 
 - Added label coverage for discovery source ordering and deterministic deduplication.
+
+## 37.0.9 - 2026-12-21
+
+- Added fingerprint coverage for discovery source ordering and deterministic deduplication.
