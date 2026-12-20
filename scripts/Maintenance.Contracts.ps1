@@ -3158,3 +3158,9 @@ function Get-V54JobGraphSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'JobGraph contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V54JobGraphCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
