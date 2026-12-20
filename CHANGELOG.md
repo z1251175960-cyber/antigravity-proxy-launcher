@@ -3296,3 +3296,7 @@ All notable changes to this project are documented here.
 ## 61.0.10 - 2026-12-21
 
 - Added contract coverage for troubleshooting code mapping and operator guidance.
+
+## 62.0.1 - 2026-12-21
+
+- Added presence coverage for verification guide host coverage and command order.

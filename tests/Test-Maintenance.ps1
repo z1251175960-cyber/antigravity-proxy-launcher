@@ -682,4 +682,5 @@ Assert-Maintenance ((Test-V61TroubleshootingSafeText -Value 'safe-text') -and -n
 $label = Get-V61TroubleshootingLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for troubleshooting code mapping and operator guidance.'
 Assert-Maintenance ((Get-V61TroubleshootingFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for troubleshooting code mapping and operator guidance.'
 $contract = Get-V61TroubleshootingContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for troubleshooting code mapping and operator guidance.'
+Assert-Maintenance (Test-V62VerifyGuidePresence -Value 'present') 'Added presence coverage for verification guide host coverage and command order.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
