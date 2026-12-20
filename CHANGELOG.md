@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.12 - 2026-12-20
+
+- Fixed the CI-only release-gate regression caused by relying on the
+  host-specific `powershell.exe -?` help rendering.
+- The cross-version option check now reads the checked-in script source while
+  the actual release gate continues to execute both PowerShell hosts.
+
 ## 1.0.11 - 2026-12-20
 
 - Fixed the cross-version repository-health regression exposed by GitHub
