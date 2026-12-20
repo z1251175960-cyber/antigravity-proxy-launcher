@@ -1079,3 +1079,7 @@ All notable changes to this project are documented here.
 ## 6.0.8 - 2026-12-20
 
 - Added normalized artifact hash records.
+
+## 6.0.9 - 2026-12-20
+
+- Added clean-tree text validation.

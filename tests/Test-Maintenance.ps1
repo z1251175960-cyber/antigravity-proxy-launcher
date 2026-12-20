@@ -104,4 +104,6 @@ $releaseSummary = Get-ReleaseMetadataSummary -Metadata ([pscustomobject]@{ versi
 Assert-Maintenance ($releaseSummary.versionMatches -and $releaseSummary.tagMatchesHead) 'release metadata summary'
 $artifact = Get-ArtifactHashRecord -Path 'docs\x.md' -Hash ('AB' * 32) -Bytes 2
 Assert-Maintenance ($artifact.path -eq 'docs/x.md' -and $artifact.sha256 -cmatch '^[a-f0-9]{64}$') 'artifact hash record'
+Assert-Maintenance (Test-CleanTreeText -StatusText '') 'clean tree predicate'
+Assert-Maintenance (-not (Test-CleanTreeText -StatusText ' M file')) 'dirty tree predicate'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -278,3 +278,8 @@ function Get-ArtifactHashRecord {
     param([Parameter(Mandatory)][string]$Path, [string]$Hash, [long]$Bytes = 0)
     [pscustomobject]@{ path = $Path.Replace('\','/'); bytes = $Bytes; sha256 = $Hash.ToLowerInvariant() }
 }
+
+function Test-CleanTreeText {
+    param([AllowEmptyString()][string]$StatusText)
+    return [bool][string]::IsNullOrWhiteSpace($StatusText)
+}
