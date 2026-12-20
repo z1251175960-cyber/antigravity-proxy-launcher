@@ -43,3 +43,11 @@ function ConvertTo-CanonicalBooleanText {
     if ($Value -is [bool]) { return ([bool]$Value).ToString().ToLowerInvariant() }
     switch ([string]$Value.Trim().ToLowerInvariant()) { 'true' { return 'true' }; 'false' { return 'false' }; default { throw 'Value must be true or false.' } }
 }
+
+function Test-IsLoopbackEndpoint {
+    param([Parameter(Mandatory)][string]$HostName)
+    if ($HostName.Trim().ToLowerInvariant() -eq 'localhost') { return $true }
+    $address = $null
+    if (-not [Net.IPAddress]::TryParse($HostName.Trim().Trim('[',']'), [ref]$address)) { return $false }
+    return [bool][Net.IPAddress]::IsLoopback($address)
+}

@@ -25,4 +25,7 @@ $boundedFailed = $false; try { ConvertTo-BoundedInteger -Value 11 -Minimum 1 -Ma
 Assert-Maintenance $boundedFailed 'bounded integer rejects out-of-range value'
 Assert-Maintenance ((ConvertTo-CanonicalBooleanText -Value $true) -eq 'true') 'boolean true canonicalization'
 Assert-Maintenance ((ConvertTo-CanonicalBooleanText -Value 'FALSE') -eq 'false') 'boolean false canonicalization'
+Assert-Maintenance (Test-IsLoopbackEndpoint -HostName '127.0.0.1') 'IPv4 loopback'
+Assert-Maintenance (Test-IsLoopbackEndpoint -HostName 'localhost') 'localhost loopback'
+Assert-Maintenance (-not (Test-IsLoopbackEndpoint -HostName 'example.test')) 'remote endpoint rejected'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -911,3 +911,7 @@ All notable changes to this project are documented here.
 ## 2.0.6 - 2026-12-20
 
 - Added canonical boolean text conversion.
+
+## 2.0.7 - 2026-12-20
+
+- Added a safe loopback endpoint predicate.
