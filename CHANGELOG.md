@@ -3960,3 +3960,7 @@ All notable changes to this project are documented here.
 ## 78.0.6 - 2026-12-21
 
 - Added bounded coverage for cross-command integration receipts and consistency.
+
+## 78.0.7 - 2026-12-21
+
+- Added safe coverage for cross-command integration receipts and consistency.
