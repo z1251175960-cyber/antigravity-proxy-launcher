@@ -4708,3 +4708,9 @@ function Get-V79OperabilitySummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Operability contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V79OperabilityCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
