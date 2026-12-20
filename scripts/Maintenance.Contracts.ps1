@@ -3406,3 +3406,9 @@ function Get-V58AssetsSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Assets contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V58AssetsCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
