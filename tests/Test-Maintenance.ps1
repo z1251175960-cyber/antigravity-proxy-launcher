@@ -277,4 +277,5 @@ $summary = Get-V21WorkflowSummary -Values @('a','b'); Assert-Maintenance ($summa
 Assert-Maintenance ((ConvertTo-V21WorkflowCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for GitHub Actions policy, job graph, and read-only execution.'
 Assert-Maintenance ((Get-V21WorkflowCount -Values @('a','b','c')) -eq 3) 'Added count coverage for GitHub Actions policy, job graph, and read-only execution.'
 Assert-Maintenance (Test-V21WorkflowShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for GitHub Actions policy, job graph, and read-only execution.'
+Assert-Maintenance ((Test-V21WorkflowBound -Values @('a','b') -Maximum 2) -and -not (Test-V21WorkflowBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for GitHub Actions policy, job graph, and read-only execution.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
