@@ -3264,3 +3264,7 @@ All notable changes to this project are documented here.
 ## 61.0.2 - 2026-12-21
 
 - Added summary coverage for troubleshooting code mapping and operator guidance.
+
+## 61.0.3 - 2026-12-21
+
+- Added canonical coverage for troubleshooting code mapping and operator guidance.

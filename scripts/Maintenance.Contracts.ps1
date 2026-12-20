@@ -3592,3 +3592,9 @@ function Get-V61TroubleshootingSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Troubleshooting contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V61TroubleshootingCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
