@@ -718,4 +718,5 @@ Assert-Maintenance ((ConvertTo-V65TextBudgetCanonicalKey -Value '  MIXED-Key  ')
 Assert-Maintenance ((Get-V65TextBudgetCount -Values @('a','b','c')) -eq 3) 'Added count coverage for bounded text reads and input-size limits.'
 Assert-Maintenance (Test-V65TextBudgetShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for bounded text reads and input-size limits.'
 Assert-Maintenance ((Test-V65TextBudgetBound -Values @('a','b') -Maximum 2) -and -not (Test-V65TextBudgetBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for bounded text reads and input-size limits.'
+Assert-Maintenance ((Test-V65TextBudgetSafeText -Value 'safe-text') -and -not (Test-V65TextBudgetSafeText -Value 'token=hidden')) 'Added safe coverage for bounded text reads and input-size limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -3440,3 +3440,7 @@ All notable changes to this project are documented here.
 ## 65.0.6 - 2026-12-21
 
 - Added bounded coverage for bounded text reads and input-size limits.
+
+## 65.0.7 - 2026-12-21
+
+- Added safe coverage for bounded text reads and input-size limits.
