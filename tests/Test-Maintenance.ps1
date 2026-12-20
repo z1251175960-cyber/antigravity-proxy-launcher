@@ -655,4 +655,5 @@ $contract = Get-V58AssetsContract -Version '32.0.1'; Assert-Maintenance ($contra
 Assert-Maintenance (Test-V59DocsParityPresence -Value 'present') 'Added presence coverage for documentation parity and release heading contracts.'
 $summary = Get-V59DocsParitySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for documentation parity and release heading contracts.'
 Assert-Maintenance ((ConvertTo-V59DocsParityCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for documentation parity and release heading contracts.'
+Assert-Maintenance ((Get-V59DocsParityCount -Values @('a','b','c')) -eq 3) 'Added count coverage for documentation parity and release heading contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
