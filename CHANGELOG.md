@@ -1263,3 +1263,7 @@ All notable changes to this project are documented here.
 ## 11.0.4 - 2026-12-20
 
 - Added final manifest inventory projection.
+
+## 11.0.5 - 2026-12-20
+
+- Added final workflow policy inventory.

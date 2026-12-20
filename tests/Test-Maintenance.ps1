@@ -171,4 +171,6 @@ $schemaInventory = Get-FinalSchemaInventory -Schemas @([pscustomobject]@{ name =
 Assert-Maintenance ($schemaInventory.count -eq 2 -and $schemaInventory.names[0] -eq 'launcher') 'final schema inventory'
 $finalManifest = Get-FinalManifestInventory -Manifest ([pscustomobject]@{ schemaVersion = 2; fileCount = 10; contentSha256 = 'abc' })
 Assert-Maintenance ($finalManifest.schemaVersion -eq 2 -and $finalManifest.fileCount -eq 10) 'final manifest inventory'
+$workflowInventory = Get-FinalWorkflowInventory -WorkflowCheck ([pscustomobject]@{ valid = $true; requiredJobs = @('a','b','c'); timeoutCount = 3; readOnlyPermissions = $true })
+Assert-Maintenance ($workflowInventory.valid -and $workflowInventory.jobCount -eq 3 -and $workflowInventory.readOnly) 'final workflow inventory'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

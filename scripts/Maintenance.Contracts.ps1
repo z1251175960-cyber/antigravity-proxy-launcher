@@ -512,3 +512,8 @@ function Get-FinalManifestInventory {
     param([Parameter(Mandatory)]$Manifest)
     [pscustomobject]@{ schemaVersion = [int]$Manifest.schemaVersion; fileCount = [int]$Manifest.fileCount; digest = [string]$Manifest.contentSha256 }
 }
+
+function Get-FinalWorkflowInventory {
+    param([Parameter(Mandatory)]$WorkflowCheck)
+    [pscustomobject]@{ valid = [bool]$WorkflowCheck.valid; jobCount = @($WorkflowCheck.requiredJobs).Count; timeoutCount = [int]$WorkflowCheck.timeoutCount; readOnly = [bool]$WorkflowCheck.readOnlyPermissions }
+}
