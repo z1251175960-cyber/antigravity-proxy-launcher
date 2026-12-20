@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.2 - 2026-12-20
+
+- Stopped retrying deterministic oversized configuration/runtime file failures; transient lock and I/O failures still use the bounded retry policy.
+- Extended the oversized-file regression to exercise the maximum retry count without masking the size-limit error.
+
 ## 0.7.1 - 2026-12-20
 
 - Added `Get-LauncherVersion` to read the bounded, semantic `VERSION` value consistently across launcher and status scripts.

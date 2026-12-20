@@ -121,7 +121,7 @@ $boundedFile = Join-Path ([IO.Path]::GetTempPath()) "antigravity-bounded-test-$P
 try {
     Set-Content -LiteralPath $boundedFile -Value ('x' * 2048) -Encoding ASCII
     $boundedRejected = $false
-    try { Read-BoundedTextFile -Path $boundedFile -MaxBytes 1024 | Out-Null } catch { $boundedRejected = $true }
+    try { Read-BoundedTextFile -Path $boundedFile -MaxBytes 1024 -RetryCount 5 | Out-Null } catch { $boundedRejected = $true }
     Assert $boundedRejected 'oversized text input must be rejected'
     Set-Content -LiteralPath $boundedFile -Value 'retry-safe' -Encoding UTF8
     Assert ((Read-BoundedTextFile -Path $boundedFile -RetryCount 1 -RetryDelayMilliseconds 1).Trim() -eq 'retry-safe') 'bounded text retry read'

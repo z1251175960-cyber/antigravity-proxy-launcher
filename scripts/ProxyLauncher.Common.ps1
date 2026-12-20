@@ -31,6 +31,7 @@ function Read-BoundedTextFile {
             }
             return Get-Content -LiteralPath $Path -Raw -Encoding UTF8 -ErrorAction Stop
         } catch {
+            if ($_.Exception.Message -like 'Text file exceeds the *-byte safety limit:*') { throw }
             if ($attempt -ge $RetryCount) { throw }
             Start-Sleep -Milliseconds $RetryDelayMilliseconds
         }
