@@ -531,4 +531,5 @@ Assert-Maintenance ((Test-V46ArgumentsBound -Values @('a','b') -Maximum 2) -and 
 Assert-Maintenance ((Test-V46ArgumentsSafeText -Value 'safe-text') -and -not (Test-V46ArgumentsSafeText -Value 'token=hidden')) 'Added safe coverage for CLI argument quoting and argument-vector fidelity.'
 $label = Get-V46ArgumentsLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for CLI argument quoting and argument-vector fidelity.'
 Assert-Maintenance ((Get-V46ArgumentsFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for CLI argument quoting and argument-vector fidelity.'
+$contract = Get-V46ArgumentsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for CLI argument quoting and argument-vector fidelity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
