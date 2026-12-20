@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.11 - 2026-12-20
+
+- Expanded JSON argument-list compatibility tests for empty arrays, escaped
+  quotes/backslashes, objects, null values, and malformed JSON.
+- Normalized empty JSON-array handling across Windows PowerShell and
+  PowerShell 7.
+
 ## 1.3.10 - 2026-12-20
 
 - Expanded offline listener-parser coverage for localized LISTEN output,

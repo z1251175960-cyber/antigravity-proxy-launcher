@@ -187,6 +187,19 @@ Assert ($jsonArgs.Count -eq 3 -and $jsonArgs[1] -eq 'C:\Program Files\Antigravit
 $jsonRejected = $false
 try { ConvertFrom-LauncherArgumentsJson -Json '["--ok",3]' | Out-Null } catch { $jsonRejected = $true }
 Assert $jsonRejected 'JSON argument list must reject non-string values'
+$emptyJsonArgs = @(ConvertFrom-LauncherArgumentsJson -Json '[]')
+Assert ($emptyJsonArgs.Count -eq 0) 'empty JSON argument list'
+$escapedJsonArgs = @(ConvertFrom-LauncherArgumentsJson -Json '["a\\b","quote\"value"]')
+Assert ($escapedJsonArgs.Count -eq 2 -and $escapedJsonArgs[0] -eq 'a\b' -and $escapedJsonArgs[1] -eq 'quote"value') 'escaped JSON argument list'
+$objectJsonRejected = $false
+try { ConvertFrom-LauncherArgumentsJson -Json '{"x":1}' | Out-Null } catch { $objectJsonRejected = $true }
+Assert $objectJsonRejected 'JSON argument list must reject objects'
+$nullJsonRejected = $false
+try { ConvertFrom-LauncherArgumentsJson -Json '[null]' | Out-Null } catch { $nullJsonRejected = $true }
+Assert $nullJsonRejected 'JSON argument list must reject null items'
+$malformedJsonRejected = $false
+try { ConvertFrom-LauncherArgumentsJson -Json '["unterminated]' | Out-Null } catch { $malformedJsonRejected = $true }
+Assert $malformedJsonRejected 'JSON argument list must reject malformed JSON'
 $backupRoot = Join-Path ([IO.Path]::GetTempPath()) "antigravity-backup-test-$PID.lnk"
 try {
     $backupPath = Get-UniqueBackupPath -TargetPath $backupRoot

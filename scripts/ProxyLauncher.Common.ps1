@@ -1081,6 +1081,11 @@ function ConvertFrom-LauncherArgumentsJson {
     param([AllowEmptyString()] [string]$Json = '')
 
     if ([string]::IsNullOrWhiteSpace($Json)) { return @() }
+    # Windows PowerShell and PowerShell 7 materialize an empty JSON array
+    # differently (the latter can surface it as $null).  Recognize the
+    # canonical empty-array token before applying the type guard so the
+    # ArgumentsJson contract remains identical on both hosts.
+    if ($Json.Trim() -eq '[]') { return @() }
     try { $parsed = $Json | ConvertFrom-Json -ErrorAction Stop }
     catch { throw "ArgumentsJson must be a JSON array of strings: $($_.Exception.Message)" }
     if ($null -eq $parsed -or $parsed -is [string] -or $parsed -isnot [System.Collections.IEnumerable]) {
