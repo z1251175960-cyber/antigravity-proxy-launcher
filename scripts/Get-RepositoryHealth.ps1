@@ -28,6 +28,7 @@ $dirty = @(& $git.Source -C $Root status --porcelain 2>$null)
 $tags = @(& $git.Source -C $Root tag --list 'v*' 2>$null)
 $upstreamHead = Invoke-GitText @('rev-parse', 'upstream/main')
 $originHead = Invoke-GitText @('rev-parse', 'origin/main')
+$headTags = @(& $git.Source -C $Root tag --points-at HEAD 2>$null)
 $behindUpstream = $null
 $aheadOfUpstream = $null
 if ($upstreamHead) {
@@ -37,6 +38,11 @@ if ($upstreamHead) {
         $aheadOfUpstream = [int]$Matches.ahead
     }
 }
+$upstreamRelation = if (-not $upstreamHead -or $null -eq $aheadOfUpstream -or $null -eq $behindUpstream) { 'unavailable' }
+elseif ($aheadOfUpstream -eq 0 -and $behindUpstream -eq 0) { 'in_sync' }
+elseif ($aheadOfUpstream -gt 0 -and $behindUpstream -eq 0) { 'ahead' }
+elseif ($aheadOfUpstream -eq 0 -and $behindUpstream -gt 0) { 'behind' }
+else { 'diverged' }
 $result = [pscustomobject]@{
     root = $Root
     version = Get-LauncherVersion -Root $Root
@@ -53,5 +59,8 @@ $result = [pscustomobject]@{
     trackedFileCount = @(& $git.Source -C $Root ls-files 2>$null).Count
     tagCount = $tags.Count
     latestTag = if ($tags.Count) { $tags | Sort-Object { try { [Version]($_ -replace '^v','') } catch { [Version]'0.0.0' } } -Descending | Select-Object -First 1 } else { $null }
+    headTags = @($headTags)
+    headTagged = [bool]($headTags.Count -gt 0)
+    upstreamRelation = $upstreamRelation
 }
 if ($AsJson) { $result | ConvertTo-Json -Depth 4 } else { $result | Format-List }

@@ -334,6 +334,7 @@ Assert ($contractCheck.valid -and $contractCheck.status.Count -eq 2 -and $contra
 $healthScript = Join-Path $root 'scripts\Get-RepositoryHealth.ps1'
 $health = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $healthScript -AsJson | ConvertFrom-Json
 Assert ($health.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -and $health.trackedFileCount -gt 5 -and $health.head) 'repository health summary'
+Assert ($health.PSObject.Properties.Name -contains 'headTags' -and $health.PSObject.Properties.Name -contains 'upstreamRelation' -and $health.upstreamRelation -in @('in_sync', 'ahead', 'behind', 'diverged', 'unavailable')) 'repository health relation metadata'
 if ($health.upstreamAvailable) {
     Assert ($health.originAvailable -and $health.aheadOfUpstream -ge 1 -and $health.behindUpstream -ge 0) 'repository health should report upstream divergence when the ref exists'
 } else {

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.17 - 2026-12-20
+
+- Repository health now reports tags pointing at HEAD and a normalized
+  upstream relation (`in_sync`, `ahead`, `behind`, `diverged`, or unavailable).
+
 ## 1.2.16 - 2026-12-20
 
 - Diagnose JSON now includes the selected proxy's canonical identity,
