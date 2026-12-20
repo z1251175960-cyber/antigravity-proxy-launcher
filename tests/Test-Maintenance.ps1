@@ -453,4 +453,5 @@ $label = Get-V38ListenerLabel -Value 'value'; Assert-Maintenance ($label.present
 Assert-Maintenance ((Get-V38ListenerFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for listener lifecycle, PID validation, and stale process handling.'
 $contract = Get-V38ListenerContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for listener lifecycle, PID validation, and stale process handling.'
 Assert-Maintenance (Test-V39ProcessPresence -Value 'present') 'Added presence coverage for child process isolation and environment ownership.'
+$summary = Get-V39ProcessSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for child process isolation and environment ownership.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

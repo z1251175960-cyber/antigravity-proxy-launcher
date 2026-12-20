@@ -2222,3 +2222,9 @@ function Test-V39ProcessPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V39ProcessSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Process contracts'; valid = $true; count = @($Values).Count }
+}

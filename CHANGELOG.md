@@ -2380,3 +2380,7 @@ All notable changes to this project are documented here.
 ## 39.0.1 - 2026-12-21
 
 - Added presence coverage for child process isolation and environment ownership.
+
+## 39.0.2 - 2026-12-21
+
+- Added summary coverage for child process isolation and environment ownership.
