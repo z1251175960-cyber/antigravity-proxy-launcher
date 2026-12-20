@@ -1230,3 +1230,9 @@ function Test-V23DocumentationPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V23DocumentationSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Documentation contracts'; valid = $true; count = @($Values).Count }
+}
