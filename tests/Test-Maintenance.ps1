@@ -761,4 +761,5 @@ Assert-Maintenance ((Test-V69RedactionBound -Values @('a','b') -Maximum 2) -and 
 Assert-Maintenance ((Test-V69RedactionSafeText -Value 'safe-text') -and -not (Test-V69RedactionSafeText -Value 'token=hidden')) 'Added safe coverage for redaction of tokens, secrets, and credentials.'
 $label = Get-V69RedactionLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for redaction of tokens, secrets, and credentials.'
 Assert-Maintenance ((Get-V69RedactionFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for redaction of tokens, secrets, and credentials.'
+$contract = Get-V69RedactionContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for redaction of tokens, secrets, and credentials.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
