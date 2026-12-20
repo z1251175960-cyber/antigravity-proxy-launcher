@@ -831,16 +831,20 @@ function Get-ProxyDiscoveryReport {
         $candidates = @()
         $sourceError = $_.Exception.Message
     }
+    $attemptOrdinal = 0
     foreach ($candidate in $candidates) {
+        $attemptOrdinal++
         $attemptClock = [Diagnostics.Stopwatch]::StartNew()
         $validation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
         $attemptClock.Stop()
         [void]$attempts.Add([pscustomobject]@{
+            ordinal = $attemptOrdinal
             proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
             identity = Get-ProxyCandidateIdentity -Candidate $candidate
             scheme = $candidate.Uri.Scheme
             source = $candidate.Source
             sources = @($candidate.Sources)
+            sourceCount = @($candidate.Sources).Count
             port = $candidate.Port
             accepted = [bool]$validation.Ok
             protocol = $validation.Protocol

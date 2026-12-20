@@ -235,7 +235,7 @@ Assert ($null -eq (ConvertFrom-ClashPortValue -Value '70000')) 'invalid Clash po
 $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds 100 -ConnectTarget 'example.test:8443'
 Assert ($null -ne $discoveryReport.attempts -and $discoveryReport.candidateCount -ge 0 -and $discoveryReport.timeoutMilliseconds -eq 100) 'proxy discovery report shape'
 if (@($discoveryReport.attempts).Count -gt 0) {
-    Assert ($discoveryReport.attempts[0].scheme -and $discoveryReport.attempts[0].identity -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'protocolCode' -and $discoveryReport.attempts[0].elapsedMilliseconds -ge 0) 'discovery attempts should expose transport details and timing'
+Assert ($discoveryReport.attempts[0].ordinal -eq 1 -and $discoveryReport.attempts[0].sourceCount -ge 1 -and $discoveryReport.attempts[0].scheme -and $discoveryReport.attempts[0].identity -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'protocolCode' -and $discoveryReport.attempts[0].elapsedMilliseconds -ge 0) 'discovery attempts should expose ordering, sources, transport details, and timing'
 }
 Assert ($discoveryReport.elapsedMilliseconds -ge 0) 'discovery report should expose bounded total timing'
 Assert ($discoveryReport.rejectedCount -eq ($discoveryReport.candidateCount - $discoveryReport.acceptedCount) -and $discoveryReport.hasAcceptedCandidate -eq ($discoveryReport.acceptedCount -gt 0)) 'discovery report should expose stable summary fields'

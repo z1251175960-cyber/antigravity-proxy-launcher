@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.13 - 2026-12-20
+
+- Discovery attempts now carry a stable one-based ordinal and source count.
+- Existing candidate ordering and validation details remain unchanged.
+
 ## 1.2.12 - 2026-12-20
 
 - Structured launcher results now include the canonical proxy identity and the
