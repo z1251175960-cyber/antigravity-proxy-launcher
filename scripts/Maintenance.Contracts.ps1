@@ -3524,3 +3524,9 @@ function Test-V60ReadmePresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V60ReadmeSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Readme contracts'; valid = $true; count = @($Values).Count }
+}
