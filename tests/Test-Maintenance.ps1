@@ -326,4 +326,5 @@ Assert-Maintenance (Test-V26ErrorPresence -Value 'present') 'Added presence cove
 $summary = Get-V26ErrorSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for stable error codes, contexts, and redaction.'
 Assert-Maintenance ((ConvertTo-V26ErrorCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for stable error codes, contexts, and redaction.'
 Assert-Maintenance ((Get-V26ErrorCount -Values @('a','b','c')) -eq 3) 'Added count coverage for stable error codes, contexts, and redaction.'
+Assert-Maintenance (Test-V26ErrorShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for stable error codes, contexts, and redaction.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
