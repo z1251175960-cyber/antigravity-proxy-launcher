@@ -1536,3 +1536,7 @@ All notable changes to this project are documented here.
 ## 17.0.10 - 2026-12-21
 
 - Added contract coverage for proxy environment and deterministic NO_PROXY handling.
+
+## 18.0.1 - 2026-12-21
+
+- Added presence coverage for status, health scope, and diagnostic projections.
