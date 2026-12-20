@@ -282,4 +282,5 @@ Assert-Maintenance ((Test-V21WorkflowSafeText -Value 'safe-text') -and -not (Tes
 $label = Get-V21WorkflowLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for GitHub Actions policy, job graph, and read-only execution.'
 Assert-Maintenance ((Get-V21WorkflowFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for GitHub Actions policy, job graph, and read-only execution.'
 $contract = Get-V21WorkflowContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for GitHub Actions policy, job graph, and read-only execution.'
+Assert-Maintenance (Test-V22ProvenancePresence -Value 'present') 'Added presence coverage for repository provenance, remotes, and upstream divergence.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -1696,3 +1696,7 @@ All notable changes to this project are documented here.
 ## 21.0.10 - 2026-12-21
 
 - Added contract coverage for GitHub Actions policy, job graph, and read-only execution.
+
+## 22.0.1 - 2026-12-21
+
+- Added presence coverage for repository provenance, remotes, and upstream divergence.
