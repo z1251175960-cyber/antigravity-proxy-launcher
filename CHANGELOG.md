@@ -1764,3 +1764,7 @@ All notable changes to this project are documented here.
 ## 23.0.7 - 2026-12-21
 
 - Added safe coverage for README, troubleshooting, verification, and rollback documentation.
+
+## 23.0.8 - 2026-12-21
+
+- Added label coverage for README, troubleshooting, verification, and rollback documentation.
