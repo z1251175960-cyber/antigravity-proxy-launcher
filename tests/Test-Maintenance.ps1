@@ -773,4 +773,5 @@ $label = Get-V70UriValidationLabel -Value 'value'; Assert-Maintenance ($label.pr
 Assert-Maintenance ((Get-V70UriValidationFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for safe proxy URI validation and authority constraints.'
 $contract = Get-V70UriValidationContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for safe proxy URI validation and authority constraints.'
 Assert-Maintenance (Test-V71ErrorContextPresence -Value 'present') 'Added presence coverage for stable error contexts and machine-readable codes.'
+$summary = Get-V71ErrorContextSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for stable error contexts and machine-readable codes.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

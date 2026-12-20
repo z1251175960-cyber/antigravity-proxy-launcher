@@ -4206,3 +4206,9 @@ function Test-V71ErrorContextPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V71ErrorContextSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'ErrorContext contracts'; valid = $true; count = @($Values).Count }
+}

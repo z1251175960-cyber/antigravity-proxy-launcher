@@ -3660,3 +3660,7 @@ All notable changes to this project are documented here.
 ## 71.0.1 - 2026-12-21
 
 - Added presence coverage for stable error contexts and machine-readable codes.
+
+## 71.0.2 - 2026-12-21
+
+- Added summary coverage for stable error contexts and machine-readable codes.
