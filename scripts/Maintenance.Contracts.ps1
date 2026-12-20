@@ -121,3 +121,8 @@ function Sort-ProxyCandidatesDeterministic {
     param([AllowEmptyCollection()][object[]]$Candidates = @())
     return @($Candidates | Sort-Object @{ Expression = { Get-CandidateIdentityKey -Candidate $_ } })
 }
+
+function Test-DiscoveryLimit {
+    param([int]$Value)
+    return [bool]($Value -ge 1 -and $Value -le 256)
+}

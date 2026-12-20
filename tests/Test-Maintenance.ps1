@@ -48,4 +48,7 @@ $candidateKey = Get-CandidateIdentityKey -Candidate ([pscustomobject]@{ Uri = [U
 Assert-Maintenance ($candidateKey -eq 'http://localhost:7890') 'candidate identity key'
 $sortedCandidates = @(Sort-ProxyCandidatesDeterministic -Candidates @([pscustomobject]@{ Uri = [Uri]::new('http://localhost:7891') }, [pscustomobject]@{ Uri = [Uri]::new('http://localhost:7890') }))
 Assert-Maintenance ((Get-CandidateIdentityKey -Candidate $sortedCandidates[0]) -eq 'http://localhost:7890') 'candidate sorting'
+Assert-Maintenance (Test-DiscoveryLimit -Value 1) 'minimum discovery limit'
+Assert-Maintenance (Test-DiscoveryLimit -Value 256) 'maximum discovery limit'
+Assert-Maintenance (-not (Test-DiscoveryLimit -Value 257)) 'discovery limit overflow'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

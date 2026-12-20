@@ -959,3 +959,7 @@ All notable changes to this project are documented here.
 ## 3.0.8 - 2026-12-20
 
 - Added deterministic proxy candidate ordering.
+
+## 3.0.9 - 2026-12-20
+
+- Added bounded discovery-limit validation.
