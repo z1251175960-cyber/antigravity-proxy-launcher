@@ -3834,3 +3834,9 @@ function Test-V65TextBudgetPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V65TextBudgetSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'TextBudget contracts'; valid = $true; count = @($Values).Count }
+}
