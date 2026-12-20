@@ -409,3 +409,11 @@ function ConvertTo-LfText {
     param([AllowEmptyString()][string]$Text)
     return ($Text -replace "`r`n", "`n" -replace "`r", "`n")
 }
+
+function ConvertTo-RepositoryRelativePath {
+    param([Parameter(Mandatory)][string]$Path, [Parameter(Mandatory)][string]$Root)
+    $full = [IO.Path]::GetFullPath($Path)
+    $base = [IO.Path]::GetFullPath($Root).TrimEnd('\') + '\'
+    if (-not $full.StartsWith($base, [StringComparison]::OrdinalIgnoreCase)) { throw 'Path is outside repository root.' }
+    return $full.Substring($base.Length).Replace('\','/')
+}
