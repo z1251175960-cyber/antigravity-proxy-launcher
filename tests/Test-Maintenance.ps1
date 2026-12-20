@@ -31,4 +31,6 @@ Assert-Maintenance (-not (Test-IsLoopbackEndpoint -HostName 'example.test')) 're
 Assert-Maintenance ((ConvertTo-CanonicalProxyText -Proxy 'HTTP://LOCALHOST:7890') -eq 'http://localhost:7890') 'canonical proxy text'
 $safeSummary = Get-SafeConfigurationSummary -Config ([pscustomobject]@{ SchemaVersion = 1; Proxy = 'Auto'; ArgumentsJson = '' })
 Assert-Maintenance ($safeSummary.proxySelection -eq 'auto' -and $safeSummary.schemaVersion -eq 1 -and -not $safeSummary.hasArgumentsJson) 'safe configuration summary'
+$example = Get-Content -LiteralPath (Join-Path $root 'launcher.example.json') -Raw | ConvertFrom-Json
+Assert-Maintenance (Test-LauncherExampleContract -Config $example) 'launcher example contract'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

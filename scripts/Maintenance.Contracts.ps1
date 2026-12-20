@@ -63,3 +63,8 @@ function Get-SafeConfigurationSummary {
     param([Parameter(Mandatory)]$Config)
     [pscustomobject]@{ schemaVersion = $Config.SchemaVersion; proxySelection = if ([string]$Config.Proxy -eq 'Auto') { 'auto' } else { 'explicit' }; hasArgumentsJson = [bool]$Config.ArgumentsJson }
 }
+
+function Test-LauncherExampleContract {
+    param([Parameter(Mandatory)]$Config)
+    return [bool]($Config.SchemaVersion -eq 1 -and $Config.Proxy -and $Config.ProxyTimeoutMilliseconds -gt 0 -and $Config.ChromiumBypassList)
+}
