@@ -258,3 +258,8 @@ function Test-ManifestTimestamp {
     param([AllowNull()][string]$Value)
     return [bool]($Value -and $Value -match '^\d{4}-\d{2}-\d{2}T.*Z$')
 }
+
+function Test-TagSubject {
+    param([string]$TagName, [string]$Subject)
+    return [bool]($TagName -and $Subject -eq "Release $TagName")
+}

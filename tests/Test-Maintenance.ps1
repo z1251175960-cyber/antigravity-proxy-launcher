@@ -97,4 +97,5 @@ $manifestLine = Get-ManifestCanonicalLine -File ([pscustomobject]@{ path = 'a'; 
 Assert-Maintenance ($manifestLine -eq 'a|1|abc') 'manifest canonical line'
 Assert-Maintenance (Test-ManifestTimestamp -Value '2026-12-20T00:00:00.0000000Z') 'manifest timestamp'
 Assert-Maintenance (-not (Test-ManifestTimestamp -Value 'local')) 'manifest timestamp rejects local'
+Assert-Maintenance (Test-TagSubject -TagName 'v6.0.5' -Subject 'Release v6.0.5') 'tag subject contract'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
