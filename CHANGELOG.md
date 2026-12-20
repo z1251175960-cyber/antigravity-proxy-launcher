@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.6 - 2026-12-20
+
+- Added `Get-ShortcutMetadata.ps1` for a safe ownership/target inspection and JSON dry-run report before changing desktop shortcuts.
+- The inspector refuses no files and reports only shortcut metadata, not proxy credentials or environment values.
+
 ## 0.6.5 - 2026-12-20
 
 - Made `install-auto.ps1 -WhatIf` usable on machines without an installed Antigravity executable.

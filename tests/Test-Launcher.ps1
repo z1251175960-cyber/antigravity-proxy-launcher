@@ -216,6 +216,9 @@ Assert ($noProxyTokens.Count -eq 4 -and $noProxyTokens[0] -eq 'EXAMPLE.test') 'N
 $installScript = Join-Path $root 'scripts\install-auto.ps1'
 $installPreview = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $installScript -WhatIf 2>&1
 Assert ($LASTEXITCODE -eq 0 -and ($installPreview -join "`n") -match 'What if') 'shortcut WhatIf must not require Antigravity'
+$shortcutMetadataScript = Join-Path $root 'scripts\Get-ShortcutMetadata.ps1'
+$shortcutMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $shortcutMetadataScript -AsJson | ConvertFrom-Json
+Assert ($null -ne $shortcutMetadata.exists -and $shortcutMetadata.shortcutPath) 'shortcut metadata report'
 $oldNoProxy = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
 try {
     $env:NO_PROXY = 'example.test'
