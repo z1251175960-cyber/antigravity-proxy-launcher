@@ -3704,3 +3704,9 @@ function Get-V62VerifyGuideContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'VerifyGuide contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V63RollbackPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

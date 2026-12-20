@@ -692,4 +692,5 @@ Assert-Maintenance ((Test-V62VerifyGuideSafeText -Value 'safe-text') -and -not (
 $label = Get-V62VerifyGuideLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for verification guide host coverage and command order.'
 Assert-Maintenance ((Get-V62VerifyGuideFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for verification guide host coverage and command order.'
 $contract = Get-V62VerifyGuideContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for verification guide host coverage and command order.'
+Assert-Maintenance (Test-V63RollbackPresence -Value 'present') 'Added presence coverage for rollback guidance and annotated-tag recovery.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -3336,3 +3336,7 @@ All notable changes to this project are documented here.
 ## 62.0.10 - 2026-12-21
 
 - Added contract coverage for verification guide host coverage and command order.
+
+## 63.0.1 - 2026-12-21
+
+- Added presence coverage for rollback guidance and annotated-tag recovery.
