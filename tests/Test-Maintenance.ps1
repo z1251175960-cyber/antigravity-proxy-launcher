@@ -620,4 +620,5 @@ Assert-Maintenance (Test-V55ConcurrencyShape -Value ([pscustomobject]@{ alpha = 
 Assert-Maintenance ((Test-V55ConcurrencyBound -Values @('a','b') -Maximum 2) -and -not (Test-V55ConcurrencyBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for workflow concurrency and cancellation policy.'
 Assert-Maintenance ((Test-V55ConcurrencySafeText -Value 'safe-text') -and -not (Test-V55ConcurrencySafeText -Value 'token=hidden')) 'Added safe coverage for workflow concurrency and cancellation policy.'
 $label = Get-V55ConcurrencyLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for workflow concurrency and cancellation policy.'
+Assert-Maintenance ((Get-V55ConcurrencyFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for workflow concurrency and cancellation policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
