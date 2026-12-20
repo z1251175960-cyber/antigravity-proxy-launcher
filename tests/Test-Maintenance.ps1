@@ -829,4 +829,5 @@ Assert-Maintenance ((Get-V76CanonicalOrderCount -Values @('a','b','c')) -eq 3) '
 Assert-Maintenance (Test-V76CanonicalOrderShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for canonical ordering and culture-independent sorting.'
 Assert-Maintenance ((Test-V76CanonicalOrderBound -Values @('a','b') -Maximum 2) -and -not (Test-V76CanonicalOrderBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for canonical ordering and culture-independent sorting.'
 Assert-Maintenance ((Test-V76CanonicalOrderSafeText -Value 'safe-text') -and -not (Test-V76CanonicalOrderSafeText -Value 'token=hidden')) 'Added safe coverage for canonical ordering and culture-independent sorting.'
+$label = Get-V76CanonicalOrderLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for canonical ordering and culture-independent sorting.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
