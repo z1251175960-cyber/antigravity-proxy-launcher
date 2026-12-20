@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.5 - 2026-12-20
+
+- Hardened release manifest generation so an output path inside the repository is excluded even on repeated runs.
+- Kept `.git`, `output`, local configuration, backup files, and generated manifest exclusions explicit and case-insensitive for the output path.
+
 ## 0.8.4 - 2026-12-20
 
 - Added `uninstall-auto.ps1 -AsJson` for a machine-readable shortcut removal/dry-run result.

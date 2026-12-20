@@ -317,6 +317,14 @@ Assert (@($manifestJson.files).Count -gt 5) 'release manifest file inventory'
 Assert (-not (@($manifestJson.files).path -contains 'launcher.local.json')) 'manifest must exclude local configuration'
 Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '(^|/)output(/|$)' })) 'manifest must exclude output artifacts'
 Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '^[A-Za-z]:' })) 'manifest paths must be relative'
+$manifestPathTest = Join-Path $root 'test-release-manifest.json'
+try {
+    $null = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript -OutputPath $manifestPathTest
+    $manifestRerun = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript -OutputPath $manifestPathTest | ConvertFrom-Json
+    Assert (-not (@($manifestRerun.files).path -contains 'test-release-manifest.json')) 'manifest must exclude its output path'
+} finally {
+    if (Test-Path -LiteralPath $manifestPathTest) { Remove-Item -LiteralPath $manifestPathTest -Force }
+}
 $diagnoseScript = Join-Path $root 'scripts\diagnose.ps1'
 $savedErrorActionPreference = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'

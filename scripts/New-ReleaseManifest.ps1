@@ -9,11 +9,14 @@ if (-not $Root) { $Root = Split-Path $PSScriptRoot -Parent }
 $Root = (Resolve-Path -LiteralPath $Root).Path
 $version = (Get-Content -LiteralPath (Join-Path $Root 'VERSION') -Raw).Trim()
 $excluded = @('launcher.local.json', 'release-manifest.json')
+$outputFullPath = if ($OutputPath) { [IO.Path]::GetFullPath($OutputPath) } else { $null }
 $files = @(Get-ChildItem -LiteralPath $Root -Recurse -File | Where-Object {
+    $fullPath = [IO.Path]::GetFullPath($_.FullName)
     $_.FullName -notmatch '\\.git\\' -and
     $_.FullName -notmatch '\\output\\' -and
     $_.Name -notlike '*.bak' -and
-    $_.Name -notin $excluded
+    $_.Name -notin $excluded -and
+    (-not $outputFullPath -or -not [StringComparer]::OrdinalIgnoreCase.Equals($fullPath, $outputFullPath))
 }) | ForEach-Object {
     $hash = Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256
     [pscustomobject]@{
