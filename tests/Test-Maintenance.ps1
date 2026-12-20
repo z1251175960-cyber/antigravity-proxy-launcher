@@ -100,4 +100,6 @@ Assert-Maintenance (-not (Test-ManifestTimestamp -Value 'local')) 'manifest time
 Assert-Maintenance (Test-TagSubject -TagName 'v6.0.5' -Subject 'Release v6.0.5') 'tag subject contract'
 Assert-Maintenance (Test-TagAlignment -TagCommit 'abc' -HeadCommit 'abc') 'tag alignment'
 Assert-Maintenance (-not (Test-TagAlignment -TagCommit 'abc' -HeadCommit 'def')) 'tag misalignment'
+$releaseSummary = Get-ReleaseMetadataSummary -Metadata ([pscustomobject]@{ versionMatches = $true; changelogEntry = $true; tagAnnotated = $true; tagMatchesHead = $true })
+Assert-Maintenance ($releaseSummary.versionMatches -and $releaseSummary.tagMatchesHead) 'release metadata summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

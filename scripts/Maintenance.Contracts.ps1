@@ -268,3 +268,8 @@ function Test-TagAlignment {
     param([string]$TagCommit, [string]$HeadCommit)
     return [bool]($TagCommit -and $HeadCommit -and $TagCommit -eq $HeadCommit)
 }
+
+function Get-ReleaseMetadataSummary {
+    param([Parameter(Mandatory)]$Metadata)
+    [pscustomobject]@{ versionMatches = [bool]$Metadata.versionMatches; changelogEntry = [bool]$Metadata.changelogEntry; tagAnnotated = [bool]$Metadata.tagAnnotated; tagMatchesHead = [bool]$Metadata.tagMatchesHead }
+}

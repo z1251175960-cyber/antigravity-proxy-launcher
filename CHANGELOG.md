@@ -1071,3 +1071,7 @@ All notable changes to this project are documented here.
 ## 6.0.6 - 2026-12-20
 
 - Added tag-to-HEAD alignment validation.
+
+## 6.0.7 - 2026-12-20
+
+- Added a release metadata summary projection.
