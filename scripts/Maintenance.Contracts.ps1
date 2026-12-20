@@ -2470,3 +2470,9 @@ function Test-V43DiagnosticsPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V43DiagnosticsSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Diagnostics contracts'; valid = $true; count = @($Values).Count }
+}

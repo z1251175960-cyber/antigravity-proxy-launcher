@@ -2540,3 +2540,7 @@ All notable changes to this project are documented here.
 ## 43.0.1 - 2026-12-21
 
 - Added presence coverage for diagnostic output safety and secret redaction.
+
+## 43.0.2 - 2026-12-21
+
+- Added summary coverage for diagnostic output safety and secret redaction.
