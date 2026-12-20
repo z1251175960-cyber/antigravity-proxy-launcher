@@ -298,3 +298,8 @@ function Test-WorkflowPermission {
     param([Parameter(Mandatory)][string]$Text, [string]$Permission = 'contents: read')
     return [bool]($Text -match [regex]::Escape($Permission))
 }
+
+function Test-WorkflowTimeout {
+    param([Parameter(Mandatory)][string]$Text, [int]$Minutes = 15)
+    return [bool]($Text -match "(?m)^\s+timeout-minutes:\s*$Minutes\s*$")
+}
