@@ -811,4 +811,5 @@ Assert-Maintenance ((Test-V74CrossHostJsonBound -Values @('a','b') -Maximum 2) -
 Assert-Maintenance ((Test-V74CrossHostJsonSafeText -Value 'safe-text') -and -not (Test-V74CrossHostJsonSafeText -Value 'token=hidden')) 'Added safe coverage for cross-host JSON shape and nested structure parity.'
 $label = Get-V74CrossHostJsonLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for cross-host JSON shape and nested structure parity.'
 Assert-Maintenance ((Get-V74CrossHostJsonFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for cross-host JSON shape and nested structure parity.'
+$contract = Get-V74CrossHostJsonContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for cross-host JSON shape and nested structure parity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
