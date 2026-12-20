@@ -625,4 +625,5 @@ $contract = Get-V55ConcurrencyContract -Version '32.0.1'; Assert-Maintenance ($c
 Assert-Maintenance (Test-V56RemotePresence -Value 'present') 'Added presence coverage for remote provenance and upstream divergence records.'
 $summary = Get-V56RemoteSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for remote provenance and upstream divergence records.'
 Assert-Maintenance ((ConvertTo-V56RemoteCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for remote provenance and upstream divergence records.'
+Assert-Maintenance ((Get-V56RemoteCount -Values @('a','b','c')) -eq 3) 'Added count coverage for remote provenance and upstream divergence records.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
