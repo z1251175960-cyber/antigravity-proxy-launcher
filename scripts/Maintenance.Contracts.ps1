@@ -303,3 +303,8 @@ function Test-WorkflowTimeout {
     param([Parameter(Mandatory)][string]$Text, [int]$Minutes = 15)
     return [bool]($Text -match "(?m)^\s+timeout-minutes:\s*$Minutes\s*$")
 }
+
+function Test-WorkflowConcurrency {
+    param([Parameter(Mandatory)][string]$Text)
+    return [bool]($Text -match '(?m)^concurrency:\s*$' -and $Text -match 'cancel-in-progress:\s*true')
+}

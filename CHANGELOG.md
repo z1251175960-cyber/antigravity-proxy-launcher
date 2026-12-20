@@ -1099,3 +1099,7 @@ All notable changes to this project are documented here.
 ## 7.0.3 - 2026-12-20
 
 - Added workflow timeout policy matching.
+
+## 7.0.4 - 2026-12-20
+
+- Added workflow concurrency policy matching.

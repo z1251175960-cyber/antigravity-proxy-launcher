@@ -111,4 +111,5 @@ Assert-Maintenance ($gateSummary.tests -eq 'passed' -and $gateSummary.tagVerifie
 Assert-Maintenance (Test-RequiredWorkflowJob -Text "jobs:`n  powershell-51:`n" -JobName 'powershell-51') 'required workflow job'
 Assert-Maintenance (Test-WorkflowPermission -Text 'permissions:`n  contents: read') 'workflow read permission'
 Assert-Maintenance (Test-WorkflowTimeout -Text '    timeout-minutes: 15') 'workflow timeout'
+Assert-Maintenance (Test-WorkflowConcurrency -Text "concurrency:`n  cancel-in-progress: true") 'workflow concurrency'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
