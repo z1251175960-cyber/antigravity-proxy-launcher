@@ -991,3 +991,7 @@ All notable changes to this project are documented here.
 ## 4.0.6 - 2026-12-20
 
 - Added shortcut filename safety validation.
+
+## 4.0.7 - 2026-12-20
+
+- Added explicit launcher mode reporting.

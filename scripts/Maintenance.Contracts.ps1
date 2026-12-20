@@ -165,3 +165,10 @@ function Test-ShortcutFilename {
     param([Parameter(Mandatory)][string]$Name)
     return [bool]($Name -match '(?i)^[^\\/:*?"<>|]+\.lnk$')
 }
+
+function Get-LaunchMode {
+    param([switch]$ValidateOnly, [switch]$UseChromiumProxy)
+    if ($ValidateOnly) { return 'validate_only' }
+    if ($UseChromiumProxy) { return 'launch_with_chromium_proxy' }
+    return 'launch_with_environment_proxy'
+}

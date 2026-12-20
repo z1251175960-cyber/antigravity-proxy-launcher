@@ -63,4 +63,6 @@ Assert-Maintenance (-not (Test-ArgumentVector -Arguments @('a',3))) 'argument ve
 Assert-Maintenance ((Get-ShortcutBackupSequence -TargetPath 'x.lnk' -Existing @('x.lnk.bak')) -eq 'x.lnk.bak.1') 'shortcut backup sequence'
 Assert-Maintenance (Test-ShortcutFilename -Name 'Antigravity.lnk') 'safe shortcut filename'
 Assert-Maintenance (-not (Test-ShortcutFilename -Name '..\outside.lnk')) 'unsafe shortcut filename'
+Assert-Maintenance ((Get-LaunchMode -ValidateOnly) -eq 'validate_only') 'validate-only launch mode'
+Assert-Maintenance ((Get-LaunchMode -UseChromiumProxy) -eq 'launch_with_chromium_proxy') 'Chromium launch mode'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
