@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.1 - 2026-12-20
+
+- Made proxy candidate merging explicitly preserve first-seen discovery order while still aggregating duplicate sources.
+- Added a regression assertion for stable candidate ordering across PowerShell versions.
+
 ## 0.8.0 - 2026-12-20
 
 - Opened the deterministic-operations and release-quality series for the second half of the 20-increment round.

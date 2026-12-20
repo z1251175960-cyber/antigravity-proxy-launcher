@@ -593,6 +593,7 @@ function Merge-ProxyCandidates {
     param([AllowEmptyCollection()] [object[]]$Candidates = @())
 
     $seen = @{}
+    $ordered = New-Object 'System.Collections.Generic.List[object]'
     foreach ($candidate in $Candidates) {
         $key = $candidate.Uri.AbsoluteUri.TrimEnd('/').ToLowerInvariant()
         if ($seen.ContainsKey($key)) {
@@ -602,8 +603,9 @@ function Merge-ProxyCandidates {
         }
         $candidate.Sources = @($candidate.Sources | Select-Object -Unique)
         $seen[$key] = $candidate
-        $candidate
+        [void]$ordered.Add($candidate)
     }
+    return $ordered.ToArray()
 }
 
 function Get-ProxyListenerValidation {

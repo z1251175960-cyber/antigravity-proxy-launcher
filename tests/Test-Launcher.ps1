@@ -179,6 +179,8 @@ $candidateA = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Windows
 $candidateB = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Clash runtime'
 $mergedCandidates = @(Merge-ProxyCandidates -Candidates @($candidateA, $candidateB))
 Assert ($mergedCandidates.Count -eq 1 -and @($mergedCandidates[0].Sources).Count -eq 2) 'duplicate proxy candidates must preserve sources'
+$orderedCandidates = @(Merge-ProxyCandidates -Candidates @((New-ProxyCandidate -Value 'http://127.0.0.1:7896' -Source 'first'), (New-ProxyCandidate -Value 'http://127.0.0.1:7895' -Source 'second')))
+Assert ($orderedCandidates.Count -eq 2 -and $orderedCandidates[0].Port -eq 7896 -and $orderedCandidates[1].Port -eq 7895) 'proxy candidate order must be deterministic'
 Assert ((ConvertFrom-ClashPortValue -Value '"7897"') -eq 7897) 'quoted Clash port parsing'
 Assert ((ConvertFrom-ClashPortValue -Value "'7898'") -eq 7898) 'single-quoted Clash port parsing'
 Assert ($null -eq (ConvertFrom-ClashPortValue -Value '70000')) 'invalid Clash port range'
