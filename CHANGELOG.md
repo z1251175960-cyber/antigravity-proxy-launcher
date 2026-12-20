@@ -1155,3 +1155,7 @@ All notable changes to this project are documented here.
 ## 8.0.7 - 2026-12-20
 
 - Added bounded repository file inventory.
+
+## 8.0.8 - 2026-12-20
+
+- Added repository health JSON shape extraction.

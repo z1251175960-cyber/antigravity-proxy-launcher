@@ -375,3 +375,8 @@ function Get-BoundedRepositoryFileList {
     param([Parameter(Mandatory)][string[]]$Paths, [int]$Maximum = 1000)
     return @($Paths | Select-Object -First $Maximum)
 }
+
+function Get-HealthJsonShape {
+    param([Parameter(Mandatory)]$Health)
+    @($Health.PSObject.Properties.Name | Sort-Object)
+}
