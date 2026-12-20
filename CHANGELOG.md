@@ -2604,3 +2604,7 @@ All notable changes to this project are documented here.
 ## 44.0.7 - 2026-12-21
 
 - Added safe coverage for configuration migration and compatibility markers.
+
+## 44.0.8 - 2026-12-21
+
+- Added label coverage for configuration migration and compatibility markers.

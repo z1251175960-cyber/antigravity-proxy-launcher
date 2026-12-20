@@ -2569,3 +2569,10 @@ function Test-V44MigrationSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V44MigrationLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Migration contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}

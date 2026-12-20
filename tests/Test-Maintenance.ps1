@@ -509,4 +509,5 @@ Assert-Maintenance ((Get-V44MigrationCount -Values @('a','b','c')) -eq 3) 'Added
 Assert-Maintenance (Test-V44MigrationShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for configuration migration and compatibility markers.'
 Assert-Maintenance ((Test-V44MigrationBound -Values @('a','b') -Maximum 2) -and -not (Test-V44MigrationBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for configuration migration and compatibility markers.'
 Assert-Maintenance ((Test-V44MigrationSafeText -Value 'safe-text') -and -not (Test-V44MigrationSafeText -Value 'token=hidden')) 'Added safe coverage for configuration migration and compatibility markers.'
+$label = Get-V44MigrationLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for configuration migration and compatibility markers.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
