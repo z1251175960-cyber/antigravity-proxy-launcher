@@ -1608,3 +1608,9 @@ function Get-V29IntegrationSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Integration contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V29IntegrationCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

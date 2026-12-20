@@ -354,4 +354,5 @@ Assert-Maintenance ((Get-V28PerformanceFingerprint -Value ([pscustomobject]@{ be
 $contract = Get-V28PerformanceContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for bounded work, timeouts, output sizes, and scan budgets.'
 Assert-Maintenance (Test-V29IntegrationPresence -Value 'present') 'Added presence coverage for cross-command integration and schema consistency.'
 $summary = Get-V29IntegrationSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for cross-command integration and schema consistency.'
+Assert-Maintenance ((ConvertTo-V29IntegrationCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for cross-command integration and schema consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
