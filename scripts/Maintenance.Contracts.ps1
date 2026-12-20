@@ -466,3 +466,9 @@ function Get-ErrorCodeReference {
 function Get-VerificationGuideSummary {
     [pscustomobject]@{ localTests = @('powershell.exe','pwsh.exe'); releaseGate = 'scripts/Test-Release.ps1'; workflowJobs = @('powershell-51','powershell-7','release-gate') }
 }
+
+function Get-RollbackGuidance {
+    param([string]$Scope = 'release')
+    if ($Scope -eq 'release') { return 'Checkout the prior annotated tag; do not rewrite history.' }
+    return 'Restore only the scoped artifact with its recorded hash.'
+}

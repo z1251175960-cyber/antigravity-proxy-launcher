@@ -157,4 +157,5 @@ $errorReference = Get-ErrorCodeReference
 Assert-Maintenance ($errorReference.proxy_listener_invalid -like 'Proxy*' -and $errorReference.Count -eq 3) 'error code reference'
 $guideSummary = Get-VerificationGuideSummary
 Assert-Maintenance (@($guideSummary.localTests).Count -eq 2 -and @($guideSummary.workflowJobs).Count -eq 3) 'verification guide summary'
+Assert-Maintenance ((Get-RollbackGuidance) -like '*annotated tag*') 'rollback guidance'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -1227,3 +1227,7 @@ All notable changes to this project are documented here.
 ## 10.0.5 - 2026-12-20
 
 - Added a release verification guide summary.
+
+## 10.0.6 - 2026-12-20
+
+- Added explicit non-destructive rollback guidance.
