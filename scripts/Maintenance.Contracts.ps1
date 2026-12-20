@@ -202,3 +202,8 @@ function Get-SafeEndpointMetadata {
     param([Parameter(Mandatory)][Uri]$Uri)
     [pscustomobject]@{ scheme = $Uri.Scheme; host = $Uri.Host; port = $Uri.Port; pathLength = $Uri.AbsolutePath.Length; hasQuery = [bool]$Uri.Query; hasFragment = [bool]$Uri.Fragment }
 }
+
+function Get-ProxyIdentityMetadata {
+    param([Parameter(Mandatory)]$Candidate)
+    [pscustomobject]@{ identity = Get-CandidateIdentityKey -Candidate $Candidate; source = [string]$Candidate.Source; port = ([Uri]$Candidate.Uri).Port }
+}

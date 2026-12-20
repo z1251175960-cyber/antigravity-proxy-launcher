@@ -77,4 +77,6 @@ Assert-Maintenance (ConvertTo-StatusBoolean -Value 1) 'status boolean true'
 Assert-Maintenance (-not (ConvertTo-StatusBoolean -Value $null)) 'status boolean null'
 $endpoint = Get-SafeEndpointMetadata -Uri ([Uri]::new('https://example.test/token'))
 Assert-Maintenance ($endpoint.scheme -eq 'https' -and $endpoint.host -eq 'example.test' -and -not $endpoint.hasQuery) 'safe endpoint metadata'
+$identityMetadata = Get-ProxyIdentityMetadata -Candidate ([pscustomobject]@{ Uri = [Uri]::new('http://127.0.0.1:7890'); Source = 'fixture' })
+Assert-Maintenance ($identityMetadata.identity -eq 'http://127.0.0.1:7890' -and $identityMetadata.source -eq 'fixture') 'proxy identity metadata'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

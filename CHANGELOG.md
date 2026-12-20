@@ -1019,3 +1019,7 @@ All notable changes to this project are documented here.
 ## 5.0.3 - 2026-12-20
 
 - Added secret-free endpoint metadata.
+
+## 5.0.4 - 2026-12-20
+
+- Added structured proxy identity metadata.
