@@ -794,4 +794,5 @@ Assert-Maintenance ((Get-V72SecurityInputFingerprint -Value ([pscustomobject]@{ 
 $contract = Get-V72SecurityInputContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for unsafe input rejection and security boundary tests.'
 Assert-Maintenance (Test-V73CredentialFixturePresence -Value 'present') 'Added presence coverage for credential-free fixtures and secret-safe test data.'
 $summary = Get-V73CredentialFixtureSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for credential-free fixtures and secret-safe test data.'
+Assert-Maintenance ((ConvertTo-V73CredentialFixtureCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for credential-free fixtures and secret-safe test data.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

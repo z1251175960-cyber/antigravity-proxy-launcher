@@ -4336,3 +4336,9 @@ function Get-V73CredentialFixtureSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'CredentialFixture contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V73CredentialFixtureCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
