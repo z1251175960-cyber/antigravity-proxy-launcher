@@ -260,4 +260,5 @@ Assert-Maintenance (Test-V19ManifestShape -Value ([pscustomobject]@{ alpha = 1; 
 Assert-Maintenance ((Test-V19ManifestBound -Values @('a','b') -Maximum 2) -and -not (Test-V19ManifestBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for deterministic release manifest and digest integrity.'
 Assert-Maintenance ((Test-V19ManifestSafeText -Value 'safe-text') -and -not (Test-V19ManifestSafeText -Value 'token=hidden')) 'Added safe coverage for deterministic release manifest and digest integrity.'
 $label = Get-V19ManifestLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for deterministic release manifest and digest integrity.'
+Assert-Maintenance ((Get-V19ManifestFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for deterministic release manifest and digest integrity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
