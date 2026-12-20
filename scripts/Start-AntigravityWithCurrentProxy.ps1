@@ -49,9 +49,7 @@ if ($ProxyTimeoutMilliseconds -lt 100 -or $ProxyTimeoutMilliseconds -gt 10000) {
     throw 'ProxyTimeoutMilliseconds must be between 100 and 10000.'
 }
 $ProxyProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
-if ([string]::IsNullOrWhiteSpace($ChromiumBypassList) -or $ChromiumBypassList -match '["\r\n]') {
-    throw 'ChromiumBypassList must be non-empty and must not contain quotes or newlines.'
-}
+$ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList
 
 # Validation-only mode is intentionally usable when Antigravity is running or
 # not installed yet. It validates the network path without turning a harmless

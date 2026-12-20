@@ -32,6 +32,7 @@ if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTim
 if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $config.ProxyProbeTarget }
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
+$ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList
 
 $app = $null
 $appError = $null

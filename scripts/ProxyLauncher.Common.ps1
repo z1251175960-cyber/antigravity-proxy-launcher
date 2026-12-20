@@ -50,6 +50,23 @@ function Get-LauncherVersion {
     return $version
 }
 
+function ConvertTo-ChromiumBypassList {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string]$Value)
+
+    if ([string]::IsNullOrWhiteSpace($Value) -or $Value -match '["\r\n]') {
+        throw 'ChromiumBypassList must be non-empty and must not contain quotes or newlines.'
+    }
+    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    $normalized = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($item in ($Value -split '[;,]')) {
+        $token = $item.Trim()
+        if ($token -and $seen.Add($token)) { [void]$normalized.Add($token) }
+    }
+    if ($normalized.Count -eq 0) { throw 'ChromiumBypassList must contain at least one token.' }
+    return ($normalized -join ';')
+}
+
 function New-LauncherResult {
     [CmdletBinding()]
     param(
@@ -166,12 +183,8 @@ function Read-LauncherConfig {
     foreach ($name in 'AppPath', 'Arguments') {
         if ($defaults[$name] -isnot [string]) { throw "Configuration field $name must be a string." }
     }
-    if ($defaults.ChromiumBypassList -isnot [string] -or [string]::IsNullOrWhiteSpace($defaults.ChromiumBypassList)) {
-        throw 'Configuration field ChromiumBypassList must be a non-empty string.'
-    }
-    if ($defaults.ChromiumBypassList -match '["\r\n]') {
-        throw 'Configuration field ChromiumBypassList must not contain quotes or newlines.'
-    }
+    if ($defaults.ChromiumBypassList -isnot [string]) { throw 'Configuration field ChromiumBypassList must be a string.' }
+    $defaults.ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $defaults.ChromiumBypassList
     foreach ($name in 'StartupTimeoutSeconds', 'ProxyTimeoutMilliseconds') {
         if ($defaults[$name] -isnot [int] -and $defaults[$name] -isnot [long]) {
             throw "Configuration field $name must be an integer."

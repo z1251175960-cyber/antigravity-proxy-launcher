@@ -142,6 +142,11 @@ Assert ($startInfo.Arguments -match '--proxy-server=http://127\.0\.0\.1:7890') '
 Assert ($startInfo.Arguments -match '--proxy-bypass-list=localhost;127\.0\.0\.1;::1') 'Chromium loopback bypass missing'
 $customStartInfo = New-AntigravityStartInfo -AppPath 'C:\Example App\Antigravity.exe' -ProxyUrl 'http://127.0.0.1:7890' -ChromiumBypassList 'localhost;example.test' -UseChromiumProxy
 Assert ($customStartInfo.Arguments -match '--proxy-bypass-list=localhost;example\.test') 'custom Chromium bypass list missing'
+$normalizedBypass = ConvertTo-ChromiumBypassList -Value 'localhost, example.test;LOCALHOST'
+Assert ($normalizedBypass -eq 'localhost;example.test') 'Chromium bypass normalization'
+$bypassRejected = $false
+try { ConvertTo-ChromiumBypassList -Value 'localhost;"bad' | Out-Null } catch { $bypassRejected = $true }
+Assert $bypassRejected 'Chromium bypass must reject quotes'
 $quoted = Join-WindowsCommandLineArguments -ArgumentList @('--user-data-dir', 'C:\Program Files\Antigravity', 'a"b')
 Assert ($quoted -eq '--user-data-dir "C:\Program Files\Antigravity" "a\"b"') 'Windows argument quoting'
 $jsonArgs = ConvertFrom-LauncherArgumentsJson -Json '["--user-data-dir","C:\\Program Files\\Antigravity","plain"]'

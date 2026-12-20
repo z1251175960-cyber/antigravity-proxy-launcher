@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.3 - 2026-12-20
+
+- Added `ConvertTo-ChromiumBypassList` to normalize comma/semicolon-separated bypass tokens, remove case-insensitive duplicates, and reject quote/newline injection.
+- Launcher configuration, startup arguments, and status output now use the same effective bypass representation.
+
 ## 0.7.2 - 2026-12-20
 
 - Stopped retrying deterministic oversized configuration/runtime file failures; transient lock and I/O failures still use the bounded retry policy.
