@@ -2376,3 +2376,7 @@ All notable changes to this project are documented here.
 ## 38.0.10 - 2026-12-21
 
 - Added contract coverage for listener lifecycle, PID validation, and stale process handling.
+
+## 39.0.1 - 2026-12-21
+
+- Added presence coverage for child process isolation and environment ownership.
