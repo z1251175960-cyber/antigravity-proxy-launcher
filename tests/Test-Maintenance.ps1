@@ -246,4 +246,5 @@ Assert-Maintenance (Test-V18StatusPresence -Value 'present') 'Added presence cov
 $summary = Get-V18StatusSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for status, health scope, and diagnostic projections.'
 Assert-Maintenance ((ConvertTo-V18StatusCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for status, health scope, and diagnostic projections.'
 Assert-Maintenance ((Get-V18StatusCount -Values @('a','b','c')) -eq 3) 'Added count coverage for status, health scope, and diagnostic projections.'
+Assert-Maintenance (Test-V18StatusShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for status, health scope, and diagnostic projections.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

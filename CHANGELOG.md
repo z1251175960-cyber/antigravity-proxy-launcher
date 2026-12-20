@@ -1552,3 +1552,7 @@ All notable changes to this project are documented here.
 ## 18.0.4 - 2026-12-21
 
 - Added count coverage for status, health scope, and diagnostic projections.
+
+## 18.0.5 - 2026-12-21
+
+- Added shape coverage for status, health scope, and diagnostic projections.
