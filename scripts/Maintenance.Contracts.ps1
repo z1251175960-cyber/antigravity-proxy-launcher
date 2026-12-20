@@ -218,3 +218,8 @@ function Get-NoProxySummary {
     $clean = @($Tokens | Where-Object { $_ })
     [pscustomobject]@{ tokenCount = $clean.Count; hasLocalhost = [bool]($clean -contains 'localhost'); hasLoopbackIpv4 = [bool]($clean -contains '127.0.0.1'); hasLoopbackIpv6 = [bool]($clean -contains '::1') }
 }
+
+function ConvertTo-UtcTimestampText {
+    param([Parameter(Mandatory)][DateTime]$Value)
+    return $Value.ToUniversalTime().ToString('o', [Globalization.CultureInfo]::InvariantCulture)
+}

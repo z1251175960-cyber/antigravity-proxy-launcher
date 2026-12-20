@@ -83,4 +83,6 @@ $summary = Get-DiscoverySummary -Report ([pscustomobject]@{ candidateCount = 2; 
 Assert-Maintenance ($summary.candidateCount -eq 2 -and $summary.attemptCount -eq 2) 'discovery summary metadata'
 $noProxySummary = Get-NoProxySummary -Tokens @('localhost','127.0.0.1','::1')
 Assert-Maintenance ($noProxySummary.tokenCount -eq 3 -and $noProxySummary.hasLoopbackIpv6) 'NO_PROXY summary metadata'
+$timestampText = ConvertTo-UtcTimestampText -Value ([DateTime]::SpecifyKind([DateTime]'2026-12-20 00:00:00', [DateTimeKind]::Utc))
+Assert-Maintenance ($timestampText -match 'Z$') 'UTC timestamp text'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
