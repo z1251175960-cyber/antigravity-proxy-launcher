@@ -4094,3 +4094,9 @@ function ConvertTo-V69RedactionCanonicalKey {
  param([Parameter(Mandatory)] [string]$Value)
  return $Value.Trim().ToLowerInvariant()
 }
+
+function Get-V69RedactionCount {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ return @($Values).Count
+}

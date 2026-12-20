@@ -3588,3 +3588,7 @@ All notable changes to this project are documented here.
 ## 69.0.3 - 2026-12-21
 
 - Added canonical coverage for redaction of tokens, secrets, and credentials.
+
+## 69.0.4 - 2026-12-21
+
+- Added count coverage for redaction of tokens, secrets, and credentials.
