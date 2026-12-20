@@ -4634,3 +4634,9 @@ function Get-V77SchemaCompatContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'SchemaCompat contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V78IntegrationReceiptPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

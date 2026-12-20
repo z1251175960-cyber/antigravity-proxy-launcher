@@ -3936,3 +3936,7 @@ All notable changes to this project are documented here.
 ## 77.0.10 - 2026-12-21
 
 - Added contract coverage for schema compatibility and additive-field policy.
+
+## 78.0.1 - 2026-12-21
+
+- Added presence coverage for cross-command integration receipts and consistency.
