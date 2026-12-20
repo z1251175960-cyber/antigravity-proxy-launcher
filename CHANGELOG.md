@@ -1636,3 +1636,7 @@ All notable changes to this project are documented here.
 ## 20.0.5 - 2026-12-21
 
 - Added shape coverage for release metadata, tag alignment, and evidence receipts.
+
+## 20.0.6 - 2026-12-21
+
+- Added bounded coverage for release metadata, tag alignment, and evidence receipts.
