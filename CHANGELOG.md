@@ -3228,3 +3228,7 @@ All notable changes to this project are documented here.
 ## 60.0.3 - 2026-12-21
 
 - Added canonical coverage for README command inventory and usage discoverability.
+
+## 60.0.4 - 2026-12-21
+
+- Added count coverage for README command inventory and usage discoverability.
