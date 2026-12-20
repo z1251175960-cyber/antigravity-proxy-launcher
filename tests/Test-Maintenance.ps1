@@ -65,4 +65,6 @@ Assert-Maintenance (Test-ShortcutFilename -Name 'Antigravity.lnk') 'safe shortcu
 Assert-Maintenance (-not (Test-ShortcutFilename -Name '..\outside.lnk')) 'unsafe shortcut filename'
 Assert-Maintenance ((Get-LaunchMode -ValidateOnly) -eq 'validate_only') 'validate-only launch mode'
 Assert-Maintenance ((Get-LaunchMode -UseChromiumProxy) -eq 'launch_with_chromium_proxy') 'Chromium launch mode'
+$launchSummary = Get-LaunchResultSummary -Result ([pscustomobject]@{ Ok = $true; Mode = 'validate_only' })
+Assert-Maintenance ($launchSummary.ok -and $launchSummary.mode -eq 'validate_only' -and $null -eq $launchSummary.errorCode) 'launch result summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

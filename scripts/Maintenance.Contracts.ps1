@@ -172,3 +172,8 @@ function Get-LaunchMode {
     if ($UseChromiumProxy) { return 'launch_with_chromium_proxy' }
     return 'launch_with_environment_proxy'
 }
+
+function Get-LaunchResultSummary {
+    param([Parameter(Mandatory)]$Result)
+    [pscustomobject]@{ ok = [bool]$Result.Ok; mode = [string]$Result.Mode; errorCode = if ($Result.ErrorCode) { [string]$Result.ErrorCode } else { $null } }
+}
