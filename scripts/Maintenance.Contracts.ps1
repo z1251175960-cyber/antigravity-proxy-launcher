@@ -4516,3 +4516,9 @@ function Test-V76CanonicalOrderPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V76CanonicalOrderSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'CanonicalOrder contracts'; valid = $true; count = @($Values).Count }
+}

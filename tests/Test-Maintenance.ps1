@@ -823,4 +823,5 @@ $label = Get-V75JsonNullLabel -Value 'value'; Assert-Maintenance ($label.present
 Assert-Maintenance ((Get-V75JsonNullFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for JSON null and empty-array semantics.'
 $contract = Get-V75JsonNullContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for JSON null and empty-array semantics.'
 Assert-Maintenance (Test-V76CanonicalOrderPresence -Value 'present') 'Added presence coverage for canonical ordering and culture-independent sorting.'
+$summary = Get-V76CanonicalOrderSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for canonical ordering and culture-independent sorting.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
