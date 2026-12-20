@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.1 - 2026-12-20
+
+- Classified HTTP `407 Proxy Authentication Required` as a stable proxy authentication error.
+- Added a deterministic offline HTTP authentication-rejection fixture to the regression suite.
+
 ## 1.2.0 - 2026-12-20
 
 - Opened the v1.2 discovery/regression series after closing v1.1.

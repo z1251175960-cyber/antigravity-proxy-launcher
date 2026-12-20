@@ -11,24 +11,34 @@ function Assert([bool]$Condition, [string]$Message) {
 }
 
 function Test-ProtocolFixture {
-    param([ValidateSet('http', 'https', 'socks5')] [string]$Scheme, [switch]$Fragmented, [switch]$PassThru, [switch]$AllowFailure)
-    $port = Get-Random -Minimum 20000 -Maximum 45000
-    $job = Start-Job -ArgumentList $port, $Scheme, [bool]$Fragmented -ScriptBlock {
-        param($port, $scheme, $fragmented)
+    param([ValidateSet('http', 'https', 'socks5')] [string]$Scheme, [switch]$Fragmented, [switch]$AuthRequired, [switch]$PassThru, [switch]$AllowFailure)
+    # Ask the OS for an ephemeral port instead of guessing in a shared runner
+    # range; this avoids rare collisions with a real proxy or another test.
+    $portProbe = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Parse('127.0.0.1'), 0)
+    $portProbe.Start()
+    try { $port = ([Net.IPEndPoint]$portProbe.LocalEndpoint).Port } finally { $portProbe.Stop() }
+    $fixtureArguments = @($port, $Scheme, [bool]$Fragmented.IsPresent, [bool]$AuthRequired.IsPresent)
+    $job = Start-Job -ArgumentList $fixtureArguments -ScriptBlock {
+        param($port, $scheme, $fragmented, $authRequired)
+        $fragmentedFlag = [Convert]::ToBoolean($fragmented)
+        $authRequiredFlag = [Convert]::ToBoolean($authRequired)
         $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Parse('127.0.0.1'), $port)
         try {
             $listener.Start()
+            Write-Output 'bound'
             $client = $listener.AcceptTcpClient()
             try {
                 $stream = $client.GetStream()
                 $buffer = New-Object byte[] 2048
                 $null = $stream.Read($buffer, 0, $buffer.Length)
                 if ($scheme -eq 'http') {
-                    $response = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 200 Connection Established`r`n`r`n")
+                    $status = if ($authRequiredFlag) { 407 } else { 200 }
+                    $reason = if ($authRequiredFlag) { 'Proxy Authentication Required' } else { 'Connection Established' }
+                    $response = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 $status $reason`r`n`r`n")
                 } else {
-                    $response = [byte[]](5, 0)
+                    $response = [byte[]](5, $(if ($authRequiredFlag) { 2 } else { 0 }))
                 }
-                if ($fragmented) {
+                if ($fragmentedFlag) {
                     foreach ($byte in $response) {
                         $stream.Write([byte[]]@($byte), 0, 1)
                         $stream.Flush()
@@ -41,10 +51,16 @@ function Test-ProtocolFixture {
         } finally { $listener.Stop() }
     }
     try {
-        # Give the isolated job time to bind before the first ConnectAsync;
-        # otherwise a short protocol timeout can consume its one connection
-        # during process startup.
-        Start-Sleep -Milliseconds 500
+        # Wait for the isolated job to bind instead of guessing a startup
+        # delay; this keeps the one-connection fixture reliable on busy CI.
+        $ready = $false
+        for ($wait = 0; $wait -lt 200; $wait++) {
+            $jobOutput = @(Receive-Job -Job $job -Keep -ErrorAction SilentlyContinue)
+            if ($jobOutput | Where-Object { [string]$_ -like 'bound*' }) { $ready = $true; break }
+            if ($job.State -in @('Failed', 'Stopped', 'Blocked')) { break }
+            Start-Sleep -Milliseconds 25
+        }
+        if (-not $ready) { throw "Protocol fixture failed to bind for $Scheme." }
         $candidate = [pscustomobject]@{
             Uri = [Uri]::new("${Scheme}://127.0.0.1:$port")
             Source = 'test fixture'
@@ -273,6 +289,9 @@ Assert ($fragmentedHttp.Ok -and $fragmentedHttp.Code -eq 'ok') 'fragmented HTTP 
 Assert ($fragmentedSocks.Ok -and $fragmentedSocks.Code -eq 'ok') 'fragmented SOCKS5 protocol fixture'
 $plainHttpsResult = Test-ProtocolFixture -Scheme https -PassThru -AllowFailure
 Assert (-not $plainHttpsResult.Ok -and $plainHttpsResult.Code -eq 'tls_handshake_failed') 'HTTPS proxy candidates must classify plaintext responses as TLS failures'
+$httpAuthResult = Test-ProtocolFixture -Scheme http -AuthRequired -PassThru -AllowFailure
+Assert (-not $httpAuthResult.Ok -and $httpAuthResult.Code -eq 'http_auth_required') 'HTTP 407 fixture must classify authentication rejection'
+Assert ((Get-LauncherErrorCode -Message $httpAuthResult.Code) -eq 'proxy_auth_required') 'HTTP authentication rejection must map to stable launcher error code'
 
 Write-Host '[4/6] NO_PROXY preservation'
 $noProxy = Get-ProcessNoProxyValue

@@ -89,6 +89,7 @@ function Get-LauncherErrorCode {
         '^No verified local proxy listener found' { return 'proxy_not_found' }
         '^Proxy listener is not reachable' { return 'proxy_listener_invalid' }
         '^Remote proxy protocol validation failed' { return 'proxy_protocol_invalid' }
+        '(?i)http_auth_required|socks5_auth_required|requires credentials' { return 'proxy_auth_required' }
         '(?i)tls_handshake_failed|TLS handshake|SSL|certificate' { return 'proxy_tls_failed' }
         '(?i)probe_timeout|timed out|timeout' { return 'proxy_timeout' }
         '(?i)tcp_connect_failed|TCP connect failed' { return 'proxy_tcp_connect_failed' }
