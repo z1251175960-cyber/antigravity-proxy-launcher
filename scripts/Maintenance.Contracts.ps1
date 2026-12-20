@@ -926,3 +926,9 @@ function Get-V18StatusSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Status contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V18StatusCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
