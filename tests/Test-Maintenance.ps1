@@ -447,4 +447,5 @@ $summary = Get-V38ListenerSummary -Values @('a','b'); Assert-Maintenance ($summa
 Assert-Maintenance ((ConvertTo-V38ListenerCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for listener lifecycle, PID validation, and stale process handling.'
 Assert-Maintenance ((Get-V38ListenerCount -Values @('a','b','c')) -eq 3) 'Added count coverage for listener lifecycle, PID validation, and stale process handling.'
 Assert-Maintenance (Test-V38ListenerShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for listener lifecycle, PID validation, and stale process handling.'
+Assert-Maintenance ((Test-V38ListenerBound -Values @('a','b') -Maximum 2) -and -not (Test-V38ListenerBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for listener lifecycle, PID validation, and stale process handling.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
