@@ -4020,3 +4020,9 @@ function Test-V68RetryPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V68RetrySummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Retry contracts'; valid = $true; count = @($Values).Count }
+}

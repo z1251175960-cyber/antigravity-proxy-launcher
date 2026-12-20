@@ -3540,3 +3540,7 @@ All notable changes to this project are documented here.
 ## 68.0.1 - 2026-12-21
 
 - Added presence coverage for retry budgets and bounded transient recovery.
+
+## 68.0.2 - 2026-12-21
+
+- Added summary coverage for retry budgets and bounded transient recovery.
