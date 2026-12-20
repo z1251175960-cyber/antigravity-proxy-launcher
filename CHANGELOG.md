@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.7 - 2026-12-20
+
+- Added `Get-RepositoryHealth.ps1` for offline JSON/text summaries of version, Git heads, branch, clean-tree state, tracked files, and tags.
+- The health report reads local Git metadata only and does not perform a network fetch or expose credentials.
+
 ## 0.8.6 - 2026-12-20
 
 - Expanded the offline workflow check to require explicit push/pull-request triggers, read-only contents permission, and the launcher regression command.

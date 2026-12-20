@@ -1,0 +1,33 @@
+[CmdletBinding()]
+param(
+    [string]$Root = '',
+    [switch]$AsJson
+)
+
+$ErrorActionPreference = 'Stop'
+if (-not $Root) { $Root = Split-Path $PSScriptRoot -Parent }
+$Root = (Resolve-Path -LiteralPath $Root).Path
+. (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+$git = Get-Command git.exe -ErrorAction SilentlyContinue
+if (-not $git) { throw 'git.exe is required for repository health reporting.' }
+
+function Invoke-GitText([string[]]$Arguments) {
+    return ((& $git.Source -C $Root @Arguments 2>$null) -join "`n").Trim()
+}
+
+$dirty = @(& $git.Source -C $Root status --porcelain 2>$null)
+$tags = @(& $git.Source -C $Root tag --list 'v*' 2>$null)
+$result = [pscustomobject]@{
+    root = $Root
+    version = Get-LauncherVersion -Root $Root
+    head = Invoke-GitText @('rev-parse', 'HEAD')
+    branch = Invoke-GitText @('branch', '--show-current')
+    upstreamHead = Invoke-GitText @('rev-parse', 'upstream/main')
+    originHead = Invoke-GitText @('rev-parse', 'origin/main')
+    cleanTree = [bool]($dirty.Count -eq 0)
+    dirtyCount = $dirty.Count
+    trackedFileCount = @(& $git.Source -C $Root ls-files 2>$null).Count
+    tagCount = $tags.Count
+    latestTag = if ($tags.Count) { $tags | Sort-Object { try { [Version]($_ -replace '^v','') } catch { [Version]'0.0.0' } } -Descending | Select-Object -First 1 } else { $null }
+}
+if ($AsJson) { $result | ConvertTo-Json -Depth 4 } else { $result | Format-List }
