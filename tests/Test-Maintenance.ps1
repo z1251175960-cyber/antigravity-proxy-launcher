@@ -864,4 +864,5 @@ Assert-Maintenance ((Get-V79OperabilityFingerprint -Value ([pscustomobject]@{ be
 $contract = Get-V79OperabilityContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for operability receipts and maintenance-run summaries.'
 Assert-Maintenance (Test-V80ReproducibilityPresence -Value 'present') 'Added presence coverage for dual-host reproducibility and deterministic evidence.'
 $summary = Get-V80ReproducibilitySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for dual-host reproducibility and deterministic evidence.'
+Assert-Maintenance ((ConvertTo-V80ReproducibilityCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for dual-host reproducibility and deterministic evidence.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

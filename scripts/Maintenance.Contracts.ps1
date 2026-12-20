@@ -4770,3 +4770,9 @@ function Get-V80ReproducibilitySummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Reproducibility contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V80ReproducibilityCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

@@ -4024,3 +4024,7 @@ All notable changes to this project are documented here.
 ## 80.0.2 - 2026-12-21
 
 - Added summary coverage for dual-host reproducibility and deterministic evidence.
+
+## 80.0.3 - 2026-12-21
+
+- Added canonical coverage for dual-host reproducibility and deterministic evidence.
