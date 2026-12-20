@@ -90,4 +90,6 @@ Assert-Maintenance ($compact.healthy -and $compact.scope -eq 'proxy_only') 'comp
 Assert-Maintenance ((Get-JsonShapeFingerprint -Value ([pscustomobject]@{ b = 2; a = 1 })) -eq 'a|b') 'JSON shape fingerprint'
 $statusContract = Get-StatusContractSummary -Status ([pscustomobject]@{ resultSchemaVersion = 1; resultType = 'status'; healthy = $true; version = '5.0.10' })
 Assert-Maintenance ($statusContract.schemaVersion -eq 1 -and $statusContract.resultType -eq 'status') 'status contract summary'
+Assert-Maintenance (Test-RelativeManifestPath -Path 'docs/README.md') 'relative manifest path'
+Assert-Maintenance (-not (Test-RelativeManifestPath -Path '../outside')) 'manifest traversal rejected'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

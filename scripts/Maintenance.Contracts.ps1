@@ -238,3 +238,8 @@ function Get-StatusContractSummary {
     param([Parameter(Mandatory)]$Status)
     [pscustomobject]@{ schemaVersion = [int]$Status.resultSchemaVersion; resultType = [string]$Status.resultType; healthy = [bool]$Status.healthy; shape = Get-JsonShapeFingerprint -Value $Status }
 }
+
+function Test-RelativeManifestPath {
+    param([Parameter(Mandatory)][string]$Path)
+    return [bool]($Path -match '^[^/]+(?:/[^/]+)*$' -and $Path -notmatch '(^|/)\.\.?(/|$)' -and $Path -notmatch '^[A-Za-z]:|^/' -and $Path -notmatch '\\')
+}

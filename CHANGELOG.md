@@ -1047,3 +1047,7 @@ All notable changes to this project are documented here.
 ## 5.0.10 - 2026-12-20
 
 - Closed the v5 status and observability series.
+
+## 6.0.1 - 2026-12-20
+
+- Added a manifest relative-path predicate.
