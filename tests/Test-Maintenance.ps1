@@ -138,4 +138,5 @@ $provenance = Get-ProvenanceSummary -Health ([pscustomobject]@{ originUrl = 'o';
 Assert-Maintenance ($provenance.provenance -eq 'origin_and_upstream' -and $provenance.relation -eq 'ahead') 'provenance summary'
 Assert-Maintenance ((Get-PowerShellEdition) -in @('Desktop','Core')) 'PowerShell edition'
 Assert-Maintenance (Test-ParserDiagnostics -Errors @()) 'parser diagnostics clean'
+Assert-Maintenance ((Get-CultureIndependentKey -Value 'A10') -ne (Get-CultureIndependentKey -Value 'A2')) 'culture-independent key'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

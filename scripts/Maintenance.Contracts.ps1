@@ -399,3 +399,8 @@ function Test-ParserDiagnostics {
     param([AllowNull()]$Errors)
     return [bool](@($Errors).Count -eq 0)
 }
+
+function Get-CultureIndependentKey {
+    param([Parameter(Mandatory)][string]$Value)
+    return (($Value.ToCharArray() | ForEach-Object { '{0:D5}' -f [int][char]$_ }) -join '')
+}
