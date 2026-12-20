@@ -555,9 +555,10 @@ function Test-ProxyListener {
     param(
         [Parameter(Mandatory)] [pscustomobject]$Candidate,
         [int]$TimeoutMilliseconds = 1500,
-        [switch]$AllowUnknownOwner
+        [switch]$AllowUnknownOwner,
+        [string]$ConnectTarget = 'www.googleapis.com:443'
     )
-    return [bool](Get-ProxyListenerValidation -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner).Ok
+    return [bool](Get-ProxyListenerValidation -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget).Ok
 }
 
 function Resolve-LocalProxy {
@@ -591,9 +592,27 @@ function Resolve-LocalProxy {
     throw 'No verified local proxy listener found. Start Clash/v2rayN/Mihomo and retry, or pass -Proxy explicitly.'
 }
 
+function ConvertFrom-WindowsProxyOverride {
+    [CmdletBinding()]
+    param([AllowEmptyString()] [string]$Value = '')
+
+    foreach ($item in ($Value -split '[;,]')) {
+        $clean = $item.Trim()
+        if (-not $clean -or $clean -match '[\r\n]') { continue }
+        if ($clean -ieq '<local>') { 'localhost'; continue }
+        $clean
+    }
+}
+
+function Get-WindowsProxyBypassValue {
+    $settings = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
+    if (-not $settings) { return @() }
+    return @(ConvertFrom-WindowsProxyOverride -Value ([string]$settings.ProxyOverride) | Select-Object -Unique)
+}
+
 function Get-ProcessNoProxyValue {
     $existing = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
-    $values = @('localhost', '127.0.0.1', '::1') + @(([string]$existing) -split ',')
+    $values = @('localhost', '127.0.0.1', '::1') + @(([string]$existing) -split ',') + @(Get-WindowsProxyBypassValue)
     return (($values | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique) -join ',')
 }
 

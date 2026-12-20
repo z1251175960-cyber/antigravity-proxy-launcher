@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.9 - 2026-12-20
+
+- Merged Windows Internet Settings `ProxyOverride` entries into child-process `NO_PROXY` while normalizing semicolon/comma separators and `<local>`.
+- Fixed the v0.5.8 listener wrapper so configurable probe targets reach the detailed validation path.
+
 ## 0.5.8 - 2026-12-20
 
 - Added strictly validated `ProxyProbeTarget` configuration/CLI support for choosing the HTTP CONNECT destination host and port.

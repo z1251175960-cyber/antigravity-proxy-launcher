@@ -192,6 +192,8 @@ $noProxy = Get-ProcessNoProxyValue
 Assert ($noProxy -match '(^|,)localhost(,|$)') 'localhost missing from NO_PROXY'
 Assert ($noProxy -match '(^|,)127\.0\.0\.1(,|$)') '127.0.0.1 missing from NO_PROXY'
 Assert ($noProxy -split ',' -contains '::1') '::1 missing from NO_PROXY'
+$overrideValues = @(ConvertFrom-WindowsProxyOverride -Value '<local>;*.example.test; localhost')
+Assert ($overrideValues -contains 'localhost' -and $overrideValues -contains '*.example.test') 'Windows ProxyOverride conversion'
 $oldNoProxy = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
 try {
     $env:NO_PROXY = 'example.test'
