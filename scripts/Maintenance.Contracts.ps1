@@ -1019,3 +1019,10 @@ function Test-V19ManifestSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V19ManifestLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Manifest contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
