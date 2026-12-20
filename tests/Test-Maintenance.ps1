@@ -636,4 +636,5 @@ Assert-Maintenance (Test-V57BranchPresence -Value 'present') 'Added presence cov
 $summary = Get-V57BranchSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for branch alignment and fork-only publication.'
 Assert-Maintenance ((ConvertTo-V57BranchCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for branch alignment and fork-only publication.'
 Assert-Maintenance ((Get-V57BranchCount -Values @('a','b','c')) -eq 3) 'Added count coverage for branch alignment and fork-only publication.'
+Assert-Maintenance (Test-V57BranchShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for branch alignment and fork-only publication.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
