@@ -3933,3 +3933,10 @@ function Test-V66OutputBudgetSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V66OutputBudgetLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'OutputBudget contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
