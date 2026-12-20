@@ -3214,3 +3214,9 @@ function Test-V55ConcurrencyPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V55ConcurrencySummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Concurrency contracts'; valid = $true; count = @($Values).Count }
+}

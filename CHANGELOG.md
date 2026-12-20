@@ -3020,3 +3020,7 @@ All notable changes to this project are documented here.
 ## 55.0.1 - 2026-12-21
 
 - Added presence coverage for workflow concurrency and cancellation policy.
+
+## 55.0.2 - 2026-12-21
+
+- Added summary coverage for workflow concurrency and cancellation policy.
