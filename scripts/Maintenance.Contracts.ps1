@@ -1106,3 +1106,9 @@ function Test-V21WorkflowPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V21WorkflowSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Workflow contracts'; valid = $true; count = @($Values).Count }
+}
