@@ -2346,3 +2346,9 @@ function Test-V41LaunchModePresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V41LaunchModeSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'LaunchMode contracts'; valid = $true; count = @($Values).Count }
+}
