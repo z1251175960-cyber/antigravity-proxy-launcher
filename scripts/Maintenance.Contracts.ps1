@@ -472,3 +472,9 @@ function Get-RollbackGuidance {
     if ($Scope -eq 'release') { return 'Checkout the prior annotated tag; do not rewrite history.' }
     return 'Restore only the scoped artifact with its recorded hash.'
 }
+
+function Test-DocumentationParity {
+    param([Parameter(Mandatory)][string]$Primary, [Parameter(Mandatory)][string]$Secondary, [string[]]$Required = @())
+    foreach ($token in $Required) { if ($Primary -notmatch [regex]::Escape($token) -or $Secondary -notmatch [regex]::Escape($token)) { return $false } }
+    return $true
+}

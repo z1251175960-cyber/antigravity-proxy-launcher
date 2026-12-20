@@ -1231,3 +1231,7 @@ All notable changes to this project are documented here.
 ## 10.0.6 - 2026-12-20
 
 - Added explicit non-destructive rollback guidance.
+
+## 10.0.7 - 2026-12-20
+
+- Added required-token documentation parity checking.
