@@ -1372,3 +1372,7 @@ All notable changes to this project are documented here.
 ## 13.0.9 - 2026-12-21
 
 - Added fingerprint coverage for proxy URI, authority, and IPv6 normalization.
+
+## 13.0.10 - 2026-12-21
+
+- Added contract coverage for proxy URI, authority, and IPv6 normalization.
