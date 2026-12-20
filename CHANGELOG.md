@@ -3556,3 +3556,7 @@ All notable changes to this project are documented here.
 ## 68.0.5 - 2026-12-21
 
 - Added shape coverage for retry budgets and bounded transient recovery.
+
+## 68.0.6 - 2026-12-21
+
+- Added bounded coverage for retry budgets and bounded transient recovery.
