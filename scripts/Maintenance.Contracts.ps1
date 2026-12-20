@@ -1081,3 +1081,10 @@ function Test-V20ReleaseSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V20ReleaseLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Release contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}

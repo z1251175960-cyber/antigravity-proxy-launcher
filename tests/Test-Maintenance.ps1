@@ -269,4 +269,5 @@ Assert-Maintenance ((Get-V20ReleaseCount -Values @('a','b','c')) -eq 3) 'Added c
 Assert-Maintenance (Test-V20ReleaseShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for release metadata, tag alignment, and evidence receipts.'
 Assert-Maintenance ((Test-V20ReleaseBound -Values @('a','b') -Maximum 2) -and -not (Test-V20ReleaseBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for release metadata, tag alignment, and evidence receipts.'
 Assert-Maintenance ((Test-V20ReleaseSafeText -Value 'safe-text') -and -not (Test-V20ReleaseSafeText -Value 'token=hidden')) 'Added safe coverage for release metadata, tag alignment, and evidence receipts.'
+$label = Get-V20ReleaseLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for release metadata, tag alignment, and evidence receipts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
