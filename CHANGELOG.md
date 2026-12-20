@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.4 - 2026-12-20
+
+- Diagnose JSON now reports safe endpoint scheme/host/port metadata and query
+  or fragment presence without echoing the full URL or path contents.
+
 ## 1.3.3 - 2026-12-20
 
 - Status JSON now flattens the selected listener validation reason, owner, and

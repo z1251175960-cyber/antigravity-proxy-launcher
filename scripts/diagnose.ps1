@@ -101,6 +101,12 @@ if ($AsJson) {
         resultSchemaVersion = 1
         resultType = 'diagnose'
         url = $url
+        endpointScheme = $endpoint.Scheme
+        endpointHost = $endpoint.DnsSafeHost
+        endpointPort = $endpoint.Port
+        endpointPathLength = $endpoint.AbsolutePath.Length
+        endpointHasQuery = [bool]$endpoint.Query
+        endpointHasFragment = [bool]$endpoint.Fragment
         requestTimeoutSeconds = $RequestTimeoutSeconds
         proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
         selectedProxy = $Proxy
