@@ -556,4 +556,5 @@ Assert-Maintenance (Test-V49PathPresence -Value 'present') 'Added presence cover
 $summary = Get-V49PathSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for repository-relative paths and filesystem confinement.'
 Assert-Maintenance ((ConvertTo-V49PathCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for repository-relative paths and filesystem confinement.'
 Assert-Maintenance ((Get-V49PathCount -Values @('a','b','c')) -eq 3) 'Added count coverage for repository-relative paths and filesystem confinement.'
+Assert-Maintenance (Test-V49PathShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for repository-relative paths and filesystem confinement.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
