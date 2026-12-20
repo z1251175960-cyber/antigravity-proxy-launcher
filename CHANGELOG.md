@@ -1800,3 +1800,7 @@ All notable changes to this project are documented here.
 ## 24.0.6 - 2026-12-21
 
 - Added bounded coverage for bounded filesystem access and path confinement.
+
+## 24.0.7 - 2026-12-21
+
+- Added safe coverage for bounded filesystem access and path confinement.
