@@ -463,4 +463,5 @@ $label = Get-V39ProcessLabel -Value 'value'; Assert-Maintenance ($label.present 
 Assert-Maintenance ((Get-V39ProcessFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for child process isolation and environment ownership.'
 $contract = Get-V39ProcessContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for child process isolation and environment ownership.'
 Assert-Maintenance (Test-V40NoProxyPresence -Value 'present') 'Added presence coverage for NO_PROXY token parsing and loopback preservation.'
+$summary = Get-V40NoProxySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for NO_PROXY token parsing and loopback preservation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

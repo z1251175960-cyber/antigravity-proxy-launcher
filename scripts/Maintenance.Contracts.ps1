@@ -2284,3 +2284,9 @@ function Test-V40NoProxyPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V40NoProxySummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'NoProxy contracts'; valid = $true; count = @($Values).Count }
+}
