@@ -352,4 +352,5 @@ Assert-Maintenance ((Test-V28PerformanceSafeText -Value 'safe-text') -and -not (
 $label = Get-V28PerformanceLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for bounded work, timeouts, output sizes, and scan budgets.'
 Assert-Maintenance ((Get-V28PerformanceFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for bounded work, timeouts, output sizes, and scan budgets.'
 $contract = Get-V28PerformanceContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for bounded work, timeouts, output sizes, and scan budgets.'
+Assert-Maintenance (Test-V29IntegrationPresence -Value 'present') 'Added presence coverage for cross-command integration and schema consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
