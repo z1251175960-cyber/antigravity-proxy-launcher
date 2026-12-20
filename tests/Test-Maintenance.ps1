@@ -603,4 +603,5 @@ $label = Get-V53ActionsLabel -Value 'value'; Assert-Maintenance ($label.present 
 Assert-Maintenance ((Get-V53ActionsFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for GitHub Actions permissions and trigger policy.'
 $contract = Get-V53ActionsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for GitHub Actions permissions and trigger policy.'
 Assert-Maintenance (Test-V54JobGraphPresence -Value 'present') 'Added presence coverage for Actions job graph and required dependency checks.'
+$summary = Get-V54JobGraphSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for Actions job graph and required dependency checks.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

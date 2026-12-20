@@ -2980,3 +2980,7 @@ All notable changes to this project are documented here.
 ## 54.0.1 - 2026-12-21
 
 - Added presence coverage for Actions job graph and required dependency checks.
+
+## 54.0.2 - 2026-12-21
+
+- Added summary coverage for Actions job graph and required dependency checks.

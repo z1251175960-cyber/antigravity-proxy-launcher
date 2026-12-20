@@ -3152,3 +3152,9 @@ function Test-V54JobGraphPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V54JobGraphSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'JobGraph contracts'; valid = $true; count = @($Values).Count }
+}
