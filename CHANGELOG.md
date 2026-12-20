@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.3 - 2026-12-20
+
+- Status JSON now flattens the selected listener validation reason, owner, and
+  listener count for automation while retaining the full nested object.
+
 ## 1.3.2 - 2026-12-20
 
 - Successful structured launcher JSON now includes the detailed
