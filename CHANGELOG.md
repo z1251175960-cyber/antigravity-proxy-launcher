@@ -2468,3 +2468,7 @@ All notable changes to this project are documented here.
 ## 41.0.3 - 2026-12-21
 
 - Added canonical coverage for launch mode selection and validation-only behavior.
+
+## 41.0.4 - 2026-12-21
+
+- Added count coverage for launch mode selection and validation-only behavior.

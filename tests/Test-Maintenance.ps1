@@ -475,4 +475,5 @@ $contract = Get-V40NoProxyContract -Version '32.0.1'; Assert-Maintenance ($contr
 Assert-Maintenance (Test-V41LaunchModePresence -Value 'present') 'Added presence coverage for launch mode selection and validation-only behavior.'
 $summary = Get-V41LaunchModeSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for launch mode selection and validation-only behavior.'
 Assert-Maintenance ((ConvertTo-V41LaunchModeCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for launch mode selection and validation-only behavior.'
+Assert-Maintenance ((Get-V41LaunchModeCount -Values @('a','b','c')) -eq 3) 'Added count coverage for launch mode selection and validation-only behavior.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
