@@ -51,4 +51,6 @@ Assert-Maintenance ((Get-CandidateIdentityKey -Candidate $sortedCandidates[0]) -
 Assert-Maintenance (Test-DiscoveryLimit -Value 1) 'minimum discovery limit'
 Assert-Maintenance (Test-DiscoveryLimit -Value 256) 'maximum discovery limit'
 Assert-Maintenance (-not (Test-DiscoveryLimit -Value 257)) 'discovery limit overflow'
+$discoverySummary = Get-DiscoveryOutcomeSummary -Attempts @([pscustomobject]@{ ok = $true }, [pscustomobject]@{ ok = $false })
+Assert-Maintenance ($discoverySummary.attemptCount -eq 2 -and $discoverySummary.successCount -eq 1 -and $discoverySummary.failureCount -eq 1) 'discovery outcome summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -963,3 +963,7 @@ All notable changes to this project are documented here.
 ## 3.0.9 - 2026-12-20
 
 - Added bounded discovery-limit validation.
+
+## 3.0.10 - 2026-12-20
+
+- Closed the v3 protocol and discovery series with an outcome summary.

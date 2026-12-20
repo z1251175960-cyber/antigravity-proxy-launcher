@@ -126,3 +126,8 @@ function Test-DiscoveryLimit {
     param([int]$Value)
     return [bool]($Value -ge 1 -and $Value -le 256)
 }
+
+function Get-DiscoveryOutcomeSummary {
+    param([Parameter(Mandatory)][object[]]$Attempts)
+    [pscustomobject]@{ attemptCount = @($Attempts).Count; successCount = @($Attempts | Where-Object { $_.ok }).Count; failureCount = @($Attempts | Where-Object { -not $_.ok }).Count }
+}
