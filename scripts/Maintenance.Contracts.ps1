@@ -437,3 +437,7 @@ function Get-CrossHostShapeKey {
     param([Parameter(Mandatory)]$Shape)
     return ((@($Shape.paths) | Sort-Object) -join '|')
 }
+
+function Get-PortabilitySummary {
+    [pscustomobject]@{ edition = Get-PowerShellEdition; utf8 = 'UTF-8'; lineEndings = 'LF-canonical'; pathSeparators = 'slash-contract' }
+}

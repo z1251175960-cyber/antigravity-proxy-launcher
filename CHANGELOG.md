@@ -1203,3 +1203,7 @@ All notable changes to this project are documented here.
 ## 9.0.9 - 2026-12-20
 
 - Added a normalized cross-host JSON shape key.
+
+## 9.0.10 - 2026-12-20
+
+- Closed the v9 portability and compatibility series.

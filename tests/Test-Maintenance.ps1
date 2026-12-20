@@ -146,4 +146,6 @@ Assert-Maintenance ((Get-Utf8Bytes -Text 'abc').Count -eq 3) 'UTF-8 byte convers
 Assert-Maintenance (Test-OptionalCommand -Name 'powershell.exe') 'optional command discovery'
 Assert-Maintenance (Test-CiCheckout -Text 'uses: actions/checkout@v4`nfetch-depth: 0') 'CI checkout predicate'
 Assert-Maintenance ((Get-CrossHostShapeKey -Shape ([pscustomobject]@{ paths = @('b','a') })) -eq 'a|b') 'cross-host shape key'
+$portability = Get-PortabilitySummary
+Assert-Maintenance ($portability.utf8 -eq 'UTF-8' -and $portability.lineEndings -eq 'LF-canonical') 'portability summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
