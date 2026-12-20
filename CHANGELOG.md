@@ -3240,3 +3240,7 @@ All notable changes to this project are documented here.
 ## 60.0.6 - 2026-12-21
 
 - Added bounded coverage for README command inventory and usage discoverability.
+
+## 60.0.7 - 2026-12-21
+
+- Added safe coverage for README command inventory and usage discoverability.

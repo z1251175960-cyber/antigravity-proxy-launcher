@@ -668,4 +668,5 @@ Assert-Maintenance ((ConvertTo-V60ReadmeCanonicalKey -Value '  MIXED-Key  ') -eq
 Assert-Maintenance ((Get-V60ReadmeCount -Values @('a','b','c')) -eq 3) 'Added count coverage for README command inventory and usage discoverability.'
 Assert-Maintenance (Test-V60ReadmeShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for README command inventory and usage discoverability.'
 Assert-Maintenance ((Test-V60ReadmeBound -Values @('a','b') -Maximum 2) -and -not (Test-V60ReadmeBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for README command inventory and usage discoverability.'
+Assert-Maintenance ((Test-V60ReadmeSafeText -Value 'safe-text') -and -not (Test-V60ReadmeSafeText -Value 'token=hidden')) 'Added safe coverage for README command inventory and usage discoverability.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
