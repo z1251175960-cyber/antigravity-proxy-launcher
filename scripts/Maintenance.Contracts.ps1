@@ -1112,3 +1112,9 @@ function Get-V21WorkflowSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Workflow contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V21WorkflowCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
