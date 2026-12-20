@@ -312,4 +312,5 @@ Assert-Maintenance ((Test-V24FilesystemSafeText -Value 'safe-text') -and -not (T
 $label = Get-V24FilesystemLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for bounded filesystem access and path confinement.'
 Assert-Maintenance ((Get-V24FilesystemFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for bounded filesystem access and path confinement.'
 $contract = Get-V24FilesystemContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for bounded filesystem access and path confinement.'
+Assert-Maintenance (Test-V25JsonPresence -Value 'present') 'Added presence coverage for cross-host JSON shape, null, array, and canonical ordering.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

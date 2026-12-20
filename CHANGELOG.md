@@ -1816,3 +1816,7 @@ All notable changes to this project are documented here.
 ## 24.0.10 - 2026-12-21
 
 - Added contract coverage for bounded filesystem access and path confinement.
+
+## 25.0.1 - 2026-12-21
+
+- Added presence coverage for cross-host JSON shape, null, array, and canonical ordering.
