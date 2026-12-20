@@ -415,4 +415,5 @@ $contract = Get-V34TlsContract -Version '32.0.1'; Assert-Maintenance ($contract.
 Assert-Maintenance (Test-V35Ipv6Presence -Value 'present') 'Added presence coverage for IPv6 authority parsing and address canonicalization.'
 $summary = Get-V35Ipv6Summary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for IPv6 authority parsing and address canonicalization.'
 Assert-Maintenance ((ConvertTo-V35Ipv6CanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for IPv6 authority parsing and address canonicalization.'
+Assert-Maintenance ((Get-V35Ipv6Count -Values @('a','b','c')) -eq 3) 'Added count coverage for IPv6 authority parsing and address canonicalization.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
