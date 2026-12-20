@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.4 - 2026-12-20
+
+- Added monotonic elapsed-millisecond measurements to discovery reports and
+  individual validation attempts.
+- Timing is diagnostic metadata only and does not alter candidate ordering or
+  timeout behavior.
+
 ## 0.9.3 - 2026-12-20
 
 - Added scheme, protocol, protocol-code, and validation-reason fields to each

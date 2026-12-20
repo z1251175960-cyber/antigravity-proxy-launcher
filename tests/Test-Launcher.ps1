@@ -195,8 +195,9 @@ Assert ($null -eq (ConvertFrom-ClashPortValue -Value '70000')) 'invalid Clash po
 $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds 100 -ConnectTarget 'example.test:8443'
 Assert ($null -ne $discoveryReport.attempts -and $discoveryReport.candidateCount -ge 0 -and $discoveryReport.timeoutMilliseconds -eq 100) 'proxy discovery report shape'
 if (@($discoveryReport.attempts).Count -gt 0) {
-    Assert ($discoveryReport.attempts[0].scheme -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'protocolCode') 'discovery attempts should expose transport details'
+    Assert ($discoveryReport.attempts[0].scheme -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'protocolCode' -and $discoveryReport.attempts[0].elapsedMilliseconds -ge 0) 'discovery attempts should expose transport details and timing'
 }
+Assert ($discoveryReport.elapsedMilliseconds -ge 0) 'discovery report should expose bounded total timing'
 $probeTarget = ConvertTo-ProxyProbeTarget -Target 'example.test:8443'
 Assert ($probeTarget -eq 'example.test:8443') 'proxy probe target parsing'
 Assert ((ConvertTo-ProxyProbeTarget -Target 'WWW.Example.TEST:443') -eq 'www.example.test:443') 'proxy probe hostname normalization'

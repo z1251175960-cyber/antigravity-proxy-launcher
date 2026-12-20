@@ -740,6 +740,7 @@ function Get-ProxyDiscoveryReport {
     )
 
     $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
+    $reportClock = [Diagnostics.Stopwatch]::StartNew()
     $attempts = New-Object 'System.Collections.Generic.List[object]'
     $sourceError = $null
     try { $candidates = @(Get-ProxyCandidates) } catch {
@@ -747,7 +748,9 @@ function Get-ProxyDiscoveryReport {
         $sourceError = $_.Exception.Message
     }
     foreach ($candidate in $candidates) {
+        $attemptClock = [Diagnostics.Stopwatch]::StartNew()
         $validation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
+        $attemptClock.Stop()
         [void]$attempts.Add([pscustomobject]@{
             proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
             scheme = $candidate.Uri.Scheme
@@ -758,16 +761,19 @@ function Get-ProxyDiscoveryReport {
             protocol = $validation.Protocol
             protocolCode = $validation.ProtocolCode
             validationReason = $validation.Reason
+            elapsedMilliseconds = [int][Math]::Min([int]::MaxValue, $attemptClock.ElapsedMilliseconds)
             validation = $validation
         })
     }
     $acceptedCount = 0
     foreach ($attempt in $attempts) { if ($attempt.accepted) { $acceptedCount++ } }
+    $reportClock.Stop()
     $attemptArray = $attempts.ToArray()
     [pscustomobject]@{
         generatedAtUtc = [DateTime]::UtcNow.ToString('o')
         connectTarget = $ConnectTarget
         timeoutMilliseconds = $TimeoutMilliseconds
+        elapsedMilliseconds = [int][Math]::Min([int]::MaxValue, $reportClock.ElapsedMilliseconds)
         candidateCount = $candidates.Count
         acceptedCount = $acceptedCount
         sourceError = $sourceError
