@@ -2910,3 +2910,9 @@ function Get-V50DigestSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Digest contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V50DigestCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

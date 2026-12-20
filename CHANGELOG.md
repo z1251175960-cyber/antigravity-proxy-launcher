@@ -2824,3 +2824,7 @@ All notable changes to this project are documented here.
 ## 50.0.2 - 2026-12-21
 
 - Added summary coverage for manifest canonical lines and content digest integrity.
+
+## 50.0.3 - 2026-12-21
+
+- Added canonical coverage for manifest canonical lines and content digest integrity.
