@@ -1215,3 +1215,7 @@ All notable changes to this project are documented here.
 ## 10.0.2 - 2026-12-20
 
 - Added example configuration summary.
+
+## 10.0.3 - 2026-12-20
+
+- Added an error-code troubleshooting step lookup.

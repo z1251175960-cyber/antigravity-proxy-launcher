@@ -152,4 +152,5 @@ $readmeSummary = Get-ReadmeCommandSummary -Text (Get-Content -LiteralPath (Join-
 Assert-Maintenance ($readmeSummary.hasStart -and $readmeSummary.hasStatus) 'README command summary'
 $configSummary = Get-ExampleConfigSummary -Config (Get-Content -LiteralPath (Join-Path $root 'launcher.example.json') -Raw | ConvertFrom-Json)
 Assert-Maintenance ($configSummary.schemaVersion -eq 1 -and $configSummary.hasBypass) 'example config summary'
+Assert-Maintenance ((Get-TroubleshootingStep -Code 'proxy_listener_invalid') -like 'Check*') 'troubleshooting step'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

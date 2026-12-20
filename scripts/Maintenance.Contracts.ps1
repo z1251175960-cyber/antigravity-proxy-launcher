@@ -451,3 +451,10 @@ function Get-ExampleConfigSummary {
     param([Parameter(Mandatory)]$Config)
     [pscustomobject]@{ schemaVersion = [int]$Config.SchemaVersion; hasProxy = [bool]$Config.Proxy; hasTimeout = [bool]$Config.ProxyTimeoutMilliseconds; hasBypass = [bool]$Config.ChromiumBypassList }
 }
+
+function Get-TroubleshootingStep {
+    param([Parameter(Mandatory)][string]$Code)
+    $steps = @{ proxy_listener_invalid = 'Check proxy listener ownership and protocol'; configuration_invalid = 'Validate launcher.local.json schema'; app_not_found = 'Set an explicit Antigravity.exe path' }
+    if ($steps.ContainsKey($Code)) { return $steps[$Code] }
+    return 'Review structured error output'
+}
