@@ -4150,3 +4150,9 @@ function Get-V70UriValidationSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'UriValidation contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V70UriValidationCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
