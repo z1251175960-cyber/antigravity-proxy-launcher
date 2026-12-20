@@ -2916,3 +2916,7 @@ All notable changes to this project are documented here.
 ## 52.0.5 - 2026-12-21
 
 - Added shape coverage for annotated tag provenance and commit alignment.
+
+## 52.0.6 - 2026-12-21
+
+- Added bounded coverage for annotated tag provenance and commit alignment.

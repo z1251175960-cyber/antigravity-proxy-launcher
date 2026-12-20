@@ -3053,3 +3053,9 @@ function Test-V52TagShape {
  foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
  return $true
 }
+
+function Test-V52TagBound {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
+ return [bool](@($Values).Count -le $Maximum)
+}
