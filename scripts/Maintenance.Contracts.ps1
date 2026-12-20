@@ -3220,3 +3220,9 @@ function Get-V55ConcurrencySummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Concurrency contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V55ConcurrencyCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
