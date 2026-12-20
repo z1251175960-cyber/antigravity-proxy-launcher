@@ -278,6 +278,8 @@ try {
     Assert ($launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
     $statusDetailed = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson | ConvertFrom-Json
     Assert ($null -ne $statusDetailed.proxyListenerValidation -and $statusDetailed.proxyListenerValidation.Ok) 'status listener validation details'
+    $statusWithDiscovery = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson -IncludeDiscoveryReport | ConvertFrom-Json
+    Assert ($null -ne $statusWithDiscovery.discoveryReport -and $statusWithDiscovery.discoveryReport.candidateCount -ge 0) 'status discovery report'
     $statusCompact = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -Compact
     Assert (($statusCompact -join "`n") -match 'healthy=') 'compact status summary'
     Write-Host "  $($candidate.Uri.AbsoluteUri) from $($candidate.Source)"

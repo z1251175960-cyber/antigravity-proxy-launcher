@@ -9,7 +9,8 @@ param(
     [switch]$NoConfig,
     [switch]$AllowRemoteProxy,
     [switch]$AsJson,
-    [switch]$Compact
+    [switch]$Compact,
+    [switch]$IncludeDiscoveryReport
 )
 
 $ErrorActionPreference = 'Stop'
@@ -42,12 +43,17 @@ $candidate = $null
 $proxyError = $null
 $protocol = $null
 $listenerValidation = $null
+$discoveryReport = $null
 try {
     $ProxyProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
     $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
     $protocol = Test-ProxyProtocol -Candidate $candidate -ConnectTarget $ProxyProbeTarget
     $listenerValidation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -AllowUnknownOwner:$AllowRemoteProxy -ConnectTarget $ProxyProbeTarget
 } catch { $proxyError = $_.Exception.Message }
+if ($IncludeDiscoveryReport) {
+    try { $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AllowUnknownOwner:$AllowRemoteProxy }
+    catch { $discoveryReport = [pscustomobject]@{ error = $_.Exception.Message; attempts = @() } }
+}
 
 $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
 $status = [pscustomobject]@{
@@ -70,6 +76,7 @@ $status = [pscustomobject]@{
     proxyProtocolCode        = if ($protocol) { $protocol.Code } else { $null }
     proxyProtocolOk          = if ($protocol) { [bool]$protocol.Ok } else { $false }
     proxyError               = $proxyError
+    discoveryReport          = $discoveryReport
     antigravityProcessCount  = $processes.Count
     allowRemoteProxy         = [bool]$AllowRemoteProxy
     useChromiumProxy         = [bool]$config.UseChromiumProxy

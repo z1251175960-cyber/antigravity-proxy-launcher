@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.7 - 2026-12-20
+
+- Added `Get-AntigravityProxyStatus.ps1 -IncludeDiscoveryReport` for opt-in per-candidate diagnostics.
+- The default status output remains compact and avoids extra listener/protocol probes unless explicitly requested.
+
 ## 0.7.6 - 2026-12-20
 
 - Added `Get-ProxyDiscoveryReport` with non-secret per-candidate source, protocol/listener validation, acceptance, and failure details.
