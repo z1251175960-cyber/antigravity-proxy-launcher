@@ -3754,3 +3754,9 @@ function Get-V63RollbackLabel {
  $text = if ($null -eq $Value) { '' } else { [string]$Value }
  [pscustomobject]@{ domain = 'Rollback contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
 }
+
+function Get-V63RollbackFingerprint {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value)
+ return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
+}

@@ -700,4 +700,5 @@ Assert-Maintenance (Test-V63RollbackShape -Value ([pscustomobject]@{ alpha = 1; 
 Assert-Maintenance ((Test-V63RollbackBound -Values @('a','b') -Maximum 2) -and -not (Test-V63RollbackBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for rollback guidance and annotated-tag recovery.'
 Assert-Maintenance ((Test-V63RollbackSafeText -Value 'safe-text') -and -not (Test-V63RollbackSafeText -Value 'token=hidden')) 'Added safe coverage for rollback guidance and annotated-tag recovery.'
 $label = Get-V63RollbackLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for rollback guidance and annotated-tag recovery.'
+Assert-Maintenance ((Get-V63RollbackFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for rollback guidance and annotated-tag recovery.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
