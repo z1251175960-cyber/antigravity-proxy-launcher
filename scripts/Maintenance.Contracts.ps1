@@ -4820,3 +4820,9 @@ function Get-V80ReproducibilityContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'Reproducibility contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V81DeliveryPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

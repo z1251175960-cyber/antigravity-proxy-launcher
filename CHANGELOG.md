@@ -4056,3 +4056,7 @@ All notable changes to this project are documented here.
 ## 80.0.10 - 2026-12-21
 
 - Added contract coverage for dual-host reproducibility and deterministic evidence.
+
+## 81.0.1 - 2026-12-21
+
+- Added presence coverage for final delivery integration and release closure.
