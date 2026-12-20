@@ -590,4 +590,5 @@ Assert-Maintenance (Test-V52TagShape -Value ([pscustomobject]@{ alpha = 1; beta 
 Assert-Maintenance ((Test-V52TagBound -Values @('a','b') -Maximum 2) -and -not (Test-V52TagBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for annotated tag provenance and commit alignment.'
 Assert-Maintenance ((Test-V52TagSafeText -Value 'safe-text') -and -not (Test-V52TagSafeText -Value 'token=hidden')) 'Added safe coverage for annotated tag provenance and commit alignment.'
 $label = Get-V52TagLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for annotated tag provenance and commit alignment.'
+Assert-Maintenance ((Get-V52TagFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for annotated tag provenance and commit alignment.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
