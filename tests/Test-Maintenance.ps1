@@ -407,4 +407,5 @@ $summary = Get-V34TlsSummary -Values @('a','b'); Assert-Maintenance ($summary.va
 Assert-Maintenance ((ConvertTo-V34TlsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for TLS server names and certificate diagnostics.'
 Assert-Maintenance ((Get-V34TlsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for TLS server names and certificate diagnostics.'
 Assert-Maintenance (Test-V34TlsShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for TLS server names and certificate diagnostics.'
+Assert-Maintenance ((Test-V34TlsBound -Values @('a','b') -Maximum 2) -and -not (Test-V34TlsBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for TLS server names and certificate diagnostics.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
