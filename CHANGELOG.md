@@ -1512,3 +1512,7 @@ All notable changes to this project are documented here.
 ## 17.0.4 - 2026-12-21
 
 - Added count coverage for proxy environment and deterministic NO_PROXY handling.
+
+## 17.0.5 - 2026-12-21
+
+- Added shape coverage for proxy environment and deterministic NO_PROXY handling.

@@ -236,4 +236,5 @@ Assert-Maintenance (Test-V17EnvironmentPresence -Value 'present') 'Added presenc
 $summary = Get-V17EnvironmentSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for proxy environment and deterministic NO_PROXY handling.'
 Assert-Maintenance ((ConvertTo-V17EnvironmentCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for proxy environment and deterministic NO_PROXY handling.'
 Assert-Maintenance ((Get-V17EnvironmentCount -Values @('a','b','c')) -eq 3) 'Added count coverage for proxy environment and deterministic NO_PROXY handling.'
+Assert-Maintenance (Test-V17EnvironmentShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for proxy environment and deterministic NO_PROXY handling.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
