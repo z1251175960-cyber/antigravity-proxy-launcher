@@ -3596,3 +3596,7 @@ All notable changes to this project are documented here.
 ## 69.0.5 - 2026-12-21
 
 - Added shape coverage for redaction of tokens, secrets, and credentials.
+
+## 69.0.6 - 2026-12-21
+
+- Added bounded coverage for redaction of tokens, secrets, and credentials.
