@@ -228,3 +228,8 @@ function Get-CompactStatusSummary {
     param([Parameter(Mandatory)]$Status)
     [pscustomobject]@{ healthy = [bool]$Status.healthy; proxy = [string]$Status.proxyIdentity; scope = [string]$Status.healthScope }
 }
+
+function Get-JsonShapeFingerprint {
+    param([Parameter(Mandatory)]$Value)
+    return (@($Value.PSObject.Properties.Name | Sort-Object) -join '|')
+}

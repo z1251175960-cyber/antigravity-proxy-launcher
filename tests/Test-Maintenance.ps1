@@ -87,4 +87,5 @@ $timestampText = ConvertTo-UtcTimestampText -Value ([DateTime]::SpecifyKind([Dat
 Assert-Maintenance ($timestampText -match 'Z$') 'UTC timestamp text'
 $compact = Get-CompactStatusSummary -Status ([pscustomobject]@{ healthy = $true; proxyIdentity = 'http://127.0.0.1:7890'; healthScope = 'proxy_only' })
 Assert-Maintenance ($compact.healthy -and $compact.scope -eq 'proxy_only') 'compact status summary'
+Assert-Maintenance ((Get-JsonShapeFingerprint -Value ([pscustomobject]@{ b = 2; a = 1 })) -eq 'a|b') 'JSON shape fingerprint'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

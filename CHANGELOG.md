@@ -1039,3 +1039,7 @@ All notable changes to this project are documented here.
 ## 5.0.8 - 2026-12-20
 
 - Added compact status summary projection.
+
+## 5.0.9 - 2026-12-20
+
+- Added deterministic top-level JSON shape fingerprints.
