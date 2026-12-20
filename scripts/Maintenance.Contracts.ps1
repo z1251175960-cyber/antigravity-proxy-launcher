@@ -4126,3 +4126,9 @@ function Get-V69RedactionLabel {
  $text = if ($null -eq $Value) { '' } else { [string]$Value }
  [pscustomobject]@{ domain = 'Redaction contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
 }
+
+function Get-V69RedactionFingerprint {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value)
+ return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
+}
