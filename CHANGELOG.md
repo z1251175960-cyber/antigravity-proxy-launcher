@@ -3452,3 +3452,7 @@ All notable changes to this project are documented here.
 ## 65.0.9 - 2026-12-21
 
 - Added fingerprint coverage for bounded text reads and input-size limits.
+
+## 65.0.10 - 2026-12-21
+
+- Added contract coverage for bounded text reads and input-size limits.
