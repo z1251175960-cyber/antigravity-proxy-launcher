@@ -266,6 +266,7 @@ function Get-LauncherConfigMetadata {
         useChromiumProxy = $null
         proxyProbeTarget = $null
         error = $null
+        errorCode = $null
     }
     if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
         return [pscustomobject]$result
@@ -284,6 +285,7 @@ function Get-LauncherConfigMetadata {
         $result.proxyProbeTarget = ConvertTo-ProxyProbeTarget -Target $config.ProxyProbeTarget
     } catch {
         $result.error = $_.Exception.Message
+        $result.errorCode = Get-LauncherErrorCode -Message $result.error
     }
     return [pscustomobject]$result
 }

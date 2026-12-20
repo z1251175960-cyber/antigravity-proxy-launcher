@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.5 - 2026-12-20
+
+- Added a non-secret `errorCode` to configuration metadata when a local config
+  exists but cannot be loaded.
+- Invalid configuration metadata now distinguishes a configuration problem
+  from an absent file without changing the existing `error` detail.
+
 ## 1.1.4 - 2026-12-20
 
 - Extended `Get-LauncherErrorCode` with stable categories for TLS handshake,
