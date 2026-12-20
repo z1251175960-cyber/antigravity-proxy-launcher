@@ -3332,3 +3332,7 @@ All notable changes to this project are documented here.
 ## 62.0.9 - 2026-12-21
 
 - Added fingerprint coverage for verification guide host coverage and command order.
+
+## 62.0.10 - 2026-12-21
+
+- Added contract coverage for verification guide host coverage and command order.
