@@ -2104,3 +2104,9 @@ function Get-V37DiscoveryOrderSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'DiscoveryOrder contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V37DiscoveryOrderCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
