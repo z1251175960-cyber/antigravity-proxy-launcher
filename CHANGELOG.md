@@ -2496,3 +2496,7 @@ All notable changes to this project are documented here.
 ## 41.0.10 - 2026-12-21
 
 - Added contract coverage for launch mode selection and validation-only behavior.
+
+## 42.0.1 - 2026-12-21
+
+- Added presence coverage for health result schema and scope semantics.

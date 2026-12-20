@@ -2402,3 +2402,9 @@ function Get-V41LaunchModeContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'LaunchMode contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V42HealthPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}
