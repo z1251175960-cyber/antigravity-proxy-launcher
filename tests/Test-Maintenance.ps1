@@ -758,4 +758,5 @@ Assert-Maintenance ((ConvertTo-V69RedactionCanonicalKey -Value '  MIXED-Key  ') 
 Assert-Maintenance ((Get-V69RedactionCount -Values @('a','b','c')) -eq 3) 'Added count coverage for redaction of tokens, secrets, and credentials.'
 Assert-Maintenance (Test-V69RedactionShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for redaction of tokens, secrets, and credentials.'
 Assert-Maintenance ((Test-V69RedactionBound -Values @('a','b') -Maximum 2) -and -not (Test-V69RedactionBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for redaction of tokens, secrets, and credentials.'
+Assert-Maintenance ((Test-V69RedactionSafeText -Value 'safe-text') -and -not (Test-V69RedactionSafeText -Value 'token=hidden')) 'Added safe coverage for redaction of tokens, secrets, and credentials.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
