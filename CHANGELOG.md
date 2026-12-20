@@ -3256,3 +3256,7 @@ All notable changes to this project are documented here.
 ## 60.0.10 - 2026-12-21
 
 - Added contract coverage for README command inventory and usage discoverability.
+
+## 61.0.1 - 2026-12-21
+
+- Added presence coverage for troubleshooting code mapping and operator guidance.

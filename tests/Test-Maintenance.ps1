@@ -672,4 +672,5 @@ Assert-Maintenance ((Test-V60ReadmeSafeText -Value 'safe-text') -and -not (Test-
 $label = Get-V60ReadmeLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for README command inventory and usage discoverability.'
 Assert-Maintenance ((Get-V60ReadmeFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for README command inventory and usage discoverability.'
 $contract = Get-V60ReadmeContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for README command inventory and usage discoverability.'
+Assert-Maintenance (Test-V61TroubleshootingPresence -Value 'present') 'Added presence coverage for troubleshooting code mapping and operator guidance.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
