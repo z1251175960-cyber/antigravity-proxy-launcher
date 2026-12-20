@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 2.0.0 - 2026-12-20
+
+- Opened the ten-major, one-hundred-minor maintenance program covering
+  configuration contracts, proxy diagnostics, launcher safety, release
+  integrity, CI policy, provenance, portability, documentation, and final
+  integration.
+
 ## 1.3.11 - 2026-12-20
 
 - Expanded JSON argument-list compatibility tests for empty arrays, escaped
