@@ -3840,3 +3840,9 @@ function Get-V65TextBudgetSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'TextBudget contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V65TextBudgetCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

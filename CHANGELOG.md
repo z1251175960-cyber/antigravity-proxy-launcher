@@ -3424,3 +3424,7 @@ All notable changes to this project are documented here.
 ## 65.0.2 - 2026-12-21
 
 - Added summary coverage for bounded text reads and input-size limits.
+
+## 65.0.3 - 2026-12-21
+
+- Added canonical coverage for bounded text reads and input-size limits.
