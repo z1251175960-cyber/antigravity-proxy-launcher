@@ -1332,3 +1332,7 @@ All notable changes to this project are documented here.
 ## 12.0.9 - 2026-12-21
 
 - Added fingerprint coverage for configuration schema and safe defaults.
+
+## 12.0.10 - 2026-12-21
+
+- Added contract coverage for configuration schema and safe defaults.
