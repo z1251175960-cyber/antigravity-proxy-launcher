@@ -3896,3 +3896,9 @@ function Test-V66OutputBudgetPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V66OutputBudgetSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'OutputBudget contracts'; valid = $true; count = @($Values).Count }
+}
