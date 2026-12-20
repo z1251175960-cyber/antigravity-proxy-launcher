@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.6 - 2026-12-20
+
+- Added regression coverage for the opt-in timestamped release manifest mode.
+- The test confirms timestamped manifests are explicitly non-deterministic and
+  contain a parseable UTC timestamp.
+
 ## 1.2.5 - 2026-12-20
 
 - Added explicit `healthCriteria` and `healthChecks` metadata to status JSON.

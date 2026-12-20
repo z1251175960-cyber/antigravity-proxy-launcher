@@ -409,6 +409,9 @@ $manifestJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Fil
 Assert ($manifestJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'release manifest version'
 Assert (@($manifestJson.files).Count -gt 5) 'release manifest file inventory'
 Assert ($manifestJson.schemaVersion -eq 2 -and $manifestJson.deterministic -and $manifestJson.fileCount -eq @($manifestJson.files).Count -and $manifestJson.contentSha256 -match '^[0-9a-f]{64}$' -and $null -eq $manifestJson.generatedAtUtc) 'deterministic release manifest metadata'
+$timestampJson = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript -IncludeGeneratedAtUtc)
+$timestampManifest = ($timestampJson -join "`n") | ConvertFrom-Json
+Assert (-not $timestampManifest.deterministic -and $timestampManifest.generatedAtUtc -and ($timestampJson -join "`n") -match '"generatedAtUtc"\s*:\s*"[^" ]+Z"') 'timestamped release manifest opt-in contract'
 Assert (-not (@($manifestJson.files).path -contains 'launcher.local.json')) 'manifest must exclude local configuration'
 Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '(^|/)output(/|$)' })) 'manifest must exclude output artifacts'
 Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '^[A-Za-z]:' })) 'manifest paths must be relative'
