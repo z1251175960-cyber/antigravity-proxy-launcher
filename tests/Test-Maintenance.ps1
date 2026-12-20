@@ -377,4 +377,5 @@ $summary = Get-V31FinalSummary -Values @('a','b'); Assert-Maintenance ($summary.
 Assert-Maintenance ((ConvertTo-V31FinalCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for final reproducibility, delivery, and release integration.'
 Assert-Maintenance ((Get-V31FinalCount -Values @('a','b','c')) -eq 3) 'Added count coverage for final reproducibility, delivery, and release integration.'
 Assert-Maintenance (Test-V31FinalShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for final reproducibility, delivery, and release integration.'
+Assert-Maintenance ((Test-V31FinalBound -Values @('a','b') -Maximum 2) -and -not (Test-V31FinalBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for final reproducibility, delivery, and release integration.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
