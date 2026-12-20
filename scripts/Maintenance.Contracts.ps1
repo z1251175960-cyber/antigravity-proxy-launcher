@@ -4460,3 +4460,9 @@ function Get-V75JsonNullSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'JsonNull contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V75JsonNullCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
