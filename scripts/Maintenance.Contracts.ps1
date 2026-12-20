@@ -3902,3 +3902,9 @@ function Get-V66OutputBudgetSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'OutputBudget contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V66OutputBudgetCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
