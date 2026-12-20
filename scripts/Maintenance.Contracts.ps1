@@ -1949,3 +1949,10 @@ function Test-V34TlsSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V34TlsLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Tls contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
