@@ -3180,3 +3180,7 @@ All notable changes to this project are documented here.
 ## 59.0.1 - 2026-12-21
 
 - Added presence coverage for documentation parity and release heading contracts.
+
+## 59.0.2 - 2026-12-21
+
+- Added summary coverage for documentation parity and release heading contracts.

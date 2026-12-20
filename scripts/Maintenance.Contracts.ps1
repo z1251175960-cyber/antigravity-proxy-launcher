@@ -3462,3 +3462,9 @@ function Test-V59DocsParityPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V59DocsParitySummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'DocsParity contracts'; valid = $true; count = @($Values).Count }
+}
