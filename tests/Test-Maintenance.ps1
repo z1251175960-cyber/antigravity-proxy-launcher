@@ -595,4 +595,5 @@ $contract = Get-V52TagContract -Version '32.0.1'; Assert-Maintenance ($contract.
 Assert-Maintenance (Test-V53ActionsPresence -Value 'present') 'Added presence coverage for GitHub Actions permissions and trigger policy.'
 $summary = Get-V53ActionsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for GitHub Actions permissions and trigger policy.'
 Assert-Maintenance ((ConvertTo-V53ActionsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for GitHub Actions permissions and trigger policy.'
+Assert-Maintenance ((Get-V53ActionsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for GitHub Actions permissions and trigger policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
