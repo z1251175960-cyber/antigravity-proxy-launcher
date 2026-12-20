@@ -212,3 +212,9 @@ function Get-DiscoverySummary {
     param([Parameter(Mandatory)]$Report)
     [pscustomobject]@{ candidateCount = [int]$Report.candidateCount; attemptCount = @($Report.attempts).Count; timeoutMilliseconds = [int]$Report.timeoutMilliseconds }
 }
+
+function Get-NoProxySummary {
+    param([AllowEmptyCollection()][string[]]$Tokens = @())
+    $clean = @($Tokens | Where-Object { $_ })
+    [pscustomobject]@{ tokenCount = $clean.Count; hasLocalhost = [bool]($clean -contains 'localhost'); hasLoopbackIpv4 = [bool]($clean -contains '127.0.0.1'); hasLoopbackIpv6 = [bool]($clean -contains '::1') }
+}

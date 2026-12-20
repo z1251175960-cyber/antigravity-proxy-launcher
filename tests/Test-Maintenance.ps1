@@ -81,4 +81,6 @@ $identityMetadata = Get-ProxyIdentityMetadata -Candidate ([pscustomobject]@{ Uri
 Assert-Maintenance ($identityMetadata.identity -eq 'http://127.0.0.1:7890' -and $identityMetadata.source -eq 'fixture') 'proxy identity metadata'
 $summary = Get-DiscoverySummary -Report ([pscustomobject]@{ candidateCount = 2; attempts = @('a','b'); timeoutMilliseconds = 100 })
 Assert-Maintenance ($summary.candidateCount -eq 2 -and $summary.attemptCount -eq 2) 'discovery summary metadata'
+$noProxySummary = Get-NoProxySummary -Tokens @('localhost','127.0.0.1','::1')
+Assert-Maintenance ($noProxySummary.tokenCount -eq 3 -and $noProxySummary.hasLoopbackIpv6) 'NO_PROXY summary metadata'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

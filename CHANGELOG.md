@@ -1027,3 +1027,7 @@ All notable changes to this project are documented here.
 ## 5.0.5 - 2026-12-20
 
 - Added stable discovery summary metadata.
+
+## 5.0.6 - 2026-12-20
+
+- Added deterministic NO_PROXY summary metadata.
