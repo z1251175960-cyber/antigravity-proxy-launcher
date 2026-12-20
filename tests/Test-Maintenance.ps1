@@ -397,4 +397,5 @@ $summary = Get-V33SocksSummary -Values @('a','b'); Assert-Maintenance ($summary.
 Assert-Maintenance ((ConvertTo-V33SocksCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for SOCKS5 method negotiation and authentication fixtures.'
 Assert-Maintenance ((Get-V33SocksCount -Values @('a','b','c')) -eq 3) 'Added count coverage for SOCKS5 method negotiation and authentication fixtures.'
 Assert-Maintenance (Test-V33SocksShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for SOCKS5 method negotiation and authentication fixtures.'
+Assert-Maintenance ((Test-V33SocksBound -Values @('a','b') -Maximum 2) -and -not (Test-V33SocksBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for SOCKS5 method negotiation and authentication fixtures.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
