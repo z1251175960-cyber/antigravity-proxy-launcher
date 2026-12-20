@@ -344,4 +344,5 @@ Assert-Maintenance ((Get-V27SecurityFingerprint -Value ([pscustomobject]@{ beta 
 $contract = Get-V27SecurityContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for security boundaries, credential safety, and unsafe input rejection.'
 Assert-Maintenance (Test-V28PerformancePresence -Value 'present') 'Added presence coverage for bounded work, timeouts, output sizes, and scan budgets.'
 $summary = Get-V28PerformanceSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for bounded work, timeouts, output sizes, and scan budgets.'
+Assert-Maintenance ((ConvertTo-V28PerformanceCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for bounded work, timeouts, output sizes, and scan budgets.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

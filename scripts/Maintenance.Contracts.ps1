@@ -1546,3 +1546,9 @@ function Get-V28PerformanceSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Performance contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V28PerformanceCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
