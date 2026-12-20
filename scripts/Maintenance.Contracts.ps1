@@ -1298,3 +1298,9 @@ function Get-V24FilesystemSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Filesystem contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V24FilesystemCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
