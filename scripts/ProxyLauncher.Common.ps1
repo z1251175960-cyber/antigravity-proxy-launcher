@@ -422,7 +422,14 @@ function Test-ProxyProtocol {
         }
         return [pscustomobject]@{ Ok = $false; Protocol = 'http'; Code = if ($line) { 'http_connect_rejected' } else { 'http_response_missing' }; Detail = if ($line) { $line } else { 'HTTP CONNECT response missing' } }
     } catch {
-        return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; Code = 'probe_exception'; Detail = $_.Exception.Message }
+        $detail = $_.Exception.Message
+        $code = 'probe_exception'
+        if ($Candidate.Uri.Scheme -eq 'https' -and $detail -match '(?i)ssl|tls|certificate|handshake|authentication|frame|corrupt|unexpected eof|transport stream') {
+            $code = 'tls_handshake_failed'
+        } elseif ($detail -match '(?i)timed out|timeout') {
+            $code = 'probe_timeout'
+        }
+        return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; Code = $code; Detail = $detail }
     } finally {
         $client.Dispose()
     }

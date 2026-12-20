@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.9 - 2026-12-20
+
+- Classified HTTPS TLS/certificate/handshake failures separately from generic
+  probe exceptions, and recognized timeout failures explicitly.
+- Added a regression negative fixture proving plaintext responses cannot pass
+  HTTPS validation.
+
 ## 0.9.8 - 2026-12-20
 
 - Extended configuration metadata with a redacted effective policy summary:

@@ -11,7 +11,7 @@ function Assert([bool]$Condition, [string]$Message) {
 }
 
 function Test-ProtocolFixture {
-    param([ValidateSet('http', 'https', 'socks5')] [string]$Scheme, [switch]$Fragmented, [switch]$PassThru)
+    param([ValidateSet('http', 'https', 'socks5')] [string]$Scheme, [switch]$Fragmented, [switch]$PassThru, [switch]$AllowFailure)
     $port = Get-Random -Minimum 20000 -Maximum 45000
     $job = Start-Job -ArgumentList $port, $Scheme, [bool]$Fragmented -ScriptBlock {
         param($port, $scheme, $fragmented)
@@ -51,11 +51,14 @@ function Test-ProtocolFixture {
             Port = $port
         }
         $result = $null
+        $firstFailure = $null
         for ($attempt = 0; $attempt -lt 20; $attempt++) {
             $result = Test-ProxyProtocol -Candidate $candidate -TimeoutMilliseconds 500
             if ($result.Ok) { return $(if ($PassThru) { $result } else { $true }) }
+            if ($null -eq $firstFailure -or $result.Code -eq 'tls_handshake_failed') { $firstFailure = $result }
             Start-Sleep -Milliseconds 50
         }
+        if ($AllowFailure) { return $(if ($PassThru) { $firstFailure } else { $false }) }
         throw "Protocol fixture failed for $Scheme`: $($result.Detail)"
     } finally {
         Stop-Job -Job $job -ErrorAction SilentlyContinue
@@ -246,9 +249,8 @@ $fragmentedHttp = Test-ProtocolFixture -Scheme http -Fragmented -PassThru
 $fragmentedSocks = Test-ProtocolFixture -Scheme socks5 -Fragmented -PassThru
 Assert ($fragmentedHttp.Ok -and $fragmentedHttp.Code -eq 'ok') 'fragmented HTTP CONNECT protocol fixture'
 Assert ($fragmentedSocks.Ok -and $fragmentedSocks.Code -eq 'ok') 'fragmented SOCKS5 protocol fixture'
-$plainHttpsRejected = $false
-try { Test-ProtocolFixture -Scheme https | Out-Null } catch { $plainHttpsRejected = $true }
-Assert $plainHttpsRejected 'HTTPS proxy candidates must not accept plaintext responses'
+$plainHttpsResult = Test-ProtocolFixture -Scheme https -PassThru -AllowFailure
+Assert (-not $plainHttpsResult.Ok -and $plainHttpsResult.Code -eq 'tls_handshake_failed') 'HTTPS proxy candidates must classify plaintext responses as TLS failures'
 
 Write-Host '[4/6] NO_PROXY preservation'
 $noProxy = Get-ProcessNoProxyValue
