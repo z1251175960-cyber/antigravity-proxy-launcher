@@ -81,3 +81,11 @@ function ConvertFrom-Socks5MethodReply {
     if ($Bytes.Count -lt 2 -or $Bytes[0] -ne 5) { throw 'Invalid SOCKS5 method reply.' }
     [pscustomobject]@{ version = [int]$Bytes[0]; method = [int]$Bytes[1] }
 }
+
+function Get-ProxyProtocolFailureCode {
+    param([string]$Scheme, [int]$StatusCode = 0)
+    if ($Scheme -eq 'http' -and $StatusCode -eq 407) { return 'http_auth_required' }
+    if ($Scheme -eq 'socks5' -and $StatusCode -eq 2) { return 'socks5_auth_required' }
+    if ($Scheme -eq 'https') { return 'tls_handshake_failed' }
+    return 'protocol_rejected'
+}
