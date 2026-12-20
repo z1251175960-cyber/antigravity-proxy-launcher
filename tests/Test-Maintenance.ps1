@@ -500,4 +500,5 @@ Assert-Maintenance (Test-V43DiagnosticsShape -Value ([pscustomobject]@{ alpha = 
 Assert-Maintenance ((Test-V43DiagnosticsBound -Values @('a','b') -Maximum 2) -and -not (Test-V43DiagnosticsBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for diagnostic output safety and secret redaction.'
 Assert-Maintenance ((Test-V43DiagnosticsSafeText -Value 'safe-text') -and -not (Test-V43DiagnosticsSafeText -Value 'token=hidden')) 'Added safe coverage for diagnostic output safety and secret redaction.'
 $label = Get-V43DiagnosticsLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for diagnostic output safety and secret redaction.'
+Assert-Maintenance ((Get-V43DiagnosticsFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for diagnostic output safety and secret redaction.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
