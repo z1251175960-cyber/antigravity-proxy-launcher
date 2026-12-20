@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.0 - 2026-12-20
+
+- Opened the next downstream maintenance round for diagnostics, input normalization, deterministic operations, and release quality.
+- Recorded the 20-increment scope for `v0.7.1`–`v0.7.10` and `v0.8.1`–`v0.8.10`.
+
 ## 0.6.11 - 2026-12-20
 
 - Fixed Windows PowerShell 5.1/7 CI failure when the Internet Settings registry key does not expose a `ProxyOverride` property.
