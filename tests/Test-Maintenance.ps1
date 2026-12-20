@@ -527,4 +527,5 @@ $summary = Get-V46ArgumentsSummary -Values @('a','b'); Assert-Maintenance ($summ
 Assert-Maintenance ((ConvertTo-V46ArgumentsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for CLI argument quoting and argument-vector fidelity.'
 Assert-Maintenance ((Get-V46ArgumentsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for CLI argument quoting and argument-vector fidelity.'
 Assert-Maintenance (Test-V46ArgumentsShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for CLI argument quoting and argument-vector fidelity.'
+Assert-Maintenance ((Test-V46ArgumentsBound -Values @('a','b') -Maximum 2) -and -not (Test-V46ArgumentsBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for CLI argument quoting and argument-vector fidelity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
