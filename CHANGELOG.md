@@ -2112,3 +2112,7 @@ All notable changes to this project are documented here.
 ## 32.0.4 - 2026-12-21
 
 - Added count coverage for HTTP proxy authentication fixtures and rejection handling.
+
+## 32.0.5 - 2026-12-21
+
+- Added shape coverage for HTTP proxy authentication fixtures and rejection handling.
