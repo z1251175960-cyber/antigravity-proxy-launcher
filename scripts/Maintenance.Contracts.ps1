@@ -3338,3 +3338,9 @@ function Test-V57BranchPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V57BranchSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Branch contracts'; valid = $true; count = @($Values).Count }
+}
