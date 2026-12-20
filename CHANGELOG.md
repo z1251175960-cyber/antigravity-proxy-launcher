@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.3 - 2026-12-20
+
+- Added additive `TransportScheme`/`transportScheme` metadata to protocol,
+  listener, discovery, launcher, and status results.
+- Existing protocol labels remain unchanged (`http` still identifies CONNECT),
+  while callers can now distinguish HTTP from HTTPS transport.
+
 ## 1.1.2 - 2026-12-20
 
 - Added canonical TLS server-name normalization for HTTPS proxy handshakes.

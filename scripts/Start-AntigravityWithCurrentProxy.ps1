@@ -83,7 +83,7 @@ if ($ValidateOnly) {
 
 $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
 $proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
-$validationOutput = New-LauncherResult -Version (Get-LauncherVersion) -ProxyUrl $proxyUrl -ProxySource $candidate.Source -ProxySources $candidate.Sources -ProxyPort $candidate.Port -ValidateOnly:$ValidateOnly -ChromiumProxyEnabled:$useChromiumProxy -ProxyProbeTarget $ProxyProbeTarget -AppPath $AppPath
+$validationOutput = New-LauncherResult -Version (Get-LauncherVersion) -ProxyUrl $proxyUrl -ProxySource $candidate.Source -ProxySources $candidate.Sources -ProxyPort $candidate.Port -ProxyTransportScheme $candidate.Uri.Scheme -ValidateOnly:$ValidateOnly -ChromiumProxyEnabled:$useChromiumProxy -ProxyProbeTarget $ProxyProbeTarget -AppPath $AppPath
 if (-not $AsJson) {
     Write-Output "PROXY_URL=$proxyUrl"
     Write-Output "PROXY_SOURCE=$($candidate.Source); PORT=$($candidate.Port)"

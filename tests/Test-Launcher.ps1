@@ -226,6 +226,7 @@ try { ConvertTo-ProxyProbeTarget -Target 'https://example.test:8443/path' | Out-
 Assert $probeTargetRejected 'proxy probe target must reject URL paths'
 $launcherResult = New-LauncherResult -Version '0.6.2' -ProxyUrl 'http://127.0.0.1:7897' -ProxySource 'test' -ProxySources @('test', 'fixture') -ProxyPort 7897
 Assert ($launcherResult.proxySources.Count -eq 2 -and $launcherResult.validateOnly) 'structured launcher result helper'
+Assert ($launcherResult.proxyTransportScheme -eq $null) 'launcher result should keep optional transport metadata null by default'
 Assert ((Get-LauncherErrorCode -Message 'No verified local proxy listener found.') -eq 'proxy_not_found') 'stable proxy error code'
 Assert ((Get-LauncherErrorCode -Message 'ProxyProbeTarget must be a host:port pair.') -eq 'probe_target_invalid') 'stable probe error code'
 Assert ($null -eq (Get-LauncherErrorCode -Message '')) 'empty launcher error code'
@@ -342,7 +343,7 @@ try {
     Assert $protocol.Ok "live proxy protocol handshake failed: $($protocol.Detail)"
     $startScript = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
     $launchJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -ValidateOnly -AsJson | ConvertFrom-Json
-    Assert ($launchJson.resultSchemaVersion -eq 1 -and $launchJson.resultType -eq 'launcher' -and $launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
+    Assert ($launchJson.resultSchemaVersion -eq 1 -and $launchJson.resultType -eq 'launcher' -and $launchJson.proxyTransportScheme -eq $candidate.Uri.Scheme -and $launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
     $statusDetailed = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson | ConvertFrom-Json
     Assert ($null -ne $statusDetailed.proxyListenerValidation -and $statusDetailed.proxyListenerValidation.Ok) 'status listener validation details'
     $statusWithDiscovery = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson -IncludeDiscoveryReport | ConvertFrom-Json
