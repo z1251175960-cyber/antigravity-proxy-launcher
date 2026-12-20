@@ -840,4 +840,5 @@ Assert-Maintenance (Test-V77SchemaCompatShape -Value ([pscustomobject]@{ alpha =
 Assert-Maintenance ((Test-V77SchemaCompatBound -Values @('a','b') -Maximum 2) -and -not (Test-V77SchemaCompatBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for schema compatibility and additive-field policy.'
 Assert-Maintenance ((Test-V77SchemaCompatSafeText -Value 'safe-text') -and -not (Test-V77SchemaCompatSafeText -Value 'token=hidden')) 'Added safe coverage for schema compatibility and additive-field policy.'
 $label = Get-V77SchemaCompatLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for schema compatibility and additive-field policy.'
+Assert-Maintenance ((Get-V77SchemaCompatFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for schema compatibility and additive-field policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

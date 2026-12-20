@@ -3928,3 +3928,7 @@ All notable changes to this project are documented here.
 ## 77.0.8 - 2026-12-21
 
 - Added label coverage for schema compatibility and additive-field policy.
+
+## 77.0.9 - 2026-12-21
+
+- Added fingerprint coverage for schema compatibility and additive-field policy.
