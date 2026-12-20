@@ -697,4 +697,5 @@ $summary = Get-V63RollbackSummary -Values @('a','b'); Assert-Maintenance ($summa
 Assert-Maintenance ((ConvertTo-V63RollbackCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for rollback guidance and annotated-tag recovery.'
 Assert-Maintenance ((Get-V63RollbackCount -Values @('a','b','c')) -eq 3) 'Added count coverage for rollback guidance and annotated-tag recovery.'
 Assert-Maintenance (Test-V63RollbackShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for rollback guidance and annotated-tag recovery.'
+Assert-Maintenance ((Test-V63RollbackBound -Values @('a','b') -Maximum 2) -and -not (Test-V63RollbackBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for rollback guidance and annotated-tag recovery.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
