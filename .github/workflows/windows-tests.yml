@@ -34,4 +34,4 @@ jobs:
         uses: actions/checkout@v4
       - name: Run release gate
         shell: pwsh
-        run: ./scripts/Test-Release.ps1 -ExpectedVersion (Get-Content ./VERSION).Trim()
+        run: ./scripts/Test-Release.ps1 -ExpectedVersion (Get-Content ./VERSION).Trim() -RequireCleanTree

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.9 - 2026-12-20
+
+- Extended the release gate with optional clean-tree and annotated-tag-to-HEAD verification.
+- GitHub release-gate runs now fail on unexpected checkout modifications before publishing artifacts.
+
 ## 0.6.8 - 2026-12-20
 
 - Added `Test-Workflow.ps1` to validate the Windows CI job structure offline, including explicit PowerShell 5.1/7 jobs and release-gate dependencies.

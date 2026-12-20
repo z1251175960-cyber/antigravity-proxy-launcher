@@ -1,7 +1,10 @@
 [CmdletBinding()]
 param(
     [string]$ExpectedVersion = '',
-    [string]$ManifestPath = ''
+    [string]$ManifestPath = '',
+    [switch]$RequireCleanTree,
+    [switch]$VerifyTag,
+    [string]$TagName = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -19,6 +22,16 @@ $git = Get-Command git.exe -ErrorAction SilentlyContinue
 if ($git) {
     & $git.Source -C $root diff --check
     if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
+    if ($RequireCleanTree) {
+        $dirty = @(& $git.Source -C $root status --porcelain)
+        if ($dirty.Count -gt 0) { throw "Working tree is not clean: $($dirty -join '; ')" }
+    }
+    if ($VerifyTag) {
+        if (-not $TagName) { $TagName = "v$actualVersion" }
+        $tagCommit = (& $git.Source -C $root rev-parse --verify "refs/tags/$TagName^{commit}" 2>$null).Trim()
+        $headCommit = (& $git.Source -C $root rev-parse HEAD).Trim()
+        if (-not $tagCommit -or $tagCommit -ne $headCommit) { throw "Tag '$TagName' does not resolve to HEAD." }
+    }
 }
 
 $hostExe = if ($PSVersionTable.PSEdition -eq 'Core') {
@@ -50,4 +63,6 @@ if ($ManifestPath) {
     tests = 'passed'
     manifestFiles = @($manifest.files).Count
     manifestPath = if ($ManifestPath) { $ManifestPath } else { $null }
+    cleanTreeRequired = [bool]$RequireCleanTree
+    tagVerified = [bool]$VerifyTag
 } | ConvertTo-Json -Depth 3
