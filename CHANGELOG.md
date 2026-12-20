@@ -3816,3 +3816,7 @@ All notable changes to this project are documented here.
 ## 74.0.10 - 2026-12-21
 
 - Added contract coverage for cross-host JSON shape and nested structure parity.
+
+## 75.0.1 - 2026-12-21
+
+- Added presence coverage for JSON null and empty-array semantics.

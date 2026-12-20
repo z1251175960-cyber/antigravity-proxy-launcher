@@ -4448,3 +4448,9 @@ function Get-V74CrossHostJsonContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'CrossHostJson contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V75JsonNullPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}
