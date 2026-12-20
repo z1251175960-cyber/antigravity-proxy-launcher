@@ -3561,3 +3561,10 @@ function Test-V60ReadmeSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V60ReadmeLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Readme contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
