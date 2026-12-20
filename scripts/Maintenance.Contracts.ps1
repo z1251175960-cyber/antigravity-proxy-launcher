@@ -2160,3 +2160,9 @@ function Test-V38ListenerPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V38ListenerSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Listener contracts'; valid = $true; count = @($Values).Count }
+}

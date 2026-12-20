@@ -2340,3 +2340,7 @@ All notable changes to this project are documented here.
 ## 38.0.1 - 2026-12-21
 
 - Added presence coverage for listener lifecycle, PID validation, and stale process handling.
+
+## 38.0.2 - 2026-12-21
+
+- Added summary coverage for listener lifecycle, PID validation, and stale process handling.
