@@ -789,4 +789,5 @@ Assert-Maintenance ((Get-V72SecurityInputCount -Values @('a','b','c')) -eq 3) 'A
 Assert-Maintenance (Test-V72SecurityInputShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for unsafe input rejection and security boundary tests.'
 Assert-Maintenance ((Test-V72SecurityInputBound -Values @('a','b') -Maximum 2) -and -not (Test-V72SecurityInputBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for unsafe input rejection and security boundary tests.'
 Assert-Maintenance ((Test-V72SecurityInputSafeText -Value 'safe-text') -and -not (Test-V72SecurityInputSafeText -Value 'token=hidden')) 'Added safe coverage for unsafe input rejection and security boundary tests.'
+$label = Get-V72SecurityInputLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for unsafe input rejection and security boundary tests.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
