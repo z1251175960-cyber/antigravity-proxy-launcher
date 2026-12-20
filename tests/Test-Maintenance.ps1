@@ -289,4 +289,5 @@ Assert-Maintenance ((Get-V22ProvenanceCount -Values @('a','b','c')) -eq 3) 'Adde
 Assert-Maintenance (Test-V22ProvenanceShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for repository provenance, remotes, and upstream divergence.'
 Assert-Maintenance ((Test-V22ProvenanceBound -Values @('a','b') -Maximum 2) -and -not (Test-V22ProvenanceBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for repository provenance, remotes, and upstream divergence.'
 Assert-Maintenance ((Test-V22ProvenanceSafeText -Value 'safe-text') -and -not (Test-V22ProvenanceSafeText -Value 'token=hidden')) 'Added safe coverage for repository provenance, remotes, and upstream divergence.'
+$label = Get-V22ProvenanceLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for repository provenance, remotes, and upstream divergence.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
