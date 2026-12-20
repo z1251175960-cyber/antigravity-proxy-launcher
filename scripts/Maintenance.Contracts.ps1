@@ -293,3 +293,8 @@ function Test-RequiredWorkflowJob {
     param([Parameter(Mandatory)][string]$Text, [Parameter(Mandatory)][string]$JobName)
     return [bool]($Text -match "(?m)^\s{2}$([regex]::Escape($JobName)):\s*$")
 }
+
+function Test-WorkflowPermission {
+    param([Parameter(Mandatory)][string]$Text, [string]$Permission = 'contents: read')
+    return [bool]($Text -match [regex]::Escape($Permission))
+}

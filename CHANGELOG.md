@@ -1091,3 +1091,7 @@ All notable changes to this project are documented here.
 ## 7.0.1 - 2026-12-20
 
 - Added required workflow-job detection.
+
+## 7.0.2 - 2026-12-20
+
+- Added workflow permission policy matching.
