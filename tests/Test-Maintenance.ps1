@@ -765,4 +765,5 @@ $contract = Get-V69RedactionContract -Version '32.0.1'; Assert-Maintenance ($con
 Assert-Maintenance (Test-V70UriValidationPresence -Value 'present') 'Added presence coverage for safe proxy URI validation and authority constraints.'
 $summary = Get-V70UriValidationSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for safe proxy URI validation and authority constraints.'
 Assert-Maintenance ((ConvertTo-V70UriValidationCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for safe proxy URI validation and authority constraints.'
+Assert-Maintenance ((Get-V70UriValidationCount -Values @('a','b','c')) -eq 3) 'Added count coverage for safe proxy URI validation and authority constraints.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
