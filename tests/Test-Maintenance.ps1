@@ -360,4 +360,5 @@ Assert-Maintenance (Test-V29IntegrationShape -Value ([pscustomobject]@{ alpha = 
 Assert-Maintenance ((Test-V29IntegrationBound -Values @('a','b') -Maximum 2) -and -not (Test-V29IntegrationBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for cross-command integration and schema consistency.'
 Assert-Maintenance ((Test-V29IntegrationSafeText -Value 'safe-text') -and -not (Test-V29IntegrationSafeText -Value 'token=hidden')) 'Added safe coverage for cross-command integration and schema consistency.'
 $label = Get-V29IntegrationLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for cross-command integration and schema consistency.'
+Assert-Maintenance ((Get-V29IntegrationFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for cross-command integration and schema consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
