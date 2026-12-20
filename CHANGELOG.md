@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.2 - 2026-12-20
+
+- Added `diagnose.ps1 -ProxyTimeoutMilliseconds` so proxy discovery and curl
+  request timeouts are independently controlled.
+- The explicit proxy timeout is validated by the shared safety bound and is
+  reported in JSON diagnosis output.
+
 ## 1.0.1 - 2026-12-20
 
 - Added `resultSchemaVersion: 1` and a stable `resultType` to launcher, status,

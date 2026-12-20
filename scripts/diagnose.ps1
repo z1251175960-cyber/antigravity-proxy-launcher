@@ -17,7 +17,8 @@ param(
     [switch]$AllowRemoteProxy,
     [switch]$AsJson,
     [string]$EndpointUrl = 'https://oauth2.googleapis.com/token',
-    [int]$RequestTimeoutSeconds = 8
+    [int]$RequestTimeoutSeconds = 8,
+    [int]$ProxyTimeoutMilliseconds = 1500
 )
 
 $ErrorActionPreference = 'Stop'
@@ -30,14 +31,17 @@ if (-not $endpoint.IsAbsoluteUri -or $endpoint.Scheme -ne 'https' -or [string]::
 if ($RequestTimeoutSeconds -lt 1 -or $RequestTimeoutSeconds -gt 60) {
     throw 'RequestTimeoutSeconds must be between 1 and 60.'
 }
+$ProxyTimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $ProxyTimeoutMilliseconds
 
 $selected = $null
+$proxyDiscoveryError = $null
 try {
-    $selected = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy
+    $selected = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds
     $Proxy = ConvertTo-ProxyEndpointDisplay -Uri $selected.Uri
     if (-not $AsJson) { Write-Host "== Selected proxy $Proxy ($($selected.Source))" }
 } catch {
-    Write-Warning "No verified proxy available: $($_.Exception.Message)"
+    $proxyDiscoveryError = $_.Exception.Message
+    if (-not $AsJson) { Write-Warning "No verified proxy available: $proxyDiscoveryError" }
     $Proxy = $null
 }
 
@@ -98,8 +102,10 @@ if ($AsJson) {
         resultType = 'diagnose'
         url = $url
         requestTimeoutSeconds = $RequestTimeoutSeconds
+        proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
         selectedProxy = $Proxy
         selectedProxySource = if ($selected) { $selected.Source } else { $null }
+        proxyDiscoveryError = $proxyDiscoveryError
         endpointResults = $script:endpointResults
         persistentProxyVariables = $persistent
         processes = $processRows
