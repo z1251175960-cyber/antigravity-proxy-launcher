@@ -2696,3 +2696,7 @@ All notable changes to this project are documented here.
 ## 46.0.10 - 2026-12-21
 
 - Added contract coverage for CLI argument quoting and argument-vector fidelity.
+
+## 47.0.1 - 2026-12-21
+
+- Added presence coverage for shortcut backup naming and collision avoidance.
