@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.10 - 2026-12-20
+
+- Expanded offline listener-parser coverage for localized LISTEN output,
+  wildcard IPv6 listeners, and malformed process IDs.
+
 ## 1.3.9 - 2026-12-20
 
 - Discovery attempts now flatten owner process name/ID, path verification, and

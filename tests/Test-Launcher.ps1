@@ -208,6 +208,12 @@ $netstatV6Fixture = ConvertFrom-NetstatListenerLine -Line '  TCPv6  [::1]:7898  
 Assert ($netstatV6Fixture.LocalAddress -eq '::1' -and $netstatV6Fixture.LocalPort -eq 7898 -and $netstatV6Fixture.OwningProcess -eq 2345) 'netstat IPv6 listener fallback parsing'
 $netstatInvalid = ConvertFrom-NetstatListenerLine -Line '  UDP    127.0.0.1:7897      *:*'
 Assert ($null -eq $netstatInvalid) 'netstat parser must reject non-TCP rows'
+$netstatLocalized = ConvertFrom-NetstatListenerLine -Line '  TCP    127.0.0.1:7899      0.0.0.0:0      正在侦听       12'
+Assert ($netstatLocalized.LocalPort -eq 7899 -and $netstatLocalized.OwningProcess -eq 12) 'localized netstat LISTEN row'
+$netstatWildcardV6 = ConvertFrom-NetstatListenerLine -Line '  TCPv6  [::]:443        [::]:0         LISTENING       7'
+Assert ($netstatWildcardV6.LocalAddress -eq '::' -and $netstatWildcardV6.LocalPort -eq 443) 'wildcard IPv6 netstat row'
+$netstatBadPid = ConvertFrom-NetstatListenerLine -Line '  TCP    127.0.0.1:7897      0.0.0.0:0      LISTENING       abc'
+Assert ($null -eq $netstatBadPid) 'malformed netstat PID must be rejected'
 $listenerSnapshot = @(Get-LocalTcpListeners -LocalPort 65535)
 Assert ($null -ne $listenerSnapshot) 'empty listener snapshots must be safe to enumerate'
 $ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $PID
