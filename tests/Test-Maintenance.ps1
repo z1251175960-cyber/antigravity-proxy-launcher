@@ -796,4 +796,5 @@ Assert-Maintenance (Test-V73CredentialFixturePresence -Value 'present') 'Added p
 $summary = Get-V73CredentialFixtureSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for credential-free fixtures and secret-safe test data.'
 Assert-Maintenance ((ConvertTo-V73CredentialFixtureCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for credential-free fixtures and secret-safe test data.'
 Assert-Maintenance ((Get-V73CredentialFixtureCount -Values @('a','b','c')) -eq 3) 'Added count coverage for credential-free fixtures and secret-safe test data.'
+Assert-Maintenance (Test-V73CredentialFixtureShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for credential-free fixtures and secret-safe test data.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
