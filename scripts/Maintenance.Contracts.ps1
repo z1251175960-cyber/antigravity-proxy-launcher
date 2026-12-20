@@ -233,3 +233,8 @@ function Get-JsonShapeFingerprint {
     param([Parameter(Mandatory)]$Value)
     return (@($Value.PSObject.Properties.Name | Sort-Object) -join '|')
 }
+
+function Get-StatusContractSummary {
+    param([Parameter(Mandatory)]$Status)
+    [pscustomobject]@{ schemaVersion = [int]$Status.resultSchemaVersion; resultType = [string]$Status.resultType; healthy = [bool]$Status.healthy; shape = Get-JsonShapeFingerprint -Value $Status }
+}

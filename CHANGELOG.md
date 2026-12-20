@@ -1043,3 +1043,7 @@ All notable changes to this project are documented here.
 ## 5.0.9 - 2026-12-20
 
 - Added deterministic top-level JSON shape fingerprints.
+
+## 5.0.10 - 2026-12-20
+
+- Closed the v5 status and observability series.
