@@ -1633,3 +1633,9 @@ function Test-V29IntegrationBound {
  param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
  return [bool](@($Values).Count -le $Maximum)
 }
+
+function Test-V29IntegrationSafeText {
+ [CmdletBinding()]
+ param([AllowEmptyString()] [string]$Value = '')
+ return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
+}

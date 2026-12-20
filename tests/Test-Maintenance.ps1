@@ -358,4 +358,5 @@ Assert-Maintenance ((ConvertTo-V29IntegrationCanonicalKey -Value '  MIXED-Key  '
 Assert-Maintenance ((Get-V29IntegrationCount -Values @('a','b','c')) -eq 3) 'Added count coverage for cross-command integration and schema consistency.'
 Assert-Maintenance (Test-V29IntegrationShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for cross-command integration and schema consistency.'
 Assert-Maintenance ((Test-V29IntegrationBound -Values @('a','b') -Maximum 2) -and -not (Test-V29IntegrationBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for cross-command integration and schema consistency.'
+Assert-Maintenance ((Test-V29IntegrationSafeText -Value 'safe-text') -and -not (Test-V29IntegrationSafeText -Value 'token=hidden')) 'Added safe coverage for cross-command integration and schema consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
