@@ -366,4 +366,5 @@ Assert-Maintenance (Test-V30MaintenancePresence -Value 'present') 'Added presenc
 $summary = Get-V30MaintenanceSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for maintenance-run receipts, dual-host checks, and operability.'
 Assert-Maintenance ((ConvertTo-V30MaintenanceCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for maintenance-run receipts, dual-host checks, and operability.'
 Assert-Maintenance ((Get-V30MaintenanceCount -Values @('a','b','c')) -eq 3) 'Added count coverage for maintenance-run receipts, dual-host checks, and operability.'
+Assert-Maintenance (Test-V30MaintenanceShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for maintenance-run receipts, dual-host checks, and operability.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
