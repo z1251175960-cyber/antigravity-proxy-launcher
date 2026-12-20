@@ -689,4 +689,5 @@ Assert-Maintenance ((Get-V62VerifyGuideCount -Values @('a','b','c')) -eq 3) 'Add
 Assert-Maintenance (Test-V62VerifyGuideShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for verification guide host coverage and command order.'
 Assert-Maintenance ((Test-V62VerifyGuideBound -Values @('a','b') -Maximum 2) -and -not (Test-V62VerifyGuideBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for verification guide host coverage and command order.'
 Assert-Maintenance ((Test-V62VerifyGuideSafeText -Value 'safe-text') -and -not (Test-V62VerifyGuideSafeText -Value 'token=hidden')) 'Added safe coverage for verification guide host coverage and command order.'
+$label = Get-V62VerifyGuideLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for verification guide host coverage and command order.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
