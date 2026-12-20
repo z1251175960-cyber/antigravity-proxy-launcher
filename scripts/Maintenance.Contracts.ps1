@@ -2476,3 +2476,9 @@ function Get-V43DiagnosticsSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Diagnostics contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V43DiagnosticsCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

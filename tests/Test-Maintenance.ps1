@@ -494,4 +494,5 @@ Assert-Maintenance ((Get-V42HealthFingerprint -Value ([pscustomobject]@{ beta = 
 $contract = Get-V42HealthContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for health result schema and scope semantics.'
 Assert-Maintenance (Test-V43DiagnosticsPresence -Value 'present') 'Added presence coverage for diagnostic output safety and secret redaction.'
 $summary = Get-V43DiagnosticsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for diagnostic output safety and secret redaction.'
+Assert-Maintenance ((ConvertTo-V43DiagnosticsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for diagnostic output safety and secret redaction.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
