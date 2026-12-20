@@ -835,4 +835,5 @@ $contract = Get-V76CanonicalOrderContract -Version '32.0.1'; Assert-Maintenance 
 Assert-Maintenance (Test-V77SchemaCompatPresence -Value 'present') 'Added presence coverage for schema compatibility and additive-field policy.'
 $summary = Get-V77SchemaCompatSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for schema compatibility and additive-field policy.'
 Assert-Maintenance ((ConvertTo-V77SchemaCompatCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for schema compatibility and additive-field policy.'
+Assert-Maintenance ((Get-V77SchemaCompatCount -Values @('a','b','c')) -eq 3) 'Added count coverage for schema compatibility and additive-field policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
