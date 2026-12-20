@@ -489,4 +489,5 @@ Assert-Maintenance ((Get-V42HealthCount -Values @('a','b','c')) -eq 3) 'Added co
 Assert-Maintenance (Test-V42HealthShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for health result schema and scope semantics.'
 Assert-Maintenance ((Test-V42HealthBound -Values @('a','b') -Maximum 2) -and -not (Test-V42HealthBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for health result schema and scope semantics.'
 Assert-Maintenance ((Test-V42HealthSafeText -Value 'safe-text') -and -not (Test-V42HealthSafeText -Value 'token=hidden')) 'Added safe coverage for health result schema and scope semantics.'
+$label = Get-V42HealthLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for health result schema and scope semantics.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

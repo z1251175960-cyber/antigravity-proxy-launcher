@@ -2524,3 +2524,7 @@ All notable changes to this project are documented here.
 ## 42.0.7 - 2026-12-21
 
 - Added safe coverage for health result schema and scope semantics.
+
+## 42.0.8 - 2026-12-21
+
+- Added label coverage for health result schema and scope semantics.
