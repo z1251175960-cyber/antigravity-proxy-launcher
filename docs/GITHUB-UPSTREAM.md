@@ -34,6 +34,10 @@
 `powershell.exe -?` 帮助渲染的宿主差异，未重写该 tag；`v1.0.12` 改为
 源码声明检查并继续保留实际双宿主执行。
 
+完成 `v1.0.12` 后再次执行 `git fetch upstream --prune`，上游仍为
+`2e91fe4`，没有新提交。下一轮范围与版本顺序见
+[`RELEASE-1.1-1.2-PLAN.md`](RELEASE-1.1-1.2-PLAN.md)。
+
 ## 已合入本地工作区的上游内容
 
 - `SKILL.md`

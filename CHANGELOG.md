@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.0 - 2026-12-20
+
+- Opened the v1.1/v1.2 maintenance round for proxy transport semantics, status
+  correctness, regression depth, and release tooling quality.
+- Refreshed upstream immediately before this baseline; no new upstream commit
+  was available to merge.
+
 ## 1.0.12 - 2026-12-20
 
 - Fixed the CI-only release-gate regression caused by relying on the
