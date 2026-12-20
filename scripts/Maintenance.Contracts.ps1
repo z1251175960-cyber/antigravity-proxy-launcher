@@ -4640,3 +4640,9 @@ function Test-V78IntegrationReceiptPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V78IntegrationReceiptSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'IntegrationReceipt contracts'; valid = $true; count = @($Values).Count }
+}
