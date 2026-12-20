@@ -3096,3 +3096,7 @@ All notable changes to this project are documented here.
 ## 56.0.10 - 2026-12-21
 
 - Added contract coverage for remote provenance and upstream divergence records.
+
+## 57.0.1 - 2026-12-21
+
+- Added presence coverage for branch alignment and fork-only publication.
