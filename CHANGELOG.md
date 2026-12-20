@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.1 - 2026-12-20
+
+- Made HTTP status-line and SOCKS5 greeting reads tolerate fragmented TCP responses with bounded buffers.
+- Added fragmented HTTP/SOCKS5 protocol fixtures to prevent regressions caused by assuming one `Read()` returns a complete response.
+
+## 0.5.0 - 2026-12-20
+
+- Opened the second downstream maintenance round covering protocol correctness, discovery evidence, and operational hardening.
+- Recorded the v0.5/v0.6 scope and compatibility policy after the latest upstream fetch.
+
 ## 0.4.10 - 2026-12-20
 
 - Finalized the second ten-version series and documented the complete 20-version maintenance rollout.

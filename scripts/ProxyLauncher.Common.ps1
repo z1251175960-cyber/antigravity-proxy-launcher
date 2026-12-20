@@ -203,8 +203,8 @@ function Test-ProxyProtocol {
         if ($Candidate.Uri.Scheme -in @('socks5', 'socks5h')) {
             $hello = [byte[]](5, 1, 0)
             $stream.Write($hello, 0, $hello.Length)
-            $reply = New-Object byte[] 2
-            $read = $stream.Read($reply, 0, 2)
+            $reply = Read-ProxyExactBytes -Stream $stream -Count 2
+            $read = $reply.Length
             if ($read -eq 2 -and $reply[0] -eq 5 -and $reply[1] -eq 0) {
                 return [pscustomobject]@{ Ok = $true; Protocol = 'socks5'; Detail = 'SOCKS5 no-auth handshake succeeded' }
             }
@@ -217,9 +217,7 @@ function Test-ProxyProtocol {
         $request = "CONNECT www.googleapis.com:443 HTTP/1.1`r`nHost: www.googleapis.com:443`r`nProxy-Connection: Keep-Alive`r`n`r`n"
         $bytes = [Text.Encoding]::ASCII.GetBytes($request)
         $stream.Write($bytes, 0, $bytes.Length)
-        $buffer = New-Object byte[] 512
-        $read = $stream.Read($buffer, 0, $buffer.Length)
-        $line = if ($read -gt 0) { [Text.Encoding]::ASCII.GetString($buffer, 0, $read).Split("`r`n")[0] } else { '' }
+        $line = Read-ProxyStatusLine -Stream $stream -MaxBytes 4096
         if ($line -match '^HTTP/\d\.\d\s+200\b') {
             return [pscustomobject]@{ Ok = $true; Protocol = 'http'; Detail = $line }
         }
@@ -232,6 +230,44 @@ function Test-ProxyProtocol {
     } finally {
         $client.Dispose()
     }
+}
+
+function Read-ProxyExactBytes {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [System.IO.Stream]$Stream,
+        [Parameter(Mandatory)] [ValidateRange(1, 65536)] [int]$Count
+    )
+
+    $buffer = New-Object byte[] $Count
+    $offset = 0
+    while ($offset -lt $Count) {
+        $read = $Stream.Read($buffer, $offset, $Count - $offset)
+        if ($read -le 0) { throw "Proxy stream ended after $offset of $Count bytes." }
+        $offset += $read
+    }
+    return $buffer
+}
+
+function Read-ProxyStatusLine {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [System.IO.Stream]$Stream,
+        [ValidateRange(16, 65536)] [int]$MaxBytes = 4096
+    )
+
+    $bytes = [System.Collections.Generic.List[byte]]::new()
+    while ($bytes.Count -lt $MaxBytes) {
+        $one = New-Object byte[] 1
+        $read = $Stream.Read($one, 0, 1)
+        if ($read -le 0) { break }
+        [void]$bytes.Add($one[0])
+        if ($bytes.Count -ge 2 -and $bytes[$bytes.Count - 2] -eq 13 -and $bytes[$bytes.Count - 1] -eq 10) {
+            return [Text.Encoding]::ASCII.GetString($bytes.ToArray(), 0, $bytes.Count - 2)
+        }
+    }
+    if ($bytes.Count -eq 0) { return '' }
+    throw "Proxy response status line exceeded $MaxBytes bytes or was incomplete."
 }
 
 function ConvertFrom-NetstatListenerLine {

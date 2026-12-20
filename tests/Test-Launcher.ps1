@@ -11,10 +11,10 @@ function Assert([bool]$Condition, [string]$Message) {
 }
 
 function Test-ProtocolFixture {
-    param([ValidateSet('http', 'socks5')] [string]$Scheme)
+    param([ValidateSet('http', 'socks5')] [string]$Scheme, [switch]$Fragmented)
     $port = Get-Random -Minimum 20000 -Maximum 45000
-    $job = Start-Job -ArgumentList $port, $Scheme -ScriptBlock {
-        param($port, $scheme)
+    $job = Start-Job -ArgumentList $port, $Scheme, [bool]$Fragmented -ScriptBlock {
+        param($port, $scheme, $fragmented)
         $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Parse('127.0.0.1'), $port)
         try {
             $listener.Start()
@@ -28,7 +28,15 @@ function Test-ProtocolFixture {
                 } else {
                     $response = [byte[]](5, 0)
                 }
-                $stream.Write($response, 0, $response.Length)
+                if ($fragmented) {
+                    foreach ($byte in $response) {
+                        $stream.Write([byte[]]@($byte), 0, 1)
+                        $stream.Flush()
+                        Start-Sleep -Milliseconds 5
+                    }
+                } else {
+                    $stream.Write($response, 0, $response.Length)
+                }
             } finally { $client.Dispose() }
         } finally { $listener.Stop() }
     }
@@ -156,6 +164,8 @@ try { Resolve-LocalProxy -Proxy 'http://example.invalid:8080' -AllowRemoteProxy 
 Assert $remoteProtocolRejected 'remote proxy mode must still validate the protocol'
 Assert (Test-ProtocolFixture -Scheme http) 'HTTP CONNECT protocol fixture'
 Assert (Test-ProtocolFixture -Scheme socks5) 'SOCKS5 protocol fixture'
+Assert (Test-ProtocolFixture -Scheme http -Fragmented) 'fragmented HTTP CONNECT protocol fixture'
+Assert (Test-ProtocolFixture -Scheme socks5 -Fragmented) 'fragmented SOCKS5 protocol fixture'
 
 Write-Host '[4/6] NO_PROXY preservation'
 $noProxy = Get-ProcessNoProxyValue
