@@ -515,4 +515,5 @@ $contract = Get-V44MigrationContract -Version '32.0.1'; Assert-Maintenance ($con
 Assert-Maintenance (Test-V45DefaultsPresence -Value 'present') 'Added presence coverage for configuration defaults and safe fallback values.'
 $summary = Get-V45DefaultsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for configuration defaults and safe fallback values.'
 Assert-Maintenance ((ConvertTo-V45DefaultsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for configuration defaults and safe fallback values.'
+Assert-Maintenance ((Get-V45DefaultsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for configuration defaults and safe fallback values.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
