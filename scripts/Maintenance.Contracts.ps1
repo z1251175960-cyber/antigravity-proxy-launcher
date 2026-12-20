@@ -323,3 +323,8 @@ function Test-UnsafeWorkflowTrigger {
     param([Parameter(Mandatory)][string]$Text)
     return [bool]($Text -match '(?m)^\s*pull_request_target\s*:')
 }
+
+function Test-BoundedWorkflowText {
+    param([Parameter(Mandatory)][string]$Text, [int]$MaximumBytes = 262144)
+    return [bool]([Text.Encoding]::UTF8.GetByteCount($Text) -le $MaximumBytes)
+}

@@ -116,4 +116,5 @@ Assert-Maintenance (Test-CheckoutDepth -Text '          fetch-depth: 0') 'checko
 Assert-Maintenance (Test-WorkflowShell -Text '        shell: pwsh' -Shell 'pwsh') 'workflow shell'
 Assert-Maintenance (Test-UnsafeWorkflowTrigger -Text 'pull_request_target:') 'unsafe trigger detected'
 Assert-Maintenance (-not (Test-UnsafeWorkflowTrigger -Text 'pull_request:')) 'safe trigger accepted'
+Assert-Maintenance (Test-BoundedWorkflowText -Text 'name: test' -MaximumBytes 100) 'bounded workflow text'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -1115,3 +1115,7 @@ All notable changes to this project are documented here.
 ## 7.0.7 - 2026-12-20
 
 - Added unsafe workflow-trigger detection.
+
+## 7.0.8 - 2026-12-20
+
+- Added a bounded workflow text check.
