@@ -1247,3 +1247,7 @@ All notable changes to this project are documented here.
 ## 10.0.10 - 2026-12-20
 
 - Closed the v10 documentation and ergonomics series.
+
+## 11.0.1 - 2026-12-20
+
+- Added an offline end-to-end flow contract.

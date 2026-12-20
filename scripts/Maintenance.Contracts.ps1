@@ -492,3 +492,8 @@ function Get-DocumentationSummary {
     param([Parameter(Mandatory)]$Check)
     [pscustomobject]@{ valid = [bool]$Check.valid; versionMatches = [bool]$Check.versionMatches; changelogEntry = [bool]$Check.changelogEntry; releaseDocumentHeading = [bool]$Check.releaseDocumentHeading }
 }
+
+function Test-EndToEndOfflineFlow {
+    param([Parameter(Mandatory)][string[]]$Checks)
+    return [bool](@($Checks).Count -gt 0 -and @($Checks | Where-Object { $_ -eq 'parse' }).Count -gt 0 -and @($Checks | Where-Object { $_ -eq 'manifest' }).Count -gt 0)
+}
