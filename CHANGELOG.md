@@ -1412,3 +1412,7 @@ All notable changes to this project are documented here.
 ## 14.0.9 - 2026-12-21
 
 - Added fingerprint coverage for HTTP, SOCKS5, TLS, and protocol result contracts.
+
+## 14.0.10 - 2026-12-21
+
+- Added contract coverage for HTTP, SOCKS5, TLS, and protocol result contracts.
