@@ -1255,3 +1255,7 @@ All notable changes to this project are documented here.
 ## 11.0.2 - 2026-12-20
 
 - Added a read/probe/validate live-safe boundary.
+
+## 11.0.3 - 2026-12-20
+
+- Added final JSON schema inventory projection.

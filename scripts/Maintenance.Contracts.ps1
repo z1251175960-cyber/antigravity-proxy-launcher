@@ -502,3 +502,8 @@ function Test-LiveSafeBoundary {
     param([Parameter(Mandatory)][string[]]$Operations)
     return [bool](@($Operations | Where-Object { $_ -in @('read','probe','validate') }).Count -eq @($Operations).Count)
 }
+
+function Get-FinalSchemaInventory {
+    param([Parameter(Mandatory)][object[]]$Schemas)
+    [pscustomobject]@{ count = @($Schemas).Count; names = @($Schemas | ForEach-Object { $_.name } | Sort-Object) }
+}

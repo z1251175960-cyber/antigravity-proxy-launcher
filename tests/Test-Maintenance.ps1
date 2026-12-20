@@ -167,4 +167,6 @@ Assert-Maintenance ($documentationSummary.valid -and $documentationSummary.relea
 Assert-Maintenance (Test-EndToEndOfflineFlow -Checks @('parse','manifest')) 'offline flow predicate'
 Assert-Maintenance (Test-LiveSafeBoundary -Operations @('read','probe','validate')) 'live-safe boundary'
 Assert-Maintenance (-not (Test-LiveSafeBoundary -Operations @('read','delete'))) 'destructive operation rejected'
+$schemaInventory = Get-FinalSchemaInventory -Schemas @([pscustomobject]@{ name = 'status' }, [pscustomobject]@{ name = 'launcher' })
+Assert-Maintenance ($schemaInventory.count -eq 2 -and $schemaInventory.names[0] -eq 'launcher') 'final schema inventory'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
