@@ -132,4 +132,6 @@ Assert-Maintenance (Test-ForkOnlyPublication -OriginUrl 'https://github.com/me/f
 Assert-Maintenance ((Get-BoundedRepositoryFileList -Paths @('a','b') -Maximum 1).Count -eq 1) 'bounded repository file list'
 $healthShape = @(Get-HealthJsonShape -Health ([pscustomobject]@{ head = 'a'; version = 'b' }))
 Assert-Maintenance (($healthShape -join ',') -eq 'head,version') 'health JSON shape'
+$maintenanceReport = Get-MaintenanceReport -Version '8.0.9' -UpstreamHead 'u' -OriginHead 'o'
+Assert-Maintenance ($maintenanceReport.version -eq '8.0.9' -and $maintenanceReport.originMatchesHead) 'maintenance report'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

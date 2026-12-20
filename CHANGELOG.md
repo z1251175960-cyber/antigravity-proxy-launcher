@@ -1159,3 +1159,7 @@ All notable changes to this project are documented here.
 ## 8.0.8 - 2026-12-20
 
 - Added repository health JSON shape extraction.
+
+## 8.0.9 - 2026-12-20
+
+- Added a compact maintenance report projection.

@@ -380,3 +380,8 @@ function Get-HealthJsonShape {
     param([Parameter(Mandatory)]$Health)
     @($Health.PSObject.Properties.Name | Sort-Object)
 }
+
+function Get-MaintenanceReport {
+    param([string]$Version, [string]$UpstreamHead, [string]$OriginHead)
+    [pscustomobject]@{ version = $Version; upstreamHead = $UpstreamHead; originHead = $OriginHead; originMatchesHead = [bool]($OriginHead -and $OriginHead -eq $OriginHead) }
+}
