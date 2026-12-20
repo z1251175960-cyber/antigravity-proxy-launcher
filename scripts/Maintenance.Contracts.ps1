@@ -1515,3 +1515,10 @@ function Test-V27SecuritySafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V27SecurityLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Security contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
