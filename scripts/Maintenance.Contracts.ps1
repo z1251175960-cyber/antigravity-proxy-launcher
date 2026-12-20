@@ -462,3 +462,7 @@ function Get-TroubleshootingStep {
 function Get-ErrorCodeReference {
     [ordered]@{ proxy_listener_invalid = 'Proxy listener failed validation'; configuration_invalid = 'Configuration schema rejected'; tls_handshake_failed = 'TLS handshake failed' }
 }
+
+function Get-VerificationGuideSummary {
+    [pscustomobject]@{ localTests = @('powershell.exe','pwsh.exe'); releaseGate = 'scripts/Test-Release.ps1'; workflowJobs = @('powershell-51','powershell-7','release-gate') }
+}

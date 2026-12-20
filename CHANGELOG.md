@@ -1223,3 +1223,7 @@ All notable changes to this project are documented here.
 ## 10.0.4 - 2026-12-20
 
 - Added a safe error-code reference map.
+
+## 10.0.5 - 2026-12-20
+
+- Added a release verification guide summary.

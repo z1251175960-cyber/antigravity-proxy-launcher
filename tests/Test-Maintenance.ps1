@@ -155,4 +155,6 @@ Assert-Maintenance ($configSummary.schemaVersion -eq 1 -and $configSummary.hasBy
 Assert-Maintenance ((Get-TroubleshootingStep -Code 'proxy_listener_invalid') -like 'Check*') 'troubleshooting step'
 $errorReference = Get-ErrorCodeReference
 Assert-Maintenance ($errorReference.proxy_listener_invalid -like 'Proxy*' -and $errorReference.Count -eq 3) 'error code reference'
+$guideSummary = Get-VerificationGuideSummary
+Assert-Maintenance (@($guideSummary.localTests).Count -eq 2 -and @($guideSummary.workflowJobs).Count -eq 3) 'verification guide summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
