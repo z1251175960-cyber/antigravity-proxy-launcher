@@ -485,4 +485,5 @@ $contract = Get-V41LaunchModeContract -Version '32.0.1'; Assert-Maintenance ($co
 Assert-Maintenance (Test-V42HealthPresence -Value 'present') 'Added presence coverage for health result schema and scope semantics.'
 $summary = Get-V42HealthSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for health result schema and scope semantics.'
 Assert-Maintenance ((ConvertTo-V42HealthCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for health result schema and scope semantics.'
+Assert-Maintenance ((Get-V42HealthCount -Values @('a','b','c')) -eq 3) 'Added count coverage for health result schema and scope semantics.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

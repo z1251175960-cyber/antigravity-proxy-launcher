@@ -2508,3 +2508,7 @@ All notable changes to this project are documented here.
 ## 42.0.3 - 2026-12-21
 
 - Added canonical coverage for health result schema and scope semantics.
+
+## 42.0.4 - 2026-12-21
+
+- Added count coverage for health result schema and scope semantics.
