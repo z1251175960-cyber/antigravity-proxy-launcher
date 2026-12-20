@@ -726,4 +726,5 @@ Assert-Maintenance (Test-V66OutputBudgetPresence -Value 'present') 'Added presen
 $summary = Get-V66OutputBudgetSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for bounded output records and deterministic summaries.'
 Assert-Maintenance ((ConvertTo-V66OutputBudgetCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for bounded output records and deterministic summaries.'
 Assert-Maintenance ((Get-V66OutputBudgetCount -Values @('a','b','c')) -eq 3) 'Added count coverage for bounded output records and deterministic summaries.'
+Assert-Maintenance (Test-V66OutputBudgetShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for bounded output records and deterministic summaries.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
