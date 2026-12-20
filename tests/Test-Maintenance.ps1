@@ -566,4 +566,5 @@ Assert-Maintenance (Test-V50DigestPresence -Value 'present') 'Added presence cov
 $summary = Get-V50DigestSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for manifest canonical lines and content digest integrity.'
 Assert-Maintenance ((ConvertTo-V50DigestCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for manifest canonical lines and content digest integrity.'
 Assert-Maintenance ((Get-V50DigestCount -Values @('a','b','c')) -eq 3) 'Added count coverage for manifest canonical lines and content digest integrity.'
+Assert-Maintenance (Test-V50DigestShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for manifest canonical lines and content digest integrity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
