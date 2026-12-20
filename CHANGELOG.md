@@ -1576,3 +1576,7 @@ All notable changes to this project are documented here.
 ## 18.0.10 - 2026-12-21
 
 - Added contract coverage for status, health scope, and diagnostic projections.
+
+## 19.0.1 - 2026-12-21
+
+- Added presence coverage for deterministic release manifest and digest integrity.
