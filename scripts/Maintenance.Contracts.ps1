@@ -253,3 +253,8 @@ function Get-ManifestCanonicalLine {
     param([Parameter(Mandatory)]$File)
     return ('{0}|{1}|{2}' -f $File.path, $File.bytes, $File.sha256)
 }
+
+function Test-ManifestTimestamp {
+    param([AllowNull()][string]$Value)
+    return [bool]($Value -and $Value -match '^\d{4}-\d{2}-\d{2}T.*Z$')
+}

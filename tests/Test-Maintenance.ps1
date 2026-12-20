@@ -95,4 +95,6 @@ Assert-Maintenance (-not (Test-RelativeManifestPath -Path '../outside')) 'manife
 Assert-Maintenance ((Get-OrdinalPathKey -Path 'a10') -ne (Get-OrdinalPathKey -Path 'a2')) 'ordinal path key'
 $manifestLine = Get-ManifestCanonicalLine -File ([pscustomobject]@{ path = 'a'; bytes = 1; sha256 = 'abc' })
 Assert-Maintenance ($manifestLine -eq 'a|1|abc') 'manifest canonical line'
+Assert-Maintenance (Test-ManifestTimestamp -Value '2026-12-20T00:00:00.0000000Z') 'manifest timestamp'
+Assert-Maintenance (-not (Test-ManifestTimestamp -Value 'local')) 'manifest timestamp rejects local'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

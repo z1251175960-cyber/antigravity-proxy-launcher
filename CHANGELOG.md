@@ -1059,3 +1059,7 @@ All notable changes to this project are documented here.
 ## 6.0.3 - 2026-12-20
 
 - Added a canonical manifest record formatter.
+
+## 6.0.4 - 2026-12-20
+
+- Added explicit generated-manifest timestamp validation.
