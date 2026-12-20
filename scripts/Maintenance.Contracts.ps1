@@ -1000,3 +1000,10 @@ function Get-V19ManifestCount {
  param([AllowNull()] [object[]]$Values = @())
  return @($Values).Count
 }
+
+function Test-V19ManifestShape {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value,[Parameter(Mandatory)] [string[]]$RequiredNames)
+ foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
+ return $true
+}

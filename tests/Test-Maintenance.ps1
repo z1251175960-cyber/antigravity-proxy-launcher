@@ -256,4 +256,5 @@ Assert-Maintenance (Test-V19ManifestPresence -Value 'present') 'Added presence c
 $summary = Get-V19ManifestSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for deterministic release manifest and digest integrity.'
 Assert-Maintenance ((ConvertTo-V19ManifestCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for deterministic release manifest and digest integrity.'
 Assert-Maintenance ((Get-V19ManifestCount -Values @('a','b','c')) -eq 3) 'Added count coverage for deterministic release manifest and digest integrity.'
+Assert-Maintenance (Test-V19ManifestShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for deterministic release manifest and digest integrity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
