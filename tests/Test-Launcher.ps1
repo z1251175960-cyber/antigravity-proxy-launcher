@@ -234,6 +234,8 @@ Assert ((ConvertFrom-ClashPortValue -Value "'7898'") -eq 7898) 'single-quoted Cl
 Assert ($null -eq (ConvertFrom-ClashPortValue -Value '70000')) 'invalid Clash port range'
 $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds 100 -ConnectTarget 'example.test:8443'
 Assert ($null -ne $discoveryReport.attempts -and $discoveryReport.candidateCount -ge 0 -and $discoveryReport.timeoutMilliseconds -eq 100) 'proxy discovery report shape'
+ $boundedDiscoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds 100 -ConnectTarget 'example.test:8443' -MaxCandidates 1
+Assert ($boundedDiscoveryReport.candidateLimit -eq 1 -and $boundedDiscoveryReport.candidateCount -le 1 -and $boundedDiscoveryReport.discoveredCandidateCount -ge $boundedDiscoveryReport.candidateCount) 'proxy discovery candidate bound'
 if (@($discoveryReport.attempts).Count -gt 0) {
 Assert ($discoveryReport.attempts[0].ordinal -eq 1 -and $discoveryReport.attempts[0].sourceCount -ge 1 -and $discoveryReport.attempts[0].scheme -and $discoveryReport.attempts[0].identity -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'protocolCode' -and $discoveryReport.attempts[0].elapsedMilliseconds -ge 0) 'discovery attempts should expose ordering, sources, transport details, and timing'
 }

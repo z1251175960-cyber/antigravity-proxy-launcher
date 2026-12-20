@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.14 - 2026-12-20
+
+- Bounded discovery report work with a `MaxCandidates` limit (default 256).
+- Reports expose the limit, the pre-limit candidate count, and whether
+  truncation occurred.
+
 ## 1.2.13 - 2026-12-20
 
 - Discovery attempts now carry a stable one-based ordinal and source count.

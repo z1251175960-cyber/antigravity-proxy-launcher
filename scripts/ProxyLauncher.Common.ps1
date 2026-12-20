@@ -820,7 +820,8 @@ function Get-ProxyDiscoveryReport {
     param(
         [int]$TimeoutMilliseconds = 1500,
         [string]$ConnectTarget = 'www.googleapis.com:443',
-        [switch]$AllowUnknownOwner
+        [switch]$AllowUnknownOwner,
+        [ValidateRange(1, 1024)] [int]$MaxCandidates = 256
     )
 
     $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
@@ -831,6 +832,9 @@ function Get-ProxyDiscoveryReport {
         $candidates = @()
         $sourceError = $_.Exception.Message
     }
+    $discoveredCandidateCount = $candidates.Count
+    $candidatesTruncated = [bool]($candidates.Count -gt $MaxCandidates)
+    if ($candidatesTruncated) { $candidates = @($candidates | Select-Object -First $MaxCandidates) }
     $attemptOrdinal = 0
     foreach ($candidate in $candidates) {
         $attemptOrdinal++
@@ -865,6 +869,9 @@ function Get-ProxyDiscoveryReport {
         generatedAtUtc = [DateTime]::UtcNow.ToString('o')
         connectTarget = $ConnectTarget
         timeoutMilliseconds = $TimeoutMilliseconds
+        candidateLimit = $MaxCandidates
+        discoveredCandidateCount = $discoveredCandidateCount
+        candidatesTruncated = $candidatesTruncated
         elapsedMilliseconds = [int][Math]::Min([int]::MaxValue, $reportClock.ElapsedMilliseconds)
         candidateCount = $candidates.Count
         acceptedCount = $acceptedCount

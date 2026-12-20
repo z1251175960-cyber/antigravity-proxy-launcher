@@ -4,6 +4,7 @@ param(
     [string]$AppPath = '',
     [string]$ConfigPath = '',
     [int]$ProxyTimeoutMilliseconds = 1500,
+    [ValidateRange(1, 1024)] [int]$DiscoveryMaxCandidates = 256,
     [string]$ProxyProbeTarget = 'www.googleapis.com:443',
     [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [switch]$NoConfig,
@@ -58,7 +59,7 @@ try {
     $listenerValidation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -AllowUnknownOwner:$AllowRemoteProxy -ConnectTarget $ProxyProbeTarget
 } catch { $proxyError = $_.Exception.Message }
 if ($IncludeDiscoveryReport) {
-    try { $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AllowUnknownOwner:$AllowRemoteProxy }
+    try { $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AllowUnknownOwner:$AllowRemoteProxy -MaxCandidates $DiscoveryMaxCandidates }
     catch { $discoveryReport = [pscustomobject]@{ error = $_.Exception.Message; attempts = @() } }
 }
 
@@ -86,6 +87,7 @@ $status = [pscustomobject]@{
     configError              = $configError
     configErrorCode           = Get-LauncherErrorCode -Message $configError
     proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
+    discoveryMaxCandidates = $DiscoveryMaxCandidates
     proxyProbeTarget         = $ProxyProbeTarget
     proxyProbeTargetInput    = $probeTargetInput
     proxyProbeTargetNormalized = $normalizedProbeTarget
