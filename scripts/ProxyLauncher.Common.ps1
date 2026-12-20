@@ -204,6 +204,36 @@ function Read-LauncherConfig {
     return [pscustomobject]$defaults
 }
 
+function Get-LauncherConfigMetadata {
+    [CmdletBinding()]
+    param([string]$Path = '')
+
+    $result = [ordered]@{
+        path = if ($Path) { $Path } else { $null }
+        exists = $false
+        bytes = $null
+        lastWriteTimeUtc = $null
+        loaded = $false
+        schemaVersion = 1
+        error = $null
+    }
+    if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        return [pscustomobject]$result
+    }
+    $result.exists = $true
+    try {
+        $item = Get-Item -LiteralPath $Path -ErrorAction Stop
+        $result.bytes = [long]$item.Length
+        $result.lastWriteTimeUtc = $item.LastWriteTimeUtc.ToString('o')
+        $config = Read-LauncherConfig -Path $Path
+        $result.loaded = $true
+        $result.schemaVersion = $config.SchemaVersion
+    } catch {
+        $result.error = $_.Exception.Message
+    }
+    return [pscustomobject]$result
+}
+
 function ConvertTo-ProxyUri {
     [CmdletBinding()]
     param(

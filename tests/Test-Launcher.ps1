@@ -98,6 +98,8 @@ try {
     Set-Content -LiteralPath $tempConfig -Value '{"SchemaVersion":1,"Proxy":"http://127.0.0.1:7890","StartupTimeoutSeconds":30,"ProxyTimeoutMilliseconds":2500,"ProxyProbeTarget":"example.test:8443","ChromiumBypassList":"localhost;example.test"}' -Encoding UTF8
     $loaded = Read-LauncherConfig -Path $tempConfig
     Assert ($loaded.Proxy -eq 'http://127.0.0.1:7890' -and $loaded.StartupTimeoutSeconds -eq 30 -and $loaded.ProxyTimeoutMilliseconds -eq 2500) 'configuration loading'
+    $metadata = Get-LauncherConfigMetadata -Path $tempConfig
+    Assert ($metadata.exists -and $metadata.loaded -and $metadata.bytes -gt 0 -and $metadata.schemaVersion -eq 1 -and $metadata.lastWriteTimeUtc) 'configuration metadata'
     Set-Content -LiteralPath $tempConfig -Value '{"UseChromiumProxy":false,"unknown":true}' -Encoding UTF8
     $configRejected = $false
     try { Read-LauncherConfig -Path $tempConfig | Out-Null } catch { $configRejected = $true }

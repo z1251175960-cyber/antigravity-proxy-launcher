@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.4 - 2026-12-20
+
+- Added `Get-LauncherConfigMetadata` for non-secret configuration existence, size, timestamp, schema, and load-error reporting.
+- The metadata helper never returns proxy URLs, arguments, credentials, or other configuration values.
+
 ## 0.7.3 - 2026-12-20
 
 - Added `ConvertTo-ChromiumBypassList` to normalize comma/semicolon-separated bypass tokens, remove case-insensitive duplicates, and reject quote/newline injection.
