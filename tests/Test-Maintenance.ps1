@@ -318,4 +318,5 @@ Assert-Maintenance ((ConvertTo-V25JsonCanonicalKey -Value '  MIXED-Key  ') -eq '
 Assert-Maintenance ((Get-V25JsonCount -Values @('a','b','c')) -eq 3) 'Added count coverage for cross-host JSON shape, null, array, and canonical ordering.'
 Assert-Maintenance (Test-V25JsonShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for cross-host JSON shape, null, array, and canonical ordering.'
 Assert-Maintenance ((Test-V25JsonBound -Values @('a','b') -Maximum 2) -and -not (Test-V25JsonBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for cross-host JSON shape, null, array, and canonical ordering.'
+Assert-Maintenance ((Test-V25JsonSafeText -Value 'safe-text') -and -not (Test-V25JsonSafeText -Value 'token=hidden')) 'Added safe coverage for cross-host JSON shape, null, array, and canonical ordering.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
