@@ -1255,3 +1255,9 @@ function Test-V23DocumentationShape {
  foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
  return $true
 }
+
+function Test-V23DocumentationBound {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
+ return [bool](@($Values).Count -le $Maximum)
+}
