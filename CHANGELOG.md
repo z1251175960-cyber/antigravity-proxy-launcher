@@ -1744,3 +1744,7 @@ All notable changes to this project are documented here.
 ## 23.0.2 - 2026-12-21
 
 - Added summary coverage for README, troubleshooting, verification, and rollback documentation.
+
+## 23.0.3 - 2026-12-21
+
+- Added canonical coverage for README, troubleshooting, verification, and rollback documentation.

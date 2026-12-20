@@ -1236,3 +1236,9 @@ function Get-V23DocumentationSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Documentation contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V23DocumentationCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

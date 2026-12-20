@@ -294,4 +294,5 @@ Assert-Maintenance ((Get-V22ProvenanceFingerprint -Value ([pscustomobject]@{ bet
 $contract = Get-V22ProvenanceContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for repository provenance, remotes, and upstream divergence.'
 Assert-Maintenance (Test-V23DocumentationPresence -Value 'present') 'Added presence coverage for README, troubleshooting, verification, and rollback documentation.'
 $summary = Get-V23DocumentationSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for README, troubleshooting, verification, and rollback documentation.'
+Assert-Maintenance ((ConvertTo-V23DocumentationCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for README, troubleshooting, verification, and rollback documentation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
