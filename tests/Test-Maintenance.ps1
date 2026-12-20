@@ -756,4 +756,5 @@ Assert-Maintenance (Test-V69RedactionPresence -Value 'present') 'Added presence 
 $summary = Get-V69RedactionSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for redaction of tokens, secrets, and credentials.'
 Assert-Maintenance ((ConvertTo-V69RedactionCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for redaction of tokens, secrets, and credentials.'
 Assert-Maintenance ((Get-V69RedactionCount -Values @('a','b','c')) -eq 3) 'Added count coverage for redaction of tokens, secrets, and credentials.'
+Assert-Maintenance (Test-V69RedactionShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for redaction of tokens, secrets, and credentials.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
