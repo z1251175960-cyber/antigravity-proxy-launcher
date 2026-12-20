@@ -516,4 +516,5 @@ Assert-Maintenance (Test-V45DefaultsPresence -Value 'present') 'Added presence c
 $summary = Get-V45DefaultsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for configuration defaults and safe fallback values.'
 Assert-Maintenance ((ConvertTo-V45DefaultsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for configuration defaults and safe fallback values.'
 Assert-Maintenance ((Get-V45DefaultsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for configuration defaults and safe fallback values.'
+Assert-Maintenance (Test-V45DefaultsShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for configuration defaults and safe fallback values.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
