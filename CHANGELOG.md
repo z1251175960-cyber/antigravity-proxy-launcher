@@ -1151,3 +1151,7 @@ All notable changes to this project are documented here.
 ## 8.0.6 - 2026-12-20
 
 - Added fork/upstream publication separation validation.
+
+## 8.0.7 - 2026-12-20
+
+- Added bounded repository file inventory.

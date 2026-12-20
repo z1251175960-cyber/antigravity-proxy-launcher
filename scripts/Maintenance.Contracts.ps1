@@ -370,3 +370,8 @@ function Test-ForkOnlyPublication {
     param([string]$OriginUrl, [string]$UpstreamUrl)
     return [bool]($OriginUrl -and $UpstreamUrl -and $OriginUrl -ne $UpstreamUrl)
 }
+
+function Get-BoundedRepositoryFileList {
+    param([Parameter(Mandatory)][string[]]$Paths, [int]$Maximum = 1000)
+    return @($Paths | Select-Object -First $Maximum)
+}

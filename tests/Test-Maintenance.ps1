@@ -129,4 +129,5 @@ Assert-Maintenance ((Get-CleanTreeSummary -StatusText '').clean) 'clean tree sum
 $fetchRecord = Get-UpstreamFetchRecord -Head 'abc'
 Assert-Maintenance ($fetchRecord.remote -eq 'upstream' -and $fetchRecord.fetched) 'upstream fetch record'
 Assert-Maintenance (Test-ForkOnlyPublication -OriginUrl 'https://github.com/me/fork.git' -UpstreamUrl 'https://github.com/upstream/repo.git') 'fork-only publication'
+Assert-Maintenance ((Get-BoundedRepositoryFileList -Paths @('a','b') -Maximum 1).Count -eq 1) 'bounded repository file list'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
