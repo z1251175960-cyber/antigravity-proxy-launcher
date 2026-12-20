@@ -4808,3 +4808,9 @@ function Get-V80ReproducibilityLabel {
  $text = if ($null -eq $Value) { '' } else { [string]$Value }
  [pscustomobject]@{ domain = 'Reproducibility contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
 }
+
+function Get-V80ReproducibilityFingerprint {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value)
+ return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
+}

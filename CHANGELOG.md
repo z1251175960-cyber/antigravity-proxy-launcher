@@ -4048,3 +4048,7 @@ All notable changes to this project are documented here.
 ## 80.0.8 - 2026-12-21
 
 - Added label coverage for dual-host reproducibility and deterministic evidence.
+
+## 80.0.9 - 2026-12-21
+
+- Added fingerprint coverage for dual-host reproducibility and deterministic evidence.
