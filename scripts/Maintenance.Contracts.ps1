@@ -2780,3 +2780,9 @@ function Test-V48WhatIfPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V48WhatIfSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'WhatIf contracts'; valid = $true; count = @($Values).Count }
+}
