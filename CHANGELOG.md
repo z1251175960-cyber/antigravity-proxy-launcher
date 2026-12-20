@@ -3200,3 +3200,7 @@ All notable changes to this project are documented here.
 ## 59.0.6 - 2026-12-21
 
 - Added bounded coverage for documentation parity and release heading contracts.
+
+## 59.0.7 - 2026-12-21
+
+- Added safe coverage for documentation parity and release heading contracts.

@@ -658,4 +658,5 @@ Assert-Maintenance ((ConvertTo-V59DocsParityCanonicalKey -Value '  MIXED-Key  ')
 Assert-Maintenance ((Get-V59DocsParityCount -Values @('a','b','c')) -eq 3) 'Added count coverage for documentation parity and release heading contracts.'
 Assert-Maintenance (Test-V59DocsParityShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for documentation parity and release heading contracts.'
 Assert-Maintenance ((Test-V59DocsParityBound -Values @('a','b') -Maximum 2) -and -not (Test-V59DocsParityBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for documentation parity and release heading contracts.'
+Assert-Maintenance ((Test-V59DocsParitySafeText -Value 'safe-text') -and -not (Test-V59DocsParitySafeText -Value 'token=hidden')) 'Added safe coverage for documentation parity and release heading contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
