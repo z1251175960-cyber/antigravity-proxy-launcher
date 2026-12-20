@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.7 - 2026-12-20
+
+- Added a stable JSON error envelope for `Start-AntigravityWithCurrentProxy.ps1
+  -AsJson` failures, including schema version, error code, and redacted
+  diagnostic message.
+- Human-readable mode keeps the existing terminating-error behavior and exit
+  semantics.
+
 ## 1.0.6 - 2026-12-20
 
 - Made workflow policy checks require full checkout history and the clean-tree

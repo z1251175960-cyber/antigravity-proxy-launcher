@@ -341,6 +341,11 @@ Assert ($statusJson.resultSchemaVersion -eq 1 -and $statusJson.resultType -eq 's
 Assert ($null -ne $statusJson.persistentProxyVariables) 'status persistent proxy summary'
 $statusSkipped = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -NoConfig -Proxy 'http://127.0.0.1:1' -SkipAppCheck -AsJson | ConvertFrom-Json
 Assert ($statusSkipped.appCheckSkipped -and -not $statusSkipped.appFound -and $null -eq $statusSkipped.appError) 'status should support skipping optional app discovery'
+$startScript = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+$launcherErrorLines = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy 'http://127.0.0.1:1' -ProxyTimeoutMilliseconds 100 -NoConfig -ValidateOnly -AsJson 2>$null)
+$launcherErrorExit = $LASTEXITCODE
+$launcherError = ($launcherErrorLines -join "`n") | ConvertFrom-Json
+Assert ($launcherErrorExit -ne 0 -and $launcherError.resultSchemaVersion -eq 1 -and $launcherError.resultType -eq 'error' -and $launcherError.errorCode -eq 'proxy_listener_invalid') 'launcher JSON errors should be structured'
 $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
 $manifestJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript | ConvertFrom-Json
 Assert ($manifestJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'release manifest version'

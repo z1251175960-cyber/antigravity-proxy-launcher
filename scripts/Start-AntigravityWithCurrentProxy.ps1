@@ -20,6 +20,23 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
 
+trap {
+    if ($AsJson) {
+        $message = $_.Exception.Message
+        $version = $null
+        try { $version = Get-LauncherVersion } catch { $version = $null }
+        [pscustomobject]@{
+            resultSchemaVersion = 1
+            resultType = 'error'
+            version = $version
+            errorCode = Get-LauncherErrorCode -Message $message
+            message = $message
+        } | ConvertTo-Json -Depth 4
+        exit 1
+    }
+    break
+}
+
 $configWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $ConfigPath) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
 $config = if ($NoConfig) { Read-LauncherConfig -Path '' } else { Read-LauncherConfig -Path $ConfigPath }
