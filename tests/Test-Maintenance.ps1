@@ -325,4 +325,5 @@ $contract = Get-V25JsonContract -Version '12.0.1'; Assert-Maintenance ($contract
 Assert-Maintenance (Test-V26ErrorPresence -Value 'present') 'Added presence coverage for stable error codes, contexts, and redaction.'
 $summary = Get-V26ErrorSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for stable error codes, contexts, and redaction.'
 Assert-Maintenance ((ConvertTo-V26ErrorCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for stable error codes, contexts, and redaction.'
+Assert-Maintenance ((Get-V26ErrorCount -Values @('a','b','c')) -eq 3) 'Added count coverage for stable error codes, contexts, and redaction.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
