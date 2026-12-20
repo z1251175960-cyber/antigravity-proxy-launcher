@@ -4615,3 +4615,10 @@ function Test-V77SchemaCompatSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V77SchemaCompatLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'SchemaCompat contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
