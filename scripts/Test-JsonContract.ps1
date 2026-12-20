@@ -22,6 +22,38 @@ function Invoke-JsonProbe {
     [pscustomobject]@{ host = $HostPath; exitCode = $exitCode; json = $json }
 }
 
+function Get-JsonContractPaths {
+    param(
+        [AllowNull()]$Value,
+        [string]$Path = ''
+    )
+
+    if ($null -eq $Value) {
+        if ($Path) { return @($Path) }
+        return @()
+    }
+    if ($Value -is [string] -or $Value -is [ValueType]) {
+        if ($Path) { return @($Path) }
+        return @()
+    }
+    if ($Value -is [Collections.IEnumerable]) {
+        $paths = @()
+        if ($Path) { $paths += "$Path[*]" }
+        $first = @($Value) | Select-Object -First 1
+        if ($null -ne $first) {
+            $paths += @(Get-JsonContractPaths -Value $first -Path "$Path[*]")
+        }
+        return @($paths)
+    }
+    $paths = @()
+    foreach ($property in @($Value.PSObject.Properties | Sort-Object Name)) {
+        $childPath = if ($Path) { "$Path.$($property.Name)" } else { [string]$property.Name }
+        $paths += $childPath
+        $paths += @(Get-JsonContractPaths -Value $property.Value -Path $childPath)
+    }
+    return @($paths)
+}
+
 function Get-ContractShape {
     param([Parameter(Mandatory)]$Probe)
     [pscustomobject]@{
@@ -30,6 +62,7 @@ function Get-ContractShape {
         resultSchemaVersion = $Probe.json.resultSchemaVersion
         resultType = $Probe.json.resultType
         properties = @($Probe.json.PSObject.Properties.Name | Sort-Object)
+        paths = @(Get-JsonContractPaths -Value $Probe.json | Sort-Object -Unique)
     }
 }
 
@@ -47,8 +80,13 @@ $launcherShapes = @($launcherProbes | ForEach-Object { Get-ContractShape -Probe 
 function Test-SameShape([object[]]$Shapes, [int]$ExpectedExitCode, [string]$ExpectedType) {
     if ($Shapes.Count -ne 2) { return $false }
     $first = $Shapes[0]
+    $referencePaths = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
+    foreach ($path in @($first.paths)) { [void]$referencePaths.Add([string]$path) }
     foreach ($shape in $Shapes) {
-        if ($shape.exitCode -ne $ExpectedExitCode -or $shape.resultSchemaVersion -ne 1 -or $shape.resultType -ne $ExpectedType -or (($shape.properties -join '|') -ne ($first.properties -join '|'))) { return $false }
+        if ($shape.exitCode -ne $ExpectedExitCode -or $shape.resultSchemaVersion -ne 1 -or $shape.resultType -ne $ExpectedType -or (($shape.properties -join '|') -ne ($first.properties -join '|')) -or @($shape.paths).Count -ne $referencePaths.Count) { return $false }
+        $shapePaths = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
+        foreach ($path in @($shape.paths)) { [void]$shapePaths.Add([string]$path) }
+        foreach ($path in $referencePaths) { if (-not $shapePaths.Contains($path)) { return $false } }
     }
     return $true
 }
