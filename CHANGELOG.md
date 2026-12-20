@@ -1195,3 +1195,7 @@ All notable changes to this project are documented here.
 ## 9.0.7 - 2026-12-20
 
 - Added optional command availability checks.
+
+## 9.0.8 - 2026-12-20
+
+- Added CI checkout compatibility validation.

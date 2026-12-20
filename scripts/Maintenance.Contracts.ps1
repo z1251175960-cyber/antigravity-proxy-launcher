@@ -427,3 +427,8 @@ function Test-OptionalCommand {
     param([Parameter(Mandatory)][string]$Name)
     return [bool](Get-Command $Name -ErrorAction SilentlyContinue)
 }
+
+function Test-CiCheckout {
+    param([Parameter(Mandatory)][string]$Text)
+    return [bool]($Text -match 'actions/checkout@v4' -and $Text -match 'fetch-depth:\s*0')
+}
