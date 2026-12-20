@@ -232,4 +232,5 @@ Assert-Maintenance ((Test-V16LaunchSafeText -Value 'safe-text') -and -not (Test-
 $label = Get-V16LaunchLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for launcher arguments, process isolation, and WhatIf behavior.'
 Assert-Maintenance ((Get-V16LaunchFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for launcher arguments, process isolation, and WhatIf behavior.'
 $contract = Get-V16LaunchContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for launcher arguments, process isolation, and WhatIf behavior.'
+Assert-Maintenance (Test-V17EnvironmentPresence -Value 'present') 'Added presence coverage for proxy environment and deterministic NO_PROXY handling.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
