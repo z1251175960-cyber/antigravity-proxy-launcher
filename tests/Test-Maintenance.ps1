@@ -218,4 +218,5 @@ Assert-Maintenance ((ConvertTo-V15DiscoveryCanonicalKey -Value '  MIXED-Key  ') 
 Assert-Maintenance ((Get-V15DiscoveryCount -Values @('a','b','c')) -eq 3) 'Added count coverage for candidate discovery, deduplication, and limits.'
 Assert-Maintenance (Test-V15DiscoveryShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for candidate discovery, deduplication, and limits.'
 Assert-Maintenance ((Test-V15DiscoveryBound -Values @('a','b') -Maximum 2) -and -not (Test-V15DiscoveryBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for candidate discovery, deduplication, and limits.'
+Assert-Maintenance ((Test-V15DiscoverySafeText -Value 'safe-text') -and -not (Test-V15DiscoverySafeText -Value 'token=hidden')) 'Added safe coverage for candidate discovery, deduplication, and limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
