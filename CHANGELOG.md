@@ -3008,3 +3008,7 @@ All notable changes to this project are documented here.
 ## 54.0.8 - 2026-12-21
 
 - Added label coverage for Actions job graph and required dependency checks.
+
+## 54.0.9 - 2026-12-21
+
+- Added fingerprint coverage for Actions job graph and required dependency checks.
