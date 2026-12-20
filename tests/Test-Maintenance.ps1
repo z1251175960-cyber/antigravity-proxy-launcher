@@ -486,4 +486,5 @@ Assert-Maintenance (Test-V42HealthPresence -Value 'present') 'Added presence cov
 $summary = Get-V42HealthSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for health result schema and scope semantics.'
 Assert-Maintenance ((ConvertTo-V42HealthCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for health result schema and scope semantics.'
 Assert-Maintenance ((Get-V42HealthCount -Values @('a','b','c')) -eq 3) 'Added count coverage for health result schema and scope semantics.'
+Assert-Maintenance (Test-V42HealthShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for health result schema and scope semantics.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
