@@ -365,3 +365,8 @@ function Get-UpstreamFetchRecord {
     param([string]$Remote = 'upstream', [string]$Head = '')
     [pscustomobject]@{ remote = $Remote; head = if ($Head) { $Head } else { $null }; fetched = [bool]$Head }
 }
+
+function Test-ForkOnlyPublication {
+    param([string]$OriginUrl, [string]$UpstreamUrl)
+    return [bool]($OriginUrl -and $UpstreamUrl -and $OriginUrl -ne $UpstreamUrl)
+}

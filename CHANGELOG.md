@@ -1147,3 +1147,7 @@ All notable changes to this project are documented here.
 ## 8.0.5 - 2026-12-20
 
 - Added an upstream fetch receipt projection.
+
+## 8.0.6 - 2026-12-20
+
+- Added fork/upstream publication separation validation.

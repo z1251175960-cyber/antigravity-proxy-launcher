@@ -128,4 +128,5 @@ Assert-Maintenance ($tagInventory.count -eq 2 -and $tagInventory.annotatedCandid
 Assert-Maintenance ((Get-CleanTreeSummary -StatusText '').clean) 'clean tree summary'
 $fetchRecord = Get-UpstreamFetchRecord -Head 'abc'
 Assert-Maintenance ($fetchRecord.remote -eq 'upstream' -and $fetchRecord.fetched) 'upstream fetch record'
+Assert-Maintenance (Test-ForkOnlyPublication -OriginUrl 'https://github.com/me/fork.git' -UpstreamUrl 'https://github.com/upstream/repo.git') 'fork-only publication'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
