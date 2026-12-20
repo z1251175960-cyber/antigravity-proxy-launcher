@@ -684,4 +684,5 @@ Assert-Maintenance ((Get-V61TroubleshootingFingerprint -Value ([pscustomobject]@
 $contract = Get-V61TroubleshootingContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for troubleshooting code mapping and operator guidance.'
 Assert-Maintenance (Test-V62VerifyGuidePresence -Value 'present') 'Added presence coverage for verification guide host coverage and command order.'
 $summary = Get-V62VerifyGuideSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for verification guide host coverage and command order.'
+Assert-Maintenance ((ConvertTo-V62VerifyGuideCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for verification guide host coverage and command order.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
