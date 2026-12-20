@@ -3096,3 +3096,9 @@ function Get-V53ActionsSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Actions contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V53ActionsCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
