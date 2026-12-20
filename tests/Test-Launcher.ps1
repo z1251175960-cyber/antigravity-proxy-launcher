@@ -249,6 +249,10 @@ $tlsName = ConvertTo-ProxyTlsServerName -Uri ([Uri]::new('https://Example.TEST:8
 Assert ($tlsName -eq 'example.test') 'TLS server names should be lower-case DNS names'
 $tlsIpv6Name = ConvertTo-ProxyTlsServerName -Uri ([Uri]::new('https://[0000:0000:0000:0000:0000:0000:0000:0001]:8443'))
 Assert ($tlsIpv6Name -eq '::1') 'TLS server names should normalize IPv6 literals'
+$connectHost = ConvertTo-ProxyConnectHost -Uri ([Uri]::new('http://[2001:db8::10]:8080'))
+Assert ($connectHost -eq '2001:db8::10') 'IPv6 proxy connections must preserve the URI host'
+$localhostConnectHost = ConvertTo-ProxyConnectHost -Uri ([Uri]::new('http://localhost:8080'))
+Assert ($localhostConnectHost -eq '127.0.0.1') 'localhost proxy connections should use IPv4 loopback'
 $candidateA = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Windows proxy'
 $candidateB = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Clash runtime'
 $mergedCandidates = @(Merge-ProxyCandidates -Candidates @($candidateA, $candidateB))

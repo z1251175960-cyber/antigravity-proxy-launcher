@@ -1287,3 +1287,8 @@ All notable changes to this project are documented here.
 ## 11.0.10 - 2026-12-20
 
 - Closed the v11 final integration and delivery series.
+
+## 11.0.11 - 2026-12-20
+
+- Fix IPv6 proxy protocol probes to connect to the URI's actual DnsSafeHost instead of forcing every IPv6 candidate to ::1.
+- Add cross-host regression coverage for remote IPv6 and localhost proxy connect-host normalization.

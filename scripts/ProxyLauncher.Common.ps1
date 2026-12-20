@@ -424,6 +424,18 @@ function ConvertTo-ProxyTlsServerName {
     return $serverName.ToLowerInvariant()
 }
 
+function ConvertTo-ProxyConnectHost {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [Uri]$Uri)
+
+    $hostText = $Uri.DnsSafeHost.Trim('[', ']')
+    if ($hostText -ieq 'localhost') { return '127.0.0.1' }
+    if ([string]::IsNullOrWhiteSpace($hostText)) { throw 'Proxy URI does not contain a connectable host.' }
+    $address = $null
+    if ([Net.IPAddress]::TryParse($hostText, [ref]$address)) { return $address.ToString() }
+    return $hostText
+}
+
 function Test-ProxyProtocol {
     [CmdletBinding()]
     param(
@@ -436,7 +448,7 @@ function Test-ProxyProtocol {
     $ConnectTarget = ConvertTo-ProxyProbeTarget -Target $ConnectTarget
     $client = [System.Net.Sockets.TcpClient]::new()
     try {
-        $connectHost = if ($Candidate.Uri.Host -eq 'localhost') { '127.0.0.1' } elseif ($Candidate.Uri.Host -match ':') { '::1' } else { $Candidate.Uri.Host }
+        $connectHost = ConvertTo-ProxyConnectHost -Uri $Candidate.Uri
         $pending = $client.ConnectAsync($connectHost, $Candidate.Port)
         if (-not $pending.Wait($TimeoutMilliseconds) -or -not $client.Connected) {
             return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = 'tcp_connect_failed'; Detail = 'TCP connect failed' }
