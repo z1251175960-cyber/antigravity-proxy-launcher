@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.7 - 2026-12-20
+
+- Launcher JSON now lists the proxy environment variable names injected into
+  the child process, without exposing their values.
+
 ## 1.3.6 - 2026-12-20
 
 - Added a bounded configuration error context category for metadata and status
