@@ -1478,3 +1478,9 @@ function Test-V27SecurityPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V27SecuritySummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Security contracts'; valid = $true; count = @($Values).Count }
+}
