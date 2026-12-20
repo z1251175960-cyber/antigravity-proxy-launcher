@@ -480,4 +480,5 @@ Assert-Maintenance (Test-V41LaunchModeShape -Value ([pscustomobject]@{ alpha = 1
 Assert-Maintenance ((Test-V41LaunchModeBound -Values @('a','b') -Maximum 2) -and -not (Test-V41LaunchModeBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for launch mode selection and validation-only behavior.'
 Assert-Maintenance ((Test-V41LaunchModeSafeText -Value 'safe-text') -and -not (Test-V41LaunchModeSafeText -Value 'token=hidden')) 'Added safe coverage for launch mode selection and validation-only behavior.'
 $label = Get-V41LaunchModeLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for launch mode selection and validation-only behavior.'
+Assert-Maintenance ((Get-V41LaunchModeFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for launch mode selection and validation-only behavior.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
