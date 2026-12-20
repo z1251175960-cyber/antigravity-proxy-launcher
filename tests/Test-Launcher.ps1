@@ -219,6 +219,9 @@ Assert ($LASTEXITCODE -eq 0 -and ($installPreview -join "`n") -match 'What if') 
 $shortcutMetadataScript = Join-Path $root 'scripts\Get-ShortcutMetadata.ps1'
 $shortcutMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $shortcutMetadataScript -AsJson | ConvertFrom-Json
 Assert ($null -ne $shortcutMetadata.exists -and $shortcutMetadata.shortcutPath) 'shortcut metadata report'
+$workflowScript = Join-Path $root 'scripts\Test-Workflow.ps1'
+$workflowCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $workflowScript | ConvertFrom-Json
+Assert ($workflowCheck.valid -and $workflowCheck.dynamicShellExpression -eq $false) 'static workflow check'
 $oldNoProxy = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
 try {
     $env:NO_PROXY = 'example.test'

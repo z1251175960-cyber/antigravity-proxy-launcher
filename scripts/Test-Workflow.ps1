@@ -1,0 +1,32 @@
+[CmdletBinding()]
+param(
+    [string]$WorkflowPath = ''
+)
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+if (-not $WorkflowPath) { $WorkflowPath = Join-Path $root '.github\workflows\windows-tests.yml' }
+$text = Read-BoundedTextFile -Path $WorkflowPath -MaxBytes 262144
+$required = @(
+    'name:',
+    'on:',
+    'jobs:',
+    'powershell-51:',
+    'shell: powershell',
+    'powershell-7:',
+    'shell: pwsh',
+    'release-gate:',
+    'needs: [powershell-51, powershell-7]',
+    'actions/checkout@v4'
+)
+$missing = @($required | Where-Object { $text -notmatch [regex]::Escape($_) })
+$dynamicShell = $text -match 'shell:\s*\$\{\{'
+$result = [pscustomobject]@{
+    path = $WorkflowPath
+    valid = [bool]($missing.Count -eq 0 -and -not $dynamicShell)
+    missing = $missing
+    dynamicShellExpression = $dynamicShell
+}
+if (-not $result.valid) { throw ($result | ConvertTo-Json -Depth 4 -Compress) }
+$result | ConvertTo-Json -Depth 4

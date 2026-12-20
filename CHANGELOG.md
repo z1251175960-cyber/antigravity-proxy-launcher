@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.8 - 2026-12-20
+
+- Added `Test-Workflow.ps1` to validate the Windows CI job structure offline, including explicit PowerShell 5.1/7 jobs and release-gate dependencies.
+- The check rejects the dynamic shell expression that previously caused GitHub workflow parsing failures.
+
 ## 0.6.7 - 2026-12-20
 
 - Added `Get-AntigravityProxyStatus.ps1 -Compact` for one-line support-ticket summaries.
