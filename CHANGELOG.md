@@ -2404,3 +2404,7 @@ All notable changes to this project are documented here.
 ## 39.0.7 - 2026-12-21
 
 - Added safe coverage for child process isolation and environment ownership.
+
+## 39.0.8 - 2026-12-21
+
+- Added label coverage for child process isolation and environment ownership.

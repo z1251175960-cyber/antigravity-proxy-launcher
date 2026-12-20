@@ -2259,3 +2259,10 @@ function Test-V39ProcessSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V39ProcessLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Process contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}

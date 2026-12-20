@@ -459,4 +459,5 @@ Assert-Maintenance ((Get-V39ProcessCount -Values @('a','b','c')) -eq 3) 'Added c
 Assert-Maintenance (Test-V39ProcessShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for child process isolation and environment ownership.'
 Assert-Maintenance ((Test-V39ProcessBound -Values @('a','b') -Maximum 2) -and -not (Test-V39ProcessBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for child process isolation and environment ownership.'
 Assert-Maintenance ((Test-V39ProcessSafeText -Value 'safe-text') -and -not (Test-V39ProcessSafeText -Value 'token=hidden')) 'Added safe coverage for child process isolation and environment ownership.'
+$label = Get-V39ProcessLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for child process isolation and environment ownership.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
