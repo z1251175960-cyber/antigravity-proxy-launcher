@@ -36,9 +36,11 @@ try { $app = Find-AntigravityPath -ExplicitPath $AppPath } catch { $appError = $
 $candidate = $null
 $proxyError = $null
 $protocol = $null
+$listenerValidation = $null
 try {
     $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds
     $protocol = Test-ProxyProtocol -Candidate $candidate
+    $listenerValidation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -AllowUnknownOwner:$AllowRemoteProxy
 } catch { $proxyError = $_.Exception.Message }
 
 $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
@@ -55,6 +57,8 @@ $status = [pscustomobject]@{
     appError                 = $appError
     proxyUrl                 = if ($candidate) { $candidate.Uri.AbsoluteUri.TrimEnd('/') } else { $null }
     proxySource              = if ($candidate) { $candidate.Source } else { $null }
+    proxySources             = if ($candidate) { @($candidate.Sources) } else { @() }
+    proxyListenerValidation  = $listenerValidation
     proxyProtocol            = if ($protocol) { $protocol.Protocol } else { $null }
     proxyProtocolCode        = if ($protocol) { $protocol.Code } else { $null }
     proxyProtocolOk          = if ($protocol) { [bool]$protocol.Ok } else { $false }

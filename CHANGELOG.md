@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.7 - 2026-12-20
+
+- Added detailed listener validation and all discovered source metadata to status JSON.
+- Diagnostics now distinguish proxy resolution, process ownership, listener addresses, and protocol outcome without exposing credentials.
+
 ## 0.5.6 - 2026-12-20
 
 - Preserved every discovery source when duplicate proxy URLs collapse into one candidate.

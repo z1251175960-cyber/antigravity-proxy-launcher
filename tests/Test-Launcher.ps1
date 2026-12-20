@@ -224,6 +224,8 @@ try {
     $startScript = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
     $launchJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -ValidateOnly -AsJson | ConvertFrom-Json
     Assert ($launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
+    $statusDetailed = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson | ConvertFrom-Json
+    Assert ($null -ne $statusDetailed.proxyListenerValidation -and $statusDetailed.proxyListenerValidation.Ok) 'status listener validation details'
     Write-Host "  $($candidate.Uri.AbsoluteUri) from $($candidate.Source)"
 } catch {
     Write-Warning "No live proxy was available; static tests still passed: $($_.Exception.Message)"
