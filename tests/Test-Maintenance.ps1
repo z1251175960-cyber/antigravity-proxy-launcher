@@ -165,4 +165,6 @@ Assert-Maintenance (Test-DocumentationContract -Version '10.0.9' -Changelog '## 
 $documentationSummary = Get-DocumentationSummary -Check ([pscustomobject]@{ valid = $true; versionMatches = $true; changelogEntry = $true; releaseDocumentHeading = $true })
 Assert-Maintenance ($documentationSummary.valid -and $documentationSummary.releaseDocumentHeading) 'documentation summary'
 Assert-Maintenance (Test-EndToEndOfflineFlow -Checks @('parse','manifest')) 'offline flow predicate'
+Assert-Maintenance (Test-LiveSafeBoundary -Operations @('read','probe','validate')) 'live-safe boundary'
+Assert-Maintenance (-not (Test-LiveSafeBoundary -Operations @('read','delete'))) 'destructive operation rejected'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

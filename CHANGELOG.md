@@ -1251,3 +1251,7 @@ All notable changes to this project are documented here.
 ## 11.0.1 - 2026-12-20
 
 - Added an offline end-to-end flow contract.
+
+## 11.0.2 - 2026-12-20
+
+- Added a read/probe/validate live-safe boundary.

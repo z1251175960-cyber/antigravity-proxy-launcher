@@ -497,3 +497,8 @@ function Test-EndToEndOfflineFlow {
     param([Parameter(Mandatory)][string[]]$Checks)
     return [bool](@($Checks).Count -gt 0 -and @($Checks | Where-Object { $_ -eq 'parse' }).Count -gt 0 -and @($Checks | Where-Object { $_ -eq 'manifest' }).Count -gt 0)
 }
+
+function Test-LiveSafeBoundary {
+    param([Parameter(Mandatory)][string[]]$Operations)
+    return [bool](@($Operations | Where-Object { $_ -in @('read','probe','validate') }).Count -eq @($Operations).Count)
+}
