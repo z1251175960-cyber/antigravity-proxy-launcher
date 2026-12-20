@@ -2988,3 +2988,7 @@ All notable changes to this project are documented here.
 ## 54.0.3 - 2026-12-21
 
 - Added canonical coverage for Actions job graph and required dependency checks.
+
+## 54.0.4 - 2026-12-21
+
+- Added count coverage for Actions job graph and required dependency checks.

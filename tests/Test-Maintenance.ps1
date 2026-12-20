@@ -605,4 +605,5 @@ $contract = Get-V53ActionsContract -Version '32.0.1'; Assert-Maintenance ($contr
 Assert-Maintenance (Test-V54JobGraphPresence -Value 'present') 'Added presence coverage for Actions job graph and required dependency checks.'
 $summary = Get-V54JobGraphSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for Actions job graph and required dependency checks.'
 Assert-Maintenance ((ConvertTo-V54JobGraphCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for Actions job graph and required dependency checks.'
+Assert-Maintenance ((Get-V54JobGraphCount -Values @('a','b','c')) -eq 3) 'Added count coverage for Actions job graph and required dependency checks.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
