@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.2 - 2026-12-20
+
+- Added stable protocol outcome codes such as `tcp_connect_failed`, `http_auth_required`, and `socks5_handshake_rejected`.
+- Status JSON now reports the proxy protocol code without exposing credentials or persistent proxy values.
+
 ## 0.5.1 - 2026-12-20
 
 - Made HTTP status-line and SOCKS5 greeting reads tolerate fragmented TCP responses with bounded buffers.

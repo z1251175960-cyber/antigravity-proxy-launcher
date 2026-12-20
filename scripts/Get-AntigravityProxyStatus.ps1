@@ -56,6 +56,7 @@ $status = [pscustomobject]@{
     proxyUrl                 = if ($candidate) { $candidate.Uri.AbsoluteUri.TrimEnd('/') } else { $null }
     proxySource              = if ($candidate) { $candidate.Source } else { $null }
     proxyProtocol            = if ($protocol) { $protocol.Protocol } else { $null }
+    proxyProtocolCode        = if ($protocol) { $protocol.Code } else { $null }
     proxyProtocolOk          = if ($protocol) { [bool]$protocol.Ok } else { $false }
     proxyError               = $proxyError
     antigravityProcessCount  = $processes.Count

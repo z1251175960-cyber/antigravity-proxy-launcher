@@ -194,7 +194,7 @@ function Test-ProxyProtocol {
         $connectHost = if ($Candidate.Uri.Host -eq 'localhost') { '127.0.0.1' } elseif ($Candidate.Uri.Host -match ':') { '::1' } else { $Candidate.Uri.Host }
         $pending = $client.ConnectAsync($connectHost, $Candidate.Port)
         if (-not $pending.Wait($TimeoutMilliseconds) -or -not $client.Connected) {
-            return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; Detail = 'TCP connect failed' }
+            return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; Code = 'tcp_connect_failed'; Detail = 'TCP connect failed' }
         }
         $stream = $client.GetStream()
         $stream.ReadTimeout = $TimeoutMilliseconds
@@ -206,12 +206,12 @@ function Test-ProxyProtocol {
             $reply = Read-ProxyExactBytes -Stream $stream -Count 2
             $read = $reply.Length
             if ($read -eq 2 -and $reply[0] -eq 5 -and $reply[1] -eq 0) {
-                return [pscustomobject]@{ Ok = $true; Protocol = 'socks5'; Detail = 'SOCKS5 no-auth handshake succeeded' }
+                return [pscustomobject]@{ Ok = $true; Protocol = 'socks5'; Code = 'ok'; Detail = 'SOCKS5 no-auth handshake succeeded' }
             }
             if ($read -eq 2 -and $reply[0] -eq 5 -and $reply[1] -eq 2) {
-                return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; Detail = 'SOCKS5 requires credentials' }
+                return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; Code = 'socks5_auth_required'; Detail = 'SOCKS5 requires credentials' }
             }
-            return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; Detail = 'SOCKS5 handshake rejected' }
+            return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; Code = 'socks5_handshake_rejected'; Detail = 'SOCKS5 handshake rejected' }
         }
 
         $request = "CONNECT www.googleapis.com:443 HTTP/1.1`r`nHost: www.googleapis.com:443`r`nProxy-Connection: Keep-Alive`r`n`r`n"
@@ -219,14 +219,14 @@ function Test-ProxyProtocol {
         $stream.Write($bytes, 0, $bytes.Length)
         $line = Read-ProxyStatusLine -Stream $stream -MaxBytes 4096
         if ($line -match '^HTTP/\d\.\d\s+200\b') {
-            return [pscustomobject]@{ Ok = $true; Protocol = 'http'; Detail = $line }
+            return [pscustomobject]@{ Ok = $true; Protocol = 'http'; Code = 'ok'; Detail = $line }
         }
         if ($line -match '^HTTP/\d\.\d\s+407\b') {
-            return [pscustomobject]@{ Ok = $false; Protocol = 'http'; Detail = 'HTTP proxy requires credentials (407)' }
+            return [pscustomobject]@{ Ok = $false; Protocol = 'http'; Code = 'http_auth_required'; Detail = 'HTTP proxy requires credentials (407)' }
         }
-        return [pscustomobject]@{ Ok = $false; Protocol = 'http'; Detail = if ($line) { $line } else { 'HTTP CONNECT response missing' } }
+        return [pscustomobject]@{ Ok = $false; Protocol = 'http'; Code = if ($line) { 'http_connect_rejected' } else { 'http_response_missing' }; Detail = if ($line) { $line } else { 'HTTP CONNECT response missing' } }
     } catch {
-        return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; Detail = $_.Exception.Message }
+        return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; Code = 'probe_exception'; Detail = $_.Exception.Message }
     } finally {
         $client.Dispose()
     }
@@ -411,6 +411,7 @@ function Get-ProxyListenerValidation {
     $base = [ordered]@{
         Ok = $false
         Protocol = $Candidate.Uri.Scheme
+        ProtocolCode = $null
         Detail = ''
         Reason = ''
         OwnerProcessName = $null
@@ -456,6 +457,7 @@ function Get-ProxyListenerValidation {
             $base.Reason = 'validated'
             $base.Detail = $protocol.Detail
             $base.Protocol = $protocol.Protocol
+            $base.ProtocolCode = $protocol.Code
             return [pscustomobject]$base
         }
         $lastProtocol = $protocol
@@ -466,6 +468,7 @@ function Get-ProxyListenerValidation {
         $base.Detail = 'No listener on the port belongs to a recognized proxy process.'
     } else {
         $base.Reason = 'protocol_rejected'
+        $base.ProtocolCode = if ($lastProtocol) { $lastProtocol.Code } else { $null }
         $base.Detail = if ($lastProtocol) { $lastProtocol.Detail } else { 'Proxy protocol validation failed.' }
     }
     return [pscustomobject]$base
