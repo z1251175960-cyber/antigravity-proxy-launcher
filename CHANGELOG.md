@@ -943,3 +943,7 @@ All notable changes to this project are documented here.
 ## 3.0.4 - 2026-12-20
 
 - Added deterministic TLS server-name normalization.
+
+## 3.0.5 - 2026-12-20
+
+- Added IPv4/IPv6 listener address parsing.

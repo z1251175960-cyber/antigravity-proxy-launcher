@@ -97,3 +97,10 @@ function ConvertTo-TlsServerName {
     if (-not $clean -or $clean -match '[\r\n]') { throw 'Invalid TLS server name.' }
     return $clean.ToLowerInvariant()
 }
+
+function ConvertFrom-ListenerAddress {
+    param([Parameter(Mandatory)][string]$Value)
+    $match = [regex]::Match($Value.Trim(), '^(?:\[(?<ipv6>[0-9A-Fa-f:]+)\]|(?<host>[^:]+)):(?<port>\d+)$')
+    if (-not $match.Success) { throw 'Invalid listener address.' }
+    [pscustomobject]@{ host = if ($match.Groups['ipv6'].Success) { $match.Groups['ipv6'].Value } else { $match.Groups['host'].Value }; port = [int]$match.Groups['port'].Value }
+}

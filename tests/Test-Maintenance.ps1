@@ -40,4 +40,6 @@ Assert-Maintenance ($socksReply.version -eq 5 -and $socksReply.method -eq 2) 'SO
 Assert-Maintenance ((Get-ProxyProtocolFailureCode -Scheme http -StatusCode 407) -eq 'http_auth_required') 'HTTP failure category'
 Assert-Maintenance ((Get-ProxyProtocolFailureCode -Scheme socks5 -StatusCode 2) -eq 'socks5_auth_required') 'SOCKS failure category'
 Assert-Maintenance ((ConvertTo-TlsServerName -Name '[Example.TEST].') -eq 'example.test') 'TLS server-name normalization'
+$listenerAddress = ConvertFrom-ListenerAddress -Value '[::1]:7890'
+Assert-Maintenance ($listenerAddress.host -eq '::1' -and $listenerAddress.port -eq 7890) 'listener address parser'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
