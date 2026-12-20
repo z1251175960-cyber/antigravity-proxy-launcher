@@ -2248,3 +2248,7 @@ All notable changes to this project are documented here.
 ## 35.0.8 - 2026-12-21
 
 - Added label coverage for IPv6 authority parsing and address canonicalization.
+
+## 35.0.9 - 2026-12-21
+
+- Added fingerprint coverage for IPv6 authority parsing and address canonicalization.
