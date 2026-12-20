@@ -1714,3 +1714,9 @@ function Get-V30MaintenanceFingerprint {
  param([Parameter(Mandatory)] $Value)
  return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
 }
+
+function Get-V30MaintenanceContract {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Version)
+ [pscustomobject]@{ domain = 'Maintenance contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
+}

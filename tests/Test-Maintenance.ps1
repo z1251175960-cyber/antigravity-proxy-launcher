@@ -371,4 +371,5 @@ Assert-Maintenance ((Test-V30MaintenanceBound -Values @('a','b') -Maximum 2) -an
 Assert-Maintenance ((Test-V30MaintenanceSafeText -Value 'safe-text') -and -not (Test-V30MaintenanceSafeText -Value 'token=hidden')) 'Added safe coverage for maintenance-run receipts, dual-host checks, and operability.'
 $label = Get-V30MaintenanceLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for maintenance-run receipts, dual-host checks, and operability.'
 Assert-Maintenance ((Get-V30MaintenanceFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for maintenance-run receipts, dual-host checks, and operability.'
+$contract = Get-V30MaintenanceContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for maintenance-run receipts, dual-host checks, and operability.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
