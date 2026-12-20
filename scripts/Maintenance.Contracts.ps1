@@ -4696,3 +4696,9 @@ function Get-V78IntegrationReceiptContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'IntegrationReceipt contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V79OperabilityPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}
