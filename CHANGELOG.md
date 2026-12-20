@@ -2728,3 +2728,7 @@ All notable changes to this project are documented here.
 ## 47.0.8 - 2026-12-21
 
 - Added label coverage for shortcut backup naming and collision avoidance.
+
+## 47.0.9 - 2026-12-21
+
+- Added fingerprint coverage for shortcut backup naming and collision avoidance.
