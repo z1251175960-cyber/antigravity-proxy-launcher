@@ -338,4 +338,5 @@ Assert-Maintenance ((ConvertTo-V27SecurityCanonicalKey -Value '  MIXED-Key  ') -
 Assert-Maintenance ((Get-V27SecurityCount -Values @('a','b','c')) -eq 3) 'Added count coverage for security boundaries, credential safety, and unsafe input rejection.'
 Assert-Maintenance (Test-V27SecurityShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for security boundaries, credential safety, and unsafe input rejection.'
 Assert-Maintenance ((Test-V27SecurityBound -Values @('a','b') -Maximum 2) -and -not (Test-V27SecurityBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for security boundaries, credential safety, and unsafe input rejection.'
+Assert-Maintenance ((Test-V27SecuritySafeText -Value 'safe-text') -and -not (Test-V27SecuritySafeText -Value 'token=hidden')) 'Added safe coverage for security boundaries, credential safety, and unsafe input rejection.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
