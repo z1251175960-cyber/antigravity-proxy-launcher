@@ -1772,3 +1772,7 @@ All notable changes to this project are documented here.
 ## 23.0.9 - 2026-12-21
 
 - Added fingerprint coverage for README, troubleshooting, verification, and rollback documentation.
+
+## 23.0.10 - 2026-12-21
+
+- Added contract coverage for README, troubleshooting, verification, and rollback documentation.

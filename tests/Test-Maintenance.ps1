@@ -301,4 +301,5 @@ Assert-Maintenance ((Test-V23DocumentationBound -Values @('a','b') -Maximum 2) -
 Assert-Maintenance ((Test-V23DocumentationSafeText -Value 'safe-text') -and -not (Test-V23DocumentationSafeText -Value 'token=hidden')) 'Added safe coverage for README, troubleshooting, verification, and rollback documentation.'
 $label = Get-V23DocumentationLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for README, troubleshooting, verification, and rollback documentation.'
 Assert-Maintenance ((Get-V23DocumentationFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for README, troubleshooting, verification, and rollback documentation.'
+$contract = Get-V23DocumentationContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for README, troubleshooting, verification, and rollback documentation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
