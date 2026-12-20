@@ -1199,3 +1199,7 @@ All notable changes to this project are documented here.
 ## 9.0.8 - 2026-12-20
 
 - Added CI checkout compatibility validation.
+
+## 9.0.9 - 2026-12-20
+
+- Added a normalized cross-host JSON shape key.

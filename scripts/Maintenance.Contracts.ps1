@@ -432,3 +432,8 @@ function Test-CiCheckout {
     param([Parameter(Mandatory)][string]$Text)
     return [bool]($Text -match 'actions/checkout@v4' -and $Text -match 'fetch-depth:\s*0')
 }
+
+function Get-CrossHostShapeKey {
+    param([Parameter(Mandatory)]$Shape)
+    return ((@($Shape.paths) | Sort-Object) -join '|')
+}

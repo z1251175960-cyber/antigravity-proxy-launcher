@@ -145,4 +145,5 @@ Assert-Maintenance ($relative -eq 'VERSION') 'repository relative path'
 Assert-Maintenance ((Get-Utf8Bytes -Text 'abc').Count -eq 3) 'UTF-8 byte conversion'
 Assert-Maintenance (Test-OptionalCommand -Name 'powershell.exe') 'optional command discovery'
 Assert-Maintenance (Test-CiCheckout -Text 'uses: actions/checkout@v4`nfetch-depth: 0') 'CI checkout predicate'
+Assert-Maintenance ((Get-CrossHostShapeKey -Shape ([pscustomobject]@{ paths = @('b','a') })) -eq 'a|b') 'cross-host shape key'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
