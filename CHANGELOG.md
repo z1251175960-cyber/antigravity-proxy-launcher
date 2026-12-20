@@ -2672,3 +2672,7 @@ All notable changes to this project are documented here.
 ## 46.0.4 - 2026-12-21
 
 - Added count coverage for CLI argument quoting and argument-vector fidelity.
+
+## 46.0.5 - 2026-12-21
+
+- Added shape coverage for CLI argument quoting and argument-vector fidelity.
