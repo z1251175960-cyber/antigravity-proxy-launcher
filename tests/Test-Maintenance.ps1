@@ -807,4 +807,5 @@ $summary = Get-V74CrossHostJsonSummary -Values @('a','b'); Assert-Maintenance ($
 Assert-Maintenance ((ConvertTo-V74CrossHostJsonCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for cross-host JSON shape and nested structure parity.'
 Assert-Maintenance ((Get-V74CrossHostJsonCount -Values @('a','b','c')) -eq 3) 'Added count coverage for cross-host JSON shape and nested structure parity.'
 Assert-Maintenance (Test-V74CrossHostJsonShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for cross-host JSON shape and nested structure parity.'
+Assert-Maintenance ((Test-V74CrossHostJsonBound -Values @('a','b') -Maximum 2) -and -not (Test-V74CrossHostJsonBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for cross-host JSON shape and nested structure parity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
