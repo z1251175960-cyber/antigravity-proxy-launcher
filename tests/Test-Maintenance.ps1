@@ -437,4 +437,5 @@ $summary = Get-V37DiscoveryOrderSummary -Values @('a','b'); Assert-Maintenance (
 Assert-Maintenance ((ConvertTo-V37DiscoveryOrderCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for discovery source ordering and deterministic deduplication.'
 Assert-Maintenance ((Get-V37DiscoveryOrderCount -Values @('a','b','c')) -eq 3) 'Added count coverage for discovery source ordering and deterministic deduplication.'
 Assert-Maintenance (Test-V37DiscoveryOrderShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for discovery source ordering and deterministic deduplication.'
+Assert-Maintenance ((Test-V37DiscoveryOrderBound -Values @('a','b') -Maximum 2) -and -not (Test-V37DiscoveryOrderBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for discovery source ordering and deterministic deduplication.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
