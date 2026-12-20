@@ -330,4 +330,5 @@ Assert-Maintenance (Test-V26ErrorShape -Value ([pscustomobject]@{ alpha = 1; bet
 Assert-Maintenance ((Test-V26ErrorBound -Values @('a','b') -Maximum 2) -and -not (Test-V26ErrorBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for stable error codes, contexts, and redaction.'
 Assert-Maintenance ((Test-V26ErrorSafeText -Value 'safe-text') -and -not (Test-V26ErrorSafeText -Value 'token=hidden')) 'Added safe coverage for stable error codes, contexts, and redaction.'
 $label = Get-V26ErrorLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for stable error codes, contexts, and redaction.'
+Assert-Maintenance ((Get-V26ErrorFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for stable error codes, contexts, and redaction.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
