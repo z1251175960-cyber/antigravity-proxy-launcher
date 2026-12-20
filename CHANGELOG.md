@@ -1055,3 +1055,7 @@ All notable changes to this project are documented here.
 ## 6.0.2 - 2026-12-20
 
 - Added culture-independent ordinal path keys.
+
+## 6.0.3 - 2026-12-20
+
+- Added a canonical manifest record formatter.

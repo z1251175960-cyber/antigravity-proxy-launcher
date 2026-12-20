@@ -248,3 +248,8 @@ function Get-OrdinalPathKey {
     param([Parameter(Mandatory)][string]$Path)
     return (($Path.ToCharArray() | ForEach-Object { '{0:D5}' -f [int][char]$_ }) -join '')
 }
+
+function Get-ManifestCanonicalLine {
+    param([Parameter(Mandatory)]$File)
+    return ('{0}|{1}|{2}' -f $File.path, $File.bytes, $File.sha256)
+}

@@ -93,4 +93,6 @@ Assert-Maintenance ($statusContract.schemaVersion -eq 1 -and $statusContract.res
 Assert-Maintenance (Test-RelativeManifestPath -Path 'docs/README.md') 'relative manifest path'
 Assert-Maintenance (-not (Test-RelativeManifestPath -Path '../outside')) 'manifest traversal rejected'
 Assert-Maintenance ((Get-OrdinalPathKey -Path 'a10') -ne (Get-OrdinalPathKey -Path 'a2')) 'ordinal path key'
+$manifestLine = Get-ManifestCanonicalLine -File ([pscustomobject]@{ path = 'a'; bytes = 1; sha256 = 'abc' })
+Assert-Maintenance ($manifestLine -eq 'a|1|abc') 'manifest canonical line'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
