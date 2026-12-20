@@ -207,3 +207,8 @@ function Get-ProxyIdentityMetadata {
     param([Parameter(Mandatory)]$Candidate)
     [pscustomobject]@{ identity = Get-CandidateIdentityKey -Candidate $Candidate; source = [string]$Candidate.Source; port = ([Uri]$Candidate.Uri).Port }
 }
+
+function Get-DiscoverySummary {
+    param([Parameter(Mandatory)]$Report)
+    [pscustomobject]@{ candidateCount = [int]$Report.candidateCount; attemptCount = @($Report.attempts).Count; timeoutMilliseconds = [int]$Report.timeoutMilliseconds }
+}

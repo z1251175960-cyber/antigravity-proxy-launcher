@@ -79,4 +79,6 @@ $endpoint = Get-SafeEndpointMetadata -Uri ([Uri]::new('https://example.test/toke
 Assert-Maintenance ($endpoint.scheme -eq 'https' -and $endpoint.host -eq 'example.test' -and -not $endpoint.hasQuery) 'safe endpoint metadata'
 $identityMetadata = Get-ProxyIdentityMetadata -Candidate ([pscustomobject]@{ Uri = [Uri]::new('http://127.0.0.1:7890'); Source = 'fixture' })
 Assert-Maintenance ($identityMetadata.identity -eq 'http://127.0.0.1:7890' -and $identityMetadata.source -eq 'fixture') 'proxy identity metadata'
+$summary = Get-DiscoverySummary -Report ([pscustomobject]@{ candidateCount = 2; attempts = @('a','b'); timeoutMilliseconds = 100 })
+Assert-Maintenance ($summary.candidateCount -eq 2 -and $summary.attemptCount -eq 2) 'discovery summary metadata'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
