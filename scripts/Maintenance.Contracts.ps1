@@ -4534,3 +4534,10 @@ function Get-V76CanonicalOrderCount {
  param([AllowNull()] [object[]]$Values = @())
  return @($Values).Count
 }
+
+function Test-V76CanonicalOrderShape {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value,[Parameter(Mandatory)] [string[]]$RequiredNames)
+ foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
+ return $true
+}

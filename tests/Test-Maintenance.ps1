@@ -826,4 +826,5 @@ Assert-Maintenance (Test-V76CanonicalOrderPresence -Value 'present') 'Added pres
 $summary = Get-V76CanonicalOrderSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for canonical ordering and culture-independent sorting.'
 Assert-Maintenance ((ConvertTo-V76CanonicalOrderCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for canonical ordering and culture-independent sorting.'
 Assert-Maintenance ((Get-V76CanonicalOrderCount -Values @('a','b','c')) -eq 3) 'Added count coverage for canonical ordering and culture-independent sorting.'
+Assert-Maintenance (Test-V76CanonicalOrderShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for canonical ordering and culture-independent sorting.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
