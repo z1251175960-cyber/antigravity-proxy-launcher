@@ -932,3 +932,9 @@ function ConvertTo-V18StatusCanonicalKey {
  param([Parameter(Mandatory)] [string]$Value)
  return $Value.Trim().ToLowerInvariant()
 }
+
+function Get-V18StatusCount {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ return @($Values).Count
+}

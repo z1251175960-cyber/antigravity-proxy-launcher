@@ -1548,3 +1548,7 @@ All notable changes to this project are documented here.
 ## 18.0.3 - 2026-12-21
 
 - Added canonical coverage for status, health scope, and diagnostic projections.
+
+## 18.0.4 - 2026-12-21
+
+- Added count coverage for status, health scope, and diagnostic projections.
