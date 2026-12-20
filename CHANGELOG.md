@@ -3776,3 +3776,7 @@ All notable changes to this project are documented here.
 ## 73.0.10 - 2026-12-21
 
 - Added contract coverage for credential-free fixtures and secret-safe test data.
+
+## 74.0.1 - 2026-12-21
+
+- Added presence coverage for cross-host JSON shape and nested structure parity.

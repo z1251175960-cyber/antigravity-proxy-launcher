@@ -4386,3 +4386,9 @@ function Get-V73CredentialFixtureContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'CredentialFixture contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V74CrossHostJsonPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

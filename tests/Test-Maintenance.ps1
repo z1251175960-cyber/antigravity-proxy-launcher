@@ -802,4 +802,5 @@ Assert-Maintenance ((Test-V73CredentialFixtureSafeText -Value 'safe-text') -and 
 $label = Get-V73CredentialFixtureLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for credential-free fixtures and secret-safe test data.'
 Assert-Maintenance ((Get-V73CredentialFixtureFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for credential-free fixtures and secret-safe test data.'
 $contract = Get-V73CredentialFixtureContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for credential-free fixtures and secret-safe test data.'
+Assert-Maintenance (Test-V74CrossHostJsonPresence -Value 'present') 'Added presence coverage for cross-host JSON shape and nested structure parity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
