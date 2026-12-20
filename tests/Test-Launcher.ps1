@@ -469,6 +469,14 @@ Assert (-not $timestampManifest.deterministic -and $timestampManifest.generatedA
 Assert (-not (@($manifestJson.files).path -contains 'launcher.local.json')) 'manifest must exclude local configuration'
 Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '(^|/)output(/|$)' })) 'manifest must exclude output artifacts'
 Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '^[A-Za-z]:' })) 'manifest paths must be relative'
+$manifestPaths = @($manifestJson.files | ForEach-Object { [string]$_.path })
+Assert (-not ($manifestPaths | Where-Object { $_ -notmatch '^[^/]+(?:/[^/]+)*$' -or $_ -match '(^|/)\.\.?(/|$)|[\r\n]|\\' })) 'manifest paths must be normalized slash-separated names'
+function Get-TestManifestSortKey([string]$Value) {
+    return (($Value.ToCharArray() | ForEach-Object { '{0:D5}' -f [int][char]$_ }) -join '')
+}
+$canonicalManifest = (($manifestJson.files | Sort-Object -Property @{ Expression = { Get-TestManifestSortKey ([string]$_.path) } } | ForEach-Object { '{0}|{1}|{2}' -f $_.path, $_.bytes, $_.sha256 }) -join "`n") + "`n"
+$manifestDigest = [BitConverter]::ToString(([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($canonicalManifest)))).Replace('-', '').ToLowerInvariant()
+Assert ($manifestDigest -eq $manifestJson.contentSha256) 'manifest content digest must use LF canonicalization'
 $manifestPathTest = Join-Path $root 'test-release-manifest.json'
 try {
     $null = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript -OutputPath $manifestPathTest

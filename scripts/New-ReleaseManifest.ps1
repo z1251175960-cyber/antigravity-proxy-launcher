@@ -8,6 +8,14 @@ param(
 $ErrorActionPreference = 'Stop'
 if (-not $Root) { $Root = Split-Path $PSScriptRoot -Parent }
 $Root = (Resolve-Path -LiteralPath $Root).Path
+function Get-ManifestSortKey {
+    param([AllowEmptyString()] [string]$Value)
+
+    # Sort-Object's default culture differs between Windows PowerShell and
+    # PowerShell 7. Encode UTF-16 code units as fixed-width decimal fields so
+    # manifest order is ordinal and identical across both hosts.
+    return (($Value.ToCharArray() | ForEach-Object { '{0:D5}' -f [int][char]$_ }) -join '')
+}
 $version = (Get-Content -LiteralPath (Join-Path $Root 'VERSION') -Raw).Trim()
 $excluded = @('launcher.local.json', 'release-manifest.json')
 $outputFullPath = if ($OutputPath) { [IO.Path]::GetFullPath($OutputPath) } else { $null }
@@ -25,7 +33,7 @@ $files = @(Get-ChildItem -LiteralPath $Root -Recurse -File | Where-Object {
         bytes = $_.Length
         sha256 = $hash.Hash
     }
-}
+} | Sort-Object -Property @{ Expression = { Get-ManifestSortKey -Value ([string]$_.path) } }
 $manifest = [pscustomobject]@{
     schemaVersion = 2
     deterministic = [bool](-not $IncludeGeneratedAtUtc)
@@ -34,7 +42,7 @@ $manifest = [pscustomobject]@{
     generatedAtUtc = if ($IncludeGeneratedAtUtc) { [DateTime]::UtcNow.ToString('o') } else { $null }
     fileCount = @($files).Count
     contentSha256 = $null
-    files = @($files | Sort-Object path)
+    files = @($files)
 }
 $canonical = (($manifest.files | ForEach-Object { '{0}|{1}|{2}' -f $_.path, $_.bytes, $_.sha256 }) -join "`n") + "`n"
 $digest = [Security.Cryptography.SHA256]::Create()

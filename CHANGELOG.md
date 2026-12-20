@@ -14,6 +14,13 @@ All notable changes to this project are documented here.
 - Expanded Windows command-line quoting regression coverage for empty values,
   trailing backslashes, and embedded quotes.
 
+## 1.3.13 - 2026-12-20
+
+- Strengthened release-manifest regression checks for normalized relative paths
+  and LF-based canonical content hashing.
+- Made release-manifest ordering ordinal and cross-PowerShell deterministic,
+  avoiding culture-dependent path ordering in the content digest.
+
 ## 1.3.10 - 2026-12-20
 
 - Expanded offline listener-parser coverage for localized LISTEN output,
