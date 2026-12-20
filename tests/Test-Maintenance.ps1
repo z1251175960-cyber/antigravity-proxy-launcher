@@ -197,4 +197,5 @@ $summary = Get-V13ProxyUriSummary -Values @('a','b'); Assert-Maintenance ($summa
 Assert-Maintenance ((ConvertTo-V13ProxyUriCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for proxy URI, authority, and IPv6 normalization.'
 Assert-Maintenance ((Get-V13ProxyUriCount -Values @('a','b','c')) -eq 3) 'Added count coverage for proxy URI, authority, and IPv6 normalization.'
 Assert-Maintenance (Test-V13ProxyUriShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for proxy URI, authority, and IPv6 normalization.'
+Assert-Maintenance ((Test-V13ProxyUriBound -Values @('a','b') -Maximum 2) -and -not (Test-V13ProxyUriBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for proxy URI, authority, and IPv6 normalization.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
