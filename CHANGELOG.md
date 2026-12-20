@@ -2212,3 +2212,7 @@ All notable changes to this project are documented here.
 ## 34.0.9 - 2026-12-21
 
 - Added fingerprint coverage for TLS server names and certificate diagnostics.
+
+## 34.0.10 - 2026-12-21
+
+- Added contract coverage for TLS server names and certificate diagnostics.
