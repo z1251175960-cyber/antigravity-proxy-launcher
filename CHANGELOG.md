@@ -3136,3 +3136,7 @@ All notable changes to this project are documented here.
 ## 57.0.10 - 2026-12-21
 
 - Added contract coverage for branch alignment and fork-only publication.
+
+## 58.0.1 - 2026-12-21
+
+- Added presence coverage for release asset receipts and download integrity.
