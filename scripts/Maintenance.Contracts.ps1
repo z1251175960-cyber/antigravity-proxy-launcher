@@ -2352,3 +2352,9 @@ function Get-V41LaunchModeSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'LaunchMode contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V41LaunchModeCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
