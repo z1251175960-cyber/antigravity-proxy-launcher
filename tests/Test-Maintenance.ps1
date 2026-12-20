@@ -216,4 +216,5 @@ Assert-Maintenance (Test-V15DiscoveryPresence -Value 'present') 'Added presence 
 $summary = Get-V15DiscoverySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for candidate discovery, deduplication, and limits.'
 Assert-Maintenance ((ConvertTo-V15DiscoveryCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for candidate discovery, deduplication, and limits.'
 Assert-Maintenance ((Get-V15DiscoveryCount -Values @('a','b','c')) -eq 3) 'Added count coverage for candidate discovery, deduplication, and limits.'
+Assert-Maintenance (Test-V15DiscoveryShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for candidate discovery, deduplication, and limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

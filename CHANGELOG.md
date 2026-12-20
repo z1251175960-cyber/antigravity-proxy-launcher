@@ -1432,3 +1432,7 @@ All notable changes to this project are documented here.
 ## 15.0.4 - 2026-12-21
 
 - Added count coverage for candidate discovery, deduplication, and limits.
+
+## 15.0.5 - 2026-12-21
+
+- Added shape coverage for candidate discovery, deduplication, and limits.
