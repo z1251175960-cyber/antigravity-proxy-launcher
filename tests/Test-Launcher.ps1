@@ -427,6 +427,7 @@ Assert ($null -ne $statusJson.persistentProxyVariables) 'status persistent proxy
 $statusSkipped = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -NoConfig -Proxy 'http://127.0.0.1:1' -SkipAppCheck -AsJson | ConvertFrom-Json
 Assert ($statusSkipped.appCheckSkipped -and $statusSkipped.healthScope -eq 'proxy_only' -and -not $statusSkipped.appFound -and $null -eq $statusSkipped.appError) 'status should support skipping optional app discovery'
 Assert ((@($statusSkipped.healthCriteria) -contains 'proxy_protocol') -and $statusSkipped.healthChecks.proxyProtocol -eq $false) 'proxy-only status should expose matching health criteria'
+Assert ($statusSkipped.noProxyTokenCount -ge 3 -and $statusSkipped.noProxyHasLocalhost -and $statusSkipped.noProxyHasLoopbackIpv4 -and $statusSkipped.noProxyHasLoopbackIpv6) 'status should report safe NO_PROXY metadata'
 $startScript = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
 $launcherErrorLines = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy 'http://127.0.0.1:1' -ProxyTimeoutMilliseconds 100 -NoConfig -ValidateOnly -AsJson 2>$null)
 $launcherErrorExit = $LASTEXITCODE

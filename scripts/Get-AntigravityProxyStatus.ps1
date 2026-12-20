@@ -36,6 +36,8 @@ if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 $ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList
+$processNoProxyValue = Get-ProcessNoProxyValue
+$processNoProxyTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @($processNoProxyValue))
 
 $app = $null
 $appError = $null
@@ -118,6 +120,10 @@ $status = [pscustomobject]@{
     allowRemoteProxy         = [bool]$AllowRemoteProxy
     useChromiumProxy         = [bool]$config.UseChromiumProxy
     chromiumBypassList       = $ChromiumBypassList
+    noProxyTokenCount        = $processNoProxyTokens.Count
+    noProxyHasLocalhost      = [bool]($processNoProxyTokens -contains 'localhost')
+    noProxyHasLoopbackIpv4   = [bool]($processNoProxyTokens -contains '127.0.0.1')
+    noProxyHasLoopbackIpv6   = [bool]($processNoProxyTokens -contains '::1')
     healthScope              = $healthScope
     healthCriteria           = $healthCriteria
     healthChecks             = $healthChecks
