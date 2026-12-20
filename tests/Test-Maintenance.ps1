@@ -229,4 +229,5 @@ Assert-Maintenance ((Get-V16LaunchCount -Values @('a','b','c')) -eq 3) 'Added co
 Assert-Maintenance (Test-V16LaunchShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for launcher arguments, process isolation, and WhatIf behavior.'
 Assert-Maintenance ((Test-V16LaunchBound -Values @('a','b') -Maximum 2) -and -not (Test-V16LaunchBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for launcher arguments, process isolation, and WhatIf behavior.'
 Assert-Maintenance ((Test-V16LaunchSafeText -Value 'safe-text') -and -not (Test-V16LaunchSafeText -Value 'token=hidden')) 'Added safe coverage for launcher arguments, process isolation, and WhatIf behavior.'
+$label = Get-V16LaunchLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for launcher arguments, process isolation, and WhatIf behavior.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
