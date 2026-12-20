@@ -190,4 +190,5 @@ Assert-Maintenance (Test-V12ConfigShape -Value ([pscustomobject]@{ alpha = 1; be
 Assert-Maintenance ((Test-V12ConfigBound -Values @('a','b') -Maximum 2) -and -not (Test-V12ConfigBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for configuration schema and safe defaults.'
 Assert-Maintenance ((Test-V12ConfigSafeText -Value 'safe-text') -and -not (Test-V12ConfigSafeText -Value 'token=hidden')) 'Added safe coverage for configuration schema and safe defaults.'
 $label = Get-V12ConfigLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for configuration schema and safe defaults.'
+Assert-Maintenance ((Get-V12ConfigFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for configuration schema and safe defaults.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
