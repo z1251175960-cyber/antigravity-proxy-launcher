@@ -37,6 +37,10 @@ $releaseGateNeedsBoth = $text -match 'needs:\s*\[powershell-51,\s*powershell-7\]
 $concurrencyConfigured = $text -match '(?m)^concurrency:\s*$' -and
     $text -match '(?m)^\s+group:\s*\$\{\{ github\.workflow \}\}-\$\{\{ github\.ref \}\}\s*$' -and
     $text -match '(?m)^\s+cancel-in-progress:\s*true\s*$'
+$timeoutCount = @([regex]::Matches($text, '(?m)^\s+timeout-minutes:\s*15\s*$')).Count
+$timeoutPolicyConfigured = $timeoutCount -eq 3
+$writePermission = $text -match '(?mi)^\s*(?:contents|actions|checks|statuses|pull-requests|issues|packages|deployments|id-token):\s*write\s*$'
+$readOnlyPermissions = -not $writePermission
 $dynamicShell = $text -match 'shell:\s*\$\{\{'
 $unsafeTrigger = $text -match '(?m)^\s*pull_request_target\s*:'
 $result = [pscustomobject]@{
@@ -47,10 +51,13 @@ $result = [pscustomobject]@{
     missingJobs = $missingJobs
     releaseGateNeedsBoth = $releaseGateNeedsBoth
     concurrencyConfigured = $concurrencyConfigured
+    timeoutPolicyConfigured = $timeoutPolicyConfigured
+    timeoutCount = $timeoutCount
+    readOnlyPermissions = $readOnlyPermissions
     dynamicShellExpression = $dynamicShell
     unsafeTrigger = $unsafeTrigger
 }
 if ($unsafeTrigger) { $result.valid = $false }
-if ($missingJobs.Count -gt 0 -or -not $releaseGateNeedsBoth -or -not $concurrencyConfigured) { $result.valid = $false }
+if ($missingJobs.Count -gt 0 -or -not $releaseGateNeedsBoth -or -not $concurrencyConfigured -or -not $timeoutPolicyConfigured -or -not $readOnlyPermissions) { $result.valid = $false }
 if (-not $result.valid) { throw ($result | ConvertTo-Json -Depth 4 -Compress) }
 $result | ConvertTo-Json -Depth 4

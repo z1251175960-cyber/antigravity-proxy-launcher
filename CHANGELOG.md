@@ -31,6 +31,11 @@ All notable changes to this project are documented here.
 - Added GitHub Actions concurrency cancellation and a static policy check for
   the workflow concurrency contract.
 
+## 1.3.16 - 2026-12-20
+
+- Added per-job workflow timeouts and static checks that keep CI permissions
+  read-only.
+
 ## 1.3.10 - 2026-12-20
 
 - Expanded offline listener-parser coverage for localized LISTEN output,
