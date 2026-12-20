@@ -630,4 +630,5 @@ Assert-Maintenance (Test-V56RemoteShape -Value ([pscustomobject]@{ alpha = 1; be
 Assert-Maintenance ((Test-V56RemoteBound -Values @('a','b') -Maximum 2) -and -not (Test-V56RemoteBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for remote provenance and upstream divergence records.'
 Assert-Maintenance ((Test-V56RemoteSafeText -Value 'safe-text') -and -not (Test-V56RemoteSafeText -Value 'token=hidden')) 'Added safe coverage for remote provenance and upstream divergence records.'
 $label = Get-V56RemoteLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for remote provenance and upstream divergence records.'
+Assert-Maintenance ((Get-V56RemoteFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for remote provenance and upstream divergence records.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

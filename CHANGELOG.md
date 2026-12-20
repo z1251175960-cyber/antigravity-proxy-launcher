@@ -3088,3 +3088,7 @@ All notable changes to this project are documented here.
 ## 56.0.8 - 2026-12-21
 
 - Added label coverage for remote provenance and upstream divergence records.
+
+## 56.0.9 - 2026-12-21
+
+- Added fingerprint coverage for remote provenance and upstream divergence records.
