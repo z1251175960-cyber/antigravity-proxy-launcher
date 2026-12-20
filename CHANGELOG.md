@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.10 - 2026-12-20
+
+- Finalized the second series and the complete 20-increment maintenance round with release documentation, manifest boundaries, and tagged verification instructions.
+- Consolidated the final evidence boundary: local launcher correctness is verified, while account, OAuth, model, and external-provider availability remain outside the release claim.
+
 ## 0.8.9 - 2026-12-20
 
 - Added `Test-ReleaseMetadata.ps1` to validate the semantic version, matching changelog entry, local tag metadata, and optional tag-to-HEAD relationship without fetching the network.
