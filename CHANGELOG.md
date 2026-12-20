@@ -3696,3 +3696,7 @@ All notable changes to this project are documented here.
 ## 71.0.10 - 2026-12-21
 
 - Added contract coverage for stable error contexts and machine-readable codes.
+
+## 72.0.1 - 2026-12-21
+
+- Added presence coverage for unsafe input rejection and security boundary tests.

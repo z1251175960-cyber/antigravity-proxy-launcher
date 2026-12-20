@@ -4262,3 +4262,9 @@ function Get-V71ErrorContextContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'ErrorContext contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V72SecurityInputPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}
