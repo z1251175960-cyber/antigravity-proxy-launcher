@@ -307,4 +307,5 @@ $summary = Get-V24FilesystemSummary -Values @('a','b'); Assert-Maintenance ($sum
 Assert-Maintenance ((ConvertTo-V24FilesystemCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for bounded filesystem access and path confinement.'
 Assert-Maintenance ((Get-V24FilesystemCount -Values @('a','b','c')) -eq 3) 'Added count coverage for bounded filesystem access and path confinement.'
 Assert-Maintenance (Test-V24FilesystemShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for bounded filesystem access and path confinement.'
+Assert-Maintenance ((Test-V24FilesystemBound -Values @('a','b') -Maximum 2) -and -not (Test-V24FilesystemBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for bounded filesystem access and path confinement.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

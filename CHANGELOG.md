@@ -1796,3 +1796,7 @@ All notable changes to this project are documented here.
 ## 24.0.5 - 2026-12-21
 
 - Added shape coverage for bounded filesystem access and path confinement.
+
+## 24.0.6 - 2026-12-21
+
+- Added bounded coverage for bounded filesystem access and path confinement.
