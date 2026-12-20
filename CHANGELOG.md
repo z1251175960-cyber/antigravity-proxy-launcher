@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.10 - 2026-12-20
+
+- Closed the v1.0 stable-operations series and recorded the final clean-tree,
+  annotated-tag, dual-PowerShell, workflow, and deterministic-manifest gate.
+- The complete v0.9.1–v0.9.10 and v1.0.1–v1.0.10 round is now represented by
+  20 separate incremental commits and tags.
+
 ## 1.0.9 - 2026-12-20
 
 - Added `Test-Release.ps1 -RunBothPowerShell` to run the launcher contract

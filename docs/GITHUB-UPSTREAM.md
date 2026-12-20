@@ -22,6 +22,10 @@
 版本；范围与验证要求见 [`RELEASE-0.9-1.0-PLAN.md`](RELEASE-0.9-1.0-PLAN.md)
 和 [`RELEASE-0.9.10.md`](RELEASE-0.9.10.md)。
 
+在 `v1.0.10` 收尾前再次执行 `git fetch upstream --prune`，上游仍为同一
+提交，没有待合并差异。`v1.0.1`–`v1.0.10` 已完成并推送到个人 fork；最终
+验证记录见 [`RELEASE-1.0.10.md`](RELEASE-1.0.10.md)。
+
 ## 已合入本地工作区的上游内容
 
 - `SKILL.md`
