@@ -1716,3 +1716,7 @@ All notable changes to this project are documented here.
 ## 22.0.5 - 2026-12-21
 
 - Added shape coverage for repository provenance, remotes, and upstream divergence.
+
+## 22.0.6 - 2026-12-21
+
+- Added bounded coverage for repository provenance, remotes, and upstream divergence.
