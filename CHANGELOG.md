@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.0 - 2026-12-20
+
+- Opened the next downstream maintenance series for validation error context,
+  safe structured output, and CI/release hardening.
+
 ## 1.2.20 - 2026-12-20
 
 - Closed the v1.2 twenty-release maintenance round with the final local gate,
