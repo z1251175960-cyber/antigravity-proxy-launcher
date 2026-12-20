@@ -14,6 +14,20 @@ function Test-IsLocalProxyHost {
     return $false
 }
 
+function Read-BoundedTextFile {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [string]$Path,
+        [ValidateRange(1024, 16777216)] [int]$MaxBytes = 1048576
+    )
+
+    $item = Get-Item -LiteralPath $Path -ErrorAction Stop
+    if ($item.Length -gt $MaxBytes) {
+        throw "Text file exceeds the $MaxBytes-byte safety limit: $Path"
+    }
+    return Get-Content -LiteralPath $Path -Raw -Encoding UTF8 -ErrorAction Stop
+}
+
 function Find-AntigravityPath {
     [CmdletBinding()]
     param([string]$ExplicitPath = '')
@@ -82,7 +96,7 @@ function Read-LauncherConfig {
         return [pscustomobject]$defaults
     }
 
-    try { $inputConfig = Get-Content -LiteralPath $Path -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop }
+    try { $inputConfig = Read-BoundedTextFile -Path $Path | ConvertFrom-Json -ErrorAction Stop }
     catch { throw "Invalid launcher configuration '$Path': $($_.Exception.Message)" }
     if ($null -eq $inputConfig) { throw "Launcher configuration is empty: $Path" }
 
@@ -417,7 +431,7 @@ function Get-ProxyCandidates {
 
     foreach ($path in $configPaths) {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { continue }
-        try { $text = Get-Content -LiteralPath $path -Raw -ErrorAction Stop } catch { continue }
+        try { $text = Read-BoundedTextFile -Path $path } catch { continue }
         foreach ($key in 'mixed-port', 'port', 'socks-port') {
             $pattern = '(?m)^\s*' + [regex]::Escape($key) + ':\s*("[0-9]{1,5}"|''[0-9]{1,5}''|[0-9]{1,5})\s*(?:#.*)?$'
             $match = [regex]::Match($text, $pattern)

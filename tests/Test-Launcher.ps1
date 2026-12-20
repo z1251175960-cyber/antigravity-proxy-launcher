@@ -115,6 +115,15 @@ try {
 } finally {
     if (Test-Path -LiteralPath $tempConfig) { Remove-Item -LiteralPath $tempConfig -Force }
 }
+$boundedFile = Join-Path ([IO.Path]::GetTempPath()) "antigravity-bounded-test-$PID.txt"
+try {
+    Set-Content -LiteralPath $boundedFile -Value ('x' * 2048) -Encoding ASCII
+    $boundedRejected = $false
+    try { Read-BoundedTextFile -Path $boundedFile -MaxBytes 1024 | Out-Null } catch { $boundedRejected = $true }
+    Assert $boundedRejected 'oversized text input must be rejected'
+} finally {
+    if (Test-Path -LiteralPath $boundedFile) { Remove-Item -LiteralPath $boundedFile -Force }
+}
 
 Write-Host '[3/6] Proxy URL validation'
 $local = ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:7890'
