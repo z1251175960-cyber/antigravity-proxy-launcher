@@ -3312,3 +3312,7 @@ All notable changes to this project are documented here.
 ## 62.0.4 - 2026-12-21
 
 - Added count coverage for verification guide host coverage and command order.
+
+## 62.0.5 - 2026-12-21
+
+- Added shape coverage for verification guide host coverage and command order.
