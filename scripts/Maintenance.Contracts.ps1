@@ -3648,3 +3648,9 @@ function Test-V62VerifyGuidePresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V62VerifyGuideSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'VerifyGuide contracts'; valid = $true; count = @($Values).Count }
+}
