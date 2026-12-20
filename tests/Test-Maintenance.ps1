@@ -148,4 +148,6 @@ Assert-Maintenance (Test-CiCheckout -Text 'uses: actions/checkout@v4`nfetch-dept
 Assert-Maintenance ((Get-CrossHostShapeKey -Shape ([pscustomobject]@{ paths = @('b','a') })) -eq 'a|b') 'cross-host shape key'
 $portability = Get-PortabilitySummary
 Assert-Maintenance ($portability.utf8 -eq 'UTF-8' -and $portability.lineEndings -eq 'LF-canonical') 'portability summary'
+$readmeSummary = Get-ReadmeCommandSummary -Text (Get-Content -LiteralPath (Join-Path $root 'README.md') -Raw)
+Assert-Maintenance ($readmeSummary.hasStart -and $readmeSummary.hasStatus) 'README command summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

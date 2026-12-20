@@ -441,3 +441,8 @@ function Get-CrossHostShapeKey {
 function Get-PortabilitySummary {
     [pscustomobject]@{ edition = Get-PowerShellEdition; utf8 = 'UTF-8'; lineEndings = 'LF-canonical'; pathSeparators = 'slash-contract' }
 }
+
+function Get-ReadmeCommandSummary {
+    param([Parameter(Mandatory)][string]$Text)
+    [pscustomobject]@{ hasStart = [bool]($Text -match 'Start-AntigravityWithCurrentProxy'); hasStatus = [bool]($Text -match 'Get-AntigravityProxyStatus'); hasDiagnose = [bool]($Text -match 'diagnose\.ps1') }
+}

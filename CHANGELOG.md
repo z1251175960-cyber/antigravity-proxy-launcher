@@ -1207,3 +1207,7 @@ All notable changes to this project are documented here.
 ## 9.0.10 - 2026-12-20
 
 - Closed the v9 portability and compatibility series.
+
+## 10.0.1 - 2026-12-20
+
+- Added README command coverage summary.
