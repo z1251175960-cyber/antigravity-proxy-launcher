@@ -3276,3 +3276,9 @@ function Test-V56RemotePresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V56RemoteSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Remote contracts'; valid = $true; count = @($Values).Count }
+}
