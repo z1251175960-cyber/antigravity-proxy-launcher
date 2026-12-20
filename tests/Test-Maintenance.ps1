@@ -464,4 +464,5 @@ Assert-Maintenance ((Get-V39ProcessFingerprint -Value ([pscustomobject]@{ beta =
 $contract = Get-V39ProcessContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for child process isolation and environment ownership.'
 Assert-Maintenance (Test-V40NoProxyPresence -Value 'present') 'Added presence coverage for NO_PROXY token parsing and loopback preservation.'
 $summary = Get-V40NoProxySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for NO_PROXY token parsing and loopback preservation.'
+Assert-Maintenance ((ConvertTo-V40NoProxyCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for NO_PROXY token parsing and loopback preservation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

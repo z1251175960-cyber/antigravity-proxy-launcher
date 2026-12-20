@@ -2290,3 +2290,9 @@ function Get-V40NoProxySummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'NoProxy contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V40NoProxyCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

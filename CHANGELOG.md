@@ -2424,3 +2424,7 @@ All notable changes to this project are documented here.
 ## 40.0.2 - 2026-12-21
 
 - Added summary coverage for NO_PROXY token parsing and loopback preservation.
+
+## 40.0.3 - 2026-12-21
+
+- Added canonical coverage for NO_PROXY token parsing and loopback preservation.
