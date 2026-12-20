@@ -2072,3 +2072,7 @@ All notable changes to this project are documented here.
 ## 31.0.4 - 2026-12-21
 
 - Added count coverage for final reproducibility, delivery, and release integration.
+
+## 31.0.5 - 2026-12-21
+
+- Added shape coverage for final reproducibility, delivery, and release integration.
