@@ -1757,3 +1757,9 @@ function Test-V31FinalBound {
  param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
  return [bool](@($Values).Count -le $Maximum)
 }
+
+function Test-V31FinalSafeText {
+ [CmdletBinding()]
+ param([AllowEmptyString()] [string]$Value = '')
+ return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
+}
