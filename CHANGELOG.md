@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.11 - 2026-12-20
+
+- Fixed the cross-version repository-health regression exposed by GitHub
+  Actions checkouts that do not contain the optional `upstream/main` ref.
+- Local checkouts still verify origin/upstream divergence when the ref exists;
+  CI checkouts now validate the intentional empty optional fields instead.
+
 ## 1.0.10 - 2026-12-20
 
 - Closed the v1.0 stable-operations series and recorded the final clean-tree,
