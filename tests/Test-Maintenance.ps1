@@ -195,4 +195,5 @@ $contract = Get-V12ConfigContract -Version '12.0.1'; Assert-Maintenance ($contra
 Assert-Maintenance (Test-V13ProxyUriPresence -Value 'present') 'Added presence coverage for proxy URI, authority, and IPv6 normalization.'
 $summary = Get-V13ProxyUriSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for proxy URI, authority, and IPv6 normalization.'
 Assert-Maintenance ((ConvertTo-V13ProxyUriCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for proxy URI, authority, and IPv6 normalization.'
+Assert-Maintenance ((Get-V13ProxyUriCount -Values @('a','b','c')) -eq 3) 'Added count coverage for proxy URI, authority, and IPv6 normalization.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
