@@ -18,14 +18,23 @@ function Read-BoundedTextFile {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)] [string]$Path,
-        [ValidateRange(1024, 16777216)] [int]$MaxBytes = 1048576
+        [ValidateRange(1024, 16777216)] [int]$MaxBytes = 1048576,
+        [ValidateRange(0, 5)] [int]$RetryCount = 3,
+        [ValidateRange(0, 1000)] [int]$RetryDelayMilliseconds = 50
     )
 
-    $item = Get-Item -LiteralPath $Path -ErrorAction Stop
-    if ($item.Length -gt $MaxBytes) {
-        throw "Text file exceeds the $MaxBytes-byte safety limit: $Path"
+    for ($attempt = 0; $attempt -le $RetryCount; $attempt++) {
+        try {
+            $item = Get-Item -LiteralPath $Path -ErrorAction Stop
+            if ($item.Length -gt $MaxBytes) {
+                throw "Text file exceeds the $MaxBytes-byte safety limit: $Path"
+            }
+            return Get-Content -LiteralPath $Path -Raw -Encoding UTF8 -ErrorAction Stop
+        } catch {
+            if ($attempt -ge $RetryCount) { throw }
+            Start-Sleep -Milliseconds $RetryDelayMilliseconds
+        }
     }
-    return Get-Content -LiteralPath $Path -Raw -Encoding UTF8 -ErrorAction Stop
 }
 
 function Find-AntigravityPath {

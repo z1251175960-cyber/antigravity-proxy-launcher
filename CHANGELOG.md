@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.2 - 2026-12-20
+
+- Added bounded retries for transient local configuration/runtime file locks before surfacing an I/O error.
+- Malformed JSON remains a hard validation failure after the file is read; retries do not mask configuration errors.
+
 ## 0.6.1 - 2026-12-20
 
 - Added bounded UTF-8 text reads for local JSON and Clash runtime files, with a 1 MiB default safety limit.

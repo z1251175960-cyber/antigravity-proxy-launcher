@@ -121,6 +121,8 @@ try {
     $boundedRejected = $false
     try { Read-BoundedTextFile -Path $boundedFile -MaxBytes 1024 | Out-Null } catch { $boundedRejected = $true }
     Assert $boundedRejected 'oversized text input must be rejected'
+    Set-Content -LiteralPath $boundedFile -Value 'retry-safe' -Encoding UTF8
+    Assert ((Read-BoundedTextFile -Path $boundedFile -RetryCount 1 -RetryDelayMilliseconds 1).Trim() -eq 'retry-safe') 'bounded text retry read'
 } finally {
     if (Test-Path -LiteralPath $boundedFile) { Remove-Item -LiteralPath $boundedFile -Force }
 }
