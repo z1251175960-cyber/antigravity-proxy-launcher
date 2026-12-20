@@ -657,7 +657,12 @@ function ConvertFrom-WindowsProxyOverride {
 function Get-WindowsProxyBypassValue {
     $settings = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
     if (-not $settings) { return @() }
-    return @(ConvertFrom-WindowsProxyOverride -Value ([string]$settings.ProxyOverride) | Select-Object -Unique)
+    $override = if ($settings.PSObject.Properties.Name -contains 'ProxyOverride') {
+        [string]$settings.ProxyOverride
+    } else {
+        ''
+    }
+    return @(ConvertFrom-WindowsProxyOverride -Value $override | Select-Object -Unique)
 }
 
 function ConvertFrom-NoProxyValue {

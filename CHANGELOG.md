@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.11 - 2026-12-20
+
+- Fixed Windows PowerShell 5.1/7 CI failure when the Internet Settings registry key does not expose a `ProxyOverride` property.
+- Added regression coverage so missing optional registry values are treated as an empty bypass list instead of causing strict-mode property errors.
+
 ## 0.6.10 - 2026-12-20
 
 - Finalized the second downstream maintenance round with the current upstream snapshot, release documentation, and reproducible verification instructions.
