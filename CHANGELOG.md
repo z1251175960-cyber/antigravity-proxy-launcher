@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.0 - 2026-12-20
+
+- Opened the transport-correctness and diagnostics series for the next 20
+  incremental downstream releases.
+- Recorded the refreshed upstream boundary and the per-version test, tag, and
+  fork-push policy.
+
 ## 0.8.11 - 2026-12-20
 
 - Fixed the repository health summary to tolerate a missing optional `upstream/main` ref in GitHub Actions checkouts.
