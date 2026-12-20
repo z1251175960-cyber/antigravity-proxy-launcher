@@ -3888,3 +3888,7 @@ All notable changes to this project are documented here.
 ## 76.0.8 - 2026-12-21
 
 - Added label coverage for canonical ordering and culture-independent sorting.
+
+## 76.0.9 - 2026-12-21
+
+- Added fingerprint coverage for canonical ordering and culture-independent sorting.
