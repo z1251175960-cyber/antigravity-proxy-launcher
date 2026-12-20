@@ -104,3 +104,9 @@ function ConvertFrom-ListenerAddress {
     if (-not $match.Success) { throw 'Invalid listener address.' }
     [pscustomobject]@{ host = if ($match.Groups['ipv6'].Success) { $match.Groups['ipv6'].Value } else { $match.Groups['host'].Value }; port = [int]$match.Groups['port'].Value }
 }
+
+function Test-ListenerPidText {
+    param([Parameter(Mandatory)][string]$Value)
+    $processId = 0
+    return [bool]([int]::TryParse($Value.Trim(), [Globalization.NumberStyles]::Integer, [Globalization.CultureInfo]::InvariantCulture, [ref]$processId) -and $processId -gt 0)
+}

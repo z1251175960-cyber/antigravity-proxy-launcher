@@ -947,3 +947,7 @@ All notable changes to this project are documented here.
 ## 3.0.5 - 2026-12-20
 
 - Added IPv4/IPv6 listener address parsing.
+
+## 3.0.6 - 2026-12-20
+
+- Added a strict listener PID predicate.
