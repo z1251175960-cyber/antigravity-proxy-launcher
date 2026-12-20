@@ -2128,3 +2128,7 @@ All notable changes to this project are documented here.
 ## 32.0.8 - 2026-12-21
 
 - Added label coverage for HTTP proxy authentication fixtures and rejection handling.
+
+## 32.0.9 - 2026-12-21
+
+- Added fingerprint coverage for HTTP proxy authentication fixtures and rejection handling.
