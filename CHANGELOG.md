@@ -2776,3 +2776,7 @@ All notable changes to this project are documented here.
 ## 48.0.10 - 2026-12-21
 
 - Added contract coverage for WhatIf safety and non-destructive operation contracts.
+
+## 49.0.1 - 2026-12-21
+
+- Added presence coverage for repository-relative paths and filesystem confinement.
