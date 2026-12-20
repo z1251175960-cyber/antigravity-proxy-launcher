@@ -429,4 +429,5 @@ Assert-Maintenance ((Get-V36HttpCount -Values @('a','b','c')) -eq 3) 'Added coun
 Assert-Maintenance (Test-V36HttpShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for HTTP status parsing and protocol error taxonomy.'
 Assert-Maintenance ((Test-V36HttpBound -Values @('a','b') -Maximum 2) -and -not (Test-V36HttpBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for HTTP status parsing and protocol error taxonomy.'
 Assert-Maintenance ((Test-V36HttpSafeText -Value 'safe-text') -and -not (Test-V36HttpSafeText -Value 'token=hidden')) 'Added safe coverage for HTTP status parsing and protocol error taxonomy.'
+$label = Get-V36HttpLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for HTTP status parsing and protocol error taxonomy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
