@@ -618,4 +618,5 @@ Assert-Maintenance ((ConvertTo-V55ConcurrencyCanonicalKey -Value '  MIXED-Key  '
 Assert-Maintenance ((Get-V55ConcurrencyCount -Values @('a','b','c')) -eq 3) 'Added count coverage for workflow concurrency and cancellation policy.'
 Assert-Maintenance (Test-V55ConcurrencyShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for workflow concurrency and cancellation policy.'
 Assert-Maintenance ((Test-V55ConcurrencyBound -Values @('a','b') -Maximum 2) -and -not (Test-V55ConcurrencyBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for workflow concurrency and cancellation policy.'
+Assert-Maintenance ((Test-V55ConcurrencySafeText -Value 'safe-text') -and -not (Test-V55ConcurrencySafeText -Value 'token=hidden')) 'Added safe coverage for workflow concurrency and cancellation policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
