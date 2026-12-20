@@ -4088,3 +4088,7 @@ All notable changes to this project are documented here.
 ## 81.0.8 - 2026-12-21
 
 - Added label coverage for final delivery integration and release closure.
+
+## 81.0.9 - 2026-12-21
+
+- Added fingerprint coverage for final delivery integration and release closure.
