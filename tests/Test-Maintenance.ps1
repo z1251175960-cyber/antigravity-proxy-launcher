@@ -582,4 +582,5 @@ Assert-Maintenance ((Test-V51ReleaseMetaSafeText -Value 'safe-text') -and -not (
 $label = Get-V51ReleaseMetaLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for release metadata and changelog consistency.'
 Assert-Maintenance ((Get-V51ReleaseMetaFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for release metadata and changelog consistency.'
 $contract = Get-V51ReleaseMetaContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for release metadata and changelog consistency.'
+Assert-Maintenance (Test-V52TagPresence -Value 'present') 'Added presence coverage for annotated tag provenance and commit alignment.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

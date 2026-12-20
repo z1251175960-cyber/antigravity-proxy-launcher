@@ -2896,3 +2896,7 @@ All notable changes to this project are documented here.
 ## 51.0.10 - 2026-12-21
 
 - Added contract coverage for release metadata and changelog consistency.
+
+## 52.0.1 - 2026-12-21
+
+- Added presence coverage for annotated tag provenance and commit alignment.
