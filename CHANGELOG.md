@@ -1279,3 +1279,7 @@ All notable changes to this project are documented here.
 ## 11.0.8 - 2026-12-20
 
 - Added final artifact hash receipt validation.
+
+## 11.0.9 - 2026-12-20
+
+- Added a final dual-host gate predicate.

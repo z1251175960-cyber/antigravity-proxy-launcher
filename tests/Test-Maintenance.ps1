@@ -179,4 +179,5 @@ $receipt = Get-ReproducibilityReceipt -Version '11.0.7' -Commit 'abc' -Hosts @('
 Assert-Maintenance ($receipt.reproducible -and $receipt.hostCount -eq 2) 'reproducibility receipt'
 $artifactReceipt = Get-ReleaseArtifactReceipt -Artifacts @([pscustomobject]@{ sha256 = 'abc' }, [pscustomobject]@{ sha256 = 'def' })
 Assert-Maintenance ($artifactReceipt.count -eq 2 -and $artifactReceipt.allHasHash) 'release artifact receipt'
+Assert-Maintenance (Test-FinalDualHostGate -GateResults @([pscustomobject]@{ tests = 'passed' }, [pscustomobject]@{ tests = 'passed' })) 'final dual-host gate'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

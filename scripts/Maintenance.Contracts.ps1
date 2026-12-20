@@ -532,3 +532,8 @@ function Get-ReleaseArtifactReceipt {
     param([Parameter(Mandatory)][object[]]$Artifacts)
     [pscustomobject]@{ count = @($Artifacts).Count; allHasHash = [bool](@($Artifacts | Where-Object { -not $_.sha256 }).Count -eq 0) }
 }
+
+function Test-FinalDualHostGate {
+    param([Parameter(Mandatory)][object[]]$GateResults)
+    return [bool](@($GateResults).Count -eq 2 -and @($GateResults | Where-Object { $_.tests -ne 'passed' }).Count -eq 0)
+}
