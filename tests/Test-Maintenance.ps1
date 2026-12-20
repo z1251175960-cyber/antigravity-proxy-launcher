@@ -117,4 +117,6 @@ Assert-Maintenance (Test-WorkflowShell -Text '        shell: pwsh' -Shell 'pwsh'
 Assert-Maintenance (Test-UnsafeWorkflowTrigger -Text 'pull_request_target:') 'unsafe trigger detected'
 Assert-Maintenance (-not (Test-UnsafeWorkflowTrigger -Text 'pull_request:')) 'safe trigger accepted'
 Assert-Maintenance (Test-BoundedWorkflowText -Text 'name: test' -MaximumBytes 100) 'bounded workflow text'
+$runSummary = Get-HostedRunSummary -Jobs @([pscustomobject]@{ conclusion = 'success' }, [pscustomobject]@{ conclusion = 'success' })
+Assert-Maintenance ($runSummary.allSuccessful -and $runSummary.jobCount -eq 2) 'hosted run summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -328,3 +328,8 @@ function Test-BoundedWorkflowText {
     param([Parameter(Mandatory)][string]$Text, [int]$MaximumBytes = 262144)
     return [bool]([Text.Encoding]::UTF8.GetByteCount($Text) -le $MaximumBytes)
 }
+
+function Get-HostedRunSummary {
+    param([Parameter(Mandatory)]$Jobs)
+    [pscustomobject]@{ jobCount = @($Jobs).Count; successCount = @($Jobs | Where-Object { $_.conclusion -eq 'success' }).Count; allSuccessful = [bool](@($Jobs).Count -gt 0 -and @($Jobs | Where-Object { $_.conclusion -ne 'success' }).Count -eq 0) }
+}

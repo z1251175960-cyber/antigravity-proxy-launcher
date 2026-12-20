@@ -1119,3 +1119,7 @@ All notable changes to this project are documented here.
 ## 7.0.8 - 2026-12-20
 
 - Added a bounded workflow text check.
+
+## 7.0.9 - 2026-12-20
+
+- Added hosted-run job summary projection.
