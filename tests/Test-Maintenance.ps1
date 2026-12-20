@@ -541,4 +541,5 @@ Assert-Maintenance ((Test-V47BackupBound -Values @('a','b') -Maximum 2) -and -no
 Assert-Maintenance ((Test-V47BackupSafeText -Value 'safe-text') -and -not (Test-V47BackupSafeText -Value 'token=hidden')) 'Added safe coverage for shortcut backup naming and collision avoidance.'
 $label = Get-V47BackupLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for shortcut backup naming and collision avoidance.'
 Assert-Maintenance ((Get-V47BackupFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for shortcut backup naming and collision avoidance.'
+$contract = Get-V47BackupContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for shortcut backup naming and collision avoidance.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
