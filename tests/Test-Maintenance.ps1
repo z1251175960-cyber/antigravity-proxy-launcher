@@ -114,4 +114,6 @@ Assert-Maintenance (Test-WorkflowTimeout -Text '    timeout-minutes: 15') 'workf
 Assert-Maintenance (Test-WorkflowConcurrency -Text "concurrency:`n  cancel-in-progress: true") 'workflow concurrency'
 Assert-Maintenance (Test-CheckoutDepth -Text '          fetch-depth: 0') 'checkout depth'
 Assert-Maintenance (Test-WorkflowShell -Text '        shell: pwsh' -Shell 'pwsh') 'workflow shell'
+Assert-Maintenance (Test-UnsafeWorkflowTrigger -Text 'pull_request_target:') 'unsafe trigger detected'
+Assert-Maintenance (-not (Test-UnsafeWorkflowTrigger -Text 'pull_request:')) 'safe trigger accepted'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

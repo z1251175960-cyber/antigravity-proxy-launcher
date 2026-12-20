@@ -318,3 +318,8 @@ function Test-WorkflowShell {
     param([Parameter(Mandatory)][string]$Text, [Parameter(Mandatory)][string]$Shell)
     return [bool]($Text -match "(?m)^\s+shell:\s*$([regex]::Escape($Shell))\s*$")
 }
+
+function Test-UnsafeWorkflowTrigger {
+    param([Parameter(Mandatory)][string]$Text)
+    return [bool]($Text -match '(?m)^\s*pull_request_target\s*:')
+}

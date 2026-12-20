@@ -1111,3 +1111,7 @@ All notable changes to this project are documented here.
 ## 7.0.6 - 2026-12-20
 
 - Added explicit workflow shell validation.
+
+## 7.0.7 - 2026-12-20
+
+- Added unsafe workflow-trigger detection.
