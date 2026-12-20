@@ -517,3 +517,8 @@ function Get-FinalWorkflowInventory {
     param([Parameter(Mandatory)]$WorkflowCheck)
     [pscustomobject]@{ valid = [bool]$WorkflowCheck.valid; jobCount = @($WorkflowCheck.requiredJobs).Count; timeoutCount = [int]$WorkflowCheck.timeoutCount; readOnly = [bool]$WorkflowCheck.readOnlyPermissions }
 }
+
+function Get-FinalProvenanceInventory {
+    param([Parameter(Mandatory)]$Health)
+    [pscustomobject]@{ origin = [string]$Health.originUrl; upstream = [string]$Health.upstreamUrl; relation = [string]$Health.upstreamRelation }
+}
