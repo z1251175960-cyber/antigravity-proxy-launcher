@@ -2724,3 +2724,9 @@ function Get-V47BackupSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Backup contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V47BackupCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

@@ -534,4 +534,5 @@ Assert-Maintenance ((Get-V46ArgumentsFingerprint -Value ([pscustomobject]@{ beta
 $contract = Get-V46ArgumentsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for CLI argument quoting and argument-vector fidelity.'
 Assert-Maintenance (Test-V47BackupPresence -Value 'present') 'Added presence coverage for shortcut backup naming and collision avoidance.'
 $summary = Get-V47BackupSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for shortcut backup naming and collision avoidance.'
+Assert-Maintenance ((ConvertTo-V47BackupCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for shortcut backup naming and collision avoidance.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
