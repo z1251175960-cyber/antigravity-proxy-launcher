@@ -616,3 +616,9 @@ function Get-V13ProxyUriSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'ProxyUri contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V13ProxyUriCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

@@ -1344,3 +1344,7 @@ All notable changes to this project are documented here.
 ## 13.0.2 - 2026-12-21
 
 - Added summary coverage for proxy URI, authority, and IPv6 normalization.
+
+## 13.0.3 - 2026-12-21
+
+- Added canonical coverage for proxy URI, authority, and IPv6 normalization.
