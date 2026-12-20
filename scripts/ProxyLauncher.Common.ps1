@@ -616,6 +616,12 @@ function Get-ProxyCandidates {
     param()
 
     $result = [System.Collections.Generic.List[object]]::new()
+    foreach ($name in 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy') {
+        $environmentValue = [Environment]::GetEnvironmentVariable($name, 'Process')
+        if ([string]::IsNullOrWhiteSpace($environmentValue)) { continue }
+        $candidate = New-ProxyCandidate -Value $environmentValue -Source "Environment: $name"
+        if ($candidate) { [void]$result.Add($candidate) }
+    }
     $settings = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
     $proxyEnabled = $true
     if ($settings -and $settings.PSObject.Properties.Name -contains 'ProxyEnable') {

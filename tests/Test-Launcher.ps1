@@ -371,6 +371,18 @@ try {
 }
 
 Write-Host '[6/6] Live auto-discovery (informational)'
+$savedEnvironmentProxyValues = @{}
+try {
+    foreach ($name in 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy') {
+        $savedEnvironmentProxyValues[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
+        [Environment]::SetEnvironmentVariable($name, $null, 'Process')
+    }
+    $env:HTTP_PROXY = 'http://127.0.0.1:7899'
+    $environmentCandidates = @(Get-ProxyCandidates | Where-Object { $_.Uri.Port -eq 7899 })
+    Assert ($environmentCandidates.Count -eq 1 -and @($environmentCandidates[0].Sources) -contains 'Environment: HTTP_PROXY') 'environment proxy discovery'
+} finally {
+    foreach ($name in $savedEnvironmentProxyValues.Keys) { [Environment]::SetEnvironmentVariable($name, $savedEnvironmentProxyValues[$name], 'Process') }
+}
 try {
     $allCandidates = @(Get-ProxyCandidates)
     foreach ($discovered in $allCandidates) {

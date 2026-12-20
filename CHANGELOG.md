@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.11 - 2026-12-20
+
+- Auto-discovery now considers process proxy variables (`HTTP_PROXY`,
+  `HTTPS_PROXY`, and `ALL_PROXY`, including lowercase forms).
+- Existing loopback-only, credential-free, and protocol-validation policies
+  still apply; remote environment values are ignored by default.
+
 ## 1.2.10 - 2026-12-20
 
 - The cross-version release gate now runs the JSON contract probe whenever
