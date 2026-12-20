@@ -365,4 +365,5 @@ $contract = Get-V29IntegrationContract -Version '12.0.1'; Assert-Maintenance ($c
 Assert-Maintenance (Test-V30MaintenancePresence -Value 'present') 'Added presence coverage for maintenance-run receipts, dual-host checks, and operability.'
 $summary = Get-V30MaintenanceSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for maintenance-run receipts, dual-host checks, and operability.'
 Assert-Maintenance ((ConvertTo-V30MaintenanceCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for maintenance-run receipts, dual-host checks, and operability.'
+Assert-Maintenance ((Get-V30MaintenanceCount -Values @('a','b','c')) -eq 3) 'Added count coverage for maintenance-run receipts, dual-host checks, and operability.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
