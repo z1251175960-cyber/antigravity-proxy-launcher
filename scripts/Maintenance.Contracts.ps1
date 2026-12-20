@@ -1044,3 +1044,9 @@ function Test-V20ReleasePresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V20ReleaseSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Release contracts'; valid = $true; count = @($Values).Count }
+}
