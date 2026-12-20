@@ -1174,3 +1174,9 @@ function Get-V22ProvenanceSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Provenance contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V22ProvenanceCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
