@@ -2752,3 +2752,7 @@ All notable changes to this project are documented here.
 ## 48.0.4 - 2026-12-21
 
 - Added count coverage for WhatIf safety and non-destructive operation contracts.
+
+## 48.0.5 - 2026-12-21
+
+- Added shape coverage for WhatIf safety and non-destructive operation contracts.
