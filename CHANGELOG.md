@@ -1336,3 +1336,7 @@ All notable changes to this project are documented here.
 ## 12.0.10 - 2026-12-21
 
 - Added contract coverage for configuration schema and safe defaults.
+
+## 13.0.1 - 2026-12-21
+
+- Added presence coverage for proxy URI, authority, and IPv6 normalization.

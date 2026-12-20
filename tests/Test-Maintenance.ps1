@@ -192,4 +192,5 @@ Assert-Maintenance ((Test-V12ConfigSafeText -Value 'safe-text') -and -not (Test-
 $label = Get-V12ConfigLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for configuration schema and safe defaults.'
 Assert-Maintenance ((Get-V12ConfigFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for configuration schema and safe defaults.'
 $contract = Get-V12ConfigContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for configuration schema and safe defaults.'
+Assert-Maintenance (Test-V13ProxyUriPresence -Value 'present') 'Added presence coverage for proxy URI, authority, and IPv6 normalization.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
