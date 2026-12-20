@@ -175,4 +175,6 @@ $workflowInventory = Get-FinalWorkflowInventory -WorkflowCheck ([pscustomobject]
 Assert-Maintenance ($workflowInventory.valid -and $workflowInventory.jobCount -eq 3 -and $workflowInventory.readOnly) 'final workflow inventory'
 $finalProvenance = Get-FinalProvenanceInventory -Health ([pscustomobject]@{ originUrl = 'o'; upstreamUrl = 'u'; upstreamRelation = 'ahead' })
 Assert-Maintenance ($finalProvenance.origin -eq 'o' -and $finalProvenance.relation -eq 'ahead') 'final provenance inventory'
+$receipt = Get-ReproducibilityReceipt -Version '11.0.7' -Commit 'abc' -Hosts @('powershell','pwsh')
+Assert-Maintenance ($receipt.reproducible -and $receipt.hostCount -eq 2) 'reproducibility receipt'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

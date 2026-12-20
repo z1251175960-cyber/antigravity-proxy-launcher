@@ -522,3 +522,8 @@ function Get-FinalProvenanceInventory {
     param([Parameter(Mandatory)]$Health)
     [pscustomobject]@{ origin = [string]$Health.originUrl; upstream = [string]$Health.upstreamUrl; relation = [string]$Health.upstreamRelation }
 }
+
+function Get-ReproducibilityReceipt {
+    param([string]$Version, [string]$Commit, [string[]]$Hosts)
+    [pscustomobject]@{ version = $Version; commit = $Commit; hostCount = @($Hosts).Count; reproducible = [bool]($Version -and $Commit -and @($Hosts).Count -gt 0) }
+}
