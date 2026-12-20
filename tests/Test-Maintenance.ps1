@@ -61,4 +61,6 @@ Assert-Maintenance ($argv.Count -eq 2 -and $argv[1] -eq 'C:\Program Files\Antigr
 Assert-Maintenance (Test-ArgumentVector -Arguments @('a','b')) 'argument vector accepted'
 Assert-Maintenance (-not (Test-ArgumentVector -Arguments @('a',3))) 'argument vector rejects non-string'
 Assert-Maintenance ((Get-ShortcutBackupSequence -TargetPath 'x.lnk' -Existing @('x.lnk.bak')) -eq 'x.lnk.bak.1') 'shortcut backup sequence'
+Assert-Maintenance (Test-ShortcutFilename -Name 'Antigravity.lnk') 'safe shortcut filename'
+Assert-Maintenance (-not (Test-ShortcutFilename -Name '..\outside.lnk')) 'unsafe shortcut filename'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

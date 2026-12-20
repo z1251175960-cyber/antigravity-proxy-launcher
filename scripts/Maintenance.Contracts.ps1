@@ -160,3 +160,8 @@ function Get-ShortcutBackupSequence {
     for ($i = 1; $i -le 1000; $i++) { $candidate = "$TargetPath.bak.$i"; if ($Existing -notcontains $candidate) { return $candidate } }
     throw 'No backup path available.'
 }
+
+function Test-ShortcutFilename {
+    param([Parameter(Mandatory)][string]$Name)
+    return [bool]($Name -match '(?i)^[^\\/:*?"<>|]+\.lnk$')
+}
