@@ -92,4 +92,5 @@ $statusContract = Get-StatusContractSummary -Status ([pscustomobject]@{ resultSc
 Assert-Maintenance ($statusContract.schemaVersion -eq 1 -and $statusContract.resultType -eq 'status') 'status contract summary'
 Assert-Maintenance (Test-RelativeManifestPath -Path 'docs/README.md') 'relative manifest path'
 Assert-Maintenance (-not (Test-RelativeManifestPath -Path '../outside')) 'manifest traversal rejected'
+Assert-Maintenance ((Get-OrdinalPathKey -Path 'a10') -ne (Get-OrdinalPathKey -Path 'a2')) 'ordinal path key'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

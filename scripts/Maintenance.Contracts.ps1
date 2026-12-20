@@ -243,3 +243,8 @@ function Test-RelativeManifestPath {
     param([Parameter(Mandatory)][string]$Path)
     return [bool]($Path -match '^[^/]+(?:/[^/]+)*$' -and $Path -notmatch '(^|/)\.\.?(/|$)' -and $Path -notmatch '^[A-Za-z]:|^/' -and $Path -notmatch '\\')
 }
+
+function Get-OrdinalPathKey {
+    param([Parameter(Mandatory)][string]$Path)
+    return (($Path.ToCharArray() | ForEach-Object { '{0:D5}' -f [int][char]$_ }) -join '')
+}

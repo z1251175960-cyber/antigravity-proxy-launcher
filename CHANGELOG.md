@@ -1051,3 +1051,7 @@ All notable changes to this project are documented here.
 ## 6.0.1 - 2026-12-20
 
 - Added a manifest relative-path predicate.
+
+## 6.0.2 - 2026-12-20
+
+- Added culture-independent ordinal path keys.
