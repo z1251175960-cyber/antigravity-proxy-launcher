@@ -3156,3 +3156,7 @@ All notable changes to this project are documented here.
 ## 58.0.5 - 2026-12-21
 
 - Added shape coverage for release asset receipts and download integrity.
+
+## 58.0.6 - 2026-12-21
+
+- Added bounded coverage for release asset receipts and download integrity.
