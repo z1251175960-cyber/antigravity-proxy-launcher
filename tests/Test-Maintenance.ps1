@@ -804,4 +804,5 @@ Assert-Maintenance ((Get-V73CredentialFixtureFingerprint -Value ([pscustomobject
 $contract = Get-V73CredentialFixtureContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for credential-free fixtures and secret-safe test data.'
 Assert-Maintenance (Test-V74CrossHostJsonPresence -Value 'present') 'Added presence coverage for cross-host JSON shape and nested structure parity.'
 $summary = Get-V74CrossHostJsonSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for cross-host JSON shape and nested structure parity.'
+Assert-Maintenance ((ConvertTo-V74CrossHostJsonCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for cross-host JSON shape and nested structure parity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

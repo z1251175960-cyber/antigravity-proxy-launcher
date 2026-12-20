@@ -4398,3 +4398,9 @@ function Get-V74CrossHostJsonSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'CrossHostJson contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V74CrossHostJsonCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
