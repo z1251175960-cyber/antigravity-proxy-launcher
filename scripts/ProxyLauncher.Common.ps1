@@ -519,7 +519,10 @@ function Get-LocalTcpListeners {
         $_ -and $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1', '::ffff:127.0.0.1') -and
         ($LocalPort -eq 0 -or $_.LocalPort -eq $LocalPort)
     })
-    if (-not $fallback) { throw 'No loopback TCP listeners were returned by netstat.exe.' }
+    # An empty listener set is a valid observation (for example immediately
+    # after a proxy exits).  Keep hard failures for a missing netstat command,
+    # but let callers distinguish "no listener" from "API unavailable".
+    if (-not $fallback) { return @() }
     return $fallback
 }
 

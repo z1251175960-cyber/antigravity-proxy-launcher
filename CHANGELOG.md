@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.7 - 2026-12-20
+
+- Made an empty `netstat.exe` listener result a valid empty observation instead
+  of an exception.
+- Discovery and listener validation can now report `no_listener` distinctly
+  from an unavailable listener API.
+
 ## 0.9.6 - 2026-12-20
 
 - Added a canonical proxy candidate identity helper and used it for duplicate
