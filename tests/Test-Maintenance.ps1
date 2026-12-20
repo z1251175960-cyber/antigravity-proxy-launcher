@@ -426,4 +426,5 @@ Assert-Maintenance (Test-V36HttpPresence -Value 'present') 'Added presence cover
 $summary = Get-V36HttpSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for HTTP status parsing and protocol error taxonomy.'
 Assert-Maintenance ((ConvertTo-V36HttpCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for HTTP status parsing and protocol error taxonomy.'
 Assert-Maintenance ((Get-V36HttpCount -Values @('a','b','c')) -eq 3) 'Added count coverage for HTTP status parsing and protocol error taxonomy.'
+Assert-Maintenance (Test-V36HttpShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for HTTP status parsing and protocol error taxonomy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
