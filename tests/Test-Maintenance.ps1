@@ -786,4 +786,5 @@ Assert-Maintenance (Test-V72SecurityInputPresence -Value 'present') 'Added prese
 $summary = Get-V72SecurityInputSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for unsafe input rejection and security boundary tests.'
 Assert-Maintenance ((ConvertTo-V72SecurityInputCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for unsafe input rejection and security boundary tests.'
 Assert-Maintenance ((Get-V72SecurityInputCount -Values @('a','b','c')) -eq 3) 'Added count coverage for unsafe input rejection and security boundary tests.'
+Assert-Maintenance (Test-V72SecurityInputShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for unsafe input rejection and security boundary tests.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -3712,3 +3712,7 @@ All notable changes to this project are documented here.
 ## 72.0.4 - 2026-12-21
 
 - Added count coverage for unsafe input rejection and security boundary tests.
+
+## 72.0.5 - 2026-12-21
+
+- Added shape coverage for unsafe input rejection and security boundary tests.
