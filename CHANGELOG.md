@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.8 - 2026-12-20
+
+- Extended the compatibility regression suite to verify that minimal legacy `launcher.local.json` files still receive schema-1 defaults.
+- Kept new diagnostics and normalization fields additive so existing configurations remain usable without migration.
+
 ## 0.8.7 - 2026-12-20
 
 - Added `Get-RepositoryHealth.ps1` for offline JSON/text summaries of version, Git heads, branch, clean-tree state, tracked files, and tags.
