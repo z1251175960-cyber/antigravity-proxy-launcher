@@ -2786,3 +2786,9 @@ function Get-V48WhatIfSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'WhatIf contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V48WhatIfCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

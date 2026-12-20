@@ -544,4 +544,5 @@ Assert-Maintenance ((Get-V47BackupFingerprint -Value ([pscustomobject]@{ beta = 
 $contract = Get-V47BackupContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for shortcut backup naming and collision avoidance.'
 Assert-Maintenance (Test-V48WhatIfPresence -Value 'present') 'Added presence coverage for WhatIf safety and non-destructive operation contracts.'
 $summary = Get-V48WhatIfSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for WhatIf safety and non-destructive operation contracts.'
+Assert-Maintenance ((ConvertTo-V48WhatIfCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for WhatIf safety and non-destructive operation contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

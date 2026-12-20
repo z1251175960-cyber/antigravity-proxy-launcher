@@ -2744,3 +2744,7 @@ All notable changes to this project are documented here.
 ## 48.0.2 - 2026-12-21
 
 - Added summary coverage for WhatIf safety and non-destructive operation contracts.
+
+## 48.0.3 - 2026-12-21
+
+- Added canonical coverage for WhatIf safety and non-destructive operation contracts.
