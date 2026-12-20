@@ -639,4 +639,5 @@ Assert-Maintenance ((Get-V57BranchCount -Values @('a','b','c')) -eq 3) 'Added co
 Assert-Maintenance (Test-V57BranchShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for branch alignment and fork-only publication.'
 Assert-Maintenance ((Test-V57BranchBound -Values @('a','b') -Maximum 2) -and -not (Test-V57BranchBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for branch alignment and fork-only publication.'
 Assert-Maintenance ((Test-V57BranchSafeText -Value 'safe-text') -and -not (Test-V57BranchSafeText -Value 'token=hidden')) 'Added safe coverage for branch alignment and fork-only publication.'
+$label = Get-V57BranchLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for branch alignment and fork-only publication.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
