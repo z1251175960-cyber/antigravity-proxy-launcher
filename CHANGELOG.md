@@ -1968,3 +1968,7 @@ All notable changes to this project are documented here.
 ## 28.0.8 - 2026-12-21
 
 - Added label coverage for bounded work, timeouts, output sizes, and scan budgets.
+
+## 28.0.9 - 2026-12-21
+
+- Added fingerprint coverage for bounded work, timeouts, output sizes, and scan budgets.
