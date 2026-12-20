@@ -1400,3 +1400,7 @@ All notable changes to this project are documented here.
 ## 14.0.6 - 2026-12-21
 
 - Added bounded coverage for HTTP, SOCKS5, TLS, and protocol result contracts.
+
+## 14.0.7 - 2026-12-21
+
+- Added safe coverage for HTTP, SOCKS5, TLS, and protocol result contracts.
