@@ -926,15 +926,22 @@ function ConvertFrom-NoProxyValue {
     }
 }
 
+function ConvertTo-DeterministicNoProxyTokens {
+    [CmdletBinding()]
+    param([AllowEmptyCollection()] [string[]]$Values = @())
+
+    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    $tokens = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($value in (ConvertFrom-NoProxyValue -Values $Values)) {
+        if ($seen.Add($value)) { [void]$tokens.Add($value) }
+    }
+    return @($tokens | Sort-Object @{ Expression = { $_.ToLowerInvariant() } }, @{ Expression = { $_ } })
+}
+
 function Get-ProcessNoProxyValue {
     $existing = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
     $values = @('localhost', '127.0.0.1', '::1', [string]$existing) + @(Get-WindowsProxyBypassValue)
-    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
-    $normalized = New-Object 'System.Collections.Generic.List[string]'
-    foreach ($value in (ConvertFrom-NoProxyValue -Values $values)) {
-        if ($seen.Add($value)) { [void]$normalized.Add($value) }
-    }
-    return ($normalized -join ',')
+    return ((ConvertTo-DeterministicNoProxyTokens -Values $values) -join ',')
 }
 
 function ConvertTo-WindowsCommandLineArgument {

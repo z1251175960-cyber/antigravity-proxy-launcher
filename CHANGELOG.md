@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.4 - 2026-12-20
+
+- Canonicalized `NO_PROXY` tokens with case-insensitive deduplication and
+  deterministic ordinal ordering before child-process injection.
+- Kept Windows bypass entries and the current process value in the same safe
+  normalization path.
+
 ## 1.2.3 - 2026-12-20
 
 - Added `protocolStatusCode` metadata to protocol, listener-validation,
