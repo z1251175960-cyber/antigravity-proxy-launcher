@@ -162,4 +162,6 @@ Assert-Maintenance (Test-DocumentationParity -Primary 'Proxy Auto release gate' 
 $safeOutput = Get-SafeOutputExample
 Assert-Maintenance ($safeOutput.resultType -eq 'status' -and @($safeOutput.secretFields).Count -eq 0) 'safe output example'
 Assert-Maintenance (Test-DocumentationContract -Version '10.0.9' -Changelog '## 10.0.9 - 2026-12-20' -ReleaseHeading '# Release v10.0.9') 'documentation contract'
+$documentationSummary = Get-DocumentationSummary -Check ([pscustomobject]@{ valid = $true; versionMatches = $true; changelogEntry = $true; releaseDocumentHeading = $true })
+Assert-Maintenance ($documentationSummary.valid -and $documentationSummary.releaseDocumentHeading) 'documentation summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

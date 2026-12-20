@@ -1243,3 +1243,7 @@ All notable changes to this project are documented here.
 ## 10.0.9 - 2026-12-20
 
 - Added a focused documentation contract predicate.
+
+## 10.0.10 - 2026-12-20
+
+- Closed the v10 documentation and ergonomics series.

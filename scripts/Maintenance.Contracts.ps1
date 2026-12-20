@@ -487,3 +487,8 @@ function Test-DocumentationContract {
     param([string]$Version, [string]$Changelog, [string]$ReleaseHeading)
     return [bool]($Version -match '^\d+\.\d+\.\d+$' -and $Changelog -match [regex]::Escape("## $Version -") -and $ReleaseHeading -eq "# Release v$Version")
 }
+
+function Get-DocumentationSummary {
+    param([Parameter(Mandatory)]$Check)
+    [pscustomobject]@{ valid = [bool]$Check.valid; versionMatches = [bool]$Check.versionMatches; changelogEntry = [bool]$Check.changelogEntry; releaseDocumentHeading = [bool]$Check.releaseDocumentHeading }
+}
