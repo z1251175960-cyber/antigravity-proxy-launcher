@@ -1668,3 +1668,7 @@ All notable changes to this project are documented here.
 ## 21.0.3 - 2026-12-21
 
 - Added canonical coverage for GitHub Actions policy, job graph, and read-only execution.
+
+## 21.0.4 - 2026-12-21
+
+- Added count coverage for GitHub Actions policy, job graph, and read-only execution.
