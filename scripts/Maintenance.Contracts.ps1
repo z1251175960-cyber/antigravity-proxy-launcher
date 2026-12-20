@@ -678,3 +678,9 @@ function Get-V14ProtocolSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Protocol contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V14ProtocolCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

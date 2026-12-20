@@ -204,4 +204,5 @@ Assert-Maintenance ((Get-V13ProxyUriFingerprint -Value ([pscustomobject]@{ beta 
 $contract = Get-V13ProxyUriContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for proxy URI, authority, and IPv6 normalization.'
 Assert-Maintenance (Test-V14ProtocolPresence -Value 'present') 'Added presence coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 $summary = Get-V14ProtocolSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
+Assert-Maintenance ((ConvertTo-V14ProtocolCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
