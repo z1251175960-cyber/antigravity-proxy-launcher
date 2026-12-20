@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.10 - 2026-12-20
+
+- The cross-version release gate now runs the JSON contract probe whenever
+  `-RunBothPowerShell` is selected.
+- The GitHub release-gate job opts into both PowerShell hosts explicitly.
+
 ## 1.2.9 - 2026-12-20
 
 - Added `Test-JsonContract.ps1` to compare structured status and launcher-error

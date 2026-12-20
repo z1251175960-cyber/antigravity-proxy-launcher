@@ -56,6 +56,15 @@ foreach ($testHost in $testHosts) {
     $testedHosts += $testHost
 }
 
+$jsonContract = $null
+if ($RunBothPowerShell) {
+    $contractScript = Join-Path $root 'scripts\Test-JsonContract.ps1'
+    $contractJson = & $hostExe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $contractScript -AsJson
+    if ($LASTEXITCODE -ne 0) { throw "Cross-version JSON contract failed with exit code $LASTEXITCODE." }
+    $jsonContract = $contractJson | ConvertFrom-Json
+    if (-not $jsonContract.valid) { throw 'Cross-version JSON contract returned invalid.' }
+}
+
 $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
 $manifestJson = & $hostExe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript
 if ($LASTEXITCODE -ne 0) { throw "Manifest generation failed with exit code $LASTEXITCODE." }
@@ -77,6 +86,7 @@ if ($ManifestPath) {
     testHosts = @($testedHosts)
     manifestFiles = @($manifest.files).Count
     manifestPath = if ($ManifestPath) { $ManifestPath } else { $null }
+    jsonContract = if ($jsonContract) { 'passed' } else { $null }
     cleanTreeRequired = [bool]$RequireCleanTree
     tagVerified = [bool]$VerifyTag
 } | ConvertTo-Json -Depth 3

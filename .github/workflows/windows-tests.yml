@@ -40,4 +40,4 @@ jobs:
           fetch-depth: 0
       - name: Run release gate
         shell: pwsh
-        run: ./scripts/Test-Release.ps1 -ExpectedVersion (Get-Content ./VERSION).Trim() -RequireCleanTree
+        run: ./scripts/Test-Release.ps1 -ExpectedVersion (Get-Content ./VERSION).Trim() -RequireCleanTree -RunBothPowerShell
