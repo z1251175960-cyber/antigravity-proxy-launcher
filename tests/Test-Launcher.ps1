@@ -358,6 +358,7 @@ Assert ($workflowCheck.valid -and $workflowCheck.dynamicShellExpression -eq $fal
 Assert ($workflowCheck.missing.Count -eq 0) 'workflow policy requirements'
 Assert ($workflowCheck.unsafeTrigger -eq $false) 'workflow must not use pull_request_target'
 Assert ($workflowCheck.missingJobs.Count -eq 0 -and $workflowCheck.releaseGateNeedsBoth) 'workflow required job graph'
+Assert $workflowCheck.concurrencyConfigured 'workflow should cancel superseded runs'
 $contractScript = Join-Path $root 'scripts\Test-JsonContract.ps1'
 $contractCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $contractScript -AsJson | ConvertFrom-Json
 Assert ($contractCheck.valid -and $contractCheck.status.Count -eq 2 -and $contractCheck.launcherError.Count -eq 2) 'cross-PowerShell JSON contract'
