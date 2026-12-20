@@ -212,4 +212,5 @@ Assert-Maintenance ((Test-V14ProtocolSafeText -Value 'safe-text') -and -not (Tes
 $label = Get-V14ProtocolLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 Assert-Maintenance ((Get-V14ProtocolFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 $contract = Get-V14ProtocolContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
+Assert-Maintenance (Test-V15DiscoveryPresence -Value 'present') 'Added presence coverage for candidate discovery, deduplication, and limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
