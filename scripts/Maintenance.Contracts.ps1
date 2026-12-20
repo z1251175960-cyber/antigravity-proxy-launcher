@@ -350,3 +350,8 @@ function Get-RepositoryDivergenceSummary {
     param([int]$Ahead = 0, [int]$Behind = 0)
     [pscustomobject]@{ ahead = $Ahead; behind = $Behind; relation = if ($Ahead -gt 0 -and $Behind -gt 0) { 'diverged' } elseif ($Ahead -gt 0) { 'ahead' } elseif ($Behind -gt 0) { 'behind' } else { 'in_sync' } }
 }
+
+function Get-TagInventorySummary {
+    param([AllowEmptyCollection()][string[]]$Tags = @())
+    [pscustomobject]@{ count = $Tags.Count; annotatedCandidateCount = @($Tags | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' }).Count }
+}

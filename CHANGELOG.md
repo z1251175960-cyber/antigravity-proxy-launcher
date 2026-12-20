@@ -1135,3 +1135,7 @@ All notable changes to this project are documented here.
 ## 8.0.2 - 2026-12-20
 
 - Added a repository divergence summary.
+
+## 8.0.3 - 2026-12-20
+
+- Added tag inventory summary metadata.

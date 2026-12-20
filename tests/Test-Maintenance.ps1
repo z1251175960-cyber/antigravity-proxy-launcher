@@ -123,4 +123,6 @@ $policySummary = Get-WorkflowPolicySummary -Check ([pscustomobject]@{ valid = $t
 Assert-Maintenance ($policySummary.valid -and $policySummary.timeouts -eq 3 -and $policySummary.readOnly) 'workflow policy summary'
 Assert-Maintenance ((Get-RemoteUrlKind -Url 'https://github.com/example/repo.git') -eq 'github') 'remote URL kind'
 Assert-Maintenance ((Get-RepositoryDivergenceSummary -Ahead 2).relation -eq 'ahead') 'repository divergence summary'
+$tagInventory = Get-TagInventorySummary -Tags @('v8.0.3','bad')
+Assert-Maintenance ($tagInventory.count -eq 2 -and $tagInventory.annotatedCandidateCount -eq 1) 'tag inventory summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
