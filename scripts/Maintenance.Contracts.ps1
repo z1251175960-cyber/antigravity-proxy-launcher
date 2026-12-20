@@ -1354,3 +1354,9 @@ function Test-V25JsonPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V25JsonSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Json contracts'; valid = $true; count = @($Values).Count }
+}

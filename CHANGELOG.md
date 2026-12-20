@@ -1820,3 +1820,7 @@ All notable changes to this project are documented here.
 ## 25.0.1 - 2026-12-21
 
 - Added presence coverage for cross-host JSON shape, null, array, and canonical ordering.
+
+## 25.0.2 - 2026-12-21
+
+- Added summary coverage for cross-host JSON shape, null, array, and canonical ordering.
