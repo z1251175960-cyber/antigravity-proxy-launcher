@@ -3164,3 +3164,7 @@ All notable changes to this project are documented here.
 ## 58.0.7 - 2026-12-21
 
 - Added safe coverage for release asset receipts and download integrity.
+
+## 58.0.8 - 2026-12-21
+
+- Added label coverage for release asset receipts and download integrity.
