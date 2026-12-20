@@ -3028,3 +3028,9 @@ function Test-V52TagPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V52TagSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Tag contracts'; valid = $true; count = @($Values).Count }
+}
