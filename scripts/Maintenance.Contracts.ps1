@@ -1366,3 +1366,9 @@ function ConvertTo-V25JsonCanonicalKey {
  param([Parameter(Mandatory)] [string]$Value)
  return $Value.Trim().ToLowerInvariant()
 }
+
+function Get-V25JsonCount {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ return @($Values).Count
+}
