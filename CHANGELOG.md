@@ -2788,3 +2788,7 @@ All notable changes to this project are documented here.
 ## 49.0.3 - 2026-12-21
 
 - Added canonical coverage for repository-relative paths and filesystem confinement.
+
+## 49.0.4 - 2026-12-21
+
+- Added count coverage for repository-relative paths and filesystem confinement.

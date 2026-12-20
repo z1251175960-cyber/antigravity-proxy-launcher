@@ -555,4 +555,5 @@ $contract = Get-V48WhatIfContract -Version '32.0.1'; Assert-Maintenance ($contra
 Assert-Maintenance (Test-V49PathPresence -Value 'present') 'Added presence coverage for repository-relative paths and filesystem confinement.'
 $summary = Get-V49PathSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for repository-relative paths and filesystem confinement.'
 Assert-Maintenance ((ConvertTo-V49PathCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for repository-relative paths and filesystem confinement.'
+Assert-Maintenance ((Get-V49PathCount -Values @('a','b','c')) -eq 3) 'Added count coverage for repository-relative paths and filesystem confinement.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
