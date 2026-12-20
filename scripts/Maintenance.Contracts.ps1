@@ -4088,3 +4088,9 @@ function Get-V69RedactionSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Redaction contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V69RedactionCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

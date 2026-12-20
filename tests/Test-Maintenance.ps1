@@ -754,4 +754,5 @@ Assert-Maintenance ((Get-V68RetryFingerprint -Value ([pscustomobject]@{ beta = 2
 $contract = Get-V68RetryContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for retry budgets and bounded transient recovery.'
 Assert-Maintenance (Test-V69RedactionPresence -Value 'present') 'Added presence coverage for redaction of tokens, secrets, and credentials.'
 $summary = Get-V69RedactionSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for redaction of tokens, secrets, and credentials.'
+Assert-Maintenance ((ConvertTo-V69RedactionCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for redaction of tokens, secrets, and credentials.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
