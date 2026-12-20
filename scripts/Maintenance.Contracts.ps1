@@ -3518,3 +3518,9 @@ function Get-V59DocsParityContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'DocsParity contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V60ReadmePresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

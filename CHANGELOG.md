@@ -3216,3 +3216,7 @@ All notable changes to this project are documented here.
 ## 59.0.10 - 2026-12-21
 
 - Added contract coverage for documentation parity and release heading contracts.
+
+## 60.0.1 - 2026-12-21
+
+- Added presence coverage for README command inventory and usage discoverability.
