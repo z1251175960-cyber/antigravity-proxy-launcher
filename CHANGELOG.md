@@ -2616,3 +2616,7 @@ All notable changes to this project are documented here.
 ## 44.0.10 - 2026-12-21
 
 - Added contract coverage for configuration migration and compatibility markers.
+
+## 45.0.1 - 2026-12-21
+
+- Added presence coverage for configuration defaults and safe fallback values.
