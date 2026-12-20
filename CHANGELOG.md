@@ -3832,3 +3832,7 @@ All notable changes to this project are documented here.
 ## 75.0.4 - 2026-12-21
 
 - Added count coverage for JSON null and empty-array semantics.
+
+## 75.0.5 - 2026-12-21
+
+- Added shape coverage for JSON null and empty-array semantics.
