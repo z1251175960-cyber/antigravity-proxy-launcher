@@ -2662,3 +2662,9 @@ function Get-V46ArgumentsSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Arguments contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V46ArgumentsCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

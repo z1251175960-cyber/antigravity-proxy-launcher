@@ -524,4 +524,5 @@ Assert-Maintenance ((Get-V45DefaultsFingerprint -Value ([pscustomobject]@{ beta 
 $contract = Get-V45DefaultsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for configuration defaults and safe fallback values.'
 Assert-Maintenance (Test-V46ArgumentsPresence -Value 'present') 'Added presence coverage for CLI argument quoting and argument-vector fidelity.'
 $summary = Get-V46ArgumentsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for CLI argument quoting and argument-vector fidelity.'
+Assert-Maintenance ((ConvertTo-V46ArgumentsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for CLI argument quoting and argument-vector fidelity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

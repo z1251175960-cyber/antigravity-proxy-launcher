@@ -2664,3 +2664,7 @@ All notable changes to this project are documented here.
 ## 46.0.2 - 2026-12-21
 
 - Added summary coverage for CLI argument quoting and argument-vector fidelity.
+
+## 46.0.3 - 2026-12-21
+
+- Added canonical coverage for CLI argument quoting and argument-vector fidelity.
