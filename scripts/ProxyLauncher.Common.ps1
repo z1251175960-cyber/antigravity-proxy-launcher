@@ -173,9 +173,10 @@ function New-ProxyCandidate {
     try {
         $uri = ConvertTo-ProxyUri -Proxy $Value
         return [pscustomobject]@{
-            Uri    = $uri
-            Source = $Source
-            Port   = $uri.Port
+            Uri     = $uri
+            Source  = $Source
+            Sources = @($Source)
+            Port    = $uri.Port
         }
     } catch {
         Write-Verbose "Ignoring proxy candidate '$Value' from ${Source}: $($_.Exception.Message)"
@@ -429,11 +430,23 @@ function Get-ProxyCandidates {
         Write-Verbose "Active proxy listener discovery unavailable: $($_.Exception.Message)"
     }
 
+    return Merge-ProxyCandidates -Candidates @($result)
+}
+
+function Merge-ProxyCandidates {
+    [CmdletBinding()]
+    param([AllowEmptyCollection()] [object[]]$Candidates = @())
+
     $seen = @{}
-    foreach ($candidate in $result) {
+    foreach ($candidate in $Candidates) {
         $key = $candidate.Uri.AbsoluteUri.TrimEnd('/').ToLowerInvariant()
-        if ($seen.ContainsKey($key)) { continue }
-        $seen[$key] = $true
+        if ($seen.ContainsKey($key)) {
+            $existing = $seen[$key]
+            $existing.Sources = @($existing.Sources + @($candidate.Sources) | Select-Object -Unique)
+            continue
+        }
+        $candidate.Sources = @($candidate.Sources | Select-Object -Unique)
+        $seen[$key] = $candidate
         $candidate
     }
 }

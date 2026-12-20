@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.6 - 2026-12-20
+
+- Preserved every discovery source when duplicate proxy URLs collapse into one candidate.
+- Added `Sources` metadata without changing the primary `Source` compatibility field.
+
 ## 0.5.5 - 2026-12-20
 
 - Added executable-path evidence to supported proxy-process ownership checks while preserving compatibility when Windows denies path inspection.

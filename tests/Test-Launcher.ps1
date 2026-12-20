@@ -150,6 +150,10 @@ $netstatInvalid = ConvertFrom-NetstatListenerLine -Line '  UDP    127.0.0.1:7897
 Assert ($null -eq $netstatInvalid) 'netstat parser must reject non-TCP rows'
 $ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $PID
 Assert ($ownerEvidence.ProcessId -eq $PID -and $ownerEvidence.Reason -ne 'process_not_found') 'proxy owner evidence lookup'
+$candidateA = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Windows proxy'
+$candidateB = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Clash runtime'
+$mergedCandidates = @(Merge-ProxyCandidates -Candidates @($candidateA, $candidateB))
+Assert ($mergedCandidates.Count -eq 1 -and @($mergedCandidates[0].Sources).Count -eq 2) 'duplicate proxy candidates must preserve sources'
 Assert ((ConvertFrom-ClashPortValue -Value '"7897"') -eq 7897) 'quoted Clash port parsing'
 Assert ((ConvertFrom-ClashPortValue -Value "'7898'") -eq 7898) 'single-quoted Clash port parsing'
 Assert ($null -eq (ConvertFrom-ClashPortValue -Value '70000')) 'invalid Clash port range'
