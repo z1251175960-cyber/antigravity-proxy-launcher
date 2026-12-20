@@ -2532,3 +2532,9 @@ function Test-V44MigrationPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V44MigrationSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Migration contracts'; valid = $true; count = @($Values).Count }
+}
