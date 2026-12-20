@@ -11,7 +11,7 @@ function Assert([bool]$Condition, [string]$Message) {
 }
 
 function Test-ProtocolFixture {
-    param([ValidateSet('http', 'socks5')] [string]$Scheme, [switch]$Fragmented, [switch]$PassThru)
+    param([ValidateSet('http', 'https', 'socks5')] [string]$Scheme, [switch]$Fragmented, [switch]$PassThru)
     $port = Get-Random -Minimum 20000 -Maximum 45000
     $job = Start-Job -ArgumentList $port, $Scheme, [bool]$Fragmented -ScriptBlock {
         param($port, $scheme, $fragmented)
@@ -234,6 +234,9 @@ $fragmentedHttp = Test-ProtocolFixture -Scheme http -Fragmented -PassThru
 $fragmentedSocks = Test-ProtocolFixture -Scheme socks5 -Fragmented -PassThru
 Assert ($fragmentedHttp.Ok -and $fragmentedHttp.Code -eq 'ok') 'fragmented HTTP CONNECT protocol fixture'
 Assert ($fragmentedSocks.Ok -and $fragmentedSocks.Code -eq 'ok') 'fragmented SOCKS5 protocol fixture'
+$plainHttpsRejected = $false
+try { Test-ProtocolFixture -Scheme https | Out-Null } catch { $plainHttpsRejected = $true }
+Assert $plainHttpsRejected 'HTTPS proxy candidates must not accept plaintext responses'
 
 Write-Host '[4/6] NO_PROXY preservation'
 $noProxy = Get-ProcessNoProxyValue

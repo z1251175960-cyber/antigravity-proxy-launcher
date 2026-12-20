@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.1 - 2026-12-20
+
+- Fixed HTTPS proxy validation to negotiate TLS before sending an HTTP CONNECT
+  request.
+- Plaintext services advertised as `https://` are now rejected instead of
+  being reported as valid proxy transports.
+
 ## 0.9.0 - 2026-12-20
 
 - Opened the transport-correctness and diagnostics series for the next 20

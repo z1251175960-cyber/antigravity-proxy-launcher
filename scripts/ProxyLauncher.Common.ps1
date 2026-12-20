@@ -365,6 +365,18 @@ function Test-ProxyProtocol {
         $stream.ReadTimeout = $TimeoutMilliseconds
         $stream.WriteTimeout = $TimeoutMilliseconds
 
+        # An HTTPS proxy is a TLS-wrapped HTTP CONNECT endpoint.  Do not send
+        # plaintext CONNECT bytes to an https:// candidate: that can produce a
+        # misleading HTTP-looking response from a non-TLS service and would
+        # incorrectly mark the candidate as usable.
+        if ($Candidate.Uri.Scheme -eq 'https') {
+            $tlsStream = New-Object System.Net.Security.SslStream($stream, $false)
+            $tlsStream.AuthenticateAsClient($Candidate.Uri.Host)
+            $tlsStream.ReadTimeout = $TimeoutMilliseconds
+            $tlsStream.WriteTimeout = $TimeoutMilliseconds
+            $stream = $tlsStream
+        }
+
         if ($Candidate.Uri.Scheme -in @('socks5', 'socks5h')) {
             $hello = [byte[]](5, 1, 0)
             $stream.Write($hello, 0, $hello.Length)
