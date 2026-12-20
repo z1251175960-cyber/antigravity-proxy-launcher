@@ -2228,3 +2228,9 @@ function Get-V39ProcessSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Process contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V39ProcessCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
