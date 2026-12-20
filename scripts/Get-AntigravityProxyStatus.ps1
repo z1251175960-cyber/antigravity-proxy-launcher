@@ -51,7 +51,7 @@ try {
 $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
 $status = [pscustomobject]@{
     timestampUtc             = [DateTime]::UtcNow.ToString('o')
-    version                  = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\VERSION') -Raw).Trim()
+    version                  = Get-LauncherVersion
     configPath               = if ($NoConfig) { $null } else { $ConfigPath }
     configSchemaVersion      = $config.SchemaVersion
     configLoaded             = [bool](-not $configError -and -not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf))

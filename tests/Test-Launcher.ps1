@@ -64,6 +64,8 @@ function Test-ProtocolFixture {
 }
 
 Write-Host '[1/6] PowerShell parse checks'
+$version = Get-LauncherVersion
+Assert ($version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'bounded semantic version helper'
 foreach ($file in Get-ChildItem (Join-Path $root 'scripts') -Filter '*.ps1' -File) {
     $tokens = $null
     $errors = $null

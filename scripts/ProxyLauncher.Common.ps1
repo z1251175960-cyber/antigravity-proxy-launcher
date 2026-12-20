@@ -37,6 +37,18 @@ function Read-BoundedTextFile {
     }
 }
 
+function Get-LauncherVersion {
+    [CmdletBinding()]
+    param([string]$Root = (Split-Path $PSScriptRoot -Parent))
+
+    $versionPath = Join-Path $Root 'VERSION'
+    $version = (Read-BoundedTextFile -Path $versionPath -MaxBytes 1024 -RetryCount 1).Trim()
+    if ($version -notmatch '^\d+\.\d+\.\d+$') {
+        throw "VERSION is not a semantic three-part version: $version"
+    }
+    return $version
+}
+
 function New-LauncherResult {
     [CmdletBinding()]
     param(

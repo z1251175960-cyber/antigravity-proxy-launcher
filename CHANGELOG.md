@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.1 - 2026-12-20
+
+- Added `Get-LauncherVersion` to read the bounded, semantic `VERSION` value consistently across launcher and status scripts.
+- Added regression coverage for the shared version metadata boundary.
+
 ## 0.7.0 - 2026-12-20
 
 - Opened the next downstream maintenance round for diagnostics, input normalization, deterministic operations, and release quality.
