@@ -2768,3 +2768,7 @@ All notable changes to this project are documented here.
 ## 48.0.8 - 2026-12-21
 
 - Added label coverage for WhatIf safety and non-destructive operation contracts.
+
+## 48.0.9 - 2026-12-21
+
+- Added fingerprint coverage for WhatIf safety and non-destructive operation contracts.
