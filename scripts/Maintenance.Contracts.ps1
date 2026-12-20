@@ -3127,3 +3127,10 @@ function Test-V53ActionsSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V53ActionsLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Actions contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
