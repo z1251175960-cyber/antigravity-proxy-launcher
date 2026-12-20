@@ -4080,3 +4080,7 @@ All notable changes to this project are documented here.
 ## 81.0.6 - 2026-12-21
 
 - Added bounded coverage for final delivery integration and release closure.
+
+## 81.0.7 - 2026-12-21
+
+- Added safe coverage for final delivery integration and release closure.
