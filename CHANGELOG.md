@@ -3288,3 +3288,7 @@ All notable changes to this project are documented here.
 ## 61.0.8 - 2026-12-21
 
 - Added label coverage for troubleshooting code mapping and operator guidance.
+
+## 61.0.9 - 2026-12-21
+
+- Added fingerprint coverage for troubleshooting code mapping and operator guidance.
