@@ -750,10 +750,14 @@ function Get-ProxyDiscoveryReport {
         $validation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
         [void]$attempts.Add([pscustomobject]@{
             proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
+            scheme = $candidate.Uri.Scheme
             source = $candidate.Source
             sources = @($candidate.Sources)
             port = $candidate.Port
             accepted = [bool]$validation.Ok
+            protocol = $validation.Protocol
+            protocolCode = $validation.ProtocolCode
+            validationReason = $validation.Reason
             validation = $validation
         })
     }

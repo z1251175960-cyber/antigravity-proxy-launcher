@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.3 - 2026-12-20
+
+- Added scheme, protocol, protocol-code, and validation-reason fields to each
+  proxy discovery attempt while retaining the full validation object.
+- Discovery JSON now explains transport failures without exposing proxy
+  credentials.
+
 ## 0.9.2 - 2026-12-20
 
 - Centralized the 100–10000 ms proxy timeout safety bound and applied it to
