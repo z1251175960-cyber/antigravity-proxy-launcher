@@ -525,4 +525,5 @@ $contract = Get-V45DefaultsContract -Version '32.0.1'; Assert-Maintenance ($cont
 Assert-Maintenance (Test-V46ArgumentsPresence -Value 'present') 'Added presence coverage for CLI argument quoting and argument-vector fidelity.'
 $summary = Get-V46ArgumentsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for CLI argument quoting and argument-vector fidelity.'
 Assert-Maintenance ((ConvertTo-V46ArgumentsCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for CLI argument quoting and argument-vector fidelity.'
+Assert-Maintenance ((Get-V46ArgumentsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for CLI argument quoting and argument-vector fidelity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
