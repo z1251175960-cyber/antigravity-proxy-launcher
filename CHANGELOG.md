@@ -3840,3 +3840,7 @@ All notable changes to this project are documented here.
 ## 75.0.6 - 2026-12-21
 
 - Added bounded coverage for JSON null and empty-array semantics.
+
+## 75.0.7 - 2026-12-21
+
+- Added safe coverage for JSON null and empty-array semantics.
