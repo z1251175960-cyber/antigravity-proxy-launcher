@@ -185,4 +185,5 @@ Assert-Maintenance ($delivery.delivered -and $delivery.version -eq '11.0.10') 'f
 Assert-Maintenance (Test-V12ConfigPresence -Value 'present') 'Added presence coverage for configuration schema and safe defaults.'
 $summary = Get-V12ConfigSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for configuration schema and safe defaults.'
 Assert-Maintenance ((ConvertTo-V12ConfigCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for configuration schema and safe defaults.'
+Assert-Maintenance ((Get-V12ConfigCount -Values @('a','b','c')) -eq 3) 'Added count coverage for configuration schema and safe defaults.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
