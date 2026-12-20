@@ -492,4 +492,5 @@ Assert-Maintenance ((Test-V42HealthSafeText -Value 'safe-text') -and -not (Test-
 $label = Get-V42HealthLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for health result schema and scope semantics.'
 Assert-Maintenance ((Get-V42HealthFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for health result schema and scope semantics.'
 $contract = Get-V42HealthContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for health result schema and scope semantics.'
+Assert-Maintenance (Test-V43DiagnosticsPresence -Value 'present') 'Added presence coverage for diagnostic output safety and secret redaction.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
