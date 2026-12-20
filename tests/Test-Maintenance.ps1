@@ -345,4 +345,5 @@ $contract = Get-V27SecurityContract -Version '12.0.1'; Assert-Maintenance ($cont
 Assert-Maintenance (Test-V28PerformancePresence -Value 'present') 'Added presence coverage for bounded work, timeouts, output sizes, and scan budgets.'
 $summary = Get-V28PerformanceSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for bounded work, timeouts, output sizes, and scan budgets.'
 Assert-Maintenance ((ConvertTo-V28PerformanceCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for bounded work, timeouts, output sizes, and scan budgets.'
+Assert-Maintenance ((Get-V28PerformanceCount -Values @('a','b','c')) -eq 3) 'Added count coverage for bounded work, timeouts, output sizes, and scan budgets.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
