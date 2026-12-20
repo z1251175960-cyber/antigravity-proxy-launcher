@@ -3252,3 +3252,7 @@ All notable changes to this project are documented here.
 ## 60.0.9 - 2026-12-21
 
 - Added fingerprint coverage for README command inventory and usage discoverability.
+
+## 60.0.10 - 2026-12-21
+
+- Added contract coverage for README command inventory and usage discoverability.
