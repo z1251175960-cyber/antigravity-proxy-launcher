@@ -715,4 +715,5 @@ $contract = Get-V64FileBudgetContract -Version '32.0.1'; Assert-Maintenance ($co
 Assert-Maintenance (Test-V65TextBudgetPresence -Value 'present') 'Added presence coverage for bounded text reads and input-size limits.'
 $summary = Get-V65TextBudgetSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for bounded text reads and input-size limits.'
 Assert-Maintenance ((ConvertTo-V65TextBudgetCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for bounded text reads and input-size limits.'
+Assert-Maintenance ((Get-V65TextBudgetCount -Values @('a','b','c')) -eq 3) 'Added count coverage for bounded text reads and input-size limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
