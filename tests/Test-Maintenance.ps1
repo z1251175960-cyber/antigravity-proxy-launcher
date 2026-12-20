@@ -143,4 +143,5 @@ Assert-Maintenance ((ConvertTo-LfText -Text "a`r`nb") -eq "a`nb") 'LF text norma
 $relative = ConvertTo-RepositoryRelativePath -Path (Join-Path $root 'VERSION') -Root $root
 Assert-Maintenance ($relative -eq 'VERSION') 'repository relative path'
 Assert-Maintenance ((Get-Utf8Bytes -Text 'abc').Count -eq 3) 'UTF-8 byte conversion'
+Assert-Maintenance (Test-OptionalCommand -Name 'powershell.exe') 'optional command discovery'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

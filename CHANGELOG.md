@@ -1191,3 +1191,7 @@ All notable changes to this project are documented here.
 ## 9.0.6 - 2026-12-20
 
 - Added invariant UTF-8 byte conversion.
+
+## 9.0.7 - 2026-12-20
+
+- Added optional command availability checks.

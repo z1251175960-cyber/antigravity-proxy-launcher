@@ -422,3 +422,8 @@ function Get-Utf8Bytes {
     param([AllowEmptyString()][string]$Text)
     return [Text.Encoding]::UTF8.GetBytes($Text)
 }
+
+function Test-OptionalCommand {
+    param([Parameter(Mandatory)][string]$Name)
+    return [bool](Get-Command $Name -ErrorAction SilentlyContinue)
+}
