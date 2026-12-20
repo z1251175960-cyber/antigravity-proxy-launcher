@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.10 - 2026-12-20
+
+- Completed the v0.5 offline regression round for candidate shape, strict probe-target configuration, source retention, and discovery metadata.
+- Added `docs/PROTOCOL-DISCOVERY.md` describing the layered validation boundary and safe remote-proxy behavior.
+
 ## 0.5.9 - 2026-12-20
 
 - Merged Windows Internet Settings `ProxyOverride` entries into child-process `NO_PROXY` while normalizing semicolon/comma separators and `<local>`.

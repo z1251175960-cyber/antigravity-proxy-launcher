@@ -108,6 +108,10 @@ try {
     $schemaRejected = $false
     try { Read-LauncherConfig -Path $tempConfig | Out-Null } catch { $schemaRejected = $true }
     Assert $schemaRejected 'unsupported configuration schema must be rejected'
+    Set-Content -LiteralPath $tempConfig -Value '{"SchemaVersion":1,"ProxyProbeTarget":"https://example.test:443/path"}' -Encoding UTF8
+    $probeConfigRejected = $false
+    try { Read-LauncherConfig -Path $tempConfig | Out-Null } catch { $probeConfigRejected = $true }
+    Assert $probeConfigRejected 'invalid proxy probe target configuration must be rejected'
 } finally {
     if (Test-Path -LiteralPath $tempConfig) { Remove-Item -LiteralPath $tempConfig -Force }
 }
@@ -222,6 +226,9 @@ try {
 Write-Host '[6/6] Live auto-discovery (informational)'
 try {
     $allCandidates = @(Get-ProxyCandidates)
+    foreach ($discovered in $allCandidates) {
+        Assert (@($discovered.Sources).Count -gt 0) 'discovered candidate must retain source metadata'
+    }
     foreach ($socksCandidate in ($allCandidates | Where-Object Source -match 'socks-port')) {
         Assert ($socksCandidate.Uri.Scheme -eq 'socks5') 'Clash socks-port must remain a SOCKS5 candidate'
     }
