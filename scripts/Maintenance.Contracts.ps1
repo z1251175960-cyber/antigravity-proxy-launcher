@@ -4324,3 +4324,9 @@ function Get-V72SecurityInputContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'SecurityInput contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V73CredentialFixturePresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

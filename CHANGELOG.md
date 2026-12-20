@@ -3736,3 +3736,7 @@ All notable changes to this project are documented here.
 ## 72.0.10 - 2026-12-21
 
 - Added contract coverage for unsafe input rejection and security boundary tests.
+
+## 73.0.1 - 2026-12-21
+
+- Added presence coverage for credential-free fixtures and secret-safe test data.
