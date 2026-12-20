@@ -3044,3 +3044,7 @@ All notable changes to this project are documented here.
 ## 55.0.7 - 2026-12-21
 
 - Added safe coverage for workflow concurrency and cancellation policy.
+
+## 55.0.8 - 2026-12-21
+
+- Added label coverage for workflow concurrency and cancellation policy.
