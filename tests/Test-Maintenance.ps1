@@ -519,4 +519,5 @@ Assert-Maintenance ((Get-V45DefaultsCount -Values @('a','b','c')) -eq 3) 'Added 
 Assert-Maintenance (Test-V45DefaultsShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for configuration defaults and safe fallback values.'
 Assert-Maintenance ((Test-V45DefaultsBound -Values @('a','b') -Maximum 2) -and -not (Test-V45DefaultsBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for configuration defaults and safe fallback values.'
 Assert-Maintenance ((Test-V45DefaultsSafeText -Value 'safe-text') -and -not (Test-V45DefaultsSafeText -Value 'token=hidden')) 'Added safe coverage for configuration defaults and safe fallback values.'
+$label = Get-V45DefaultsLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for configuration defaults and safe fallback values.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
