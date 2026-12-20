@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.9 - 2026-12-20
+
+- Added stable discovery summary fields: rejected count, accepted-candidate
+  presence, and an explicit all-candidates-rejected flag.
+- Existing attempt details and candidate ordering are unchanged.
+
 ## 1.1.8 - 2026-12-20
 
 - Added the canonical selected proxy identity to status output.

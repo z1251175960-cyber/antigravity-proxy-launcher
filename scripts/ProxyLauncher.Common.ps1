@@ -839,6 +839,7 @@ function Get-ProxyDiscoveryReport {
     foreach ($attempt in $attempts) { if ($attempt.accepted) { $acceptedCount++ } }
     $reportClock.Stop()
     $attemptArray = $attempts.ToArray()
+    $rejectedCount = $candidates.Count - $acceptedCount
     [pscustomobject]@{
         generatedAtUtc = [DateTime]::UtcNow.ToString('o')
         connectTarget = $ConnectTarget
@@ -846,6 +847,9 @@ function Get-ProxyDiscoveryReport {
         elapsedMilliseconds = [int][Math]::Min([int]::MaxValue, $reportClock.ElapsedMilliseconds)
         candidateCount = $candidates.Count
         acceptedCount = $acceptedCount
+        rejectedCount = $rejectedCount
+        hasAcceptedCandidate = [bool]($acceptedCount -gt 0)
+        allCandidatesRejected = [bool]($candidates.Count -gt 0 -and $acceptedCount -eq 0)
         sourceError = $sourceError
         attempts = $attemptArray
     }

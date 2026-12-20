@@ -222,6 +222,7 @@ if (@($discoveryReport.attempts).Count -gt 0) {
     Assert ($discoveryReport.attempts[0].scheme -and $discoveryReport.attempts[0].identity -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'protocolCode' -and $discoveryReport.attempts[0].elapsedMilliseconds -ge 0) 'discovery attempts should expose transport details and timing'
 }
 Assert ($discoveryReport.elapsedMilliseconds -ge 0) 'discovery report should expose bounded total timing'
+Assert ($discoveryReport.rejectedCount -eq ($discoveryReport.candidateCount - $discoveryReport.acceptedCount) -and $discoveryReport.hasAcceptedCandidate -eq ($discoveryReport.acceptedCount -gt 0)) 'discovery report should expose stable summary fields'
 $probeTarget = ConvertTo-ProxyProbeTarget -Target 'example.test:8443'
 Assert ($probeTarget -eq 'example.test:8443') 'proxy probe target parsing'
 Assert ((ConvertTo-ProxyProbeTarget -Target 'WWW.Example.TEST:443') -eq 'www.example.test:443') 'proxy probe hostname normalization'
