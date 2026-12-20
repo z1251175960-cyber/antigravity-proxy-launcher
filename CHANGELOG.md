@@ -2416,3 +2416,7 @@ All notable changes to this project are documented here.
 ## 39.0.10 - 2026-12-21
 
 - Added contract coverage for child process isolation and environment ownership.
+
+## 40.0.1 - 2026-12-21
+
+- Added presence coverage for NO_PROXY token parsing and loopback preservation.
