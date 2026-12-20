@@ -186,4 +186,5 @@ Assert-Maintenance (Test-V12ConfigPresence -Value 'present') 'Added presence cov
 $summary = Get-V12ConfigSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for configuration schema and safe defaults.'
 Assert-Maintenance ((ConvertTo-V12ConfigCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for configuration schema and safe defaults.'
 Assert-Maintenance ((Get-V12ConfigCount -Values @('a','b','c')) -eq 3) 'Added count coverage for configuration schema and safe defaults.'
+Assert-Maintenance (Test-V12ConfigShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for configuration schema and safe defaults.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
