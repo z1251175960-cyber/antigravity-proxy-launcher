@@ -2296,3 +2296,9 @@ function ConvertTo-V40NoProxyCanonicalKey {
  param([Parameter(Mandatory)] [string]$Value)
  return $Value.Trim().ToLowerInvariant()
 }
+
+function Get-V40NoProxyCount {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ return @($Values).Count
+}
