@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.4 - 2026-12-20
+
+- Added safe parsing for quoted numeric Clash `mixed-port`, `port`, and `socks-port` values.
+- Quoted and unquoted ports now share the same 1–65535 range validation before candidate creation.
+
 ## 0.5.3 - 2026-12-20
 
 - Hardened `netstat.exe` parsing for `TCPv6`, bracketed IPv6 addresses, and localized/listening state variants.

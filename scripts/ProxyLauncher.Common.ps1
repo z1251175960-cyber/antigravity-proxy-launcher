@@ -288,6 +288,19 @@ function ConvertFrom-NetstatListenerLine {
     }
 }
 
+function ConvertFrom-ClashPortValue {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string]$Value)
+
+    $clean = $Value.Trim()
+    if ($clean -match '^(?:"(?<quoted>\d{1,5})"|''(?<quotedSingle>\d{1,5})''|(?<plain>\d{1,5}))$') {
+        $text = if ($Matches['quoted']) { $Matches['quoted'] } elseif ($Matches['quotedSingle']) { $Matches['quotedSingle'] } else { $Matches['plain'] }
+        $port = 0
+        if ([int]::TryParse($text, [ref]$port) -and $port -ge 1 -and $port -le 65535) { return $port }
+    }
+    return $null
+}
+
 function Get-LocalTcpListeners {
     [CmdletBinding()]
     param([int]$LocalPort = 0)
@@ -362,11 +375,13 @@ function Get-ProxyCandidates {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { continue }
         try { $text = Get-Content -LiteralPath $path -Raw -ErrorAction Stop } catch { continue }
         foreach ($key in 'mixed-port', 'port', 'socks-port') {
-            $pattern = '(?m)^\s*' + [regex]::Escape($key) + ':\s*([0-9]{1,5})\s*(?:#.*)?$'
+            $pattern = '(?m)^\s*' + [regex]::Escape($key) + ':\s*("[0-9]{1,5}"|''[0-9]{1,5}''|[0-9]{1,5})\s*(?:#.*)?$'
             $match = [regex]::Match($text, $pattern)
             if ($match.Success) {
+                $port = ConvertFrom-ClashPortValue -Value $match.Groups[1].Value
+                if ($null -eq $port) { continue }
                 $scheme = if ($key -eq 'socks-port') { 'socks5' } else { 'http' }
-                $candidate = New-ProxyCandidate -Value "${scheme}://127.0.0.1:$($match.Groups[1].Value)" -Source "Clash runtime: $([IO.Path]::GetFileName($path))/$key"
+                $candidate = New-ProxyCandidate -Value "${scheme}://127.0.0.1:$port" -Source "Clash runtime: $([IO.Path]::GetFileName($path))/$key"
                 if ($candidate) { $result += $candidate }
             }
         }
