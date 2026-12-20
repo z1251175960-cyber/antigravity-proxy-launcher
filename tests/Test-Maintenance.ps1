@@ -468,4 +468,5 @@ Assert-Maintenance ((ConvertTo-V40NoProxyCanonicalKey -Value '  MIXED-Key  ') -e
 Assert-Maintenance ((Get-V40NoProxyCount -Values @('a','b','c')) -eq 3) 'Added count coverage for NO_PROXY token parsing and loopback preservation.'
 Assert-Maintenance (Test-V40NoProxyShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for NO_PROXY token parsing and loopback preservation.'
 Assert-Maintenance ((Test-V40NoProxyBound -Values @('a','b') -Maximum 2) -and -not (Test-V40NoProxyBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for NO_PROXY token parsing and loopback preservation.'
+Assert-Maintenance ((Test-V40NoProxySafeText -Value 'safe-text') -and -not (Test-V40NoProxySafeText -Value 'token=hidden')) 'Added safe coverage for NO_PROXY token parsing and loopback preservation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
