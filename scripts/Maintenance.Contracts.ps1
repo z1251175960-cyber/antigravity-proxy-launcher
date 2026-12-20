@@ -1503,3 +1503,9 @@ function Test-V27SecurityShape {
  foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
  return $true
 }
+
+function Test-V27SecurityBound {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
+ return [bool](@($Values).Count -le $Maximum)
+}
