@@ -2340,3 +2340,9 @@ function Get-V40NoProxyContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'NoProxy contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V41LaunchModePresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

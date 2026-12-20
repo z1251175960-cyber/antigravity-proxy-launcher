@@ -2456,3 +2456,7 @@ All notable changes to this project are documented here.
 ## 40.0.10 - 2026-12-21
 
 - Added contract coverage for NO_PROXY token parsing and loopback preservation.
+
+## 41.0.1 - 2026-12-21
+
+- Added presence coverage for launch mode selection and validation-only behavior.
