@@ -1736,3 +1736,7 @@ All notable changes to this project are documented here.
 ## 22.0.10 - 2026-12-21
 
 - Added contract coverage for repository provenance, remotes, and upstream divergence.
+
+## 23.0.1 - 2026-12-21
+
+- Added presence coverage for README, troubleshooting, verification, and rollback documentation.
