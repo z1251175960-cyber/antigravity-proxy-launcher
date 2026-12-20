@@ -709,3 +709,10 @@ function Test-V14ProtocolSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V14ProtocolLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Protocol contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
