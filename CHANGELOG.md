@@ -3852,3 +3852,7 @@ All notable changes to this project are documented here.
 ## 75.0.9 - 2026-12-21
 
 - Added fingerprint coverage for JSON null and empty-array semantics.
+
+## 75.0.10 - 2026-12-21
+
+- Added contract coverage for JSON null and empty-array semantics.
