@@ -3496,3 +3496,7 @@ All notable changes to this project are documented here.
 ## 66.0.10 - 2026-12-21
 
 - Added contract coverage for bounded output records and deterministic summaries.
+
+## 67.0.1 - 2026-12-21
+
+- Added presence coverage for timeout policy and deadline propagation.

@@ -3952,3 +3952,9 @@ function Get-V66OutputBudgetContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'OutputBudget contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V67TimeoutPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}
