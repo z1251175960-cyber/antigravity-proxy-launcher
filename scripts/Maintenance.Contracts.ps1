@@ -3450,3 +3450,9 @@ function Get-V58AssetsFingerprint {
  param([Parameter(Mandatory)] $Value)
  return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
 }
+
+function Get-V58AssetsContract {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Version)
+ [pscustomobject]@{ domain = 'Assets contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
+}

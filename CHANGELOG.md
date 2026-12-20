@@ -3172,3 +3172,7 @@ All notable changes to this project are documented here.
 ## 58.0.9 - 2026-12-21
 
 - Added fingerprint coverage for release asset receipts and download integrity.
+
+## 58.0.10 - 2026-12-21
+
+- Added contract coverage for release asset receipts and download integrity.

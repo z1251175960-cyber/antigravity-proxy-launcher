@@ -651,4 +651,5 @@ Assert-Maintenance ((Test-V58AssetsBound -Values @('a','b') -Maximum 2) -and -no
 Assert-Maintenance ((Test-V58AssetsSafeText -Value 'safe-text') -and -not (Test-V58AssetsSafeText -Value 'token=hidden')) 'Added safe coverage for release asset receipts and download integrity.'
 $label = Get-V58AssetsLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for release asset receipts and download integrity.'
 Assert-Maintenance ((Get-V58AssetsFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for release asset receipts and download integrity.'
+$contract = Get-V58AssetsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for release asset receipts and download integrity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
