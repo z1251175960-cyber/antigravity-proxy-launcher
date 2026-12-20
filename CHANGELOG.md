@@ -3868,3 +3868,7 @@ All notable changes to this project are documented here.
 ## 76.0.3 - 2026-12-21
 
 - Added canonical coverage for canonical ordering and culture-independent sorting.
+
+## 76.0.4 - 2026-12-21
+
+- Added count coverage for canonical ordering and culture-independent sorting.

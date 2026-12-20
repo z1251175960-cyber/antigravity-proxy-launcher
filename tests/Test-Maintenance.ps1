@@ -825,4 +825,5 @@ $contract = Get-V75JsonNullContract -Version '32.0.1'; Assert-Maintenance ($cont
 Assert-Maintenance (Test-V76CanonicalOrderPresence -Value 'present') 'Added presence coverage for canonical ordering and culture-independent sorting.'
 $summary = Get-V76CanonicalOrderSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for canonical ordering and culture-independent sorting.'
 Assert-Maintenance ((ConvertTo-V76CanonicalOrderCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for canonical ordering and culture-independent sorting.'
+Assert-Maintenance ((Get-V76CanonicalOrderCount -Values @('a','b','c')) -eq 3) 'Added count coverage for canonical ordering and culture-independent sorting.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
