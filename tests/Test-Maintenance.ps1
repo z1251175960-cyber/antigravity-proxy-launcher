@@ -598,4 +598,5 @@ Assert-Maintenance ((ConvertTo-V53ActionsCanonicalKey -Value '  MIXED-Key  ') -e
 Assert-Maintenance ((Get-V53ActionsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for GitHub Actions permissions and trigger policy.'
 Assert-Maintenance (Test-V53ActionsShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for GitHub Actions permissions and trigger policy.'
 Assert-Maintenance ((Test-V53ActionsBound -Values @('a','b') -Maximum 2) -and -not (Test-V53ActionsBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for GitHub Actions permissions and trigger policy.'
+Assert-Maintenance ((Test-V53ActionsSafeText -Value 'safe-text') -and -not (Test-V53ActionsSafeText -Value 'token=hidden')) 'Added safe coverage for GitHub Actions permissions and trigger policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

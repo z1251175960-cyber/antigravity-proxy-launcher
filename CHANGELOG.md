@@ -2960,3 +2960,7 @@ All notable changes to this project are documented here.
 ## 53.0.6 - 2026-12-21
 
 - Added bounded coverage for GitHub Actions permissions and trigger policy.
+
+## 53.0.7 - 2026-12-21
+
+- Added safe coverage for GitHub Actions permissions and trigger policy.
