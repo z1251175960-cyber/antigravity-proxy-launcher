@@ -2888,3 +2888,7 @@ All notable changes to this project are documented here.
 ## 51.0.8 - 2026-12-21
 
 - Added label coverage for release metadata and changelog consistency.
+
+## 51.0.9 - 2026-12-21
+
+- Added fingerprint coverage for release metadata and changelog consistency.

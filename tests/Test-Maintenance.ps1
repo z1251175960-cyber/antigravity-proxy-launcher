@@ -580,4 +580,5 @@ Assert-Maintenance (Test-V51ReleaseMetaShape -Value ([pscustomobject]@{ alpha = 
 Assert-Maintenance ((Test-V51ReleaseMetaBound -Values @('a','b') -Maximum 2) -and -not (Test-V51ReleaseMetaBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for release metadata and changelog consistency.'
 Assert-Maintenance ((Test-V51ReleaseMetaSafeText -Value 'safe-text') -and -not (Test-V51ReleaseMetaSafeText -Value 'token=hidden')) 'Added safe coverage for release metadata and changelog consistency.'
 $label = Get-V51ReleaseMetaLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for release metadata and changelog consistency.'
+Assert-Maintenance ((Get-V51ReleaseMetaFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for release metadata and changelog consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
