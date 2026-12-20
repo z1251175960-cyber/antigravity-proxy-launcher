@@ -869,4 +869,5 @@ Assert-Maintenance ((Get-V80ReproducibilityCount -Values @('a','b','c')) -eq 3) 
 Assert-Maintenance (Test-V80ReproducibilityShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for dual-host reproducibility and deterministic evidence.'
 Assert-Maintenance ((Test-V80ReproducibilityBound -Values @('a','b') -Maximum 2) -and -not (Test-V80ReproducibilityBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for dual-host reproducibility and deterministic evidence.'
 Assert-Maintenance ((Test-V80ReproducibilitySafeText -Value 'safe-text') -and -not (Test-V80ReproducibilitySafeText -Value 'token=hidden')) 'Added safe coverage for dual-host reproducibility and deterministic evidence.'
+$label = Get-V80ReproducibilityLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for dual-host reproducibility and deterministic evidence.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
