@@ -418,4 +418,5 @@ Assert-Maintenance ((ConvertTo-V35Ipv6CanonicalKey -Value '  MIXED-Key  ') -eq '
 Assert-Maintenance ((Get-V35Ipv6Count -Values @('a','b','c')) -eq 3) 'Added count coverage for IPv6 authority parsing and address canonicalization.'
 Assert-Maintenance (Test-V35Ipv6Shape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for IPv6 authority parsing and address canonicalization.'
 Assert-Maintenance ((Test-V35Ipv6Bound -Values @('a','b') -Maximum 2) -and -not (Test-V35Ipv6Bound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for IPv6 authority parsing and address canonicalization.'
+Assert-Maintenance ((Test-V35Ipv6SafeText -Value 'safe-text') -and -not (Test-V35Ipv6SafeText -Value 'token=hidden')) 'Added safe coverage for IPv6 authority parsing and address canonicalization.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
