@@ -188,4 +188,5 @@ Assert-Maintenance ((ConvertTo-V12ConfigCanonicalKey -Value '  MIXED-Key  ') -eq
 Assert-Maintenance ((Get-V12ConfigCount -Values @('a','b','c')) -eq 3) 'Added count coverage for configuration schema and safe defaults.'
 Assert-Maintenance (Test-V12ConfigShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for configuration schema and safe defaults.'
 Assert-Maintenance ((Test-V12ConfigBound -Values @('a','b') -Maximum 2) -and -not (Test-V12ConfigBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for configuration schema and safe defaults.'
+Assert-Maintenance ((Test-V12ConfigSafeText -Value 'safe-text') -and -not (Test-V12ConfigSafeText -Value 'token=hidden')) 'Added safe coverage for configuration schema and safe defaults.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
