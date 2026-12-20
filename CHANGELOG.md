@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.9.10 - 2026-12-20
+
+- Closed the v0.9 transport-and-diagnostics series with a reproducible
+  verification record and updated testing guidance.
+- The release boundary remains limited to local launcher behavior and does not
+  assert external account, OAuth, model, or provider availability.
+
 ## 0.9.9 - 2026-12-20
 
 - Classified HTTPS TLS/certificate/handshake failures separately from generic

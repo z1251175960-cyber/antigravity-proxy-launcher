@@ -9,7 +9,7 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Lau
 pwsh.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Launcher.ps1
 ```
 
-The suite checks PowerShell parsing, offline configuration and URL validation, Windows argument quoting, process-only environment inheritance, local HTTP CONNECT/SOCKS5 fixtures, manifest boundaries, and live proxy discovery when a supported proxy is present. Live checks are informational when no proxy is available.
+The suite checks PowerShell parsing, offline configuration and URL validation, Windows argument quoting, process-only environment inheritance, local HTTP CONNECT/SOCKS5 fixtures, HTTPS/TLS negative transport behavior, manifest boundaries, and live proxy discovery when a supported proxy is present. Live checks are informational when no proxy is available.
 
 ## Release gate
 

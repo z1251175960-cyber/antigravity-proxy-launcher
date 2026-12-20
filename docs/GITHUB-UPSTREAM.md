@@ -17,6 +17,11 @@
 
 本轮 `v0.7.0`–`v0.7.10` 与 `v0.8.0`–`v0.8.10` 已完成，其中 `.1`–`.10` 共 20 个增量版本；之后 `v0.8.11` 修复了 Actions checkout 缺少可选 upstream ref 的兼容性问题。范围见 [`RELEASE-0.7-0.8-PLAN.md`](RELEASE-0.7-0.8-PLAN.md)，系列记录见 [`RELEASE-0.7.10.md`](RELEASE-0.7.10.md)、[`RELEASE-0.8.10.md`](RELEASE-0.8.10.md) 和 [`RELEASE-0.8.11.md`](RELEASE-0.8.11.md)。
 
+2026-12-20 继续执行 `git fetch upstream --prune`，`upstream/main` 仍为
+`2e91fe4`，未发现新的上游提交。随后完成 `v0.9.1`–`v0.9.10` 十个增量
+版本；范围与验证要求见 [`RELEASE-0.9-1.0-PLAN.md`](RELEASE-0.9-1.0-PLAN.md)
+和 [`RELEASE-0.9.10.md`](RELEASE-0.9.10.md)。
+
 ## 已合入本地工作区的上游内容
 
 - `SKILL.md`
