@@ -1003,3 +1003,7 @@ All notable changes to this project are documented here.
 ## 4.0.9 - 2026-12-20
 
 - Added a stable WhatIf action contract.
+
+## 4.0.10 - 2026-12-20
+
+- Closed the v4 launcher and process-safety series.

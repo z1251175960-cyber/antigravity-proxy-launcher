@@ -182,3 +182,7 @@ function Test-WhatIfContract {
     param([Parameter(Mandatory)][string]$Action)
     return [bool]($Action -in @('none','would_create','would_remove'))
 }
+
+function Get-LauncherUsageSummary {
+    [pscustomobject]@{ commands = @('Start-AntigravityWithCurrentProxy.ps1','Get-AntigravityProxyStatus.ps1','diagnose.ps1'); defaultProxy = 'Auto' }
+}

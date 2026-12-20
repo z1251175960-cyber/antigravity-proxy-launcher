@@ -69,4 +69,6 @@ $launchSummary = Get-LaunchResultSummary -Result ([pscustomobject]@{ Ok = $true;
 Assert-Maintenance ($launchSummary.ok -and $launchSummary.mode -eq 'validate_only' -and $null -eq $launchSummary.errorCode) 'launch result summary'
 Assert-Maintenance (Test-WhatIfContract -Action 'would_create') 'WhatIf action contract'
 Assert-Maintenance (-not (Test-WhatIfContract -Action 'remove')) 'unsafe WhatIf action rejected'
+$usageSummary = Get-LauncherUsageSummary
+Assert-Maintenance ($usageSummary.defaultProxy -eq 'Auto' -and @($usageSummary.commands).Count -eq 3) 'launcher usage summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
