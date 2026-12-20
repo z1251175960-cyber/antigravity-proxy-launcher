@@ -988,3 +988,9 @@ function Get-V19ManifestSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Manifest contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V19ManifestCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
