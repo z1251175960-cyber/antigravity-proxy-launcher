@@ -2600,3 +2600,9 @@ function Get-V45DefaultsSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Defaults contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V45DefaultsCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
