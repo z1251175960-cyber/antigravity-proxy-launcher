@@ -1,0 +1,62 @@
+[CmdletBinding()]
+param(
+    [string]$Root = '',
+    [switch]$AsJson
+)
+
+$ErrorActionPreference = 'Stop'
+if (-not $Root) { $Root = Split-Path $PSScriptRoot -Parent }
+$Root = (Resolve-Path -LiteralPath $Root).Path
+$hosts = @(
+    (Get-Command powershell.exe -ErrorAction SilentlyContinue).Source,
+    (Get-Command pwsh.exe -ErrorAction SilentlyContinue).Source
+) | Where-Object { $_ } | Select-Object -Unique
+if ($hosts.Count -lt 2) { throw 'Cross-version JSON contract requires both powershell.exe and pwsh.exe.' }
+
+function Invoke-JsonProbe {
+    param([string]$HostPath, [string]$ScriptPath, [string[]]$Arguments)
+    $lines = @(& $HostPath -NoLogo -NoProfile -ExecutionPolicy Bypass -File $ScriptPath @Arguments 2>$null)
+    $exitCode = $LASTEXITCODE
+    $raw = $lines -join "`n"
+    try { $json = $raw | ConvertFrom-Json -ErrorAction Stop } catch { throw "Host '$HostPath' returned invalid JSON: $raw" }
+    [pscustomobject]@{ host = $HostPath; exitCode = $exitCode; json = $json }
+}
+
+function Get-ContractShape {
+    param([Parameter(Mandatory)]$Probe)
+    [pscustomobject]@{
+        host = $Probe.host
+        exitCode = $Probe.exitCode
+        resultSchemaVersion = $Probe.json.resultSchemaVersion
+        resultType = $Probe.json.resultType
+        properties = @($Probe.json.PSObject.Properties.Name | Sort-Object)
+    }
+}
+
+$statusScript = Join-Path $Root 'scripts\Get-AntigravityProxyStatus.ps1'
+$launcherScript = Join-Path $Root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+$statusProbes = @($hosts | ForEach-Object {
+    Invoke-JsonProbe -HostPath $_ -ScriptPath $statusScript -Arguments @('-NoConfig', '-Proxy', 'http://127.0.0.1:1', '-SkipAppCheck', '-AsJson')
+})
+$launcherProbes = @($hosts | ForEach-Object {
+    Invoke-JsonProbe -HostPath $_ -ScriptPath $launcherScript -Arguments @('-NoConfig', '-Proxy', 'http://127.0.0.1:1', '-ProxyTimeoutMilliseconds', '100', '-ValidateOnly', '-AsJson')
+})
+
+$statusShapes = @($statusProbes | ForEach-Object { Get-ContractShape -Probe $_ })
+$launcherShapes = @($launcherProbes | ForEach-Object { Get-ContractShape -Probe $_ })
+function Test-SameShape([object[]]$Shapes, [int]$ExpectedExitCode, [string]$ExpectedType) {
+    if ($Shapes.Count -ne 2) { return $false }
+    $first = $Shapes[0]
+    foreach ($shape in $Shapes) {
+        if ($shape.exitCode -ne $ExpectedExitCode -or $shape.resultSchemaVersion -ne 1 -or $shape.resultType -ne $ExpectedType -or (($shape.properties -join '|') -ne ($first.properties -join '|'))) { return $false }
+    }
+    return $true
+}
+$result = [pscustomobject]@{
+    valid = [bool]((Test-SameShape -Shapes $statusShapes -ExpectedExitCode 0 -ExpectedType 'status') -and (Test-SameShape -Shapes $launcherShapes -ExpectedExitCode 1 -ExpectedType 'error'))
+    hosts = @($hosts)
+    status = $statusShapes
+    launcherError = $launcherShapes
+}
+if (-not $result.valid) { throw ($result | ConvertTo-Json -Depth 6 -Compress) }
+if ($AsJson) { $result | ConvertTo-Json -Depth 6 } else { $result | Format-List }

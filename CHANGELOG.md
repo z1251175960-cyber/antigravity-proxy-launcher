@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.9 - 2026-12-20
+
+- Added `Test-JsonContract.ps1` to compare structured status and launcher-error
+  property contracts between Windows PowerShell 5.1 and PowerShell 7.
+- Dynamic values are intentionally excluded; schema version and result type
+  remain part of the cross-host contract.
+
 ## 1.2.8 - 2026-12-20
 
 - Workflow validation now reports required job presence and the release-gate
