@@ -298,4 +298,5 @@ Assert-Maintenance ((ConvertTo-V23DocumentationCanonicalKey -Value '  MIXED-Key 
 Assert-Maintenance ((Get-V23DocumentationCount -Values @('a','b','c')) -eq 3) 'Added count coverage for README, troubleshooting, verification, and rollback documentation.'
 Assert-Maintenance (Test-V23DocumentationShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for README, troubleshooting, verification, and rollback documentation.'
 Assert-Maintenance ((Test-V23DocumentationBound -Values @('a','b') -Maximum 2) -and -not (Test-V23DocumentationBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for README, troubleshooting, verification, and rollback documentation.'
+Assert-Maintenance ((Test-V23DocumentationSafeText -Value 'safe-text') -and -not (Test-V23DocumentationSafeText -Value 'token=hidden')) 'Added safe coverage for README, troubleshooting, verification, and rollback documentation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
