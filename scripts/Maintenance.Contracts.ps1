@@ -75,3 +75,9 @@ function ConvertFrom-HttpProxyStatusLine {
     if (-not $match.Success) { throw 'Invalid HTTP status line.' }
     [pscustomobject]@{ code = [int]$match.Groups['code'].Value; reason = $match.Groups['reason'].Value.Trim() }
 }
+
+function ConvertFrom-Socks5MethodReply {
+    param([Parameter(Mandatory)][byte[]]$Bytes)
+    if ($Bytes.Count -lt 2 -or $Bytes[0] -ne 5) { throw 'Invalid SOCKS5 method reply.' }
+    [pscustomobject]@{ version = [int]$Bytes[0]; method = [int]$Bytes[1] }
+}

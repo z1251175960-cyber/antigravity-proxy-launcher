@@ -35,4 +35,6 @@ $example = Get-Content -LiteralPath (Join-Path $root 'launcher.example.json') -R
 Assert-Maintenance (Test-LauncherExampleContract -Config $example) 'launcher example contract'
 $httpStatus = ConvertFrom-HttpProxyStatusLine -Line 'HTTP/1.1 407 Proxy Authentication Required'
 Assert-Maintenance ($httpStatus.code -eq 407 -and $httpStatus.reason -eq 'Proxy Authentication Required') 'HTTP status line parser'
+$socksReply = ConvertFrom-Socks5MethodReply -Bytes ([byte[]](5,2))
+Assert-Maintenance ($socksReply.version -eq 5 -and $socksReply.method -eq 2) 'SOCKS5 method reply parser'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

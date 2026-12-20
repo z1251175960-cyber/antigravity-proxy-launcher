@@ -931,3 +931,7 @@ All notable changes to this project are documented here.
 ## 3.0.1 - 2026-12-20
 
 - Added a structured HTTP proxy status-line parser.
+
+## 3.0.2 - 2026-12-20
+
+- Added a structured SOCKS5 method-reply parser.
