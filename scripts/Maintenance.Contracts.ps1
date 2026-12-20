@@ -3034,3 +3034,9 @@ function Get-V52TagSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Tag contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V52TagCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
