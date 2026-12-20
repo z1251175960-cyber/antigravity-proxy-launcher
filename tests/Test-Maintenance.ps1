@@ -266,4 +266,5 @@ Assert-Maintenance (Test-V20ReleasePresence -Value 'present') 'Added presence co
 $summary = Get-V20ReleaseSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for release metadata, tag alignment, and evidence receipts.'
 Assert-Maintenance ((ConvertTo-V20ReleaseCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for release metadata, tag alignment, and evidence receipts.'
 Assert-Maintenance ((Get-V20ReleaseCount -Values @('a','b','c')) -eq 3) 'Added count coverage for release metadata, tag alignment, and evidence receipts.'
+Assert-Maintenance (Test-V20ReleaseShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for release metadata, tag alignment, and evidence receipts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
