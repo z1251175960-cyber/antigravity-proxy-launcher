@@ -456,4 +456,5 @@ Assert-Maintenance (Test-V39ProcessPresence -Value 'present') 'Added presence co
 $summary = Get-V39ProcessSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for child process isolation and environment ownership.'
 Assert-Maintenance ((ConvertTo-V39ProcessCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for child process isolation and environment ownership.'
 Assert-Maintenance ((Get-V39ProcessCount -Values @('a','b','c')) -eq 3) 'Added count coverage for child process isolation and environment ownership.'
+Assert-Maintenance (Test-V39ProcessShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for child process isolation and environment ownership.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
