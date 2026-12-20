@@ -1139,3 +1139,7 @@ All notable changes to this project are documented here.
 ## 8.0.3 - 2026-12-20
 
 - Added tag inventory summary metadata.
+
+## 8.0.4 - 2026-12-20
+
+- Added clean-tree summary metadata.

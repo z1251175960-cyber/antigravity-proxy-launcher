@@ -355,3 +355,8 @@ function Get-TagInventorySummary {
     param([AllowEmptyCollection()][string[]]$Tags = @())
     [pscustomobject]@{ count = $Tags.Count; annotatedCandidateCount = @($Tags | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' }).Count }
 }
+
+function Get-CleanTreeSummary {
+    param([AllowEmptyString()][string]$StatusText)
+    [pscustomobject]@{ clean = [string]::IsNullOrWhiteSpace($StatusText); dirtyCount = if ([string]::IsNullOrWhiteSpace($StatusText)) { 0 } else { @($StatusText -split "`n").Count } }
+}

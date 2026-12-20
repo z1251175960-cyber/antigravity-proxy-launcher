@@ -125,4 +125,5 @@ Assert-Maintenance ((Get-RemoteUrlKind -Url 'https://github.com/example/repo.git
 Assert-Maintenance ((Get-RepositoryDivergenceSummary -Ahead 2).relation -eq 'ahead') 'repository divergence summary'
 $tagInventory = Get-TagInventorySummary -Tags @('v8.0.3','bad')
 Assert-Maintenance ($tagInventory.count -eq 2 -and $tagInventory.annotatedCandidateCount -eq 1) 'tag inventory summary'
+Assert-Maintenance ((Get-CleanTreeSummary -StatusText '').clean) 'clean tree summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
