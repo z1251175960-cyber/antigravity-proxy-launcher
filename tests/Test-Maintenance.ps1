@@ -767,4 +767,5 @@ $summary = Get-V70UriValidationSummary -Values @('a','b'); Assert-Maintenance ($
 Assert-Maintenance ((ConvertTo-V70UriValidationCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for safe proxy URI validation and authority constraints.'
 Assert-Maintenance ((Get-V70UriValidationCount -Values @('a','b','c')) -eq 3) 'Added count coverage for safe proxy URI validation and authority constraints.'
 Assert-Maintenance (Test-V70UriValidationShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for safe proxy URI validation and authority constraints.'
+Assert-Maintenance ((Test-V70UriValidationBound -Values @('a','b') -Maximum 2) -and -not (Test-V70UriValidationBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for safe proxy URI validation and authority constraints.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
