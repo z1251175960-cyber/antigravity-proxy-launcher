@@ -2120,3 +2120,7 @@ All notable changes to this project are documented here.
 ## 32.0.6 - 2026-12-21
 
 - Added bounded coverage for HTTP proxy authentication fixtures and rejection handling.
+
+## 32.0.7 - 2026-12-21
+
+- Added safe coverage for HTTP proxy authentication fixtures and rejection handling.

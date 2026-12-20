@@ -388,4 +388,5 @@ Assert-Maintenance ((ConvertTo-V32AuthCanonicalKey -Value '  MIXED-Key  ') -eq '
 Assert-Maintenance ((Get-V32AuthCount -Values @('a','b','c')) -eq 3) 'Added count coverage for HTTP proxy authentication fixtures and rejection handling.'
 Assert-Maintenance (Test-V32AuthShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for HTTP proxy authentication fixtures and rejection handling.'
 Assert-Maintenance ((Test-V32AuthBound -Values @('a','b') -Maximum 2) -and -not (Test-V32AuthBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for HTTP proxy authentication fixtures and rejection handling.'
+Assert-Maintenance ((Test-V32AuthSafeText -Value 'safe-text') -and -not (Test-V32AuthSafeText -Value 'token=hidden')) 'Added safe coverage for HTTP proxy authentication fixtures and rejection handling.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
