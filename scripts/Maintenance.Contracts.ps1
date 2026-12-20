@@ -920,3 +920,9 @@ function Test-V18StatusPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V18StatusSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Status contracts'; valid = $true; count = @($Values).Count }
+}

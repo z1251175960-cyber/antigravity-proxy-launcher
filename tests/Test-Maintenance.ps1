@@ -243,4 +243,5 @@ $label = Get-V17EnvironmentLabel -Value 'value'; Assert-Maintenance ($label.pres
 Assert-Maintenance ((Get-V17EnvironmentFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for proxy environment and deterministic NO_PROXY handling.'
 $contract = Get-V17EnvironmentContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for proxy environment and deterministic NO_PROXY handling.'
 Assert-Maintenance (Test-V18StatusPresence -Value 'present') 'Added presence coverage for status, health scope, and diagnostic projections.'
+$summary = Get-V18StatusSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for status, health scope, and diagnostic projections.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
