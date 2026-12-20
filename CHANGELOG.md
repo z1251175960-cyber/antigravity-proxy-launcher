@@ -1007,3 +1007,7 @@ All notable changes to this project are documented here.
 ## 4.0.10 - 2026-12-20
 
 - Closed the v4 launcher and process-safety series.
+
+## 5.0.1 - 2026-12-20
+
+- Added explicit status health-scope metadata.

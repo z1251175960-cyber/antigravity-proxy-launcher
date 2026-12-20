@@ -71,4 +71,6 @@ Assert-Maintenance (Test-WhatIfContract -Action 'would_create') 'WhatIf action c
 Assert-Maintenance (-not (Test-WhatIfContract -Action 'remove')) 'unsafe WhatIf action rejected'
 $usageSummary = Get-LauncherUsageSummary
 Assert-Maintenance ($usageSummary.defaultProxy -eq 'Auto' -and @($usageSummary.commands).Count -eq 3) 'launcher usage summary'
+$scope = Get-HealthScopeDefinition -SkipAppCheck
+Assert-Maintenance ($scope.scope -eq 'proxy_only' -and @($scope.criteria).Count -eq 1) 'health scope definition'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

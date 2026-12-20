@@ -186,3 +186,9 @@ function Test-WhatIfContract {
 function Get-LauncherUsageSummary {
     [pscustomobject]@{ commands = @('Start-AntigravityWithCurrentProxy.ps1','Get-AntigravityProxyStatus.ps1','diagnose.ps1'); defaultProxy = 'Auto' }
 }
+
+function Get-HealthScopeDefinition {
+    param([switch]$SkipAppCheck)
+    if ($SkipAppCheck) { return [pscustomobject]@{ scope = 'proxy_only'; criteria = @('proxy_protocol') } }
+    return [pscustomobject]@{ scope = 'app_and_proxy'; criteria = @('antigravity_app','proxy_protocol') }
+}
