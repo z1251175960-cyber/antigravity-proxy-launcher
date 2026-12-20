@@ -76,6 +76,7 @@ $status = [pscustomobject]@{
     proxyProtocolCode        = if ($protocol) { $protocol.Code } else { $null }
     proxyProtocolOk          = if ($protocol) { [bool]$protocol.Ok } else { $false }
     proxyError               = $proxyError
+    proxyErrorCode           = Get-LauncherErrorCode -Message $proxyError
     discoveryReport          = $discoveryReport
     antigravityProcessCount  = $processes.Count
     allowRemoteProxy         = [bool]$AllowRemoteProxy

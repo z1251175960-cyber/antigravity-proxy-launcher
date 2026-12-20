@@ -80,6 +80,22 @@ function ConvertTo-ProxyEndpointDisplay {
     return '{0}://{1}:{2}' -f $Uri.Scheme, $displayHost, $Uri.Port
 }
 
+function Get-LauncherErrorCode {
+    [CmdletBinding()]
+    param([AllowEmptyString()] [string]$Message = '')
+
+    if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
+    switch -Regex ($Message) {
+        '^No verified local proxy listener found' { return 'proxy_not_found' }
+        '^Proxy listener is not reachable' { return 'proxy_listener_invalid' }
+        '^Remote proxy protocol validation failed' { return 'proxy_protocol_invalid' }
+        '^(Invalid|Unknown|Unsupported) launcher configuration|^Launcher configuration' { return 'configuration_invalid' }
+        'ProxyProbeTarget' { return 'probe_target_invalid' }
+        'ChromiumBypassList' { return 'bypass_list_invalid' }
+        default { return 'launcher_error' }
+    }
+}
+
 function New-LauncherResult {
     [CmdletBinding()]
     param(

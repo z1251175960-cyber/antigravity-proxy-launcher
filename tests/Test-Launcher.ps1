@@ -191,6 +191,8 @@ try { ConvertTo-ProxyProbeTarget -Target 'https://example.test:8443/path' | Out-
 Assert $probeTargetRejected 'proxy probe target must reject URL paths'
 $launcherResult = New-LauncherResult -Version '0.6.2' -ProxyUrl 'http://127.0.0.1:7897' -ProxySource 'test' -ProxySources @('test', 'fixture') -ProxyPort 7897
 Assert ($launcherResult.proxySources.Count -eq 2 -and $launcherResult.validateOnly) 'structured launcher result helper'
+Assert ((Get-LauncherErrorCode -Message 'No verified local proxy listener found.') -eq 'proxy_not_found') 'stable proxy error code'
+Assert ((Get-LauncherErrorCode -Message 'ProxyProbeTarget must be a host:port pair.') -eq 'probe_target_invalid') 'stable probe error code'
 $rejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
 Assert $rejected 'remote proxy must be rejected by default'

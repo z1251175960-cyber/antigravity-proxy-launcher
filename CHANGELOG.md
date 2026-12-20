@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.8 - 2026-12-20
+
+- Added `Get-LauncherErrorCode` with stable non-secret categories for proxy discovery, protocol, configuration, probe-target, and bypass-list failures.
+- Status JSON now includes `proxyErrorCode` without replacing the human-readable diagnostic detail.
+
 ## 0.7.7 - 2026-12-20
 
 - Added `Get-AntigravityProxyStatus.ps1 -IncludeDiscoveryReport` for opt-in per-candidate diagnostics.
