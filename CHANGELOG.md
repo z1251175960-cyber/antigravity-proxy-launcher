@@ -1376,3 +1376,7 @@ All notable changes to this project are documented here.
 ## 13.0.10 - 2026-12-21
 
 - Added contract coverage for proxy URI, authority, and IPv6 normalization.
+
+## 14.0.1 - 2026-12-21
+
+- Added presence coverage for HTTP, SOCKS5, TLS, and protocol result contracts.

@@ -202,4 +202,5 @@ Assert-Maintenance ((Test-V13ProxyUriSafeText -Value 'safe-text') -and -not (Tes
 $label = Get-V13ProxyUriLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for proxy URI, authority, and IPv6 normalization.'
 Assert-Maintenance ((Get-V13ProxyUriFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for proxy URI, authority, and IPv6 normalization.'
 $contract = Get-V13ProxyUriContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for proxy URI, authority, and IPv6 normalization.'
+Assert-Maintenance (Test-V14ProtocolPresence -Value 'present') 'Added presence coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

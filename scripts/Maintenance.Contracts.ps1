@@ -666,3 +666,9 @@ function Get-V13ProxyUriContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'ProxyUri contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V14ProtocolPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}
