@@ -731,4 +731,5 @@ Assert-Maintenance ((Test-V66OutputBudgetBound -Values @('a','b') -Maximum 2) -a
 Assert-Maintenance ((Test-V66OutputBudgetSafeText -Value 'safe-text') -and -not (Test-V66OutputBudgetSafeText -Value 'token=hidden')) 'Added safe coverage for bounded output records and deterministic summaries.'
 $label = Get-V66OutputBudgetLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for bounded output records and deterministic summaries.'
 Assert-Maintenance ((Get-V66OutputBudgetFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for bounded output records and deterministic summaries.'
+$contract = Get-V66OutputBudgetContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for bounded output records and deterministic summaries.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
