@@ -2636,3 +2636,7 @@ All notable changes to this project are documented here.
 ## 45.0.5 - 2026-12-21
 
 - Added shape coverage for configuration defaults and safe fallback values.
+
+## 45.0.6 - 2026-12-21
+
+- Added bounded coverage for configuration defaults and safe fallback values.
