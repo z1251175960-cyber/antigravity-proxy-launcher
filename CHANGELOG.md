@@ -1904,3 +1904,7 @@ All notable changes to this project are documented here.
 ## 27.0.2 - 2026-12-21
 
 - Added summary coverage for security boundaries, credential safety, and unsafe input rejection.
+
+## 27.0.3 - 2026-12-21
+
+- Added canonical coverage for security boundaries, credential safety, and unsafe input rejection.

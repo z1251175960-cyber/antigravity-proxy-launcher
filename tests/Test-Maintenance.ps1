@@ -334,4 +334,5 @@ Assert-Maintenance ((Get-V26ErrorFingerprint -Value ([pscustomobject]@{ beta = 2
 $contract = Get-V26ErrorContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for stable error codes, contexts, and redaction.'
 Assert-Maintenance (Test-V27SecurityPresence -Value 'present') 'Added presence coverage for security boundaries, credential safety, and unsafe input rejection.'
 $summary = Get-V27SecuritySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for security boundaries, credential safety, and unsafe input rejection.'
+Assert-Maintenance ((ConvertTo-V27SecurityCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for security boundaries, credential safety, and unsafe input rejection.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
