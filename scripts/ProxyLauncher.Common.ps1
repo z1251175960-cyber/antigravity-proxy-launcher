@@ -120,6 +120,7 @@ function New-LauncherResult {
         [string]$ProxyTransportScheme = '',
         [string]$ProxyIdentity = '',
         [int]$ProxySourceCount = 0,
+        [pscustomobject]$ProxyValidation = $null,
         [bool]$ValidateOnly = $true,
         [bool]$ChromiumProxyEnabled = $true,
         [AllowEmptyCollection()] [string[]]$ProxySources = @(),
@@ -138,6 +139,7 @@ function New-LauncherResult {
         proxyTransportScheme = if ($ProxyTransportScheme) { $ProxyTransportScheme } else { $null }
         proxyIdentity = if ($ProxyIdentity) { $ProxyIdentity } else { $null }
         proxySourceCount = $ProxySourceCount
+        proxyValidation = $ProxyValidation
         validateOnly = $ValidateOnly
         chromiumProxyEnabled = $ChromiumProxyEnabled
         proxyProbeTarget = $ProxyProbeTarget

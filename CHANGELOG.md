@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.2 - 2026-12-20
+
+- Successful structured launcher JSON now includes the detailed
+  `proxyValidation` result used for the final protocol check.
+- The field is diagnostic-only and does not expose proxy credentials.
+
 ## 1.3.1 - 2026-12-20
 
 - Explicit proxy failures now preserve the detailed protocol code when a
