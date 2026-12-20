@@ -1672,3 +1672,7 @@ All notable changes to this project are documented here.
 ## 21.0.4 - 2026-12-21
 
 - Added count coverage for GitHub Actions policy, job graph, and read-only execution.
+
+## 21.0.5 - 2026-12-21
+
+- Added shape coverage for GitHub Actions policy, job graph, and read-only execution.
