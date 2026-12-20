@@ -182,4 +182,5 @@ Assert-Maintenance ($artifactReceipt.count -eq 2 -and $artifactReceipt.allHasHas
 Assert-Maintenance (Test-FinalDualHostGate -GateResults @([pscustomobject]@{ tests = 'passed' }, [pscustomobject]@{ tests = 'passed' })) 'final dual-host gate'
 $delivery = Get-FinalDeliverySummary -Gate ([pscustomobject]@{ version = '11.0.10'; tests = 'passed' }) -Workflow ([pscustomobject]@{ valid = $true }) -ReleaseUrl 'https://github.com/example/release'
 Assert-Maintenance ($delivery.delivered -and $delivery.version -eq '11.0.10') 'final delivery summary'
+Assert-Maintenance (Test-V12ConfigPresence -Value 'present') 'Added presence coverage for configuration schema and safe defaults.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

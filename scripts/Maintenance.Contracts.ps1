@@ -542,3 +542,9 @@ function Get-FinalDeliverySummary {
     param([Parameter(Mandatory)]$Gate, [Parameter(Mandatory)]$Workflow, [string]$ReleaseUrl = '')
     [pscustomobject]@{ version = [string]$Gate.version; tests = [string]$Gate.tests; workflowValid = [bool]$Workflow.valid; releaseUrl = $ReleaseUrl; delivered = [bool]($Gate.tests -eq 'passed' -and $Workflow.valid -and $ReleaseUrl) }
 }
+
+function Test-V12ConfigPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

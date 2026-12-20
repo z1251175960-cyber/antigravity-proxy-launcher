@@ -1296,3 +1296,7 @@ All notable changes to this project are documented here.
 ## 12.0.0 - 2026-12-21
 
 - Opened the v12-v31 maintenance program and recorded the 200-increment plan.
+
+## 12.0.1 - 2026-12-21
+
+- Added presence coverage for configuration schema and safe defaults.
