@@ -1936,3 +1936,7 @@ All notable changes to this project are documented here.
 ## 27.0.10 - 2026-12-21
 
 - Added contract coverage for security boundaries, credential safety, and unsafe input rejection.
+
+## 28.0.1 - 2026-12-21
+
+- Added presence coverage for bounded work, timeouts, output sizes, and scan budgets.

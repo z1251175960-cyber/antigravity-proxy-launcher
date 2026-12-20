@@ -342,4 +342,5 @@ Assert-Maintenance ((Test-V27SecuritySafeText -Value 'safe-text') -and -not (Tes
 $label = Get-V27SecurityLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for security boundaries, credential safety, and unsafe input rejection.'
 Assert-Maintenance ((Get-V27SecurityFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for security boundaries, credential safety, and unsafe input rejection.'
 $contract = Get-V27SecurityContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for security boundaries, credential safety, and unsafe input rejection.'
+Assert-Maintenance (Test-V28PerformancePresence -Value 'present') 'Added presence coverage for bounded work, timeouts, output sizes, and scan budgets.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
