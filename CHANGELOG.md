@@ -1103,3 +1103,7 @@ All notable changes to this project are documented here.
 ## 7.0.4 - 2026-12-20
 
 - Added workflow concurrency policy matching.
+
+## 7.0.5 - 2026-12-20
+
+- Added checkout history-depth validation.

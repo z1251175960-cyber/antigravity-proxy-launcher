@@ -308,3 +308,8 @@ function Test-WorkflowConcurrency {
     param([Parameter(Mandatory)][string]$Text)
     return [bool]($Text -match '(?m)^concurrency:\s*$' -and $Text -match 'cancel-in-progress:\s*true')
 }
+
+function Test-CheckoutDepth {
+    param([Parameter(Mandatory)][string]$Text)
+    return [bool]($Text -match 'fetch-depth:\s*0')
+}
