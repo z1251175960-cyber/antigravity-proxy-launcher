@@ -850,4 +850,5 @@ Assert-Maintenance (Test-V78IntegrationReceiptShape -Value ([pscustomobject]@{ a
 Assert-Maintenance ((Test-V78IntegrationReceiptBound -Values @('a','b') -Maximum 2) -and -not (Test-V78IntegrationReceiptBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for cross-command integration receipts and consistency.'
 Assert-Maintenance ((Test-V78IntegrationReceiptSafeText -Value 'safe-text') -and -not (Test-V78IntegrationReceiptSafeText -Value 'token=hidden')) 'Added safe coverage for cross-command integration receipts and consistency.'
 $label = Get-V78IntegrationReceiptLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for cross-command integration receipts and consistency.'
+Assert-Maintenance ((Get-V78IntegrationReceiptFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for cross-command integration receipts and consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
