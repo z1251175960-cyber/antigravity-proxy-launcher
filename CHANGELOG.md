@@ -919,3 +919,7 @@ All notable changes to this project are documented here.
 ## 2.0.8 - 2026-12-20
 
 - Added canonical proxy endpoint text.
+
+## 2.0.9 - 2026-12-20
+
+- Added a secret-free configuration summary.

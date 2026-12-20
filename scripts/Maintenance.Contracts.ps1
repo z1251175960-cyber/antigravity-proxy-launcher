@@ -58,3 +58,8 @@ function ConvertTo-CanonicalProxyText {
     if (-not $uri.IsAbsoluteUri -or $uri.Scheme -notin @('http','https','socks5')) { throw 'Unsupported proxy URL.' }
     return ('{0}://{1}:{2}' -f $uri.Scheme.ToLowerInvariant(), $uri.Host.ToLowerInvariant(), $uri.Port)
 }
+
+function Get-SafeConfigurationSummary {
+    param([Parameter(Mandatory)]$Config)
+    [pscustomobject]@{ schemaVersion = $Config.SchemaVersion; proxySelection = if ([string]$Config.Proxy -eq 'Auto') { 'auto' } else { 'explicit' }; hasArgumentsJson = [bool]$Config.ArgumentsJson }
+}
