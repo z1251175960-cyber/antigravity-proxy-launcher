@@ -1,6 +1,6 @@
 # Antigravity 反重力代理启动器（本机增强版）
 
-当前版本：`1.1.0`。本轮继续保留原始上游只读、个人 fork 发布的边界。
+当前版本：`1.1.10`。本轮继续保留原始上游只读、个人 fork 发布的边界。
 
 本目录已读取并保留 GitHub 上游 `gdSHAY/antigravity-proxy-launcher` 的 VBS 启动器、安装、诊断、卸载和 Agent Skill 文件；本机增强版另外解决了代理端口动态变化的问题。
 

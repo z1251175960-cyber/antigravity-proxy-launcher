@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.10 - 2026-12-20
+
+- Closed the v1.1 transport/status series with release verification guidance.
+- The series remains limited to launcher behavior and structured diagnostics;
+  it does not claim external account, OAuth, model, or provider availability.
+
 ## 1.1.9 - 2026-12-20
 
 - Added stable discovery summary fields: rejected count, accepted-candidate
