@@ -2216,3 +2216,7 @@ All notable changes to this project are documented here.
 ## 34.0.10 - 2026-12-21
 
 - Added contract coverage for TLS server names and certificate diagnostics.
+
+## 35.0.1 - 2026-12-21
+
+- Added presence coverage for IPv6 authority parsing and address canonicalization.

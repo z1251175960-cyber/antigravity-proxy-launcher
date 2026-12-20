@@ -412,4 +412,5 @@ Assert-Maintenance ((Test-V34TlsSafeText -Value 'safe-text') -and -not (Test-V34
 $label = Get-V34TlsLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for TLS server names and certificate diagnostics.'
 Assert-Maintenance ((Get-V34TlsFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for TLS server names and certificate diagnostics.'
 $contract = Get-V34TlsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for TLS server names and certificate diagnostics.'
+Assert-Maintenance (Test-V35Ipv6Presence -Value 'present') 'Added presence coverage for IPv6 authority parsing and address canonicalization.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
