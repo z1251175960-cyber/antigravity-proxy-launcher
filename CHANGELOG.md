@@ -1011,3 +1011,7 @@ All notable changes to this project are documented here.
 ## 5.0.1 - 2026-12-20
 
 - Added explicit status health-scope metadata.
+
+## 5.0.2 - 2026-12-20
+
+- Added status boolean normalization.

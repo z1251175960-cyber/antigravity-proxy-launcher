@@ -192,3 +192,8 @@ function Get-HealthScopeDefinition {
     if ($SkipAppCheck) { return [pscustomobject]@{ scope = 'proxy_only'; criteria = @('proxy_protocol') } }
     return [pscustomobject]@{ scope = 'app_and_proxy'; criteria = @('antigravity_app','proxy_protocol') }
 }
+
+function ConvertTo-StatusBoolean {
+    param([AllowNull()]$Value)
+    return [bool]$Value
+}
