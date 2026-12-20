@@ -2024,3 +2024,7 @@ All notable changes to this project are documented here.
 ## 30.0.2 - 2026-12-21
 
 - Added summary coverage for maintenance-run receipts, dual-host checks, and operability.
+
+## 30.0.3 - 2026-12-21
+
+- Added canonical coverage for maintenance-run receipts, dual-host checks, and operability.

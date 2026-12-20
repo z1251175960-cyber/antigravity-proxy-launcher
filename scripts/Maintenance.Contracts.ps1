@@ -1670,3 +1670,9 @@ function Get-V30MaintenanceSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Maintenance contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V30MaintenanceCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
