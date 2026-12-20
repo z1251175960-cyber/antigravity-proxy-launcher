@@ -554,3 +554,9 @@ function Get-V12ConfigSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Config contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V12ConfigCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

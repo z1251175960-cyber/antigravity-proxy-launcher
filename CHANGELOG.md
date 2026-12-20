@@ -1304,3 +1304,7 @@ All notable changes to this project are documented here.
 ## 12.0.2 - 2026-12-21
 
 - Added summary coverage for configuration schema and safe defaults.
+
+## 12.0.3 - 2026-12-21
+
+- Added canonical coverage for configuration schema and safe defaults.
