@@ -1292,3 +1292,7 @@ All notable changes to this project are documented here.
 
 - Fix IPv6 proxy protocol probes to connect to the URI's actual DnsSafeHost instead of forcing every IPv6 candidate to ::1.
 - Add cross-host regression coverage for remote IPv6 and localhost proxy connect-host normalization.
+
+## 12.0.0 - 2026-12-21
+
+- Opened the v12-v31 maintenance program and recorded the 200-increment plan.
