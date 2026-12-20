@@ -1310,3 +1310,10 @@ function Get-V24FilesystemCount {
  param([AllowNull()] [object[]]$Values = @())
  return @($Values).Count
 }
+
+function Test-V24FilesystemShape {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value,[Parameter(Mandatory)] [string[]]$RequiredNames)
+ foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
+ return $true
+}
