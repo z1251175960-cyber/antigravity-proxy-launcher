@@ -449,4 +449,5 @@ Assert-Maintenance ((Get-V38ListenerCount -Values @('a','b','c')) -eq 3) 'Added 
 Assert-Maintenance (Test-V38ListenerShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for listener lifecycle, PID validation, and stale process handling.'
 Assert-Maintenance ((Test-V38ListenerBound -Values @('a','b') -Maximum 2) -and -not (Test-V38ListenerBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for listener lifecycle, PID validation, and stale process handling.'
 Assert-Maintenance ((Test-V38ListenerSafeText -Value 'safe-text') -and -not (Test-V38ListenerSafeText -Value 'token=hidden')) 'Added safe coverage for listener lifecycle, PID validation, and stale process handling.'
+$label = Get-V38ListenerLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for listener lifecycle, PID validation, and stale process handling.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

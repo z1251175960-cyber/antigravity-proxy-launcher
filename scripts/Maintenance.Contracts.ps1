@@ -2197,3 +2197,10 @@ function Test-V38ListenerSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V38ListenerLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Listener contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
