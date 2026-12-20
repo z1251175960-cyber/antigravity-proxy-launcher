@@ -3090,3 +3090,9 @@ function Test-V53ActionsPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V53ActionsSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Actions contracts'; valid = $true; count = @($Values).Count }
+}

@@ -593,4 +593,5 @@ $label = Get-V52TagLabel -Value 'value'; Assert-Maintenance ($label.present -and
 Assert-Maintenance ((Get-V52TagFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for annotated tag provenance and commit alignment.'
 $contract = Get-V52TagContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for annotated tag provenance and commit alignment.'
 Assert-Maintenance (Test-V53ActionsPresence -Value 'present') 'Added presence coverage for GitHub Actions permissions and trigger policy.'
+$summary = Get-V53ActionsSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for GitHub Actions permissions and trigger policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

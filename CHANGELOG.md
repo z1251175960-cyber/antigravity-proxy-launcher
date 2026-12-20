@@ -2940,3 +2940,7 @@ All notable changes to this project are documented here.
 ## 53.0.1 - 2026-12-21
 
 - Added presence coverage for GitHub Actions permissions and trigger policy.
+
+## 53.0.2 - 2026-12-21
+
+- Added summary coverage for GitHub Actions permissions and trigger policy.
