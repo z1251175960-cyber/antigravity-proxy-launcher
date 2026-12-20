@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.5.8 - 2026-12-20
+
+- Added strictly validated `ProxyProbeTarget` configuration/CLI support for choosing the HTTP CONNECT destination host and port.
+- Corrected explicit proxy candidate shape so status JSON always includes `proxySources`; this also fixes the v0.5.7 strict-mode regression.
+
 ## 0.5.7 - 2026-12-20
 
 - Added detailed listener validation and all discovered source metadata to status JSON.

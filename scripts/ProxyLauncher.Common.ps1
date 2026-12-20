@@ -72,6 +72,7 @@ function Read-LauncherConfig {
         Arguments            = ''
         StartupTimeoutSeconds = 20
         ProxyTimeoutMilliseconds = 1500
+        ProxyProbeTarget     = 'www.googleapis.com:443'
         SkipWindowCheck      = $false
         AllowRemoteProxy     = $false
         UseChromiumProxy     = $true
@@ -119,6 +120,8 @@ function Read-LauncherConfig {
     if ($defaults.ProxyTimeoutMilliseconds -lt 100 -or $defaults.ProxyTimeoutMilliseconds -gt 10000) {
         throw 'Configuration field ProxyTimeoutMilliseconds must be between 100 and 10000.'
     }
+    if ($defaults.ProxyProbeTarget -isnot [string]) { throw 'Configuration field ProxyProbeTarget must be a string.' }
+    $null = ConvertTo-ProxyProbeTarget -Target $defaults.ProxyProbeTarget
     foreach ($name in 'SkipWindowCheck', 'AllowRemoteProxy', 'UseChromiumProxy') {
         if ($defaults[$name] -isnot [bool]) { throw "Configuration field $name must be true or false." }
     }
@@ -164,6 +167,21 @@ function ConvertTo-ProxyUri {
     return $uri
 }
 
+function ConvertTo-ProxyProbeTarget {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string]$Target)
+
+    $value = $Target.Trim()
+    if ($value -notmatch '^(?<host>\[[^\[\]]+\]|[A-Za-z0-9.-]+):(?<port>\d{1,5})$') {
+        throw 'ProxyProbeTarget must be a host:port pair, such as www.googleapis.com:443 or [::1]:443.'
+    }
+    $port = 0
+    if (-not [int]::TryParse($Matches['port'], [ref]$port) -or $port -lt 1 -or $port -gt 65535) {
+        throw 'ProxyProbeTarget port must be between 1 and 65535.'
+    }
+    return "$($Matches['host']):$port"
+}
+
 function New-ProxyCandidate {
     param(
         [Parameter(Mandatory)] [string]$Value,
@@ -187,9 +205,11 @@ function Test-ProxyProtocol {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)] [pscustomobject]$Candidate,
-        [int]$TimeoutMilliseconds = 1500
+        [int]$TimeoutMilliseconds = 1500,
+        [string]$ConnectTarget = 'www.googleapis.com:443'
     )
 
+    $ConnectTarget = ConvertTo-ProxyProbeTarget -Target $ConnectTarget
     $client = [System.Net.Sockets.TcpClient]::new()
     try {
         $connectHost = if ($Candidate.Uri.Host -eq 'localhost') { '127.0.0.1' } elseif ($Candidate.Uri.Host -match ':') { '::1' } else { $Candidate.Uri.Host }
@@ -215,7 +235,7 @@ function Test-ProxyProtocol {
             return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; Code = 'socks5_handshake_rejected'; Detail = 'SOCKS5 handshake rejected' }
         }
 
-        $request = "CONNECT www.googleapis.com:443 HTTP/1.1`r`nHost: www.googleapis.com:443`r`nProxy-Connection: Keep-Alive`r`n`r`n"
+        $request = "CONNECT $ConnectTarget HTTP/1.1`r`nHost: $ConnectTarget`r`nProxy-Connection: Keep-Alive`r`n`r`n"
         $bytes = [Text.Encoding]::ASCII.GetBytes($request)
         $stream.Write($bytes, 0, $bytes.Length)
         $line = Read-ProxyStatusLine -Stream $stream -MaxBytes 4096
@@ -456,7 +476,8 @@ function Get-ProxyListenerValidation {
     param(
         [Parameter(Mandatory)] [pscustomobject]$Candidate,
         [int]$TimeoutMilliseconds = 1500,
-        [switch]$AllowUnknownOwner
+        [switch]$AllowUnknownOwner,
+        [string]$ConnectTarget = 'www.googleapis.com:443'
     )
 
     $base = [ordered]@{
@@ -506,7 +527,7 @@ function Get-ProxyListenerValidation {
         $base.OwnerProcessId = [int]$listener.OwningProcess
         $base.OwnerExecutablePath = $ownerEvidence.ExecutablePath
         $base.OwnerPathVerified = [bool]$ownerEvidence.PathMatched
-        $protocol = Test-ProxyProtocol -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds
+        $protocol = Test-ProxyProtocol -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget
         if ($protocol.Ok) {
             $base.Ok = $true
             $base.Reason = 'validated'
@@ -544,7 +565,8 @@ function Resolve-LocalProxy {
     param(
         [string]$Proxy = 'Auto',
         [switch]$AllowRemoteProxy,
-        [int]$TimeoutMilliseconds = 1500
+        [int]$TimeoutMilliseconds = 1500,
+        [string]$ConnectTarget = 'www.googleapis.com:443'
     )
 
     if ($TimeoutMilliseconds -lt 100 -or $TimeoutMilliseconds -gt 10000) {
@@ -553,18 +575,18 @@ function Resolve-LocalProxy {
 
     if ($Proxy -and $Proxy -ne 'Auto') {
         $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
-        $candidate = [pscustomobject]@{ Uri = $uri; Source = 'Explicit -Proxy'; Port = $uri.Port }
+        $candidate = [pscustomobject]@{ Uri = $uri; Source = 'Explicit -Proxy'; Sources = @('Explicit -Proxy'); Port = $uri.Port }
         if ($AllowRemoteProxy) {
-            $protocol = Test-ProxyProtocol -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds
+            $protocol = Test-ProxyProtocol -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget
             if ($protocol.Ok) { return $candidate }
             throw "Remote proxy protocol validation failed: $($protocol.Detail)"
         }
-        if (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds) { return $candidate }
+        if (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget) { return $candidate }
         throw "Proxy listener is not reachable or is not owned by a recognized proxy process: $($uri.AbsoluteUri)"
     }
 
     foreach ($candidate in (Get-ProxyCandidates)) {
-        if (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds) { return $candidate }
+        if (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget) { return $candidate }
     }
     throw 'No verified local proxy listener found. Start Clash/v2rayN/Mihomo and retry, or pass -Proxy explicitly.'
 }

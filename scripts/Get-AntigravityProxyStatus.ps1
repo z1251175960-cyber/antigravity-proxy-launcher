@@ -4,6 +4,7 @@ param(
     [string]$AppPath = '',
     [string]$ConfigPath = '',
     [int]$ProxyTimeoutMilliseconds = 1500,
+    [string]$ProxyProbeTarget = 'www.googleapis.com:443',
     [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [switch]$NoConfig,
     [switch]$AllowRemoteProxy,
@@ -26,6 +27,7 @@ try {
 if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
 if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
 if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
+if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $config.ProxyProbeTarget }
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 
@@ -38,9 +40,10 @@ $proxyError = $null
 $protocol = $null
 $listenerValidation = $null
 try {
-    $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds
-    $protocol = Test-ProxyProtocol -Candidate $candidate
-    $listenerValidation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -AllowUnknownOwner:$AllowRemoteProxy
+    $ProxyProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
+    $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
+    $protocol = Test-ProxyProtocol -Candidate $candidate -ConnectTarget $ProxyProbeTarget
+    $listenerValidation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -AllowUnknownOwner:$AllowRemoteProxy -ConnectTarget $ProxyProbeTarget
 } catch { $proxyError = $_.Exception.Message }
 
 $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
@@ -52,6 +55,7 @@ $status = [pscustomobject]@{
     configLoaded             = [bool](-not $configError -and -not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf))
     configError              = $configError
     proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
+    proxyProbeTarget         = $ProxyProbeTarget
     appPath                  = $app
     appFound                 = [bool]$app
     appError                 = $appError

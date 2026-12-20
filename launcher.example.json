@@ -5,6 +5,7 @@
   "Arguments": "",
   "StartupTimeoutSeconds": 20,
   "ProxyTimeoutMilliseconds": 1500,
+  "ProxyProbeTarget": "www.googleapis.com:443",
   "ChromiumBypassList": "localhost;127.0.0.1;::1",
   "SkipWindowCheck": false,
   "AllowRemoteProxy": false,
