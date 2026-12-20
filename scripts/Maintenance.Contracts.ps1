@@ -4764,3 +4764,9 @@ function Test-V80ReproducibilityPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V80ReproducibilitySummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Reproducibility contracts'; valid = $true; count = @($Values).Count }
+}
