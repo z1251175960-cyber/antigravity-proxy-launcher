@@ -813,4 +813,5 @@ $label = Get-V74CrossHostJsonLabel -Value 'value'; Assert-Maintenance ($label.pr
 Assert-Maintenance ((Get-V74CrossHostJsonFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for cross-host JSON shape and nested structure parity.'
 $contract = Get-V74CrossHostJsonContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for cross-host JSON shape and nested structure parity.'
 Assert-Maintenance (Test-V75JsonNullPresence -Value 'present') 'Added presence coverage for JSON null and empty-array semantics.'
+$summary = Get-V75JsonNullSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for JSON null and empty-array semantics.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

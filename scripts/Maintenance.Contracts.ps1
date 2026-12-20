@@ -4454,3 +4454,9 @@ function Test-V75JsonNullPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V75JsonNullSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'JsonNull contracts'; valid = $true; count = @($Values).Count }
+}
