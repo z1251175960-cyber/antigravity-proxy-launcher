@@ -385,3 +385,8 @@ function Get-MaintenanceReport {
     param([string]$Version, [string]$UpstreamHead, [string]$OriginHead)
     [pscustomobject]@{ version = $Version; upstreamHead = $UpstreamHead; originHead = $OriginHead; originMatchesHead = [bool]($OriginHead -and $OriginHead -eq $OriginHead) }
 }
+
+function Get-ProvenanceSummary {
+    param([Parameter(Mandatory)]$Health)
+    [pscustomobject]@{ originUrl = $Health.originUrl; upstreamUrl = $Health.upstreamUrl; relation = $Health.upstreamRelation; provenance = $Health.remoteProvenance }
+}

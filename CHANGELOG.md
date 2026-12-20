@@ -1163,3 +1163,7 @@ All notable changes to this project are documented here.
 ## 8.0.9 - 2026-12-20
 
 - Added a compact maintenance report projection.
+
+## 8.0.10 - 2026-12-20
+
+- Closed the v8 repository provenance series.
