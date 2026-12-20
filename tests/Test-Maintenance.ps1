@@ -559,4 +559,5 @@ Assert-Maintenance ((Get-V49PathCount -Values @('a','b','c')) -eq 3) 'Added coun
 Assert-Maintenance (Test-V49PathShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for repository-relative paths and filesystem confinement.'
 Assert-Maintenance ((Test-V49PathBound -Values @('a','b') -Maximum 2) -and -not (Test-V49PathBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for repository-relative paths and filesystem confinement.'
 Assert-Maintenance ((Test-V49PathSafeText -Value 'safe-text') -and -not (Test-V49PathSafeText -Value 'token=hidden')) 'Added safe coverage for repository-relative paths and filesystem confinement.'
+$label = Get-V49PathLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for repository-relative paths and filesystem confinement.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

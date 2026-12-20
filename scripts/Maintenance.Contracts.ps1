@@ -2879,3 +2879,10 @@ function Test-V49PathSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V49PathLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Path contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
