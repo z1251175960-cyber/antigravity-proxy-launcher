@@ -110,3 +110,9 @@ function Test-ListenerPidText {
     $processId = 0
     return [bool]([int]::TryParse($Value.Trim(), [Globalization.NumberStyles]::Integer, [Globalization.CultureInfo]::InvariantCulture, [ref]$processId) -and $processId -gt 0)
 }
+
+function Get-CandidateIdentityKey {
+    param([Parameter(Mandatory)]$Candidate)
+    $uri = if ($Candidate.Uri) { $Candidate.Uri } else { [Uri]::new([string]$Candidate) }
+    return ('{0}://{1}:{2}' -f $uri.Scheme.ToLowerInvariant(), $uri.Host.ToLowerInvariant(), $uri.Port)
+}

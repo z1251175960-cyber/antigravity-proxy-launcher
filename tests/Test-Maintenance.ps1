@@ -44,4 +44,6 @@ $listenerAddress = ConvertFrom-ListenerAddress -Value '[::1]:7890'
 Assert-Maintenance ($listenerAddress.host -eq '::1' -and $listenerAddress.port -eq 7890) 'listener address parser'
 Assert-Maintenance (Test-ListenerPidText -Value '1234') 'listener PID accepted'
 Assert-Maintenance (-not (Test-ListenerPidText -Value '0x10')) 'malformed listener PID rejected'
+$candidateKey = Get-CandidateIdentityKey -Candidate ([pscustomobject]@{ Uri = [Uri]::new('HTTP://LOCALHOST:7890') })
+Assert-Maintenance ($candidateKey -eq 'http://localhost:7890') 'candidate identity key'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
