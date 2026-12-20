@@ -68,15 +68,7 @@ if ($ValidateOnly) {
 
 $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
 $proxyUrl = $candidate.Uri.AbsoluteUri.TrimEnd('/')
-$validationOutput = [ordered]@{
-    version = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\VERSION') -Raw).Trim()
-    proxyUrl = $proxyUrl
-    proxySource = $candidate.Source
-    proxyPort = $candidate.Port
-    validateOnly = [bool]$ValidateOnly
-    chromiumProxyEnabled = [bool]$useChromiumProxy
-    appPath = if ($AppPath) { $AppPath } else { $null }
-}
+$validationOutput = New-LauncherResult -Version (Read-BoundedTextFile -Path (Join-Path $PSScriptRoot '..\VERSION')).Trim() -ProxyUrl $proxyUrl -ProxySource $candidate.Source -ProxySources $candidate.Sources -ProxyPort $candidate.Port -ValidateOnly:$ValidateOnly -ChromiumProxyEnabled:$useChromiumProxy -ProxyProbeTarget $ProxyProbeTarget -AppPath $AppPath
 if (-not $AsJson) {
     Write-Output "PROXY_URL=$proxyUrl"
     Write-Output "PROXY_SOURCE=$($candidate.Source); PORT=$($candidate.Port)"

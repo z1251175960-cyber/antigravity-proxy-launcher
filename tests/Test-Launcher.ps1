@@ -177,6 +177,8 @@ Assert ($probeTarget -eq 'example.test:8443') 'proxy probe target parsing'
 $probeTargetRejected = $false
 try { ConvertTo-ProxyProbeTarget -Target 'https://example.test:8443/path' | Out-Null } catch { $probeTargetRejected = $true }
 Assert $probeTargetRejected 'proxy probe target must reject URL paths'
+$launcherResult = New-LauncherResult -Version '0.6.2' -ProxyUrl 'http://127.0.0.1:7897' -ProxySource 'test' -ProxySources @('test', 'fixture') -ProxyPort 7897
+Assert ($launcherResult.proxySources.Count -eq 2 -and $launcherResult.validateOnly) 'structured launcher result helper'
 $rejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
 Assert $rejected 'remote proxy must be rejected by default'

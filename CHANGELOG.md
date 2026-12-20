@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.3 - 2026-12-20
+
+- Added `New-LauncherResult` to centralize non-secret structured launch/validation fields across scripts and automation callers.
+- The public launcher JSON now includes the effective probe target and all retained candidate sources consistently.
+
 ## 0.6.2 - 2026-12-20
 
 - Added bounded retries for transient local configuration/runtime file locks before surfacing an I/O error.

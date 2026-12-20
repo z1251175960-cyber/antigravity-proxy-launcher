@@ -37,6 +37,33 @@ function Read-BoundedTextFile {
     }
 }
 
+function New-LauncherResult {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [string]$Version,
+        [Parameter(Mandatory)] [string]$ProxyUrl,
+        [Parameter(Mandatory)] [string]$ProxySource,
+        [Parameter(Mandatory)] [int]$ProxyPort,
+        [bool]$ValidateOnly = $true,
+        [bool]$ChromiumProxyEnabled = $true,
+        [AllowEmptyCollection()] [string[]]$ProxySources = @(),
+        [string]$ProxyProbeTarget = 'www.googleapis.com:443',
+        [string]$AppPath = ''
+    )
+
+    [ordered]@{
+        version = $Version
+        proxyUrl = $ProxyUrl
+        proxySource = $ProxySource
+        proxySources = @($ProxySources)
+        proxyPort = $ProxyPort
+        validateOnly = $ValidateOnly
+        chromiumProxyEnabled = $ChromiumProxyEnabled
+        proxyProbeTarget = $ProxyProbeTarget
+        appPath = if ($AppPath) { $AppPath } else { $null }
+    }
+}
+
 function Find-AntigravityPath {
     [CmdletBinding()]
     param([string]$ExplicitPath = '')
