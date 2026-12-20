@@ -1752,3 +1752,7 @@ All notable changes to this project are documented here.
 ## 23.0.4 - 2026-12-21
 
 - Added count coverage for README, troubleshooting, verification, and rollback documentation.
+
+## 23.0.5 - 2026-12-21
+
+- Added shape coverage for README, troubleshooting, verification, and rollback documentation.
