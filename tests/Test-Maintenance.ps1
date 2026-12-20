@@ -498,4 +498,5 @@ Assert-Maintenance ((ConvertTo-V43DiagnosticsCanonicalKey -Value '  MIXED-Key  '
 Assert-Maintenance ((Get-V43DiagnosticsCount -Values @('a','b','c')) -eq 3) 'Added count coverage for diagnostic output safety and secret redaction.'
 Assert-Maintenance (Test-V43DiagnosticsShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for diagnostic output safety and secret redaction.'
 Assert-Maintenance ((Test-V43DiagnosticsBound -Values @('a','b') -Maximum 2) -and -not (Test-V43DiagnosticsBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for diagnostic output safety and secret redaction.'
+Assert-Maintenance ((Test-V43DiagnosticsSafeText -Value 'safe-text') -and -not (Test-V43DiagnosticsSafeText -Value 'token=hidden')) 'Added safe coverage for diagnostic output safety and secret redaction.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
