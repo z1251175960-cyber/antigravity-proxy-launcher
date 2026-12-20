@@ -8,11 +8,13 @@ param(
     [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [switch]$NoConfig,
     [switch]$AllowRemoteProxy,
-    [switch]$AsJson
+    [switch]$AsJson,
+    [switch]$Compact
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.' }
 
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $ConfigPath) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
@@ -77,4 +79,11 @@ $status = [pscustomobject]@{
     healthy                  = [bool]($app -and $candidate -and $protocol -and $protocol.Ok)
 }
 
-if ($AsJson) { $status | ConvertTo-Json -Depth 5 } else { $status | Format-List }
+if ($AsJson) {
+    $status | ConvertTo-Json -Depth 6
+} elseif ($Compact) {
+    $proxyLabel = if ($candidate) { "$($candidate.Uri.Host):$($candidate.Port)" } else { '-' }
+    Write-Output ("healthy={0}; appFound={1}; proxy={2}; protocol={3}; code={4}; processes={5}" -f $status.healthy, $status.appFound, $proxyLabel, $status.proxyProtocol, $status.proxyProtocolCode, $status.antigravityProcessCount)
+} else {
+    $status | Format-List
+}

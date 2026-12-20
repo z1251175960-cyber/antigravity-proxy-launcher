@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.7 - 2026-12-20
+
+- Added `Get-AntigravityProxyStatus.ps1 -Compact` for one-line support-ticket summaries.
+- Compact output reports health, app/proxy presence, protocol, stable code, and process count without persistent proxy values.
+
 ## 0.6.6 - 2026-12-20
 
 - Added `Get-ShortcutMetadata.ps1` for a safe ownership/target inspection and JSON dry-run report before changing desktop shortcuts.

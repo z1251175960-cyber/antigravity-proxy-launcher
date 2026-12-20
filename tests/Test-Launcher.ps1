@@ -261,6 +261,8 @@ try {
     Assert ($launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
     $statusDetailed = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson | ConvertFrom-Json
     Assert ($null -ne $statusDetailed.proxyListenerValidation -and $statusDetailed.proxyListenerValidation.Ok) 'status listener validation details'
+    $statusCompact = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -Compact
+    Assert (($statusCompact -join "`n") -match 'healthy=') 'compact status summary'
     Write-Host "  $($candidate.Uri.AbsoluteUri) from $($candidate.Source)"
 } catch {
     Write-Warning "No live proxy was available; static tests still passed: $($_.Exception.Message)"
