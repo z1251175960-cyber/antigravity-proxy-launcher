@@ -3772,3 +3772,9 @@ function Test-V64FileBudgetPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V64FileBudgetSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'FileBudget contracts'; valid = $true; count = @($Values).Count }
+}
