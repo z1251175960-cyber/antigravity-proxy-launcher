@@ -150,4 +150,6 @@ $portability = Get-PortabilitySummary
 Assert-Maintenance ($portability.utf8 -eq 'UTF-8' -and $portability.lineEndings -eq 'LF-canonical') 'portability summary'
 $readmeSummary = Get-ReadmeCommandSummary -Text (Get-Content -LiteralPath (Join-Path $root 'README.md') -Raw)
 Assert-Maintenance ($readmeSummary.hasStart -and $readmeSummary.hasStatus) 'README command summary'
+$configSummary = Get-ExampleConfigSummary -Config (Get-Content -LiteralPath (Join-Path $root 'launcher.example.json') -Raw | ConvertFrom-Json)
+Assert-Maintenance ($configSummary.schemaVersion -eq 1 -and $configSummary.hasBypass) 'example config summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

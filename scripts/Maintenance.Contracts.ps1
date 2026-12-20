@@ -446,3 +446,8 @@ function Get-ReadmeCommandSummary {
     param([Parameter(Mandatory)][string]$Text)
     [pscustomobject]@{ hasStart = [bool]($Text -match 'Start-AntigravityWithCurrentProxy'); hasStatus = [bool]($Text -match 'Get-AntigravityProxyStatus'); hasDiagnose = [bool]($Text -match 'diagnose\.ps1') }
 }
+
+function Get-ExampleConfigSummary {
+    param([Parameter(Mandatory)]$Config)
+    [pscustomobject]@{ schemaVersion = [int]$Config.SchemaVersion; hasProxy = [bool]$Config.Proxy; hasTimeout = [bool]$Config.ProxyTimeoutMilliseconds; hasBypass = [bool]$Config.ChromiumBypassList }
+}
