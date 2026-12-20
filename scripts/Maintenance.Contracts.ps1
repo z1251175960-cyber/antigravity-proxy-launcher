@@ -2414,3 +2414,9 @@ function Get-V42HealthSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Health contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V42HealthCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
