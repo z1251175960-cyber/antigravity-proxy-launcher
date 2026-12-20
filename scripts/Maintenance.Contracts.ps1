@@ -4200,3 +4200,9 @@ function Get-V70UriValidationContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'UriValidation contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V71ErrorContextPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

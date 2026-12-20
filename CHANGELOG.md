@@ -3656,3 +3656,7 @@ All notable changes to this project are documented here.
 ## 70.0.10 - 2026-12-21
 
 - Added contract coverage for safe proxy URI validation and authority constraints.
+
+## 71.0.1 - 2026-12-21
+
+- Added presence coverage for stable error contexts and machine-readable codes.
