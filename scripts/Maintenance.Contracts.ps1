@@ -2929,3 +2929,9 @@ function Test-V50DigestShape {
  foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
  return $true
 }
+
+function Test-V50DigestBound {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
+ return [bool](@($Values).Count -le $Maximum)
+}

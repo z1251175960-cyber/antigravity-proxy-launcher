@@ -2836,3 +2836,7 @@ All notable changes to this project are documented here.
 ## 50.0.5 - 2026-12-21
 
 - Added shape coverage for manifest canonical lines and content digest integrity.
+
+## 50.0.6 - 2026-12-21
+
+- Added bounded coverage for manifest canonical lines and content digest integrity.
