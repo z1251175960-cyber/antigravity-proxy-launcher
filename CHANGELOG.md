@@ -1127,3 +1127,7 @@ All notable changes to this project are documented here.
 ## 7.0.10 - 2026-12-20
 
 - Closed the v7 GitHub Actions policy series.
+
+## 8.0.1 - 2026-12-20
+
+- Added remote URL classification.

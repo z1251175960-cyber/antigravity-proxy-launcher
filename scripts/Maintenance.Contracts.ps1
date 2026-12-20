@@ -338,3 +338,10 @@ function Get-WorkflowPolicySummary {
     param([Parameter(Mandatory)]$Check)
     [pscustomobject]@{ valid = [bool]$Check.valid; jobs = @($Check.requiredJobs).Count; concurrency = [bool]$Check.concurrencyConfigured; timeouts = [int]$Check.timeoutCount; readOnly = [bool]$Check.readOnlyPermissions }
 }
+
+function Get-RemoteUrlKind {
+    param([Parameter(Mandatory)][string]$Url)
+    if ($Url -match 'github\.com') { return 'github' }
+    if ($Url -match '^https?://') { return 'https' }
+    return 'other'
+}

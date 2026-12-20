@@ -121,4 +121,5 @@ $runSummary = Get-HostedRunSummary -Jobs @([pscustomobject]@{ conclusion = 'succ
 Assert-Maintenance ($runSummary.allSuccessful -and $runSummary.jobCount -eq 2) 'hosted run summary'
 $policySummary = Get-WorkflowPolicySummary -Check ([pscustomobject]@{ valid = $true; requiredJobs = @('a','b','c'); concurrencyConfigured = $true; timeoutCount = 3; readOnlyPermissions = $true })
 Assert-Maintenance ($policySummary.valid -and $policySummary.timeouts -eq 3 -and $policySummary.readOnly) 'workflow policy summary'
+Assert-Maintenance ((Get-RemoteUrlKind -Url 'https://github.com/example/repo.git') -eq 'github') 'remote URL kind'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
