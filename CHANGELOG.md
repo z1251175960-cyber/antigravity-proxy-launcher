@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.20 - 2026-12-20
+
+- Closed the v1.2 twenty-release maintenance round with the final local gate,
+  annotated-tag, Actions, and GitHub Release verification checklist.
+- The project boundary remains proxy transport/diagnostics only; no account,
+  OAuth, model, or external provider availability is inferred.
+
 ## 1.2.19 - 2026-12-20
 
 - Synchronized Chinese/English operator documentation with the v1.2 release

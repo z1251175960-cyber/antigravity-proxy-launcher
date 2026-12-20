@@ -57,3 +57,7 @@ new hotfix tags.
 - `v1.2.18`: add deterministic discovery failure-code aggregation.
 - `v1.2.19`: synchronize operator documentation and release evidence guidance.
 - `v1.2.20`: close the round with the final local, Actions, and Release gate.
+
+All twenty v1.2 increments are now implemented and pushed to the personal
+fork. Final verification must still read the live Actions and Release state;
+local tests alone do not prove GitHub-hosted execution.
