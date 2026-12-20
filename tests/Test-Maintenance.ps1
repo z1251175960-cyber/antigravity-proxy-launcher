@@ -722,4 +722,5 @@ Assert-Maintenance ((Test-V65TextBudgetSafeText -Value 'safe-text') -and -not (T
 $label = Get-V65TextBudgetLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for bounded text reads and input-size limits.'
 Assert-Maintenance ((Get-V65TextBudgetFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for bounded text reads and input-size limits.'
 $contract = Get-V65TextBudgetContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for bounded text reads and input-size limits.'
+Assert-Maintenance (Test-V66OutputBudgetPresence -Value 'present') 'Added presence coverage for bounded output records and deterministic summaries.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

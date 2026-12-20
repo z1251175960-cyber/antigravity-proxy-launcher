@@ -3890,3 +3890,9 @@ function Get-V65TextBudgetContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'TextBudget contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V66OutputBudgetPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

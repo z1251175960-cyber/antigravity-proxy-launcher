@@ -3456,3 +3456,7 @@ All notable changes to this project are documented here.
 ## 65.0.10 - 2026-12-21
 
 - Added contract coverage for bounded text reads and input-size limits.
+
+## 66.0.1 - 2026-12-21
+
+- Added presence coverage for bounded output records and deterministic summaries.
