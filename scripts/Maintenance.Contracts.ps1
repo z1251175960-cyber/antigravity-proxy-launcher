@@ -548,3 +548,9 @@ function Test-V12ConfigPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V12ConfigSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Config contracts'; valid = $true; count = @($Values).Count }
+}
