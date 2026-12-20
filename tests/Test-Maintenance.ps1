@@ -153,4 +153,6 @@ Assert-Maintenance ($readmeSummary.hasStart -and $readmeSummary.hasStatus) 'READ
 $configSummary = Get-ExampleConfigSummary -Config (Get-Content -LiteralPath (Join-Path $root 'launcher.example.json') -Raw | ConvertFrom-Json)
 Assert-Maintenance ($configSummary.schemaVersion -eq 1 -and $configSummary.hasBypass) 'example config summary'
 Assert-Maintenance ((Get-TroubleshootingStep -Code 'proxy_listener_invalid') -like 'Check*') 'troubleshooting step'
+$errorReference = Get-ErrorCodeReference
+Assert-Maintenance ($errorReference.proxy_listener_invalid -like 'Proxy*' -and $errorReference.Count -eq 3) 'error code reference'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

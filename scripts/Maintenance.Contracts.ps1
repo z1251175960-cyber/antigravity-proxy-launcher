@@ -458,3 +458,7 @@ function Get-TroubleshootingStep {
     if ($steps.ContainsKey($Code)) { return $steps[$Code] }
     return 'Review structured error output'
 }
+
+function Get-ErrorCodeReference {
+    [ordered]@{ proxy_listener_invalid = 'Proxy listener failed validation'; configuration_invalid = 'Configuration schema rejected'; tls_handshake_failed = 'TLS handshake failed' }
+}

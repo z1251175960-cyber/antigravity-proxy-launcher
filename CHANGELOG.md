@@ -1219,3 +1219,7 @@ All notable changes to this project are documented here.
 ## 10.0.3 - 2026-12-20
 
 - Added an error-code troubleshooting step lookup.
+
+## 10.0.4 - 2026-12-20
+
+- Added a safe error-code reference map.
