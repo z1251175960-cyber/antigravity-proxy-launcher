@@ -680,6 +680,45 @@ function Test-ProxyListener {
     return [bool](Get-ProxyListenerValidation -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget).Ok
 }
 
+function Get-ProxyDiscoveryReport {
+    [CmdletBinding()]
+    param(
+        [int]$TimeoutMilliseconds = 1500,
+        [string]$ConnectTarget = 'www.googleapis.com:443',
+        [switch]$AllowUnknownOwner
+    )
+
+    $attempts = New-Object 'System.Collections.Generic.List[object]'
+    $sourceError = $null
+    try { $candidates = @(Get-ProxyCandidates) } catch {
+        $candidates = @()
+        $sourceError = $_.Exception.Message
+    }
+    foreach ($candidate in $candidates) {
+        $validation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
+        [void]$attempts.Add([pscustomobject]@{
+            proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
+            source = $candidate.Source
+            sources = @($candidate.Sources)
+            port = $candidate.Port
+            accepted = [bool]$validation.Ok
+            validation = $validation
+        })
+    }
+    $acceptedCount = 0
+    foreach ($attempt in $attempts) { if ($attempt.accepted) { $acceptedCount++ } }
+    $attemptArray = $attempts.ToArray()
+    [pscustomobject]@{
+        generatedAtUtc = [DateTime]::UtcNow.ToString('o')
+        connectTarget = $ConnectTarget
+        timeoutMilliseconds = $TimeoutMilliseconds
+        candidateCount = $candidates.Count
+        acceptedCount = $acceptedCount
+        sourceError = $sourceError
+        attempts = $attemptArray
+    }
+}
+
 function Resolve-LocalProxy {
     [CmdletBinding()]
     param(

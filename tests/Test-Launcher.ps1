@@ -182,6 +182,8 @@ Assert ($mergedCandidates.Count -eq 1 -and @($mergedCandidates[0].Sources).Count
 Assert ((ConvertFrom-ClashPortValue -Value '"7897"') -eq 7897) 'quoted Clash port parsing'
 Assert ((ConvertFrom-ClashPortValue -Value "'7898'") -eq 7898) 'single-quoted Clash port parsing'
 Assert ($null -eq (ConvertFrom-ClashPortValue -Value '70000')) 'invalid Clash port range'
+$discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds 100 -ConnectTarget 'example.test:8443'
+Assert ($null -ne $discoveryReport.attempts -and $discoveryReport.candidateCount -ge 0 -and $discoveryReport.timeoutMilliseconds -eq 100) 'proxy discovery report shape'
 $probeTarget = ConvertTo-ProxyProbeTarget -Target 'example.test:8443'
 Assert ($probeTarget -eq 'example.test:8443') 'proxy probe target parsing'
 $probeTargetRejected = $false

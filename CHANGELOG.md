@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.6 - 2026-12-20
+
+- Added `Get-ProxyDiscoveryReport` with non-secret per-candidate source, protocol/listener validation, acceptance, and failure details.
+- Discovery reports preserve candidate source aggregation while keeping proxy credentials and child-process environment values out of diagnostics.
+
 ## 0.7.5 - 2026-12-20
 
 - Added `ConvertTo-ProxyEndpointDisplay` to produce a stable scheme/host/port display without replaying URI paths or user-info fields.
