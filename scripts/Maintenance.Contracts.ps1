@@ -1856,3 +1856,9 @@ function Get-V33SocksSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Socks contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V33SocksCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
