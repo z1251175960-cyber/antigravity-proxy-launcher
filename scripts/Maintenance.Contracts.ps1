@@ -982,3 +982,9 @@ function Test-V19ManifestPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V19ManifestSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Manifest contracts'; valid = $true; count = @($Values).Count }
+}
