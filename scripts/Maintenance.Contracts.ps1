@@ -4119,3 +4119,10 @@ function Test-V69RedactionSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V69RedactionLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Redaction contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
