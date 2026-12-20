@@ -4,7 +4,8 @@ param(
     [string]$ManifestPath = '',
     [switch]$RequireCleanTree,
     [switch]$VerifyTag,
-    [string]$TagName = ''
+    [string]$TagName = '',
+    [switch]$RunBothPowerShell
 )
 
 $ErrorActionPreference = 'Stop'
@@ -40,8 +41,20 @@ $hostExe = if ($PSVersionTable.PSEdition -eq 'Core') {
     Join-Path $PSHOME 'powershell.exe'
 }
 $testScript = Join-Path $root 'tests\Test-Launcher.ps1'
-& $hostExe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $testScript
-if ($LASTEXITCODE -ne 0) { throw "Launcher tests failed with exit code $LASTEXITCODE." }
+$testHosts = @($hostExe)
+if ($RunBothPowerShell) {
+    $testHosts = @(
+        (Get-Command powershell.exe -ErrorAction SilentlyContinue).Source,
+        (Get-Command pwsh.exe -ErrorAction SilentlyContinue).Source
+    ) | Where-Object { $_ } | Select-Object -Unique
+    if ($testHosts.Count -lt 2) { throw 'RunBothPowerShell requires both powershell.exe and pwsh.exe.' }
+}
+$testedHosts = @()
+foreach ($testHost in $testHosts) {
+    & $testHost -NoLogo -NoProfile -ExecutionPolicy Bypass -File $testScript
+    if ($LASTEXITCODE -ne 0) { throw "Launcher tests failed in '$testHost' with exit code $LASTEXITCODE." }
+    $testedHosts += $testHost
+}
 
 $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
 $manifestJson = & $hostExe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript
@@ -61,6 +74,7 @@ if ($ManifestPath) {
 [pscustomobject]@{
     version = $actualVersion
     tests = 'passed'
+    testHosts = @($testedHosts)
     manifestFiles = @($manifest.files).Count
     manifestPath = if ($ManifestPath) { $ManifestPath } else { $null }
     cleanTreeRequired = [bool]$RequireCleanTree

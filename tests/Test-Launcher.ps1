@@ -284,6 +284,9 @@ Assert ($health.upstreamAvailable -and $health.originAvailable -and $health.ahea
 $metadataScript = Join-Path $root 'scripts\Test-ReleaseMetadata.ps1'
 $releaseMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $metadataScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -AsJson | ConvertFrom-Json
 Assert ($releaseMetadata.versionMatches -and $releaseMetadata.changelogEntry -and $releaseMetadata.tagName) 'release metadata summary'
+$releaseScript = Join-Path $root 'scripts\Test-Release.ps1'
+$releaseHelp = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $releaseScript -? 2>&1
+Assert (($releaseHelp -join "`n") -match 'RunBothPowerShell') 'release gate should expose cross-version test control'
 $oldNoProxy = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
 try {
     $env:NO_PROXY = 'example.test'

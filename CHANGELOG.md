@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.9 - 2026-12-20
+
+- Added `Test-Release.ps1 -RunBothPowerShell` to run the launcher contract
+  suite under both Windows PowerShell 5.1 and PowerShell 7 when both hosts are
+  installed.
+- Release JSON now records the exact test host paths used by the gate.
+
 ## 1.0.8 - 2026-12-20
 
 - Upgraded release manifests to schema 2 with file count, root name, and a

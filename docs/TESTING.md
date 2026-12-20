@@ -18,3 +18,7 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-R
 ```
 
 The gate runs the regression suite, `git diff --check`, semantic version checks, and repository-relative SHA-256 manifest validation. The default manifest is deterministic; use `-IncludeGeneratedAtUtc` only for a human-timestamped export. Use `-ManifestPath` only for an output path outside the repository or an intentionally ignored export directory.
+
+For a local cross-version release check, add `-RunBothPowerShell`; it requires
+both `powershell.exe` (Windows PowerShell 5.1) and `pwsh.exe` (PowerShell 7)
+and records the tested host paths in the JSON result.
