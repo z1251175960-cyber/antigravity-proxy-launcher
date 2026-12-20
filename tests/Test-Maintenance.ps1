@@ -392,4 +392,5 @@ Assert-Maintenance ((Test-V32AuthSafeText -Value 'safe-text') -and -not (Test-V3
 $label = Get-V32AuthLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for HTTP proxy authentication fixtures and rejection handling.'
 Assert-Maintenance ((Get-V32AuthFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for HTTP proxy authentication fixtures and rejection handling.'
 $contract = Get-V32AuthContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for HTTP proxy authentication fixtures and rejection handling.'
+Assert-Maintenance (Test-V33SocksPresence -Value 'present') 'Added presence coverage for SOCKS5 method negotiation and authentication fixtures.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
