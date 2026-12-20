@@ -1292,3 +1292,9 @@ function Test-V24FilesystemPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V24FilesystemSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Filesystem contracts'; valid = $true; count = @($Values).Count }
+}

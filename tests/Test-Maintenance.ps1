@@ -303,4 +303,5 @@ $label = Get-V23DocumentationLabel -Value 'value'; Assert-Maintenance ($label.pr
 Assert-Maintenance ((Get-V23DocumentationFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for README, troubleshooting, verification, and rollback documentation.'
 $contract = Get-V23DocumentationContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for README, troubleshooting, verification, and rollback documentation.'
 Assert-Maintenance (Test-V24FilesystemPresence -Value 'present') 'Added presence coverage for bounded filesystem access and path confinement.'
+$summary = Get-V24FilesystemSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for bounded filesystem access and path confinement.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

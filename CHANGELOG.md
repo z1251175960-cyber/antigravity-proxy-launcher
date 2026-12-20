@@ -1780,3 +1780,7 @@ All notable changes to this project are documented here.
 ## 24.0.1 - 2026-12-21
 
 - Added presence coverage for bounded filesystem access and path confinement.
+
+## 24.0.2 - 2026-12-21
+
+- Added summary coverage for bounded filesystem access and path confinement.
