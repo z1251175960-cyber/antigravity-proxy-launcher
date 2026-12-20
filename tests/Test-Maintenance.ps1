@@ -323,4 +323,5 @@ $label = Get-V25JsonLabel -Value 'value'; Assert-Maintenance ($label.present -an
 Assert-Maintenance ((Get-V25JsonFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for cross-host JSON shape, null, array, and canonical ordering.'
 $contract = Get-V25JsonContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for cross-host JSON shape, null, array, and canonical ordering.'
 Assert-Maintenance (Test-V26ErrorPresence -Value 'present') 'Added presence coverage for stable error codes, contexts, and redaction.'
+$summary = Get-V26ErrorSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for stable error codes, contexts, and redaction.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

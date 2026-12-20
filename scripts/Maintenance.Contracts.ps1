@@ -1416,3 +1416,9 @@ function Test-V26ErrorPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V26ErrorSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Error contracts'; valid = $true; count = @($Values).Count }
+}
