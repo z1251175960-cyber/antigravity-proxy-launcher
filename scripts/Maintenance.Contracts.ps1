@@ -1156,3 +1156,9 @@ function Get-V21WorkflowFingerprint {
  param([Parameter(Mandatory)] $Value)
  return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
 }
+
+function Get-V21WorkflowContract {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Version)
+ [pscustomobject]@{ domain = 'Workflow contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
+}
