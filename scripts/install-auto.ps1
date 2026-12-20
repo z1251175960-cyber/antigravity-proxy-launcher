@@ -12,7 +12,7 @@ if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) { throw "Launcher no
 $resolvedAppPath = if ($WhatIfPreference -and -not $AppPath) { $null } else { Find-AntigravityPath -ExplicitPath $AppPath }
 
 $desktop = [Environment]::GetFolderPath('Desktop')
-$shortcut = Join-Path $desktop $ShortcutName
+$shortcut = Get-DesktopShortcutPath -ShortcutName $ShortcutName
 if ((Test-Path -LiteralPath $shortcut) -and -not $ReplaceExisting) {
     throw "Shortcut already exists: $shortcut (use -ReplaceExisting to back it up and replace it)."
 }

@@ -869,6 +869,18 @@ function Get-UniqueBackupPath {
     throw "Unable to allocate a non-overwriting backup path for $TargetPath."
 }
 
+function Get-DesktopShortcutPath {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string]$ShortcutName)
+
+    if ([string]::IsNullOrWhiteSpace($ShortcutName) -or [IO.Path]::IsPathRooted($ShortcutName) -or
+        $ShortcutName -match '[\\/]' -or $ShortcutName -notmatch '(?i)\.lnk$' -or
+        $ShortcutName -match '[<>:"|?*]') {
+        throw 'ShortcutName must be a relative .lnk filename without path separators or invalid Windows filename characters.'
+    }
+    return Join-Path ([Environment]::GetFolderPath('Desktop')) $ShortcutName
+}
+
 function ConvertFrom-LauncherArgumentsJson {
     [CmdletBinding()]
     param([AllowEmptyString()] [string]$Json = '')

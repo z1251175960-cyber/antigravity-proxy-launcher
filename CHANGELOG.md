@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.3 - 2026-12-20
+
+- Added `Get-DesktopShortcutPath` to reject absolute paths, path separators, invalid filename characters, and non-`.lnk` shortcut names.
+- Shortcut install, uninstall, and metadata inspection now share the same desktop-boundary validation.
+
 ## 0.8.2 - 2026-12-20
 
 - Normalized proxy probe hostnames case-insensitively and compressed valid IPv6 probe targets before use.

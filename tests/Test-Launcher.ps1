@@ -167,6 +167,11 @@ try {
 } finally {
     Get-ChildItem -LiteralPath ([IO.Path]::GetDirectoryName($backupRoot)) -Filter (([IO.Path]::GetFileName($backupRoot)) + '.bak*') -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 }
+$safeShortcut = Get-DesktopShortcutPath -ShortcutName 'Antigravity (Auto Proxy).lnk'
+Assert ($safeShortcut -eq (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Antigravity (Auto Proxy).lnk')) 'desktop shortcut path resolution'
+$shortcutNameRejected = $false
+try { Get-DesktopShortcutPath -ShortcutName '..\outside.lnk' | Out-Null } catch { $shortcutNameRejected = $true }
+Assert $shortcutNameRejected 'shortcut path traversal must be rejected'
 $netstatFixture = ConvertFrom-NetstatListenerLine -Line '  TCP    127.0.0.1:7897      0.0.0.0:0      LISTENING       1234'
 Assert ($netstatFixture.LocalAddress -eq '127.0.0.1' -and $netstatFixture.LocalPort -eq 7897 -and $netstatFixture.OwningProcess -eq 1234) 'netstat listener fallback parsing'
 $netstatV6Fixture = ConvertFrom-NetstatListenerLine -Line '  TCPv6  [::1]:7898        [::]:0         LISTENING       2345'

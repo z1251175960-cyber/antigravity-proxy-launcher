@@ -3,7 +3,10 @@ param(
     [string]$ShortcutName = 'Antigravity (Auto Proxy).lnk'
 )
 
-$shortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) $ShortcutName
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+
+$shortcut = Get-DesktopShortcutPath -ShortcutName $ShortcutName
 if (-not (Test-Path -LiteralPath $shortcut)) {
     Write-Host "[=] Shortcut not found: $shortcut"
     return

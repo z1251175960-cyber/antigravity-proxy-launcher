@@ -5,7 +5,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$shortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) $ShortcutName
+. (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+$shortcut = Get-DesktopShortcutPath -ShortcutName $ShortcutName
 $result = [ordered]@{
     shortcutPath = $shortcut
     exists = [bool](Test-Path -LiteralPath $shortcut -PathType Leaf)
