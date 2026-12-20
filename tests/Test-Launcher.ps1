@@ -321,7 +321,7 @@ try {
     Assert $protocol.Ok "live proxy protocol handshake failed: $($protocol.Detail)"
     $startScript = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
     $launchJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -ValidateOnly -AsJson | ConvertFrom-Json
-    Assert ($launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
+    Assert ($launchJson.resultSchemaVersion -eq 1 -and $launchJson.resultType -eq 'launcher' -and $launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
     $statusDetailed = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson | ConvertFrom-Json
     Assert ($null -ne $statusDetailed.proxyListenerValidation -and $statusDetailed.proxyListenerValidation.Ok) 'status listener validation details'
     $statusWithDiscovery = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson -IncludeDiscoveryReport | ConvertFrom-Json
@@ -335,7 +335,7 @@ try {
 
 $statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
 $statusJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -AsJson | ConvertFrom-Json
-Assert ($statusJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'status version reporting'
+Assert ($statusJson.resultSchemaVersion -eq 1 -and $statusJson.resultType -eq 'status' -and $statusJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'status version reporting'
 Assert ($null -ne $statusJson.persistentProxyVariables) 'status persistent proxy summary'
 $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
 $manifestJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript | ConvertFrom-Json

@@ -94,6 +94,8 @@ $persistent = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY') | ForEach-Object {
 $verdict = if (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } elseif ($direct) { 'direct_works' } else { 'direct_and_proxy_failed' }
 if ($AsJson) {
     [pscustomobject]@{
+        resultSchemaVersion = 1
+        resultType = 'diagnose'
         url = $url
         requestTimeoutSeconds = $RequestTimeoutSeconds
         selectedProxy = $Proxy

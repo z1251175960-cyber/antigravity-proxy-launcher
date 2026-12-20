@@ -121,6 +121,8 @@ function New-LauncherResult {
     )
 
     [ordered]@{
+        resultSchemaVersion = 1
+        resultType = 'launcher'
         version = $Version
         proxyUrl = $ProxyUrl
         proxySource = $ProxySource

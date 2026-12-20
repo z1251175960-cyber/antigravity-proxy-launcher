@@ -60,6 +60,8 @@ if ($IncludeDiscoveryReport) {
 
 $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
 $status = [pscustomobject]@{
+    resultSchemaVersion       = 1
+    resultType                = 'status'
     timestampUtc             = [DateTime]::UtcNow.ToString('o')
     version                  = Get-LauncherVersion
     configPath               = if ($NoConfig) { $null } else { $ConfigPath }

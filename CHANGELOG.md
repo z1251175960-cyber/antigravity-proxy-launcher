@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.1 - 2026-12-20
+
+- Added `resultSchemaVersion: 1` and a stable `resultType` to launcher, status,
+  and JSON diagnosis results.
+- The marker is additive and allows automation to reject an incompatible
+  future schema without parsing human-readable output.
+
 ## 1.0.0 - 2026-12-20
 
 - Opened the stable-operations series for versioned JSON contracts, explicit
