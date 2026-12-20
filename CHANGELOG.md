@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.9 - 2026-12-20
+
+- Discovery attempts now flatten owner process name/ID, path verification, and
+  listener count while retaining nested validation evidence.
+
 ## 1.3.8 - 2026-12-20
 
 - Status JSON now reports deterministic `NO_PROXY` token count and the three

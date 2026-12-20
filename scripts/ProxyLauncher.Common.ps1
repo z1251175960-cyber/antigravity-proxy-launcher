@@ -888,6 +888,10 @@ function Get-ProxyDiscoveryReport {
             protocolCode = $validation.ProtocolCode
             protocolStatusCode = $validation.ProtocolStatusCode
             validationReason = $validation.Reason
+            ownerProcessId = $validation.OwnerProcessId
+            ownerProcessName = $validation.OwnerProcessName
+            ownerPathVerified = $validation.OwnerPathVerified
+            listenerCount = $validation.ListenerCount
             elapsedMilliseconds = [int][Math]::Min([int]::MaxValue, $attemptClock.ElapsedMilliseconds)
             validation = $validation
         })
