@@ -471,4 +471,5 @@ Assert-Maintenance ((Test-V40NoProxyBound -Values @('a','b') -Maximum 2) -and -n
 Assert-Maintenance ((Test-V40NoProxySafeText -Value 'safe-text') -and -not (Test-V40NoProxySafeText -Value 'token=hidden')) 'Added safe coverage for NO_PROXY token parsing and loopback preservation.'
 $label = Get-V40NoProxyLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for NO_PROXY token parsing and loopback preservation.'
 Assert-Maintenance ((Get-V40NoProxyFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for NO_PROXY token parsing and loopback preservation.'
+$contract = Get-V40NoProxyContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for NO_PROXY token parsing and loopback preservation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

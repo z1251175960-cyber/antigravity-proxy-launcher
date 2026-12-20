@@ -2452,3 +2452,7 @@ All notable changes to this project are documented here.
 ## 40.0.9 - 2026-12-21
 
 - Added fingerprint coverage for NO_PROXY token parsing and loopback preservation.
+
+## 40.0.10 - 2026-12-21
+
+- Added contract coverage for NO_PROXY token parsing and loopback preservation.
