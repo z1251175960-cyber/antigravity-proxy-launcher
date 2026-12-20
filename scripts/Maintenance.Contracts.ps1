@@ -4826,3 +4826,9 @@ function Test-V81DeliveryPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V81DeliverySummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Delivery contracts'; valid = $true; count = @($Values).Count }
+}
