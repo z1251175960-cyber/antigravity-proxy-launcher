@@ -1896,3 +1896,7 @@ All notable changes to this project are documented here.
 ## 26.0.10 - 2026-12-21
 
 - Added contract coverage for stable error codes, contexts, and redaction.
+
+## 27.0.1 - 2026-12-21
+
+- Added presence coverage for security boundaries, credential safety, and unsafe input rejection.
