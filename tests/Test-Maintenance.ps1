@@ -272,4 +272,5 @@ Assert-Maintenance ((Test-V20ReleaseSafeText -Value 'safe-text') -and -not (Test
 $label = Get-V20ReleaseLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for release metadata, tag alignment, and evidence receipts.'
 Assert-Maintenance ((Get-V20ReleaseFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for release metadata, tag alignment, and evidence receipts.'
 $contract = Get-V20ReleaseContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for release metadata, tag alignment, and evidence receipts.'
+Assert-Maintenance (Test-V21WorkflowPresence -Value 'present') 'Added presence coverage for GitHub Actions policy, job graph, and read-only execution.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

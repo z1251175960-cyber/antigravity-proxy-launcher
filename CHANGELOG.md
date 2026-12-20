@@ -1656,3 +1656,7 @@ All notable changes to this project are documented here.
 ## 20.0.10 - 2026-12-21
 
 - Added contract coverage for release metadata, tag alignment, and evidence receipts.
+
+## 21.0.1 - 2026-12-21
+
+- Added presence coverage for GitHub Actions policy, job graph, and read-only execution.
