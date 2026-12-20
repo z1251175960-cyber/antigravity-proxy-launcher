@@ -21,6 +21,11 @@ All notable changes to this project are documented here.
 - Made release-manifest ordering ordinal and cross-PowerShell deterministic,
   avoiding culture-dependent path ordering in the content digest.
 
+## 1.3.14 - 2026-12-20
+
+- Release metadata now reports and validates the versioned tag-name and
+  annotated-tag subject contracts.
+
 ## 1.3.10 - 2026-12-20
 
 - Expanded offline listener-parser coverage for localized LISTEN output,

@@ -30,6 +30,7 @@ $result = [pscustomobject]@{
     versionMatches = [bool]($version -eq $ExpectedVersion -and $version -match '^\d+\.\d+\.\d+$')
     changelogEntry = [bool]($changelog -match "(?m)^## $([regex]::Escape($ExpectedVersion)) - ")
     tagName = $TagName
+    tagNameMatchesVersion = [bool]($TagName -eq "v$ExpectedVersion")
     tagExists = [bool]$tagCommit
     tagType = if ($tagType) { $tagType } else { $null }
     tagAnnotated = [bool]($tagType -eq 'tag')
@@ -37,7 +38,8 @@ $result = [pscustomobject]@{
     tagCommit = if ($tagCommit) { $tagCommit } else { $null }
     headCommit = if ($headCommit) { $headCommit } else { $null }
     tagMatchesHead = [bool]($tagCommit -and $headCommit -and $tagCommit -eq $headCommit)
+    tagSubjectContract = [bool]($tagSubject -eq "Release $TagName")
 }
 if (-not $result.versionMatches -or -not $result.changelogEntry) { throw ($result | ConvertTo-Json -Depth 4 -Compress) }
-if ($RequireTag -and (-not $result.tagExists -or -not $result.tagMatchesHead -or $result.tagType -ne 'tag')) { throw ($result | ConvertTo-Json -Depth 4 -Compress) }
+if ($RequireTag -and (-not $result.tagExists -or -not $result.tagMatchesHead -or $result.tagType -ne 'tag' -or -not $result.tagNameMatchesVersion -or -not $result.tagSubjectContract)) { throw ($result | ConvertTo-Json -Depth 4 -Compress) }
 if ($AsJson) { $result | ConvertTo-Json -Depth 4 } else { $result | Format-List }

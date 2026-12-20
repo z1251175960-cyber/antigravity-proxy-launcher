@@ -374,7 +374,7 @@ $metadataScript = Join-Path $root 'scripts\Test-ReleaseMetadata.ps1'
 $releaseMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $metadataScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -AsJson | ConvertFrom-Json
 Assert ($releaseMetadata.versionMatches -and $releaseMetadata.changelogEntry -and $releaseMetadata.tagName) 'release metadata summary'
 $priorTagMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $metadataScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -TagName v1.2.6 -AsJson | ConvertFrom-Json
-Assert ($priorTagMetadata.tagExists -and $priorTagMetadata.tagType -eq 'tag' -and $priorTagMetadata.tagAnnotated -and $priorTagMetadata.tagSubject) 'annotated release tag metadata'
+Assert ($priorTagMetadata.tagExists -and $priorTagMetadata.tagType -eq 'tag' -and $priorTagMetadata.tagAnnotated -and $priorTagMetadata.tagSubject -and $priorTagMetadata.tagSubjectContract) 'annotated release tag metadata'
 $releaseScript = Join-Path $root 'scripts\Test-Release.ps1'
 $releaseSource = Get-Content -LiteralPath $releaseScript -Raw
 Assert ($releaseSource -match '(?m)\[switch\]\$RunBothPowerShell') 'release gate should expose cross-version test control'
