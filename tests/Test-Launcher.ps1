@@ -182,6 +182,12 @@ try { ConvertTo-ChromiumBypassList -Value 'localhost;"bad' | Out-Null } catch { 
 Assert $bypassRejected 'Chromium bypass must reject quotes'
 $quoted = Join-WindowsCommandLineArguments -ArgumentList @('--user-data-dir', 'C:\Program Files\Antigravity', 'a"b')
 Assert ($quoted -eq '--user-data-dir "C:\Program Files\Antigravity" "a\"b"') 'Windows argument quoting'
+$emptyQuoted = ConvertTo-WindowsCommandLineArgument -Value ''
+Assert ($emptyQuoted -eq '""') 'empty Windows argument quoting'
+$trailingSlashQuoted = ConvertTo-WindowsCommandLineArgument -Value 'C:\Program Files\Antigravity\'
+Assert ($trailingSlashQuoted -eq '"C:\Program Files\Antigravity\\"') 'trailing backslash quoting'
+$embeddedQuoteQuoted = ConvertTo-WindowsCommandLineArgument -Value 'a b\c"d'
+Assert ($embeddedQuoteQuoted -eq '"a b\c\"d"') 'embedded quote and backslash quoting'
 $jsonArgs = ConvertFrom-LauncherArgumentsJson -Json '["--user-data-dir","C:\\Program Files\\Antigravity","plain"]'
 Assert ($jsonArgs.Count -eq 3 -and $jsonArgs[1] -eq 'C:\Program Files\Antigravity') 'JSON argument list parsing'
 $jsonRejected = $false

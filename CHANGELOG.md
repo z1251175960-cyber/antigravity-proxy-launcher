@@ -9,6 +9,11 @@ All notable changes to this project are documented here.
 - Normalized empty JSON-array handling across Windows PowerShell and
   PowerShell 7.
 
+## 1.3.12 - 2026-12-20
+
+- Expanded Windows command-line quoting regression coverage for empty values,
+  trailing backslashes, and embedded quotes.
+
 ## 1.3.10 - 2026-12-20
 
 - Expanded offline listener-parser coverage for localized LISTEN output,
