@@ -286,4 +286,5 @@ Assert-Maintenance (Test-V22ProvenancePresence -Value 'present') 'Added presence
 $summary = Get-V22ProvenanceSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for repository provenance, remotes, and upstream divergence.'
 Assert-Maintenance ((ConvertTo-V22ProvenanceCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for repository provenance, remotes, and upstream divergence.'
 Assert-Maintenance ((Get-V22ProvenanceCount -Values @('a','b','c')) -eq 3) 'Added count coverage for repository provenance, remotes, and upstream divergence.'
+Assert-Maintenance (Test-V22ProvenanceShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for repository provenance, remotes, and upstream divergence.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
