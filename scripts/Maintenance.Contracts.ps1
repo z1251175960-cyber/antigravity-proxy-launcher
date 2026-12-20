@@ -12,3 +12,8 @@ function ConvertTo-TrimmedOptionalText {
     if ([string]::IsNullOrWhiteSpace($text)) { return $null }
     return $text.Trim()
 }
+
+function Test-IsSemanticVersion {
+    param([AllowNull()] [string]$Value)
+    return [bool]($Value -and $Value -match '^\d+\.\d+\.\d+$')
+}

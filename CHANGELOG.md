@@ -891,3 +891,7 @@ All notable changes to this project are documented here.
 ## 0.6.0 - 2026-12-20
 
 - Opened the operational-hardening series for bounded input, deterministic diagnostics, shortcut dry runs, and release verification.
+
+## 2.0.2 - 2026-12-20
+
+- Added a reusable three-part semantic-version predicate.

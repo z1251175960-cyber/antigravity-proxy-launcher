@@ -14,4 +14,6 @@ Assert-Maintenance ($trimmed -eq 'launcher') 'trimmed optional text'
 Assert-Maintenance ($null -eq (ConvertTo-TrimmedOptionalText -Value '   ')) 'blank optional text'
 Assert-Maintenance ($null -eq (ConvertTo-TrimmedOptionalText -Value $null)) 'null optional text'
 
+Assert-Maintenance (Test-IsSemanticVersion -Value '2.0.2') 'semantic version accepted'
+Assert-Maintenance (-not (Test-IsSemanticVersion -Value '2.0')) 'incomplete version rejected'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
