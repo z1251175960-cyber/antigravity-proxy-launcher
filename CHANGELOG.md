@@ -1259,3 +1259,7 @@ All notable changes to this project are documented here.
 ## 11.0.3 - 2026-12-20
 
 - Added final JSON schema inventory projection.
+
+## 11.0.4 - 2026-12-20
+
+- Added final manifest inventory projection.

@@ -169,4 +169,6 @@ Assert-Maintenance (Test-LiveSafeBoundary -Operations @('read','probe','validate
 Assert-Maintenance (-not (Test-LiveSafeBoundary -Operations @('read','delete'))) 'destructive operation rejected'
 $schemaInventory = Get-FinalSchemaInventory -Schemas @([pscustomobject]@{ name = 'status' }, [pscustomobject]@{ name = 'launcher' })
 Assert-Maintenance ($schemaInventory.count -eq 2 -and $schemaInventory.names[0] -eq 'launcher') 'final schema inventory'
+$finalManifest = Get-FinalManifestInventory -Manifest ([pscustomobject]@{ schemaVersion = 2; fileCount = 10; contentSha256 = 'abc' })
+Assert-Maintenance ($finalManifest.schemaVersion -eq 2 -and $finalManifest.fileCount -eq 10) 'final manifest inventory'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

@@ -507,3 +507,8 @@ function Get-FinalSchemaInventory {
     param([Parameter(Mandatory)][object[]]$Schemas)
     [pscustomobject]@{ count = @($Schemas).Count; names = @($Schemas | ForEach-Object { $_.name } | Sort-Object) }
 }
+
+function Get-FinalManifestInventory {
+    param([Parameter(Mandatory)]$Manifest)
+    [pscustomobject]@{ schemaVersion = [int]$Manifest.schemaVersion; fileCount = [int]$Manifest.fileCount; digest = [string]$Manifest.contentSha256 }
+}
