@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.16 - 2026-12-20
+
+- Diagnose JSON now includes the selected proxy's canonical identity,
+  transport scheme, and port alongside the existing display URL.
+
 ## 1.2.15 - 2026-12-20
 
 - Configuration metadata now reports the canonical explicit proxy endpoint,

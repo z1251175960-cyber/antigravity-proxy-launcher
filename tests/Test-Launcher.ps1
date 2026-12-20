@@ -405,6 +405,8 @@ Assert ($launchJson.resultSchemaVersion -eq 1 -and $launchJson.resultType -eq 'l
     Assert ($proxyOnlyStatus.healthScope -eq 'proxy_only' -and $proxyOnlyStatus.healthy) 'skip app check should use proxy-only health semantics'
     $statusWithDiscovery = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson -IncludeDiscoveryReport | ConvertFrom-Json
     Assert ($null -ne $statusWithDiscovery.discoveryReport -and $statusWithDiscovery.discoveryReport.candidateCount -ge 0) 'status discovery report'
+    $diagnoseLive = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'scripts\diagnose.ps1') -Proxy $candidate.Uri.AbsoluteUri -EndpointUrl 'https://example.invalid/token' -ProxyTimeoutMilliseconds 100 -RequestTimeoutSeconds 1 -AsJson | ConvertFrom-Json
+    Assert ($diagnoseLive.selectedProxyIdentity -eq (Get-ProxyCandidateIdentity -Candidate $candidate) -and $diagnoseLive.selectedProxyTransportScheme -eq $candidate.Uri.Scheme -and $diagnoseLive.selectedProxyPort -eq $candidate.Port) 'diagnose should report selected proxy identity metadata'
     $statusCompact = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -Compact
     Assert (($statusCompact -join "`n") -match 'healthy=') 'compact status summary'
     Write-Host "  $($candidate.Uri.AbsoluteUri) from $($candidate.Source)"

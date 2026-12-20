@@ -105,6 +105,9 @@ if ($AsJson) {
         proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
         selectedProxy = $Proxy
         selectedProxySource = if ($selected) { $selected.Source } else { $null }
+        selectedProxyIdentity = if ($selected) { Get-ProxyCandidateIdentity -Candidate $selected } else { $null }
+        selectedProxyTransportScheme = if ($selected) { $selected.Uri.Scheme } else { $null }
+        selectedProxyPort = if ($selected) { $selected.Port } else { $null }
         proxyDiscoveryError = $proxyDiscoveryError
         endpointResults = $script:endpointResults
         persistentProxyVariables = $persistent
