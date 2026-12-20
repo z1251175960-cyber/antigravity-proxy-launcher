@@ -4008,3 +4008,7 @@ All notable changes to this project are documented here.
 ## 79.0.8 - 2026-12-21
 
 - Added label coverage for operability receipts and maintenance-run summaries.
+
+## 79.0.9 - 2026-12-21
+
+- Added fingerprint coverage for operability receipts and maintenance-run summaries.
