@@ -2736,3 +2736,7 @@ All notable changes to this project are documented here.
 ## 47.0.10 - 2026-12-21
 
 - Added contract coverage for shortcut backup naming and collision avoidance.
+
+## 48.0.1 - 2026-12-21
+
+- Added presence coverage for WhatIf safety and non-destructive operation contracts.
