@@ -161,4 +161,5 @@ Assert-Maintenance ((Get-RollbackGuidance) -like '*annotated tag*') 'rollback gu
 Assert-Maintenance (Test-DocumentationParity -Primary 'Proxy Auto release gate' -Secondary 'Proxy Auto release gate' -Required @('Proxy','release gate')) 'documentation parity'
 $safeOutput = Get-SafeOutputExample
 Assert-Maintenance ($safeOutput.resultType -eq 'status' -and @($safeOutput.secretFields).Count -eq 0) 'safe output example'
+Assert-Maintenance (Test-DocumentationContract -Version '10.0.9' -Changelog '## 10.0.9 - 2026-12-20' -ReleaseHeading '# Release v10.0.9') 'documentation contract'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

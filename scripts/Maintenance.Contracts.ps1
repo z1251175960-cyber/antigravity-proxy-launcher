@@ -482,3 +482,8 @@ function Test-DocumentationParity {
 function Get-SafeOutputExample {
     [pscustomobject]@{ resultType = 'status'; proxyIdentity = 'http://127.0.0.1:7890'; secretFields = @(); note = 'identity only; no credentials' }
 }
+
+function Test-DocumentationContract {
+    param([string]$Version, [string]$Changelog, [string]$ReleaseHeading)
+    return [bool]($Version -match '^\d+\.\d+\.\d+$' -and $Changelog -match [regex]::Escape("## $Version -") -and $ReleaseHeading -eq "# Release v$Version")
+}
