@@ -609,4 +609,5 @@ Assert-Maintenance ((Get-V54JobGraphCount -Values @('a','b','c')) -eq 3) 'Added 
 Assert-Maintenance (Test-V54JobGraphShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for Actions job graph and required dependency checks.'
 Assert-Maintenance ((Test-V54JobGraphBound -Values @('a','b') -Maximum 2) -and -not (Test-V54JobGraphBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for Actions job graph and required dependency checks.'
 Assert-Maintenance ((Test-V54JobGraphSafeText -Value 'safe-text') -and -not (Test-V54JobGraphSafeText -Value 'token=hidden')) 'Added safe coverage for Actions job graph and required dependency checks.'
+$label = Get-V54JobGraphLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for Actions job graph and required dependency checks.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
