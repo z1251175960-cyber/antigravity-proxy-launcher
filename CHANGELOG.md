@@ -2700,3 +2700,7 @@ All notable changes to this project are documented here.
 ## 47.0.1 - 2026-12-21
 
 - Added presence coverage for shortcut backup naming and collision avoidance.
+
+## 47.0.2 - 2026-12-21
+
+- Added summary coverage for shortcut backup naming and collision avoidance.

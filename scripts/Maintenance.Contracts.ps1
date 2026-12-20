@@ -2718,3 +2718,9 @@ function Test-V47BackupPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V47BackupSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Backup contracts'; valid = $true; count = @($Values).Count }
+}

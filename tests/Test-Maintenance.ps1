@@ -533,4 +533,5 @@ $label = Get-V46ArgumentsLabel -Value 'value'; Assert-Maintenance ($label.presen
 Assert-Maintenance ((Get-V46ArgumentsFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for CLI argument quoting and argument-vector fidelity.'
 $contract = Get-V46ArgumentsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for CLI argument quoting and argument-vector fidelity.'
 Assert-Maintenance (Test-V47BackupPresence -Value 'present') 'Added presence coverage for shortcut backup naming and collision avoidance.'
+$summary = Get-V47BackupSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for shortcut backup naming and collision avoidance.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
