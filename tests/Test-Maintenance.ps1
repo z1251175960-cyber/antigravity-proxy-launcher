@@ -881,4 +881,5 @@ Assert-Maintenance ((Test-V81DeliveryBound -Values @('a','b') -Maximum 2) -and -
 Assert-Maintenance ((Test-V81DeliverySafeText -Value 'safe-text') -and -not (Test-V81DeliverySafeText -Value 'token=hidden')) 'Added safe coverage for final delivery integration and release closure.'
 $label = Get-V81DeliveryLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for final delivery integration and release closure.'
 Assert-Maintenance ((Get-V81DeliveryFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for final delivery integration and release closure.'
+$contract = Get-V81DeliveryContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for final delivery integration and release closure.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
