@@ -1453,3 +1453,10 @@ function Test-V26ErrorSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V26ErrorLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Error contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
