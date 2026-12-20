@@ -22,3 +22,10 @@ function Get-LauncherConfigFieldNames {
     param([Parameter(Mandatory)]$Config)
     return @($Config.PSObject.Properties.Name | Sort-Object)
 }
+
+function Test-LauncherConfigFieldSet {
+    param([Parameter(Mandatory)]$Config, [Parameter(Mandatory)][string[]]$AllowedNames)
+    $actual = @(Get-LauncherConfigFieldNames -Config $Config)
+    foreach ($name in $actual) { if ($AllowedNames -notcontains $name) { return $false } }
+    return $true
+}

@@ -18,4 +18,6 @@ Assert-Maintenance (Test-IsSemanticVersion -Value '2.0.2') 'semantic version acc
 Assert-Maintenance (-not (Test-IsSemanticVersion -Value '2.0')) 'incomplete version rejected'
 $fieldNames = @(Get-LauncherConfigFieldNames -Config ([pscustomobject]@{ Proxy = 'Auto'; SchemaVersion = 1 }))
 Assert-Maintenance ($fieldNames -join ',' -eq 'Proxy,SchemaVersion') 'configuration field inventory'
+Assert-Maintenance (Test-LauncherConfigFieldSet -Config ([pscustomobject]@{ Proxy = 'Auto' }) -AllowedNames @('Proxy','SchemaVersion')) 'allowed configuration fields'
+Assert-Maintenance (-not (Test-LauncherConfigFieldSet -Config ([pscustomobject]@{ Unknown = $true }) -AllowedNames @('Proxy'))) 'unknown configuration field'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
