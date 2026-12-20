@@ -1856,3 +1856,7 @@ All notable changes to this project are documented here.
 ## 25.0.10 - 2026-12-21
 
 - Added contract coverage for cross-host JSON shape, null, array, and canonical ordering.
+
+## 26.0.1 - 2026-12-21
+
+- Added presence coverage for stable error codes, contexts, and redaction.
