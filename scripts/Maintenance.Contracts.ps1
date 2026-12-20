@@ -3326,3 +3326,9 @@ function Get-V56RemoteFingerprint {
  param([Parameter(Mandatory)] $Value)
  return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
 }
+
+function Get-V56RemoteContract {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Version)
+ [pscustomobject]@{ domain = 'Remote contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
+}
