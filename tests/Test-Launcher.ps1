@@ -276,6 +276,7 @@ $workflowScript = Join-Path $root 'scripts\Test-Workflow.ps1'
 $workflowCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $workflowScript | ConvertFrom-Json
 Assert ($workflowCheck.valid -and $workflowCheck.dynamicShellExpression -eq $false) 'static workflow check'
 Assert ($workflowCheck.missing.Count -eq 0) 'workflow policy requirements'
+Assert ($workflowCheck.unsafeTrigger -eq $false) 'workflow must not use pull_request_target'
 $healthScript = Join-Path $root 'scripts\Get-RepositoryHealth.ps1'
 $health = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $healthScript -AsJson | ConvertFrom-Json
 Assert ($health.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -and $health.trackedFileCount -gt 5 -and $health.head) 'repository health summary'

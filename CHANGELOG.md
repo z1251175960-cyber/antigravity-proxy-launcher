@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.6 - 2026-12-20
+
+- Made workflow policy checks require full checkout history and the clean-tree
+  release gate.
+- Added a static guard against the broader `pull_request_target` trigger while
+  retaining ordinary `push` and `pull_request` validation.
+
 ## 1.0.5 - 2026-12-20
 
 - Extended repository health JSON with optional remote availability and

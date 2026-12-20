@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Run offline and live-safe tests (Windows PowerShell 5.1)
         shell: powershell
         run: ./tests/Test-Launcher.ps1
@@ -22,6 +24,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Run offline and live-safe tests (PowerShell 7)
         shell: pwsh
         run: ./tests/Test-Launcher.ps1
@@ -32,6 +36,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Run release gate
         shell: pwsh
         run: ./scripts/Test-Release.ps1 -ExpectedVersion (Get-Content ./VERSION).Trim() -RequireCleanTree

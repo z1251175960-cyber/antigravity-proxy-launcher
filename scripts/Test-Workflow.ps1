@@ -23,15 +23,20 @@ $required = @(
     'release-gate:',
     'needs: [powershell-51, powershell-7]',
     'actions/checkout@v4',
+    'fetch-depth: 0',
+    '-RequireCleanTree',
     './tests/Test-Launcher.ps1'
 )
 $missing = @($required | Where-Object { $text -notmatch [regex]::Escape($_) })
 $dynamicShell = $text -match 'shell:\s*\$\{\{'
+$unsafeTrigger = $text -match '(?m)^\s*pull_request_target\s*:'
 $result = [pscustomobject]@{
     path = $WorkflowPath
     valid = [bool]($missing.Count -eq 0 -and -not $dynamicShell)
     missing = $missing
     dynamicShellExpression = $dynamicShell
+    unsafeTrigger = $unsafeTrigger
 }
+if ($unsafeTrigger) { $result.valid = $false }
 if (-not $result.valid) { throw ($result | ConvertTo-Json -Depth 4 -Compress) }
 $result | ConvertTo-Json -Depth 4
