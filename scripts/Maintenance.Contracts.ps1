@@ -4584,3 +4584,9 @@ function Get-V77SchemaCompatSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'SchemaCompat contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V77SchemaCompatCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
