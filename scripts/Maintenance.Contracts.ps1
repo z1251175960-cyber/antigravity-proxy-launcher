@@ -313,3 +313,8 @@ function Test-CheckoutDepth {
     param([Parameter(Mandatory)][string]$Text)
     return [bool]($Text -match 'fetch-depth:\s*0')
 }
+
+function Test-WorkflowShell {
+    param([Parameter(Mandatory)][string]$Text, [Parameter(Mandatory)][string]$Shell)
+    return [bool]($Text -match "(?m)^\s+shell:\s*$([regex]::Escape($Shell))\s*$")
+}

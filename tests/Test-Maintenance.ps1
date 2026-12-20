@@ -113,4 +113,5 @@ Assert-Maintenance (Test-WorkflowPermission -Text 'permissions:`n  contents: rea
 Assert-Maintenance (Test-WorkflowTimeout -Text '    timeout-minutes: 15') 'workflow timeout'
 Assert-Maintenance (Test-WorkflowConcurrency -Text "concurrency:`n  cancel-in-progress: true") 'workflow concurrency'
 Assert-Maintenance (Test-CheckoutDepth -Text '          fetch-depth: 0') 'checkout depth'
+Assert-Maintenance (Test-WorkflowShell -Text '        shell: pwsh' -Shell 'pwsh') 'workflow shell'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
