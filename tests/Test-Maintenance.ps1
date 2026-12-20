@@ -847,4 +847,5 @@ $summary = Get-V78IntegrationReceiptSummary -Values @('a','b'); Assert-Maintenan
 Assert-Maintenance ((ConvertTo-V78IntegrationReceiptCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for cross-command integration receipts and consistency.'
 Assert-Maintenance ((Get-V78IntegrationReceiptCount -Values @('a','b','c')) -eq 3) 'Added count coverage for cross-command integration receipts and consistency.'
 Assert-Maintenance (Test-V78IntegrationReceiptShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for cross-command integration receipts and consistency.'
+Assert-Maintenance ((Test-V78IntegrationReceiptBound -Values @('a','b') -Maximum 2) -and -not (Test-V78IntegrationReceiptBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for cross-command integration receipts and consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
