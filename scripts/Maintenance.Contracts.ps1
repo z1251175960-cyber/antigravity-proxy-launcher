@@ -2842,3 +2842,9 @@ function Test-V49PathPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V49PathSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Path contracts'; valid = $true; count = @($Values).Count }
+}

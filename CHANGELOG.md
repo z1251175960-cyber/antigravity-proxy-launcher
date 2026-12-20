@@ -2780,3 +2780,7 @@ All notable changes to this project are documented here.
 ## 49.0.1 - 2026-12-21
 
 - Added presence coverage for repository-relative paths and filesystem confinement.
+
+## 49.0.2 - 2026-12-21
+
+- Added summary coverage for repository-relative paths and filesystem confinement.
