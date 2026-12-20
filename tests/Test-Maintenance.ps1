@@ -677,4 +677,5 @@ $summary = Get-V61TroubleshootingSummary -Values @('a','b'); Assert-Maintenance 
 Assert-Maintenance ((ConvertTo-V61TroubleshootingCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for troubleshooting code mapping and operator guidance.'
 Assert-Maintenance ((Get-V61TroubleshootingCount -Values @('a','b','c')) -eq 3) 'Added count coverage for troubleshooting code mapping and operator guidance.'
 Assert-Maintenance (Test-V61TroubleshootingShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for troubleshooting code mapping and operator guidance.'
+Assert-Maintenance ((Test-V61TroubleshootingBound -Values @('a','b') -Maximum 2) -and -not (Test-V61TroubleshootingBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for troubleshooting code mapping and operator guidance.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
