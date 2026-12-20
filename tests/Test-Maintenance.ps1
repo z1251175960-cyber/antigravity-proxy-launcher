@@ -545,4 +545,5 @@ $contract = Get-V47BackupContract -Version '32.0.1'; Assert-Maintenance ($contra
 Assert-Maintenance (Test-V48WhatIfPresence -Value 'present') 'Added presence coverage for WhatIf safety and non-destructive operation contracts.'
 $summary = Get-V48WhatIfSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for WhatIf safety and non-destructive operation contracts.'
 Assert-Maintenance ((ConvertTo-V48WhatIfCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for WhatIf safety and non-destructive operation contracts.'
+Assert-Maintenance ((Get-V48WhatIfCount -Values @('a','b','c')) -eq 3) 'Added count coverage for WhatIf safety and non-destructive operation contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
