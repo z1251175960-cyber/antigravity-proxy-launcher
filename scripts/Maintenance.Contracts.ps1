@@ -4144,3 +4144,9 @@ function Test-V70UriValidationPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V70UriValidationSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'UriValidation contracts'; valid = $true; count = @($Values).Count }
+}

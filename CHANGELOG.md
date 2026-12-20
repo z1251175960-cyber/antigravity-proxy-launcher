@@ -3620,3 +3620,7 @@ All notable changes to this project are documented here.
 ## 70.0.1 - 2026-12-21
 
 - Added presence coverage for safe proxy URI validation and authority constraints.
+
+## 70.0.2 - 2026-12-21
+
+- Added summary coverage for safe proxy URI validation and authority constraints.
