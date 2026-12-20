@@ -3456,3 +3456,9 @@ function Get-V58AssetsContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'Assets contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V59DocsParityPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}
