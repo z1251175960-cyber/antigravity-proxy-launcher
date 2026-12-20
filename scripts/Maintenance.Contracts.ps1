@@ -864,3 +864,9 @@ function Get-V17EnvironmentSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Environment contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V17EnvironmentCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
