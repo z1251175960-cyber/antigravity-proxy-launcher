@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.2 - 2026-12-20
+
+- Added canonical TLS server-name normalization for HTTPS proxy handshakes.
+- DNS names are lower-cased and IPv6 literals are passed without URI brackets,
+  preventing SNI/certificate lookup errors for bracketed proxy endpoints.
+
 ## 1.1.1 - 2026-12-20
 
 - Added isolated Windows `ProxyServer` entry parsing and preserved the

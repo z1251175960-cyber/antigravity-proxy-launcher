@@ -365,6 +365,21 @@ function New-ProxyCandidate {
     }
 }
 
+function ConvertTo-ProxyTlsServerName {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [Uri]$Uri)
+
+    $serverName = $Uri.DnsSafeHost.Trim('[', ']')
+    if ([string]::IsNullOrWhiteSpace($serverName)) {
+        throw 'HTTPS proxy URI does not contain a TLS server name.'
+    }
+    $address = $null
+    if ([Net.IPAddress]::TryParse($serverName, [ref]$address)) {
+        return $address.ToString()
+    }
+    return $serverName.ToLowerInvariant()
+}
+
 function Test-ProxyProtocol {
     [CmdletBinding()]
     param(
@@ -392,7 +407,7 @@ function Test-ProxyProtocol {
         # incorrectly mark the candidate as usable.
         if ($Candidate.Uri.Scheme -eq 'https') {
             $tlsStream = New-Object System.Net.Security.SslStream($stream, $false)
-            $tlsStream.AuthenticateAsClient($Candidate.Uri.Host)
+            $tlsStream.AuthenticateAsClient((ConvertTo-ProxyTlsServerName -Uri $Candidate.Uri))
             $tlsStream.ReadTimeout = $TimeoutMilliseconds
             $tlsStream.WriteTimeout = $TimeoutMilliseconds
             $stream = $tlsStream

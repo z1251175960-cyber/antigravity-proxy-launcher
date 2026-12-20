@@ -197,6 +197,10 @@ $windowsPlainEntry = ConvertFrom-WindowsProxyServerEntry -Value '127.0.0.1:7890'
 Assert ($windowsPlainEntry.Kind -eq 'http' -and $windowsPlainEntry.Proxy -eq 'http://127.0.0.1:7890') 'unqualified Windows proxy entries should default to HTTP'
 $windowsUnsafeEntry = ConvertFrom-WindowsProxyServerEntry -Value "https=127.0.0.1:8443`nX"
 Assert ($null -eq $windowsUnsafeEntry) 'Windows proxy entries must reject newlines'
+$tlsName = ConvertTo-ProxyTlsServerName -Uri ([Uri]::new('https://Example.TEST:8443'))
+Assert ($tlsName -eq 'example.test') 'TLS server names should be lower-case DNS names'
+$tlsIpv6Name = ConvertTo-ProxyTlsServerName -Uri ([Uri]::new('https://[0000:0000:0000:0000:0000:0000:0000:0001]:8443'))
+Assert ($tlsIpv6Name -eq '::1') 'TLS server names should normalize IPv6 literals'
 $candidateA = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Windows proxy'
 $candidateB = New-ProxyCandidate -Value 'http://127.0.0.1:7897' -Source 'Clash runtime'
 $mergedCandidates = @(Merge-ProxyCandidates -Candidates @($candidateA, $candidateB))
