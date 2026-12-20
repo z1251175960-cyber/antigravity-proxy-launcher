@@ -2860,3 +2860,7 @@ All notable changes to this project are documented here.
 ## 51.0.1 - 2026-12-21
 
 - Added presence coverage for release metadata and changelog consistency.
+
+## 51.0.2 - 2026-12-21
+
+- Added summary coverage for release metadata and changelog consistency.

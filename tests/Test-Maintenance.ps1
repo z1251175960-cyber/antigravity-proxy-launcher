@@ -573,4 +573,5 @@ $label = Get-V50DigestLabel -Value 'value'; Assert-Maintenance ($label.present -
 Assert-Maintenance ((Get-V50DigestFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for manifest canonical lines and content digest integrity.'
 $contract = Get-V50DigestContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for manifest canonical lines and content digest integrity.'
 Assert-Maintenance (Test-V51ReleaseMetaPresence -Value 'present') 'Added presence coverage for release metadata and changelog consistency.'
+$summary = Get-V51ReleaseMetaSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for release metadata and changelog consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

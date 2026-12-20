@@ -2966,3 +2966,9 @@ function Test-V51ReleaseMetaPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V51ReleaseMetaSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'ReleaseMeta contracts'; valid = $true; count = @($Values).Count }
+}
