@@ -2904,3 +2904,9 @@ function Test-V50DigestPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V50DigestSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Digest contracts'; valid = $true; count = @($Values).Count }
+}
