@@ -102,4 +102,6 @@ Assert-Maintenance (Test-TagAlignment -TagCommit 'abc' -HeadCommit 'abc') 'tag a
 Assert-Maintenance (-not (Test-TagAlignment -TagCommit 'abc' -HeadCommit 'def')) 'tag misalignment'
 $releaseSummary = Get-ReleaseMetadataSummary -Metadata ([pscustomobject]@{ versionMatches = $true; changelogEntry = $true; tagAnnotated = $true; tagMatchesHead = $true })
 Assert-Maintenance ($releaseSummary.versionMatches -and $releaseSummary.tagMatchesHead) 'release metadata summary'
+$artifact = Get-ArtifactHashRecord -Path 'docs\x.md' -Hash ('AB' * 32) -Bytes 2
+Assert-Maintenance ($artifact.path -eq 'docs/x.md' -and $artifact.sha256 -cmatch '^[a-f0-9]{64}$') 'artifact hash record'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

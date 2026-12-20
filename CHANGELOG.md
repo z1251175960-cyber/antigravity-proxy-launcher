@@ -1075,3 +1075,7 @@ All notable changes to this project are documented here.
 ## 6.0.7 - 2026-12-20
 
 - Added a release metadata summary projection.
+
+## 6.0.8 - 2026-12-20
+
+- Added normalized artifact hash records.
