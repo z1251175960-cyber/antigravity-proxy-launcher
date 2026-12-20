@@ -3396,3 +3396,7 @@ All notable changes to this project are documented here.
 ## 64.0.5 - 2026-12-21
 
 - Added shape coverage for bounded filesystem enumeration and scan limits.
+
+## 64.0.6 - 2026-12-21
+
+- Added bounded coverage for bounded filesystem enumeration and scan limits.
