@@ -1480,3 +1480,7 @@ All notable changes to this project are documented here.
 ## 16.0.6 - 2026-12-21
 
 - Added bounded coverage for launcher arguments, process isolation, and WhatIf behavior.
+
+## 16.0.7 - 2026-12-21
+
+- Added safe coverage for launcher arguments, process isolation, and WhatIf behavior.
