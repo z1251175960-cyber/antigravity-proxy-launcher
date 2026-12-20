@@ -1235,3 +1235,7 @@ All notable changes to this project are documented here.
 ## 10.0.7 - 2026-12-20
 
 - Added required-token documentation parity checking.
+
+## 10.0.8 - 2026-12-20
+
+- Added a credential-free structured output example.

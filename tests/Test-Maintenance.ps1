@@ -159,4 +159,6 @@ $guideSummary = Get-VerificationGuideSummary
 Assert-Maintenance (@($guideSummary.localTests).Count -eq 2 -and @($guideSummary.workflowJobs).Count -eq 3) 'verification guide summary'
 Assert-Maintenance ((Get-RollbackGuidance) -like '*annotated tag*') 'rollback guidance'
 Assert-Maintenance (Test-DocumentationParity -Primary 'Proxy Auto release gate' -Secondary 'Proxy Auto release gate' -Required @('Proxy','release gate')) 'documentation parity'
+$safeOutput = Get-SafeOutputExample
+Assert-Maintenance ($safeOutput.resultType -eq 'status' -and @($safeOutput.secretFields).Count -eq 0) 'safe output example'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

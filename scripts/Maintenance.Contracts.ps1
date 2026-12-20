@@ -478,3 +478,7 @@ function Test-DocumentationParity {
     foreach ($token in $Required) { if ($Primary -notmatch [regex]::Escape($token) -or $Secondary -notmatch [regex]::Escape($token)) { return $false } }
     return $true
 }
+
+function Get-SafeOutputExample {
+    [pscustomobject]@{ resultType = 'status'; proxyIdentity = 'http://127.0.0.1:7890'; secretFields = @(); note = 'identity only; no credentials' }
+}
