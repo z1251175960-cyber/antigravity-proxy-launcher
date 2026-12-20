@@ -3372,3 +3372,7 @@ All notable changes to this project are documented here.
 ## 63.0.9 - 2026-12-21
 
 - Added fingerprint coverage for rollback guidance and annotated-tag recovery.
+
+## 63.0.10 - 2026-12-21
+
+- Added contract coverage for rollback guidance and annotated-tag recovery.
