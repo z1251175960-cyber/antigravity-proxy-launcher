@@ -211,6 +211,8 @@ Assert ($noProxy -match '(^|,)127\.0\.0\.1(,|$)') '127.0.0.1 missing from NO_PRO
 Assert ($noProxy -split ',' -contains '::1') '::1 missing from NO_PROXY'
 $overrideValues = @(ConvertFrom-WindowsProxyOverride -Value '<local>;*.example.test; localhost')
 Assert ($overrideValues -contains 'localhost' -and $overrideValues -contains '*.example.test') 'Windows ProxyOverride conversion'
+$noProxyTokens = @(ConvertFrom-NoProxyValue -Values @('EXAMPLE.test,example.test;*.example.test', '::1'))
+Assert ($noProxyTokens.Count -eq 4 -and $noProxyTokens[0] -eq 'EXAMPLE.test') 'NO_PROXY separator normalization'
 $oldNoProxy = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
 try {
     $env:NO_PROXY = 'example.test'

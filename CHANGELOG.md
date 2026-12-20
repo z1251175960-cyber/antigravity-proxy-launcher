@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.4 - 2026-12-20
+
+- Normalized `NO_PROXY` from comma/semicolon-separated values with case-insensitive duplicate removal and newline rejection.
+- Preserved wildcard bypass entries and Windows `ProxyOverride` tokens in child-process environment injection.
+
 ## 0.6.3 - 2026-12-20
 
 - Added `New-LauncherResult` to centralize non-secret structured launch/validation fields across scripts and automation callers.

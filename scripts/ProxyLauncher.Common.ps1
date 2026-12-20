@@ -660,10 +660,27 @@ function Get-WindowsProxyBypassValue {
     return @(ConvertFrom-WindowsProxyOverride -Value ([string]$settings.ProxyOverride) | Select-Object -Unique)
 }
 
+function ConvertFrom-NoProxyValue {
+    [CmdletBinding()]
+    param([AllowEmptyCollection()] [string[]]$Values = @())
+
+    foreach ($value in $Values) {
+        foreach ($item in ([string]$value -split '[,;]')) {
+            $clean = $item.Trim()
+            if ($clean -and $clean -notmatch '[\r\n]') { $clean }
+        }
+    }
+}
+
 function Get-ProcessNoProxyValue {
     $existing = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
-    $values = @('localhost', '127.0.0.1', '::1') + @(([string]$existing) -split ',') + @(Get-WindowsProxyBypassValue)
-    return (($values | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique) -join ',')
+    $values = @('localhost', '127.0.0.1', '::1', [string]$existing) + @(Get-WindowsProxyBypassValue)
+    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    $normalized = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($value in (ConvertFrom-NoProxyValue -Values $values)) {
+        if ($seen.Add($value)) { [void]$normalized.Add($value) }
+    }
+    return ($normalized -join ',')
 }
 
 function ConvertTo-WindowsCommandLineArgument {
