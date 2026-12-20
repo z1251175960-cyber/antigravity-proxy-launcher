@@ -263,3 +263,8 @@ function Test-TagSubject {
     param([string]$TagName, [string]$Subject)
     return [bool]($TagName -and $Subject -eq "Release $TagName")
 }
+
+function Test-TagAlignment {
+    param([string]$TagCommit, [string]$HeadCommit)
+    return [bool]($TagCommit -and $HeadCommit -and $TagCommit -eq $HeadCommit)
+}
