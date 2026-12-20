@@ -745,4 +745,5 @@ $contract = Get-V67TimeoutContract -Version '32.0.1'; Assert-Maintenance ($contr
 Assert-Maintenance (Test-V68RetryPresence -Value 'present') 'Added presence coverage for retry budgets and bounded transient recovery.'
 $summary = Get-V68RetrySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for retry budgets and bounded transient recovery.'
 Assert-Maintenance ((ConvertTo-V68RetryCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for retry budgets and bounded transient recovery.'
+Assert-Maintenance ((Get-V68RetryCount -Values @('a','b','c')) -eq 3) 'Added count coverage for retry budgets and bounded transient recovery.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
