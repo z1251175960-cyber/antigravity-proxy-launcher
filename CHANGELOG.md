@@ -51,6 +51,11 @@ All notable changes to this project are documented here.
 - Added version/documentation consistency checks for release notes, changelog
   headings, and the testing guide.
 
+## 1.3.20 - 2026-12-20
+
+- Closed the 1.3 series with the clean-tree/tag release gate and documented
+  the required GitHub Actions and Release evidence.
+
 ## 1.3.10 - 2026-12-20
 
 - Expanded offline listener-parser coverage for localized LISTEN output,
