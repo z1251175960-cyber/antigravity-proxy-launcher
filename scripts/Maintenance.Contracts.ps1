@@ -4274,3 +4274,9 @@ function Get-V72SecurityInputSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'SecurityInput contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V72SecurityInputCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
