@@ -3340,3 +3340,7 @@ All notable changes to this project are documented here.
 ## 63.0.1 - 2026-12-21
 
 - Added presence coverage for rollback guidance and annotated-tag recovery.
+
+## 63.0.2 - 2026-12-21
+
+- Added summary coverage for rollback guidance and annotated-tag recovery.

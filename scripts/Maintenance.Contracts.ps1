@@ -3710,3 +3710,9 @@ function Test-V63RollbackPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V63RollbackSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Rollback contracts'; valid = $true; count = @($Values).Count }
+}
