@@ -12,7 +12,16 @@ $git = Get-Command git.exe -ErrorAction SilentlyContinue
 if (-not $git) { throw 'git.exe is required for repository health reporting.' }
 
 function Invoke-GitText([string[]]$Arguments) {
-    return ((& $git.Source -C $Root @Arguments 2>$null) -join "`n").Trim()
+    $savedErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $output = @(& $git.Source -C $Root @Arguments 2>$null)
+        $exitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $savedErrorActionPreference
+    }
+    if ($exitCode -ne 0) { return '' }
+    return ($output -join "`n").Trim()
 }
 
 $dirty = @(& $git.Source -C $Root status --porcelain 2>$null)

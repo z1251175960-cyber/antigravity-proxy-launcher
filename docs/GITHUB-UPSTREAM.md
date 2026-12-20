@@ -13,9 +13,9 @@
 - Repository: `https://github.com/z1251175960-cyber/antigravity-proxy-launcher`
 - 本地 `origin`：上述 fork；本地 `upstream`：原始仓库。
 - 已推送主分支：`main`，当前提交包含 `v0.2.1`–`v0.2.10`、`v0.3.0`–`v0.3.10`、`v0.4.0`–`v0.4.10`、`v0.5.0`–`v0.5.10`、`v0.6.0`–`v0.6.10`，以及修复 CI 注册表兼容性的 `v0.6.11`。
-- `v0.2.10`、`v0.4.10`、`v0.6.10` 和 `v0.6.11` 均已创建正式 GitHub Release；`v0.6.11` 用于修复 v0.6.10 的 CI 注册表兼容性问题。
+- `v0.2.10`、`v0.4.10`、`v0.6.10`、`v0.6.11` 和 `v0.7.10`、`v0.8.10` 均已创建正式 GitHub Release；`v0.6.11` 与 `v0.8.11` 分别用于修复对应系列的 CI 兼容性问题。
 
-本轮 `v0.7.0`–`v0.7.10` 与 `v0.8.0`–`v0.8.10` 已完成，其中 `.1`–`.10` 共 20 个增量版本；范围见 [`RELEASE-0.7-0.8-PLAN.md`](RELEASE-0.7-0.8-PLAN.md)，系列记录见 [`RELEASE-0.7.10.md`](RELEASE-0.7.10.md) 和 [`RELEASE-0.8.10.md`](RELEASE-0.8.10.md)。
+本轮 `v0.7.0`–`v0.7.10` 与 `v0.8.0`–`v0.8.10` 已完成，其中 `.1`–`.10` 共 20 个增量版本；之后 `v0.8.11` 修复了 Actions checkout 缺少可选 upstream ref 的兼容性问题。范围见 [`RELEASE-0.7-0.8-PLAN.md`](RELEASE-0.7-0.8-PLAN.md)，系列记录见 [`RELEASE-0.7.10.md`](RELEASE-0.7.10.md)、[`RELEASE-0.8.10.md`](RELEASE-0.8.10.md) 和 [`RELEASE-0.8.11.md`](RELEASE-0.8.11.md)。
 
 ## 已合入本地工作区的上游内容
 

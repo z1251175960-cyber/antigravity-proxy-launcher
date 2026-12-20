@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.8.11 - 2026-12-20
+
+- Fixed the repository health summary to tolerate a missing optional `upstream/main` ref in GitHub Actions checkouts.
+- Preserved strict failure behavior for required local Git metadata while treating absent optional remotes as empty fields.
+
 ## 0.8.10 - 2026-12-20
 
 - Finalized the second series and the complete 20-increment maintenance round with release documentation, manifest boundaries, and tagged verification instructions.
