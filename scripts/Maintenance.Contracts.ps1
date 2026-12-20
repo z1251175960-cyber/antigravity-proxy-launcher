@@ -2873,3 +2873,9 @@ function Test-V49PathBound {
  param([AllowNull()] [object[]]$Values = @(),[int]$Maximum = 256)
  return [bool](@($Values).Count -le $Maximum)
 }
+
+function Test-V49PathSafeText {
+ [CmdletBinding()]
+ param([AllowEmptyString()] [string]$Value = '')
+ return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
+}
