@@ -1131,3 +1131,7 @@ All notable changes to this project are documented here.
 ## 8.0.1 - 2026-12-20
 
 - Added remote URL classification.
+
+## 8.0.2 - 2026-12-20
+
+- Added a repository divergence summary.

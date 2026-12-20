@@ -345,3 +345,8 @@ function Get-RemoteUrlKind {
     if ($Url -match '^https?://') { return 'https' }
     return 'other'
 }
+
+function Get-RepositoryDivergenceSummary {
+    param([int]$Ahead = 0, [int]$Behind = 0)
+    [pscustomobject]@{ ahead = $Ahead; behind = $Behind; relation = if ($Ahead -gt 0 -and $Behind -gt 0) { 'diverged' } elseif ($Ahead -gt 0) { 'ahead' } elseif ($Behind -gt 0) { 'behind' } else { 'in_sync' } }
+}

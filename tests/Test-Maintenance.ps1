@@ -122,4 +122,5 @@ Assert-Maintenance ($runSummary.allSuccessful -and $runSummary.jobCount -eq 2) '
 $policySummary = Get-WorkflowPolicySummary -Check ([pscustomobject]@{ valid = $true; requiredJobs = @('a','b','c'); concurrencyConfigured = $true; timeoutCount = 3; readOnlyPermissions = $true })
 Assert-Maintenance ($policySummary.valid -and $policySummary.timeouts -eq 3 -and $policySummary.readOnly) 'workflow policy summary'
 Assert-Maintenance ((Get-RemoteUrlKind -Url 'https://github.com/example/repo.git') -eq 'github') 'remote URL kind'
+Assert-Maintenance ((Get-RepositoryDivergenceSummary -Ahead 2).relation -eq 'ahead') 'repository divergence summary'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
