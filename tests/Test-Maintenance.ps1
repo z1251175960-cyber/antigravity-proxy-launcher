@@ -837,4 +837,5 @@ $summary = Get-V77SchemaCompatSummary -Values @('a','b'); Assert-Maintenance ($s
 Assert-Maintenance ((ConvertTo-V77SchemaCompatCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for schema compatibility and additive-field policy.'
 Assert-Maintenance ((Get-V77SchemaCompatCount -Values @('a','b','c')) -eq 3) 'Added count coverage for schema compatibility and additive-field policy.'
 Assert-Maintenance (Test-V77SchemaCompatShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for schema compatibility and additive-field policy.'
+Assert-Maintenance ((Test-V77SchemaCompatBound -Values @('a','b') -Maximum 2) -and -not (Test-V77SchemaCompatBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for schema compatibility and additive-field policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
