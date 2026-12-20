@@ -251,4 +251,5 @@ Assert-Maintenance ((Test-V18StatusBound -Values @('a','b') -Maximum 2) -and -no
 Assert-Maintenance ((Test-V18StatusSafeText -Value 'safe-text') -and -not (Test-V18StatusSafeText -Value 'token=hidden')) 'Added safe coverage for status, health scope, and diagnostic projections.'
 $label = Get-V18StatusLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for status, health scope, and diagnostic projections.'
 Assert-Maintenance ((Get-V18StatusFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for status, health scope, and diagnostic projections.'
+$contract = Get-V18StatusContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for status, health scope, and diagnostic projections.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
