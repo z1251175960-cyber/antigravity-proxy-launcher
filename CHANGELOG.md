@@ -2712,3 +2712,7 @@ All notable changes to this project are documented here.
 ## 47.0.4 - 2026-12-21
 
 - Added count coverage for shortcut backup naming and collision avoidance.
+
+## 47.0.5 - 2026-12-21
+
+- Added shape coverage for shortcut backup naming and collision avoidance.

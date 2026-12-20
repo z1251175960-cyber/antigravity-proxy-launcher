@@ -2736,3 +2736,10 @@ function Get-V47BackupCount {
  param([AllowNull()] [object[]]$Values = @())
  return @($Values).Count
 }
+
+function Test-V47BackupShape {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] $Value,[Parameter(Mandatory)] [string[]]$RequiredNames)
+ foreach ($name in $RequiredNames) { if ($Value.PSObject.Properties.Name -notcontains $name) { return $false } }
+ return $true
+}

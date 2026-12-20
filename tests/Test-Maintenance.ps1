@@ -536,4 +536,5 @@ Assert-Maintenance (Test-V47BackupPresence -Value 'present') 'Added presence cov
 $summary = Get-V47BackupSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for shortcut backup naming and collision avoidance.'
 Assert-Maintenance ((ConvertTo-V47BackupCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for shortcut backup naming and collision avoidance.'
 Assert-Maintenance ((Get-V47BackupCount -Values @('a','b','c')) -eq 3) 'Added count coverage for shortcut backup naming and collision avoidance.'
+Assert-Maintenance (Test-V47BackupShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for shortcut backup naming and collision avoidance.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
