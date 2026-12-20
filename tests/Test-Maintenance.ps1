@@ -39,4 +39,5 @@ $socksReply = ConvertFrom-Socks5MethodReply -Bytes ([byte[]](5,2))
 Assert-Maintenance ($socksReply.version -eq 5 -and $socksReply.method -eq 2) 'SOCKS5 method reply parser'
 Assert-Maintenance ((Get-ProxyProtocolFailureCode -Scheme http -StatusCode 407) -eq 'http_auth_required') 'HTTP failure category'
 Assert-Maintenance ((Get-ProxyProtocolFailureCode -Scheme socks5 -StatusCode 2) -eq 'socks5_auth_required') 'SOCKS failure category'
+Assert-Maintenance ((ConvertTo-TlsServerName -Name '[Example.TEST].') -eq 'example.test') 'TLS server-name normalization'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

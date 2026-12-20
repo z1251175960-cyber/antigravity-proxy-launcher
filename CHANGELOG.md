@@ -939,3 +939,7 @@ All notable changes to this project are documented here.
 ## 3.0.3 - 2026-12-20
 
 - Added stable protocol failure categorization.
+
+## 3.0.4 - 2026-12-20
+
+- Added deterministic TLS server-name normalization.

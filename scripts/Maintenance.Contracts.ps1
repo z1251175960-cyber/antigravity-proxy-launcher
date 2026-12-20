@@ -89,3 +89,11 @@ function Get-ProxyProtocolFailureCode {
     if ($Scheme -eq 'https') { return 'tls_handshake_failed' }
     return 'protocol_rejected'
 }
+
+function ConvertTo-TlsServerName {
+    param([Parameter(Mandatory)][string]$Name)
+    $clean = $Name.Trim().TrimEnd('.')
+    if ($clean.StartsWith('[') -and $clean.EndsWith(']')) { $clean = $clean.Substring(1, $clean.Length - 2) }
+    if (-not $clean -or $clean -match '[\r\n]') { throw 'Invalid TLS server name.' }
+    return $clean.ToLowerInvariant()
+}
