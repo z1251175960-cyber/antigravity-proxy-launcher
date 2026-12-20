@@ -4014,3 +4014,9 @@ function Get-V67TimeoutContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'Timeout contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V68RetryPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

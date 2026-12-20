@@ -742,4 +742,5 @@ Assert-Maintenance ((Test-V67TimeoutSafeText -Value 'safe-text') -and -not (Test
 $label = Get-V67TimeoutLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for timeout policy and deadline propagation.'
 Assert-Maintenance ((Get-V67TimeoutFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for timeout policy and deadline propagation.'
 $contract = Get-V67TimeoutContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for timeout policy and deadline propagation.'
+Assert-Maintenance (Test-V68RetryPresence -Value 'present') 'Added presence coverage for retry budgets and bounded transient recovery.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
