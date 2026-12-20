@@ -2976,3 +2976,7 @@ All notable changes to this project are documented here.
 ## 53.0.10 - 2026-12-21
 
 - Added contract coverage for GitHub Actions permissions and trigger policy.
+
+## 54.0.1 - 2026-12-21
+
+- Added presence coverage for Actions job graph and required dependency checks.
