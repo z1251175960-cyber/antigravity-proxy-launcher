@@ -478,4 +478,5 @@ Assert-Maintenance ((ConvertTo-V41LaunchModeCanonicalKey -Value '  MIXED-Key  ')
 Assert-Maintenance ((Get-V41LaunchModeCount -Values @('a','b','c')) -eq 3) 'Added count coverage for launch mode selection and validation-only behavior.'
 Assert-Maintenance (Test-V41LaunchModeShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for launch mode selection and validation-only behavior.'
 Assert-Maintenance ((Test-V41LaunchModeBound -Values @('a','b') -Maximum 2) -and -not (Test-V41LaunchModeBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for launch mode selection and validation-only behavior.'
+Assert-Maintenance ((Test-V41LaunchModeSafeText -Value 'safe-text') -and -not (Test-V41LaunchModeSafeText -Value 'token=hidden')) 'Added safe coverage for launch mode selection and validation-only behavior.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
