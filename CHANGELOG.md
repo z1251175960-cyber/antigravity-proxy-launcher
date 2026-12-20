@@ -3764,3 +3764,7 @@ All notable changes to this project are documented here.
 ## 73.0.7 - 2026-12-21
 
 - Added safe coverage for credential-free fixtures and secret-safe test data.
+
+## 73.0.8 - 2026-12-21
+
+- Added label coverage for credential-free fixtures and secret-safe test data.

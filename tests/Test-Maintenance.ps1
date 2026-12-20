@@ -799,4 +799,5 @@ Assert-Maintenance ((Get-V73CredentialFixtureCount -Values @('a','b','c')) -eq 3
 Assert-Maintenance (Test-V73CredentialFixtureShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for credential-free fixtures and secret-safe test data.'
 Assert-Maintenance ((Test-V73CredentialFixtureBound -Values @('a','b') -Maximum 2) -and -not (Test-V73CredentialFixtureBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for credential-free fixtures and secret-safe test data.'
 Assert-Maintenance ((Test-V73CredentialFixtureSafeText -Value 'safe-text') -and -not (Test-V73CredentialFixtureSafeText -Value 'token=hidden')) 'Added safe coverage for credential-free fixtures and secret-safe test data.'
+$label = Get-V73CredentialFixtureLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for credential-free fixtures and secret-safe test data.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
