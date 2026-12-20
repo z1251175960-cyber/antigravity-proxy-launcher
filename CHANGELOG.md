@@ -169,3 +169,7 @@ All notable changes to this project are documented here.
 
 - Published the two-series maintenance roadmap for the downstream enhancement fork.
 - Documented the upstream review baseline and the 20-version verification policy.
+## 0.5.0 - 2026-12-20
+
+- Opened the second downstream maintenance round covering protocol correctness, discovery evidence, and operational hardening.
+- Recorded the v0.5/v0.6 scope and compatibility policy after the latest upstream fetch.
