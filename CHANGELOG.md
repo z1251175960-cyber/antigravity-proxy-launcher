@@ -3512,3 +3512,7 @@ All notable changes to this project are documented here.
 ## 67.0.4 - 2026-12-21
 
 - Added count coverage for timeout policy and deadline propagation.
+
+## 67.0.5 - 2026-12-21
+
+- Added shape coverage for timeout policy and deadline propagation.
