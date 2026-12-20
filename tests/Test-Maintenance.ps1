@@ -770,4 +770,5 @@ Assert-Maintenance (Test-V70UriValidationShape -Value ([pscustomobject]@{ alpha 
 Assert-Maintenance ((Test-V70UriValidationBound -Values @('a','b') -Maximum 2) -and -not (Test-V70UriValidationBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for safe proxy URI validation and authority constraints.'
 Assert-Maintenance ((Test-V70UriValidationSafeText -Value 'safe-text') -and -not (Test-V70UriValidationSafeText -Value 'token=hidden')) 'Added safe coverage for safe proxy URI validation and authority constraints.'
 $label = Get-V70UriValidationLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for safe proxy URI validation and authority constraints.'
+Assert-Maintenance ((Get-V70UriValidationFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for safe proxy URI validation and authority constraints.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
