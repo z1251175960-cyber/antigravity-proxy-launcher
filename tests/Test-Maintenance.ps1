@@ -679,4 +679,5 @@ Assert-Maintenance ((Get-V61TroubleshootingCount -Values @('a','b','c')) -eq 3) 
 Assert-Maintenance (Test-V61TroubleshootingShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for troubleshooting code mapping and operator guidance.'
 Assert-Maintenance ((Test-V61TroubleshootingBound -Values @('a','b') -Maximum 2) -and -not (Test-V61TroubleshootingBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for troubleshooting code mapping and operator guidance.'
 Assert-Maintenance ((Test-V61TroubleshootingSafeText -Value 'safe-text') -and -not (Test-V61TroubleshootingSafeText -Value 'token=hidden')) 'Added safe coverage for troubleshooting code mapping and operator guidance.'
+$label = Get-V61TroubleshootingLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for troubleshooting code mapping and operator guidance.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

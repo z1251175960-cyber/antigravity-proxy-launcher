@@ -3284,3 +3284,7 @@ All notable changes to this project are documented here.
 ## 61.0.7 - 2026-12-21
 
 - Added safe coverage for troubleshooting code mapping and operator guidance.
+
+## 61.0.8 - 2026-12-21
+
+- Added label coverage for troubleshooting code mapping and operator guidance.

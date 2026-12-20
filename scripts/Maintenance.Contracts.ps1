@@ -3623,3 +3623,10 @@ function Test-V61TroubleshootingSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V61TroubleshootingLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Troubleshooting contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
