@@ -4566,3 +4566,9 @@ function Get-V76CanonicalOrderFingerprint {
  param([Parameter(Mandatory)] $Value)
  return ((@($Value.PSObject.Properties.Name) | Sort-Object) -join '|')
 }
+
+function Get-V76CanonicalOrderContract {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Version)
+ [pscustomobject]@{ domain = 'CanonicalOrder contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
+}

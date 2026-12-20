@@ -3892,3 +3892,7 @@ All notable changes to this project are documented here.
 ## 76.0.9 - 2026-12-21
 
 - Added fingerprint coverage for canonical ordering and culture-independent sorting.
+
+## 76.0.10 - 2026-12-21
+
+- Added contract coverage for canonical ordering and culture-independent sorting.
