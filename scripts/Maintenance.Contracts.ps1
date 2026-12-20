@@ -4057,3 +4057,10 @@ function Test-V68RetrySafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V68RetryLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Retry contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
