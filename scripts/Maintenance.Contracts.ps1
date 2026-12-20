@@ -1732,3 +1732,9 @@ function Get-V31FinalSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Final contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V31FinalCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

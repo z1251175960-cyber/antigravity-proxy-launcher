@@ -374,4 +374,5 @@ Assert-Maintenance ((Get-V30MaintenanceFingerprint -Value ([pscustomobject]@{ be
 $contract = Get-V30MaintenanceContract -Version '12.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for maintenance-run receipts, dual-host checks, and operability.'
 Assert-Maintenance (Test-V31FinalPresence -Value 'present') 'Added presence coverage for final reproducibility, delivery, and release integration.'
 $summary = Get-V31FinalSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for final reproducibility, delivery, and release integration.'
+Assert-Maintenance ((ConvertTo-V31FinalCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for final reproducibility, delivery, and release integration.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
