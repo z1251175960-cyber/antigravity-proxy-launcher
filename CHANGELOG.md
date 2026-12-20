@@ -907,3 +907,7 @@ All notable changes to this project are documented here.
 ## 2.0.5 - 2026-12-20
 
 - Added culture-independent bounded integer conversion.
+
+## 2.0.6 - 2026-12-20
+
+- Added canonical boolean text conversion.

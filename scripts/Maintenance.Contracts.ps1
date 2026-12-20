@@ -37,3 +37,9 @@ function ConvertTo-BoundedInteger {
     if ($number -lt $Minimum -or $number -gt $Maximum) { throw 'Value is outside the permitted range.' }
     return $number
 }
+
+function ConvertTo-CanonicalBooleanText {
+    param([Parameter(Mandatory)]$Value)
+    if ($Value -is [bool]) { return ([bool]$Value).ToString().ToLowerInvariant() }
+    switch ([string]$Value.Trim().ToLowerInvariant()) { 'true' { return 'true' }; 'false' { return 'false' }; default { throw 'Value must be true or false.' } }
+}

@@ -23,4 +23,6 @@ Assert-Maintenance (-not (Test-LauncherConfigFieldSet -Config ([pscustomobject]@
 Assert-Maintenance ((ConvertTo-BoundedInteger -Value '7' -Minimum 1 -Maximum 10) -eq 7) 'bounded integer conversion'
 $boundedFailed = $false; try { ConvertTo-BoundedInteger -Value 11 -Minimum 1 -Maximum 10 | Out-Null } catch { $boundedFailed = $true }
 Assert-Maintenance $boundedFailed 'bounded integer rejects out-of-range value'
+Assert-Maintenance ((ConvertTo-CanonicalBooleanText -Value $true) -eq 'true') 'boolean true canonicalization'
+Assert-Maintenance ((ConvertTo-CanonicalBooleanText -Value 'FALSE') -eq 'false') 'boolean false canonicalization'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
