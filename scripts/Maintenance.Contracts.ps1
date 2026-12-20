@@ -1974,3 +1974,9 @@ function Test-V35Ipv6Presence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V35Ipv6Summary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Ipv6 contracts'; valid = $true; count = @($Values).Count }
+}
