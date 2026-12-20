@@ -1612,3 +1612,7 @@ All notable changes to this project are documented here.
 ## 19.0.9 - 2026-12-21
 
 - Added fingerprint coverage for deterministic release manifest and digest integrity.
+
+## 19.0.10 - 2026-12-21
+
+- Added contract coverage for deterministic release manifest and digest integrity.
