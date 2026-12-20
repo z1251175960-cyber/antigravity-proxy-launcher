@@ -650,4 +650,5 @@ Assert-Maintenance (Test-V58AssetsShape -Value ([pscustomobject]@{ alpha = 1; be
 Assert-Maintenance ((Test-V58AssetsBound -Values @('a','b') -Maximum 2) -and -not (Test-V58AssetsBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for release asset receipts and download integrity.'
 Assert-Maintenance ((Test-V58AssetsSafeText -Value 'safe-text') -and -not (Test-V58AssetsSafeText -Value 'token=hidden')) 'Added safe coverage for release asset receipts and download integrity.'
 $label = Get-V58AssetsLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for release asset receipts and download integrity.'
+Assert-Maintenance ((Get-V58AssetsFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for release asset receipts and download integrity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
