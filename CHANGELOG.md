@@ -1187,3 +1187,7 @@ All notable changes to this project are documented here.
 ## 9.0.5 - 2026-12-20
 
 - Added safe repository-relative path conversion.
+
+## 9.0.6 - 2026-12-20
+
+- Added invariant UTF-8 byte conversion.

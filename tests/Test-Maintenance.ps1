@@ -142,4 +142,5 @@ Assert-Maintenance ((Get-CultureIndependentKey -Value 'A10') -ne (Get-CultureInd
 Assert-Maintenance ((ConvertTo-LfText -Text "a`r`nb") -eq "a`nb") 'LF text normalization'
 $relative = ConvertTo-RepositoryRelativePath -Path (Join-Path $root 'VERSION') -Root $root
 Assert-Maintenance ($relative -eq 'VERSION') 'repository relative path'
+Assert-Maintenance ((Get-Utf8Bytes -Text 'abc').Count -eq 3) 'UTF-8 byte conversion'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

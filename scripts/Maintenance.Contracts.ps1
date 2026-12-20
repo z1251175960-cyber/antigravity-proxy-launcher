@@ -417,3 +417,8 @@ function ConvertTo-RepositoryRelativePath {
     if (-not $full.StartsWith($base, [StringComparison]::OrdinalIgnoreCase)) { throw 'Path is outside repository root.' }
     return $full.Substring($base.Length).Replace('\','/')
 }
+
+function Get-Utf8Bytes {
+    param([AllowEmptyString()][string]$Text)
+    return [Text.Encoding]::UTF8.GetBytes($Text)
+}
