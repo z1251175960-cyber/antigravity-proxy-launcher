@@ -654,4 +654,5 @@ Assert-Maintenance ((Get-V58AssetsFingerprint -Value ([pscustomobject]@{ beta = 
 $contract = Get-V58AssetsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for release asset receipts and download integrity.'
 Assert-Maintenance (Test-V59DocsParityPresence -Value 'present') 'Added presence coverage for documentation parity and release heading contracts.'
 $summary = Get-V59DocsParitySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for documentation parity and release heading contracts.'
+Assert-Maintenance ((ConvertTo-V59DocsParityCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for documentation parity and release heading contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

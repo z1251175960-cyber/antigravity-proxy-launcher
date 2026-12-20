@@ -3468,3 +3468,9 @@ function Get-V59DocsParitySummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'DocsParity contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V59DocsParityCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
