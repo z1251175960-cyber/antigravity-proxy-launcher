@@ -576,4 +576,5 @@ Assert-Maintenance (Test-V51ReleaseMetaPresence -Value 'present') 'Added presenc
 $summary = Get-V51ReleaseMetaSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for release metadata and changelog consistency.'
 Assert-Maintenance ((ConvertTo-V51ReleaseMetaCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for release metadata and changelog consistency.'
 Assert-Maintenance ((Get-V51ReleaseMetaCount -Values @('a','b','c')) -eq 3) 'Added count coverage for release metadata and changelog consistency.'
+Assert-Maintenance (Test-V51ReleaseMetaShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for release metadata and changelog consistency.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
