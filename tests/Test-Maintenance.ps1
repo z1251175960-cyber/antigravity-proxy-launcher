@@ -75,4 +75,6 @@ $scope = Get-HealthScopeDefinition -SkipAppCheck
 Assert-Maintenance ($scope.scope -eq 'proxy_only' -and @($scope.criteria).Count -eq 1) 'health scope definition'
 Assert-Maintenance (ConvertTo-StatusBoolean -Value 1) 'status boolean true'
 Assert-Maintenance (-not (ConvertTo-StatusBoolean -Value $null)) 'status boolean null'
+$endpoint = Get-SafeEndpointMetadata -Uri ([Uri]::new('https://example.test/token'))
+Assert-Maintenance ($endpoint.scheme -eq 'https' -and $endpoint.host -eq 'example.test' -and -not $endpoint.hasQuery) 'safe endpoint metadata'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

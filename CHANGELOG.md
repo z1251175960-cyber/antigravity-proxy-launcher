@@ -1015,3 +1015,7 @@ All notable changes to this project are documented here.
 ## 5.0.2 - 2026-12-20
 
 - Added status boolean normalization.
+
+## 5.0.3 - 2026-12-20
+
+- Added secret-free endpoint metadata.

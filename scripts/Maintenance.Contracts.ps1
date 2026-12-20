@@ -197,3 +197,8 @@ function ConvertTo-StatusBoolean {
     param([AllowNull()]$Value)
     return [bool]$Value
 }
+
+function Get-SafeEndpointMetadata {
+    param([Parameter(Mandatory)][Uri]$Uri)
+    [pscustomobject]@{ scheme = $Uri.Scheme; host = $Uri.Host; port = $Uri.Port; pathLength = $Uri.AbsolutePath.Length; hasQuery = [bool]$Uri.Query; hasFragment = [bool]$Uri.Fragment }
+}
