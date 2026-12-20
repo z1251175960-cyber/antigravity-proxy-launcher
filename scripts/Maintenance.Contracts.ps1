@@ -1763,3 +1763,10 @@ function Test-V31FinalSafeText {
  param([AllowEmptyString()] [string]$Value = '')
  return [bool]($Value -notmatch '[\r\n]' -and $Value -notmatch '(?i)(token|secret)\s*=')
 }
+
+function Get-V31FinalLabel {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ $text = if ($null -eq $Value) { '' } else { [string]$Value }
+ [pscustomobject]@{ domain = 'Final contracts'; value = $text; present = [bool](-not [string]::IsNullOrWhiteSpace($text)) }
+}
