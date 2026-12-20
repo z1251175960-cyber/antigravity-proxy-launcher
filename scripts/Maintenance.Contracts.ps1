@@ -2848,3 +2848,9 @@ function Get-V49PathSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Path contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V49PathCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}

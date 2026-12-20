@@ -554,4 +554,5 @@ Assert-Maintenance ((Get-V48WhatIfFingerprint -Value ([pscustomobject]@{ beta = 
 $contract = Get-V48WhatIfContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for WhatIf safety and non-destructive operation contracts.'
 Assert-Maintenance (Test-V49PathPresence -Value 'present') 'Added presence coverage for repository-relative paths and filesystem confinement.'
 $summary = Get-V49PathSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for repository-relative paths and filesystem confinement.'
+Assert-Maintenance ((ConvertTo-V49PathCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for repository-relative paths and filesystem confinement.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
