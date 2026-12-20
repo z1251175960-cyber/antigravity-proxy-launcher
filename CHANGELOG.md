@@ -1456,3 +1456,7 @@ All notable changes to this project are documented here.
 ## 15.0.10 - 2026-12-21
 
 - Added contract coverage for candidate discovery, deduplication, and limits.
+
+## 16.0.1 - 2026-12-21
+
+- Added presence coverage for launcher arguments, process isolation, and WhatIf behavior.
