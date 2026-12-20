@@ -735,4 +735,5 @@ $contract = Get-V66OutputBudgetContract -Version '32.0.1'; Assert-Maintenance ($
 Assert-Maintenance (Test-V67TimeoutPresence -Value 'present') 'Added presence coverage for timeout policy and deadline propagation.'
 $summary = Get-V67TimeoutSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for timeout policy and deadline propagation.'
 Assert-Maintenance ((ConvertTo-V67TimeoutCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for timeout policy and deadline propagation.'
+Assert-Maintenance ((Get-V67TimeoutCount -Values @('a','b','c')) -eq 3) 'Added count coverage for timeout policy and deadline propagation.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
