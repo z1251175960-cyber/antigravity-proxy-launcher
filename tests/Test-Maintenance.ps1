@@ -206,4 +206,5 @@ Assert-Maintenance (Test-V14ProtocolPresence -Value 'present') 'Added presence c
 $summary = Get-V14ProtocolSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 Assert-Maintenance ((ConvertTo-V14ProtocolCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 Assert-Maintenance ((Get-V14ProtocolCount -Values @('a','b','c')) -eq 3) 'Added count coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
+Assert-Maintenance (Test-V14ProtocolShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for HTTP, SOCKS5, TLS, and protocol result contracts.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

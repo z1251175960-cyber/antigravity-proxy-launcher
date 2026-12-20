@@ -1392,3 +1392,7 @@ All notable changes to this project are documented here.
 ## 14.0.4 - 2026-12-21
 
 - Added count coverage for HTTP, SOCKS5, TLS, and protocol result contracts.
+
+## 14.0.5 - 2026-12-21
+
+- Added shape coverage for HTTP, SOCKS5, TLS, and protocol result contracts.
