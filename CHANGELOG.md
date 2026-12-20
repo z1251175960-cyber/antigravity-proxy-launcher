@@ -3896,3 +3896,7 @@ All notable changes to this project are documented here.
 ## 76.0.10 - 2026-12-21
 
 - Added contract coverage for canonical ordering and culture-independent sorting.
+
+## 77.0.1 - 2026-12-21
+
+- Added presence coverage for schema compatibility and additive-field policy.

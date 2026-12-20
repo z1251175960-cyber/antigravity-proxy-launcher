@@ -4572,3 +4572,9 @@ function Get-V76CanonicalOrderContract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'CanonicalOrder contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V77SchemaCompatPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

@@ -832,4 +832,5 @@ Assert-Maintenance ((Test-V76CanonicalOrderSafeText -Value 'safe-text') -and -no
 $label = Get-V76CanonicalOrderLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for canonical ordering and culture-independent sorting.'
 Assert-Maintenance ((Get-V76CanonicalOrderFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for canonical ordering and culture-independent sorting.'
 $contract = Get-V76CanonicalOrderContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for canonical ordering and culture-independent sorting.'
+Assert-Maintenance (Test-V77SchemaCompatPresence -Value 'present') 'Added presence coverage for schema compatibility and additive-field policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
