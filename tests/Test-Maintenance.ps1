@@ -601,4 +601,5 @@ Assert-Maintenance ((Test-V53ActionsBound -Values @('a','b') -Maximum 2) -and -n
 Assert-Maintenance ((Test-V53ActionsSafeText -Value 'safe-text') -and -not (Test-V53ActionsSafeText -Value 'token=hidden')) 'Added safe coverage for GitHub Actions permissions and trigger policy.'
 $label = Get-V53ActionsLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for GitHub Actions permissions and trigger policy.'
 Assert-Maintenance ((Get-V53ActionsFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for GitHub Actions permissions and trigger policy.'
+$contract = Get-V53ActionsContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for GitHub Actions permissions and trigger policy.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
