@@ -746,4 +746,5 @@ Assert-Maintenance (Test-V68RetryPresence -Value 'present') 'Added presence cove
 $summary = Get-V68RetrySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for retry budgets and bounded transient recovery.'
 Assert-Maintenance ((ConvertTo-V68RetryCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for retry budgets and bounded transient recovery.'
 Assert-Maintenance ((Get-V68RetryCount -Values @('a','b','c')) -eq 3) 'Added count coverage for retry budgets and bounded transient recovery.'
+Assert-Maintenance (Test-V68RetryShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for retry budgets and bounded transient recovery.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
