@@ -1808,3 +1808,7 @@ All notable changes to this project are documented here.
 ## 24.0.8 - 2026-12-21
 
 - Added label coverage for bounded filesystem access and path confinement.
+
+## 24.0.9 - 2026-12-21
+
+- Added fingerprint coverage for bounded filesystem access and path confinement.
