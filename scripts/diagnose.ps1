@@ -34,7 +34,7 @@ if ($RequestTimeoutSeconds -lt 1 -or $RequestTimeoutSeconds -gt 60) {
 $selected = $null
 try {
     $selected = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy
-    $Proxy = $selected.Uri.AbsoluteUri.TrimEnd('/')
+    $Proxy = ConvertTo-ProxyEndpointDisplay -Uri $selected.Uri
     if (-not $AsJson) { Write-Host "== Selected proxy $Proxy ($($selected.Source))" }
 } catch {
     Write-Warning "No verified proxy available: $($_.Exception.Message)"

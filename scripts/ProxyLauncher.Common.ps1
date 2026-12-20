@@ -67,6 +67,19 @@ function ConvertTo-ChromiumBypassList {
     return ($normalized -join ';')
 }
 
+function ConvertTo-ProxyEndpointDisplay {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [Uri]$Uri)
+
+    $displayHost = $Uri.Host.Trim('[', ']')
+    if ($displayHost -match ':') {
+        $address = $null
+        if ([Net.IPAddress]::TryParse($displayHost, [ref]$address)) { $displayHost = $address.ToString() }
+        $displayHost = "[$displayHost]"
+    }
+    return '{0}://{1}:{2}' -f $Uri.Scheme, $displayHost, $Uri.Port
+}
+
 function New-LauncherResult {
     [CmdletBinding()]
     param(

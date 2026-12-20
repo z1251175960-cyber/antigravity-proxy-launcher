@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.7.5 - 2026-12-20
+
+- Added `ConvertTo-ProxyEndpointDisplay` to produce a stable scheme/host/port display without replaying URI paths or user-info fields.
+- Launcher, status, and endpoint diagnostics now share the same IPv4/IPv6-safe endpoint formatter.
+
 ## 0.7.4 - 2026-12-20
 
 - Added `Get-LauncherConfigMetadata` for non-secret configuration existence, size, timestamp, schema, and load-error reporting.
