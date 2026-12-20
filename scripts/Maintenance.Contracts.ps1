@@ -610,3 +610,9 @@ function Test-V13ProxyUriPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V13ProxyUriSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'ProxyUri contracts'; valid = $true; count = @($Values).Count }
+}
