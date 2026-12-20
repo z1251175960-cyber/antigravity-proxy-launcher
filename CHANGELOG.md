@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.0 - 2026-12-20
+
+- Opened the stable-operations series for versioned JSON contracts, explicit
+  diagnostic controls, and reproducible release artifacts.
+- Preserved the v0.9 transport behavior and the upstream/fork provenance
+  boundary.
+
 ## 0.9.10 - 2026-12-20
 
 - Closed the v0.9 transport-and-diagnostics series with a reproducible

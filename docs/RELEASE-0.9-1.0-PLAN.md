@@ -44,3 +44,7 @@ release metadata, and the tagged release gate.
 - `v1.0.8`: make release manifests self-describing and reproducible.
 - `v1.0.9`: add cross-version contract checks to the release suite.
 - `v1.0.10`: finalize the round and publish the verified release evidence.
+
+The `v1.0.0` baseline is now open after the v0.9 series was closed. The
+versioned JSON additions are additive: existing fields and command-line
+compatibility remain the default contract.
