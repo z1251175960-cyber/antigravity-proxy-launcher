@@ -335,4 +335,5 @@ $contract = Get-V26ErrorContract -Version '12.0.1'; Assert-Maintenance ($contrac
 Assert-Maintenance (Test-V27SecurityPresence -Value 'present') 'Added presence coverage for security boundaries, credential safety, and unsafe input rejection.'
 $summary = Get-V27SecuritySummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for security boundaries, credential safety, and unsafe input rejection.'
 Assert-Maintenance ((ConvertTo-V27SecurityCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for security boundaries, credential safety, and unsafe input rejection.'
+Assert-Maintenance ((Get-V27SecurityCount -Values @('a','b','c')) -eq 3) 'Added count coverage for security boundaries, credential safety, and unsafe input rejection.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

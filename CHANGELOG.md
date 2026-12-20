@@ -1908,3 +1908,7 @@ All notable changes to this project are documented here.
 ## 27.0.3 - 2026-12-21
 
 - Added canonical coverage for security boundaries, credential safety, and unsafe input rejection.
+
+## 27.0.4 - 2026-12-21
+
+- Added count coverage for security boundaries, credential safety, and unsafe input rejection.
