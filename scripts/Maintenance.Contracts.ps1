@@ -2030,3 +2030,9 @@ function Get-V35Ipv6Contract {
  param([Parameter(Mandatory)] [string]$Version)
  [pscustomobject]@{ domain = 'Ipv6 contracts'; version = $Version; valid = [bool]($Version -match '^\d+\.\d+\.\d+$') }
 }
+
+function Test-V36HttpPresence {
+ [CmdletBinding()]
+ param([AllowNull()] [object]$Value)
+ return [bool]($null -ne $Value)
+}

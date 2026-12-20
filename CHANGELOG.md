@@ -2256,3 +2256,7 @@ All notable changes to this project are documented here.
 ## 35.0.10 - 2026-12-21
 
 - Added contract coverage for IPv6 authority parsing and address canonicalization.
+
+## 36.0.1 - 2026-12-21
+
+- Added presence coverage for HTTP status parsing and protocol error taxonomy.
