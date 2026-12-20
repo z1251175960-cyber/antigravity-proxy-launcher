@@ -694,4 +694,5 @@ Assert-Maintenance ((Get-V62VerifyGuideFingerprint -Value ([pscustomobject]@{ be
 $contract = Get-V62VerifyGuideContract -Version '32.0.1'; Assert-Maintenance ($contract.valid -and $contract.domain) 'Added contract coverage for verification guide host coverage and command order.'
 Assert-Maintenance (Test-V63RollbackPresence -Value 'present') 'Added presence coverage for rollback guidance and annotated-tag recovery.'
 $summary = Get-V63RollbackSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for rollback guidance and annotated-tag recovery.'
+Assert-Maintenance ((ConvertTo-V63RollbackCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for rollback guidance and annotated-tag recovery.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

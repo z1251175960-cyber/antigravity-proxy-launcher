@@ -3716,3 +3716,9 @@ function Get-V63RollbackSummary {
  param([AllowNull()] [object[]]$Values = @())
  [pscustomobject]@{ domain = 'Rollback contracts'; valid = $true; count = @($Values).Count }
 }
+
+function ConvertTo-V63RollbackCanonicalKey {
+ [CmdletBinding()]
+ param([Parameter(Mandatory)] [string]$Value)
+ return $Value.Trim().ToLowerInvariant()
+}
