@@ -337,6 +337,8 @@ $statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
 $statusJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -AsJson | ConvertFrom-Json
 Assert ($statusJson.resultSchemaVersion -eq 1 -and $statusJson.resultType -eq 'status' -and $statusJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'status version reporting'
 Assert ($null -ne $statusJson.persistentProxyVariables) 'status persistent proxy summary'
+$statusSkipped = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -NoConfig -Proxy 'http://127.0.0.1:1' -SkipAppCheck -AsJson | ConvertFrom-Json
+Assert ($statusSkipped.appCheckSkipped -and -not $statusSkipped.appFound -and $null -eq $statusSkipped.appError) 'status should support skipping optional app discovery'
 $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
 $manifestJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript | ConvertFrom-Json
 Assert ($manifestJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'release manifest version'

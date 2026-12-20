@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.3 - 2026-12-20
+
+- Added `Get-AntigravityProxyStatus.ps1 -SkipAppCheck` for environments that
+  only need network diagnostics and do not have Antigravity installed.
+- JSON status output records `appCheckSkipped` so callers can distinguish an
+  intentional omission from a failed executable lookup.
+
 ## 1.0.2 - 2026-12-20
 
 - Added `diagnose.ps1 -ProxyTimeoutMilliseconds` so proxy discovery and curl

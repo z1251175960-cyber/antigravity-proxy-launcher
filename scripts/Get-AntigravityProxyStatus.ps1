@@ -10,7 +10,8 @@ param(
     [switch]$AllowRemoteProxy,
     [switch]$AsJson,
     [switch]$Compact,
-    [switch]$IncludeDiscoveryReport
+    [switch]$IncludeDiscoveryReport,
+    [switch]$SkipAppCheck
 )
 
 $ErrorActionPreference = 'Stop'
@@ -37,7 +38,10 @@ $ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList
 
 $app = $null
 $appError = $null
-try { $app = Find-AntigravityPath -ExplicitPath $AppPath } catch { $appError = $_.Exception.Message }
+$appCheckSkipped = [bool]$SkipAppCheck
+if (-not $SkipAppCheck) {
+    try { $app = Find-AntigravityPath -ExplicitPath $AppPath } catch { $appError = $_.Exception.Message }
+}
 
 $candidate = $null
 $proxyError = $null
@@ -75,6 +79,7 @@ $status = [pscustomobject]@{
     appPath                  = $app
     appFound                 = [bool]$app
     appError                 = $appError
+    appCheckSkipped          = $appCheckSkipped
     proxyUrl                 = if ($candidate) { ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri } else { $null }
     proxySource              = if ($candidate) { $candidate.Source } else { $null }
     proxySources             = if ($candidate) { @($candidate.Sources) } else { @() }
