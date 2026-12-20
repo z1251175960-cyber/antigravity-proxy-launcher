@@ -439,4 +439,5 @@ Assert-Maintenance ((Get-V37DiscoveryOrderCount -Values @('a','b','c')) -eq 3) '
 Assert-Maintenance (Test-V37DiscoveryOrderShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for discovery source ordering and deterministic deduplication.'
 Assert-Maintenance ((Test-V37DiscoveryOrderBound -Values @('a','b') -Maximum 2) -and -not (Test-V37DiscoveryOrderBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for discovery source ordering and deterministic deduplication.'
 Assert-Maintenance ((Test-V37DiscoveryOrderSafeText -Value 'safe-text') -and -not (Test-V37DiscoveryOrderSafeText -Value 'token=hidden')) 'Added safe coverage for discovery source ordering and deterministic deduplication.'
+$label = Get-V37DiscoveryOrderLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for discovery source ordering and deterministic deduplication.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
