@@ -570,4 +570,5 @@ Assert-Maintenance (Test-V50DigestShape -Value ([pscustomobject]@{ alpha = 1; be
 Assert-Maintenance ((Test-V50DigestBound -Values @('a','b') -Maximum 2) -and -not (Test-V50DigestBound -Values @('a','b','c') -Maximum 2)) 'Added bounded coverage for manifest canonical lines and content digest integrity.'
 Assert-Maintenance ((Test-V50DigestSafeText -Value 'safe-text') -and -not (Test-V50DigestSafeText -Value 'token=hidden')) 'Added safe coverage for manifest canonical lines and content digest integrity.'
 $label = Get-V50DigestLabel -Value 'value'; Assert-Maintenance ($label.present -and $label.value -eq 'value') 'Added label coverage for manifest canonical lines and content digest integrity.'
+Assert-Maintenance ((Get-V50DigestFingerprint -Value ([pscustomobject]@{ beta = 2; alpha = 1 })) -eq 'alpha|beta') 'Added fingerprint coverage for manifest canonical lines and content digest integrity.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
