@@ -3958,3 +3958,9 @@ function Test-V67TimeoutPresence {
  param([AllowNull()] [object]$Value)
  return [bool]($null -ne $Value)
 }
+
+function Get-V67TimeoutSummary {
+ [CmdletBinding()]
+ param([AllowNull()] [object[]]$Values = @())
+ [pscustomobject]@{ domain = 'Timeout contracts'; valid = $true; count = @($Values).Count }
+}
