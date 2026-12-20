@@ -706,4 +706,5 @@ Assert-Maintenance (Test-V64FileBudgetPresence -Value 'present') 'Added presence
 $summary = Get-V64FileBudgetSummary -Values @('a','b'); Assert-Maintenance ($summary.valid -and $summary.count -eq 2) 'Added summary coverage for bounded filesystem enumeration and scan limits.'
 Assert-Maintenance ((ConvertTo-V64FileBudgetCanonicalKey -Value '  MIXED-Key  ') -eq 'mixed-key') 'Added canonical coverage for bounded filesystem enumeration and scan limits.'
 Assert-Maintenance ((Get-V64FileBudgetCount -Values @('a','b','c')) -eq 3) 'Added count coverage for bounded filesystem enumeration and scan limits.'
+Assert-Maintenance (Test-V64FileBudgetShape -Value ([pscustomobject]@{ alpha = 1; beta = 2 }) -RequiredNames @('alpha','beta')) 'Added shape coverage for bounded filesystem enumeration and scan limits.'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green
