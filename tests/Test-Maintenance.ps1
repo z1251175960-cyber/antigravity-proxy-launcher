@@ -28,4 +28,5 @@ Assert-Maintenance ((ConvertTo-CanonicalBooleanText -Value 'FALSE') -eq 'false')
 Assert-Maintenance (Test-IsLoopbackEndpoint -HostName '127.0.0.1') 'IPv4 loopback'
 Assert-Maintenance (Test-IsLoopbackEndpoint -HostName 'localhost') 'localhost loopback'
 Assert-Maintenance (-not (Test-IsLoopbackEndpoint -HostName 'example.test')) 'remote endpoint rejected'
+Assert-Maintenance ((ConvertTo-CanonicalProxyText -Proxy 'HTTP://LOCALHOST:7890') -eq 'http://localhost:7890') 'canonical proxy text'
 Write-Host 'All maintenance contract tests passed.' -ForegroundColor Green

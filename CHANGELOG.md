@@ -915,3 +915,7 @@ All notable changes to this project are documented here.
 ## 2.0.7 - 2026-12-20
 
 - Added a safe loopback endpoint predicate.
+
+## 2.0.8 - 2026-12-20
+
+- Added canonical proxy endpoint text.

@@ -51,3 +51,10 @@ function Test-IsLoopbackEndpoint {
     if (-not [Net.IPAddress]::TryParse($HostName.Trim().Trim('[',']'), [ref]$address)) { return $false }
     return [bool][Net.IPAddress]::IsLoopback($address)
 }
+
+function ConvertTo-CanonicalProxyText {
+    param([Parameter(Mandatory)][string]$Proxy)
+    $uri = [Uri]::new($Proxy)
+    if (-not $uri.IsAbsoluteUri -or $uri.Scheme -notin @('http','https','socks5')) { throw 'Unsupported proxy URL.' }
+    return ('{0}://{1}:{2}' -f $uri.Scheme.ToLowerInvariant(), $uri.Host.ToLowerInvariant(), $uri.Port)
+}
