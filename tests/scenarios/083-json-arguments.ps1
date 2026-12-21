@@ -40,3 +40,8 @@ Scenario 'Reject unescaped controls but preserve escaped tabs in a string' {
     Reject-Arguments ('["a' + [char]1 + 'b"]')
     Equal @(ConvertFrom-LauncherArgumentsJson '["\t",""]') @("`t",'')
 }
+
+Scenario 'Accept JSON spaces and line breaks but not a non-breaking delimiter' {
+    Equal @(ConvertFrom-LauncherArgumentsJson ("`r`n[" + ' "abc"' + "`t,`n" + '"def"] ')) @('abc','def')
+    Reject-Arguments ('["x",' + [char]160 + '"y"]')
+}
