@@ -29,3 +29,8 @@ Scenario 'Verify a supplied app location during preview but do not include its p
     Equal $r.appPathPinned $true
     Check (-not $r.PSObject.Properties['appPath'])
 }
+
+Scenario 'Reject a missing explicit app even for a no-write preview' {
+    Reject { Preview missing.lnk @{AppPath=(Join-Path $temp 'private-fixture\Antigravity.exe')} } 'not found'
+    Check (-not [IO.File]::Exists((Join-Path $temp 'missing.lnk')))
+}
