@@ -7551,3 +7551,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 167.0.8 - 2026-12-22
 
 - [Regression / profile-schema](docs/RELEASE-167.0.8.md): Exercise a list-based profile through the actual loader and available schema validator.
+
+## 167.0.9 - 2026-12-22
+
+- [Regression / profile-schema](docs/RELEASE-167.0.9.md): Reject unknown fields, mixed arguments and invalid ranges in both available validators.

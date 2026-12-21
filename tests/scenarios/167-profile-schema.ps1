@@ -76,3 +76,13 @@ Scenario 'Exercise a list-based profile through the actual loader and available 
     Equal $valid $true
     Equal (Read-LauncherConfig $file).ArgumentList @('','a b')
 }
+
+Scenario 'Reject unknown fields, mixed arguments and invalid ranges in both available validators' {
+    foreach ($text in '{"vendor":true}','{"Arguments":"x","ArgumentList":[]}','{"DiscoveryBudgetMilliseconds":42}','{"ProxyTimeoutMilliseconds":0}') {
+        $file = Join-Path $temp 'bad-schema.json'
+        [IO.File]::WriteAllText($file,$text)
+        $rejected = -not (Get-LauncherConfigCheck $file).valid
+        if ($PSVersionTable.PSVersion.Major -ge 7) { $rejected = $rejected -and -not (Test-Json -Json $text -Schema $schemaText -ErrorAction SilentlyContinue) }
+        Equal $rejected $true
+    }
+}
