@@ -54,8 +54,8 @@ function ConvertTo-ChromiumBypassList {
     [CmdletBinding()]
     param([Parameter(Mandatory)] [string]$Value)
 
-    if ([string]::IsNullOrWhiteSpace($Value) -or $Value -match '["\r\n]') {
-        throw 'ChromiumBypassList must be non-empty and must not contain quotes or newlines.'
+    if ([string]::IsNullOrWhiteSpace($Value) -or $Value -match '["\x00\r\n]') {
+        throw 'ChromiumBypassList must be non-empty and must not contain quotes, NUL or newlines.'
     }
     $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
     $normalized = New-Object 'System.Collections.Generic.List[string]'
@@ -1092,23 +1092,34 @@ function ConvertFrom-LauncherArgumentsJson {
     [CmdletBinding()]
     param([AllowEmptyString()] [string]$Json = '')
 
-    if ([string]::IsNullOrWhiteSpace($Json)) { return @() }
-    # Windows PowerShell and PowerShell 7 materialize an empty JSON array
-    # differently (the latter can surface it as $null).  Recognize the
-    # canonical empty-array token before applying the type guard so the
-    # ArgumentsJson contract remains identical on both hosts.
-    if ($Json.Trim() -eq '[]') { return @() }
-    try { $parsed = $Json | ConvertFrom-Json -ErrorAction Stop }
-    catch { throw "ArgumentsJson must be a JSON array of strings: $($_.Exception.Message)" }
-    if ($null -eq $parsed -or $parsed -is [string] -or $parsed -isnot [System.Collections.IEnumerable]) {
-        throw 'ArgumentsJson must be a JSON array of strings.'
+    $invalid = 'ArgumentsJson must be a JSON array of strings.'
+    if ([string]::IsNullOrWhiteSpace($Json)) { throw $invalid }
+    # Windows PowerShell preserves top-level arrays. PowerShell 7 enumerates
+    # them and may coerce ISO dates, so use its built-in JSON DOM for argv.
+    $values = [Collections.Generic.List[string]]::new()
+    if ($PSVersionTable.PSEdition -eq 'Core') {
+        try { $document = [System.Text.Json.JsonDocument]::Parse($Json) }
+        catch { throw $invalid }
+        try {
+            if ($document.RootElement.ValueKind -ne 'Array') { throw $invalid }
+            foreach ($element in $document.RootElement.EnumerateArray()) {
+                if ($element.ValueKind -ne 'String') { throw $invalid }
+                $values.Add($element.GetString())
+            }
+        } finally { $document.Dispose() }
+    } else {
+        try { $parsed = ConvertFrom-Json -InputObject $Json -ErrorAction Stop }
+        catch { throw $invalid }
+        if ($parsed -isnot [array]) { throw $invalid }
+        foreach ($item in $parsed) {
+            if ($item -isnot [string]) { throw $invalid }
+            $values.Add($item)
+        }
     }
-    $values = @()
-    foreach ($item in @($parsed)) {
-        if ($item -isnot [string]) { throw 'ArgumentsJson must contain only strings.' }
-        $values += [string]$item
+    foreach ($value in $values) {
+        if ($value.IndexOf([char]0) -ge 0) { throw 'ArgumentsJson must not contain NUL characters.' }
     }
-    return $values
+    return $values.ToArray()
 }
 
 function New-AntigravityStartInfo {
@@ -1122,10 +1133,20 @@ function New-AntigravityStartInfo {
         [switch]$UseChromiumProxy
     )
 
+    if ($null -eq $ArgumentList) { $ArgumentList = @() }
     if ($Arguments -and $ArgumentList.Count) {
         throw 'Pass either Arguments or ArgumentList, not both.'
     }
-    if ($ArgumentList.Count) { $Arguments = Join-WindowsCommandLineArguments -ArgumentList $ArgumentList }
+    if ($ArgumentList.Count) {
+        # Match switches as tokens, not text inside a quoted data argument.
+        $hasServer = $ArgumentList -match '^--proxy-server(?:=|$)'
+        $hasBypass = $ArgumentList -match '^--proxy-bypass-list(?:=|$)'
+        $Arguments = Join-WindowsCommandLineArguments -ArgumentList $ArgumentList
+    } else {
+        $hasServer = $Arguments -match '(^|\s)"?--proxy-server(?:=|\s|$)'
+        $hasBypass = $Arguments -match '(^|\s)"?--proxy-bypass-list(?:=|\s|$)'
+    }
+    if ($Arguments.IndexOf([char]0) -ge 0) { throw 'Arguments must not contain NUL characters.' }
 
     $psi = [System.Diagnostics.ProcessStartInfo]::new()
     $psi.FileName = $AppPath
@@ -1134,11 +1155,13 @@ function New-AntigravityStartInfo {
     $psi.WorkingDirectory = Split-Path -Path $AppPath -Parent
     $effectiveArguments = $Arguments.Trim()
     if ($UseChromiumProxy) {
-        if ($effectiveArguments -notmatch '(^|\s)--proxy-server(?:=|\s)') {
-            $effectiveArguments = "--proxy-server=$ProxyUrl $effectiveArguments".Trim()
+        if (-not $hasServer) {
+            $serverArgument = ConvertTo-WindowsCommandLineArgument -Value "--proxy-server=$ProxyUrl"
+            $effectiveArguments = "$serverArgument $effectiveArguments".Trim()
         }
-        if ($effectiveArguments -notmatch '(^|\s)--proxy-bypass-list(?:=|\s)') {
-            $effectiveArguments = "--proxy-bypass-list=$ChromiumBypassList $effectiveArguments".Trim()
+        if (-not $hasBypass) {
+            $bypassArgument = ConvertTo-WindowsCommandLineArgument -Value "--proxy-bypass-list=$ChromiumBypassList"
+            $effectiveArguments = "$bypassArgument $effectiveArguments".Trim()
         }
     }
     $psi.Arguments = $effectiveArguments

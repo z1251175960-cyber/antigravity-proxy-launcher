@@ -45,7 +45,8 @@ if (-not $NoConfig -and -not (Test-Path -LiteralPath $ConfigPath) -and $configWa
 }
 if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
 if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
-if (-not $PSBoundParameters.ContainsKey('Arguments')) { $Arguments = $config.Arguments }
+$hasArgumentsJson = $PSBoundParameters.ContainsKey('ArgumentsJson')
+if (-not $hasArgumentsJson -and -not $PSBoundParameters.ContainsKey('Arguments')) { $Arguments = $config.Arguments }
 if (-not $PSBoundParameters.ContainsKey('StartupTimeoutSeconds')) { $StartupTimeoutSeconds = $config.StartupTimeoutSeconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $config.ProxyProbeTarget }
@@ -54,10 +55,12 @@ if ($config.SkipWindowCheck) { $SkipWindowCheck = $true }
 if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
 $useChromiumProxy = $config.UseChromiumProxy -and -not $NoChromiumProxy
 
-if ($Arguments -and $ArgumentsJson) {
+if ($hasArgumentsJson -and $PSBoundParameters.ContainsKey('Arguments')) {
     throw 'Pass either -Arguments or -ArgumentsJson, not both.'
 }
-$argumentList = if ($ArgumentsJson) { ConvertFrom-LauncherArgumentsJson -Json $ArgumentsJson } else { @() }
+# An empty array returned from an if expression becomes $null in PowerShell.
+[string[]]$argumentList = @()
+if ($hasArgumentsJson) { $argumentList = @(ConvertFrom-LauncherArgumentsJson -Json $ArgumentsJson) }
 
 if ($StartupTimeoutSeconds -lt 1 -or $StartupTimeoutSeconds -gt 300) {
     throw 'StartupTimeoutSeconds must be between 1 and 300.'

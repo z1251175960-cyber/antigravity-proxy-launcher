@@ -398,6 +398,7 @@ try {
 }
 
 Write-Host '[5/6] Environment injection without parent mutation'
+& (Join-Path $PSScriptRoot 'Test-LauncherArguments.ps1')
 $before = [Environment]::GetEnvironmentVariable('HTTP_PROXY', 'Process')
 $output = Join-Path ([IO.Path]::GetTempPath()) "antigravity-launch-test-$PID.txt"
 try {
