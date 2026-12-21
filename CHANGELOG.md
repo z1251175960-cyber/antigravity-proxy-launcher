@@ -7247,3 +7247,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 160.0.2 - 2026-12-22
 
 - [Regression / bypass-sources](docs/RELEASE-160.0.2.md): Read only the parent process when Windows settings are disabled.
+
+## 160.0.3 - 2026-12-22
+
+- [Regression / bypass-sources](docs/RELEASE-160.0.3.md): Ignore an inherited wildcard when only Windows rules are selected.

@@ -19,3 +19,11 @@ Scenario 'Read only the parent process when Windows settings are disabled' {
     Equal $s.inheritedCount 3
     Equal $s.hasWildcard $true
 }
+
+Scenario 'Ignore an inherited wildcard when only Windows rules are selected' {
+    function Get-InheritedNoProxyValue { throw 'unexpected environment access' }
+    $s = Get-ProcessNoProxyValue -AsSummary -NoProxySource Windows
+    Equal $s.hasWildcard $false
+    Equal $s.inheritedCount 0
+    Equal $s.windowsCount 2
+}
