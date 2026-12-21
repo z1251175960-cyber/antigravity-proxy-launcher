@@ -42,3 +42,11 @@ Scenario 'Retain user additions in isolation and canonicalize duplicate loopback
     Equal $s.additionalCount 2
     Equal $s.hasWildcard $false
 }
+
+Scenario 'Do not confuse an explicit wildcard with one inherited from the environment' {
+    $s = Get-ProcessNoProxyValue -AsSummary -NoProxySource None -AdditionalNoProxy '*'
+    Equal $s.hasWildcard $true
+    Equal $s.inheritedCount 0
+    Equal $s.windowsCount 0
+    Equal $s.count 4
+}
