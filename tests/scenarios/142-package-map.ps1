@@ -32,3 +32,7 @@ Scenario 'Reject case-only entry aliases and noncanonical ZIP separators' {
         Reject { Get-LauncherPayloadFile $root $entry } 'Unknown portable'
     }
 }
+
+Scenario 'Reject missing runtime inputs by their logical portable name' {
+    Reject { Get-LauncherPayloadFile $temp 'scripts/diagnose.ps1' } 'Missing portable source: scripts/diagnose.ps1'
+}
