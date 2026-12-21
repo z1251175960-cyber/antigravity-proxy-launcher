@@ -78,3 +78,8 @@ Scenario 'Tell the user which check is offline for incompatible switches' {
     Equal $r.errorContext 'plan_mode'
     Check ($r.hint -match 'offline')
 }
+
+Scenario 'Provide recovery instructions for both owner conflicts and malformed proxy addresses' {
+    Equal (Failed-Plan @{Proxy='localhost:8080';AllowRemoteProxy=$true;RequireOwnerPath=$true}).errorContext 'owner_policy'
+    Equal (Failed-Plan @{Proxy='private-fixture'}).errorContext 'proxy_value'
+}
