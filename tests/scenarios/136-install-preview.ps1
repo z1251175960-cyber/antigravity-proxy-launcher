@@ -71,3 +71,12 @@ Scenario 'Reopen and verify an isolated real shortcut without launching it' {
     Equal $r.appPathPinned $true
     Check ([IO.File]::Exists($r.shortcutPath))
 }
+
+Scenario 'Check agreement between independent metadata inspection and the install result' {
+    $o = @{ShortcutName='check [1].lnk';ShortcutDirectory=$temp;AsJson=$true}
+    $created = & $installer -AppPath $app @o | ConvertFrom-Json
+    $readback = & $metadataTool @o | ConvertFrom-Json
+    Equal $created.shortcutPath $readback.shortcutPath
+    Equal $readback.ownedByProject $true
+    Equal $readback.backupCount 0
+}
