@@ -25,17 +25,26 @@ function Invoke-GitText([string[]]$Arguments) {
     return ($output -join "`n").Trim()
 }
 
-$dirty = @(& $git.Source -C $Root status --porcelain 2>$null)
+if ((Invoke-GitText @('rev-parse','--is-inside-work-tree')) -cne 'true' -or
+    (Invoke-GitText @('rev-parse','--show-prefix'))) {
+    throw 'Root must be a Git checkout root.'
+}
+$head = Invoke-GitText @('rev-parse','--verify','HEAD^{commit}')
+if (-not $head) { throw 'Repository health requires an existing HEAD commit.' }
+$dirty = @(& $git.Source -C $Root status --porcelain --untracked-files=all 2>$null)
+if ($LASTEXITCODE) { throw 'Cannot determine working tree status.' }
 $tags = @(& $git.Source -C $Root tag --list 'v*' 2>$null)
-$upstreamHead = Invoke-GitText @('rev-parse', 'upstream/main')
-$originHead = Invoke-GitText @('rev-parse', 'origin/main')
+if ($LASTEXITCODE) { throw 'Cannot load repository tags.' }
+$versions = @($tags | Where-Object { $_ -cmatch '\Av[0-9]+\.[0-9]+\.[0-9]+\z' })
+$upstreamHead = Invoke-GitText @('rev-parse','--verify','refs/remotes/upstream/main^{commit}')
+$originHead = Invoke-GitText @('rev-parse','--verify','refs/remotes/origin/main^{commit}')
 $originUrl = Invoke-GitText @('remote', 'get-url', 'origin')
 $upstreamUrl = Invoke-GitText @('remote', 'get-url', 'upstream')
 $headTags = @(& $git.Source -C $Root tag --points-at HEAD 2>$null)
 $behindUpstream = $null
 $aheadOfUpstream = $null
 if ($upstreamHead) {
-    $divergence = Invoke-GitText @('rev-list', '--left-right', '--count', 'upstream/main...HEAD')
+    $divergence = Invoke-GitText @('rev-list', '--left-right', '--count', 'refs/remotes/upstream/main...HEAD')
     if ($divergence -match '^\s*(?<behind>\d+)\s+(?<ahead>\d+)\s*$') {
         $behindUpstream = [int]$Matches.behind
         $aheadOfUpstream = [int]$Matches.ahead
@@ -52,7 +61,9 @@ else { 'unavailable' }
 $result = [pscustomobject]@{
     root = $Root
     version = Get-LauncherVersion -Root $Root
-    head = Invoke-GitText @('rev-parse', 'HEAD')
+    head = $head
+    remoteStateScope = 'local_tracking_refs'
+    headMatchesOrigin = if ($originHead) { $head -ceq $originHead } else { $null }
     branch = Invoke-GitText @('branch', '--show-current')
     upstreamHead = if ($upstreamHead) { $upstreamHead } else { $null }
     upstreamAvailable = [bool]$upstreamHead
@@ -67,7 +78,8 @@ $result = [pscustomobject]@{
     dirtyCount = $dirty.Count
     trackedFileCount = @(& $git.Source -C $Root ls-files 2>$null).Count
     tagCount = $tags.Count
-    latestTag = if ($tags.Count) { $tags | Sort-Object { try { [Version]($_ -replace '^v','') } catch { [Version]'0.0.0' } } -Descending | Select-Object -First 1 } else { $null }
+    versionTagCount = $versions.Count
+    latestTag = if ($versions.Count) { $versions | Sort-Object { try { [Version]($_ -replace '^v','') } catch { [Version]'0.0.0' } } -Descending | Select-Object -First 1 } else { $null }
     headTags = @($headTags)
     headTagged = [bool]($headTags.Count -gt 0)
     upstreamRelation = $upstreamRelation

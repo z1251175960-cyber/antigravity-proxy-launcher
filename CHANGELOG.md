@@ -7799,3 +7799,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 173.0.10 - 2026-12-22
 
 - [Regression / remote-privacy](docs/RELEASE-173.0.10.md): Prove the command sanitizes both actual remotes in a temporary Git repository.
+
+## 174.0.1 - 2026-12-22
+
+- [Change / checkout-health](docs/RELEASE-174.0.1.md): Make checkout health distinguish local refs, root validity and origin state. Reject a plain source folder rather than returning an empty clean repository.
