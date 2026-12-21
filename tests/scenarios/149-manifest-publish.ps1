@@ -12,3 +12,10 @@ Scenario 'Write a new file through a staged rename without leaving any temporary
     Equal ([IO.File]::ReadAllText($report)) ($json + "`n")
     Equal @([IO.Directory]::GetFiles((Join-Path $temp 'exports'))) @($report)
 }
+
+Scenario 'Prevent accidental use of VERSION or PowerShell source as a report location' {
+    foreach ($name in 'VERSION','run.ps1','file.json.tmp') {
+        Reject { Write-TestReport (Join-Path $dir $name) } 'JSON file'
+    }
+    Equal ([IO.File]::ReadAllText((Join-Path $dir 'VERSION'))) '12.3.4'
+}
