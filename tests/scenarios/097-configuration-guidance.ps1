@@ -44,3 +44,9 @@ Scenario 'Identify the supported schema without copying a submitted value' {
     Assert-Guide 'schema_version' 'SchemaVersion 1'
     Check ((Get-LauncherConfigurationHint 'schema_type') -ne (Get-LauncherConfigurationHint other))
 }
+
+Scenario 'Guide callers toward a single argv representation' {
+    [IO.File]::WriteAllText($file,'{"Arguments":"private-fixture","ArgumentList":[""]}')
+    Assert-Guide 'argument_conflict' 'ArgumentList'
+    Check ((Get-LauncherConfigurationHint 'field_type_or_range') -ne (Get-LauncherConfigurationHint other))
+}

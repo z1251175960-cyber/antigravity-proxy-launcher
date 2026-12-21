@@ -416,6 +416,8 @@ function Get-LauncherConfigurationHint {
         'duplicate_field' { return 'Remove duplicate properties, including names differing only by case.' }
         'schema_type' { return 'Use an integer for SchemaVersion, not a quoted string.' }
         'schema_version' { return 'Use a compatible launcher or migrate the profile to SchemaVersion 1.' }
+        'argument_conflict' { return 'Set ArgumentList to an array of strings or use Arguments, not both.' }
+        'field_type_or_range' { return 'Check field types: booleans and integer timeouts must not be quoted.' }
         default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
     }
 }
