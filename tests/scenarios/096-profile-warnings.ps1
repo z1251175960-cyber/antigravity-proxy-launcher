@@ -20,3 +20,7 @@ Scenario 'Flag competing bypass assignments in raw arguments' {
 Scenario 'Warn when a direct mode switch can override Chromium settings' {
     Assert-Warnings '{"ArgumentList":["--no-proxy-server"]}' @('direct_mode_switch')
 }
+
+Scenario 'Report a competing PAC switch without returning its contents' {
+    Assert-Warnings '{"Arguments":"--proxy-pac-url=private-fixture"}' @('pac_switch')
+}
