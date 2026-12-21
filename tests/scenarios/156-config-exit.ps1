@@ -32,3 +32,10 @@ Scenario 'Elevate valid warnings to exit three only on explicit request' {
     Equal $LASTEXITCODE 3
     Equal ($json | ConvertFrom-Json).valid $true
 }
+
+Scenario 'Give input errors priority over warning and drift exits' {
+    $null = & $tool -ConfigOnly -ConfigPath $bad -FailOn Warning -Compact
+    Equal $LASTEXITCODE 2
+    $null = & $tool -ConfigOnly -NoConfig -CompareConfigPath $bad -FailOn Change -Compact
+    Equal $LASTEXITCODE 2
+}

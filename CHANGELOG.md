@@ -7095,3 +7095,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 156.0.4 - 2026-12-22
 
 - [Regression / config-exit](docs/RELEASE-156.0.4.md): Elevate valid warnings to exit three only on explicit request.
+
+## 156.0.5 - 2026-12-22
+
+- [Regression / config-exit](docs/RELEASE-156.0.5.md): Give input errors priority over warning and drift exits.
