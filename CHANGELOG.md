@@ -5695,3 +5695,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 121.0.4 - 2026-12-22
 
 - [Change / error-precedence](docs/RELEASE-121.0.4.md): Classify an early child exit independently from startup timing.
+
+## 121.0.5 - 2026-12-22
+
+- [Change / error-precedence](docs/RELEASE-121.0.5.md): Distinguish the startup window timeout from the protocol deadline.

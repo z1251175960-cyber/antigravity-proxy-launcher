@@ -129,6 +129,7 @@ function Get-LauncherErrorCode {
         '^AppPath must' { return 'app_path_invalid' }
         '^Antigravity is already running' { return 'app_already_running' }
         '^Antigravity exited during startup' { return 'app_exited' }
+        '^Antigravity did not create a visible window' { return 'app_window_timeout' }
         '^RequireOwnerPath' { return 'owner_policy_conflict' }
         '^Discovery budget exhausted' { return 'discovery_budget_exhausted' }
         '^DiscoveryMaxCandidates reached' { return 'discovery_limit_reached' }

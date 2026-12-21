@@ -15,3 +15,7 @@ Scenario 'Identify a running application without suggesting that the proxy faile
 Scenario 'Classify an early child exit independently from startup timing' {
     Equal (Get-LauncherErrorCode 'Antigravity exited during startup (PID 10, code 1).') 'app_exited'
 }
+
+Scenario 'Distinguish the startup window timeout from the protocol deadline' {
+    Equal (Get-LauncherErrorCode 'Antigravity did not create a visible window within 20 seconds (PID 2).') 'app_window_timeout'
+}
