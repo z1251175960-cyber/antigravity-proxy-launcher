@@ -24,3 +24,9 @@ Scenario 'Do not turn an empty inventory into a rejection' {
     Equal $r.allDiscoveredCandidatesRejected $false
     Equal $r.candidateCount 0
 }
+
+Scenario 'Expose whether enumeration and all permitted attempts completed' {
+    Equal (Get-ProxyDiscoveryReport -Candidates $inventory).inventoryComplete $true
+    Equal (Get-ProxyDiscoveryReport -Candidates $inventory -MaxCandidates 2).inventoryComplete $false
+    Equal (Get-ProxyDiscoveryReport -Candidates @()).inventoryComplete $true
+}
