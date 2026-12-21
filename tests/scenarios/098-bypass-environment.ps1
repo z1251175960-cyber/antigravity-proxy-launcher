@@ -27,3 +27,8 @@ Scenario 'Preserve scoped hosts, network masks and IPv6 without parsing them as 
 Scenario 'Retain the original order and case before the deterministic merge' {
     Equal @(ConvertFrom-NoProxyValue -Values @('one;TWO','ONE,two')) @('one', 'TWO', 'ONE', 'two')
 }
+
+Scenario 'Translate the Windows local marker only for registry data' {
+    Equal @(ConvertFrom-WindowsProxyOverride '<LoCaL>,*.example.test') @('localhost','*.example.test')
+    Equal @(ConvertFrom-NoProxyValue @('<local>')) @('<local>')
+}

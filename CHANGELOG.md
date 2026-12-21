@@ -4787,3 +4787,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 98.0.7 - 2026-12-22
 
 - [Regression / bypass-environment](docs/RELEASE-98.0.7.md): Retain the original order and case before the deterministic merge.
+
+## 98.0.8 - 2026-12-22
+
+- [Regression / bypass-environment](docs/RELEASE-98.0.8.md): Translate the Windows local marker only for registry data.
