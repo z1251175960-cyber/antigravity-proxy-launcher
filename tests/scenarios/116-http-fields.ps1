@@ -40,3 +40,8 @@ Scenario 'Do not accept a control byte embedded in a header value' {
     Equal (Test-ProxyHttpField ('X-Note: private-fixture'+[char]0+'end')) $false
     Reject { Read-Field ('X-Note: private-fixture'+[char]0+'end') } 'Invalid HTTP header'
 }
+
+Scenario 'Prevent a second status line from masquerading as a response field' {
+    Equal (Test-ProxyHttpField 'HTTP/1.1 407 Denied') $false
+    Reject { Read-Field 'HTTP/1.1 407 Denied' } 'Invalid HTTP header'
+}
