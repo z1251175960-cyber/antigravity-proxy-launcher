@@ -23,3 +23,7 @@ Scenario 'Retain the first spelling and order for case-insensitive duplicates' {
 Scenario 'Leave Chromium local-name and wildcard expressions intact' {
     Equal (ConvertTo-ChromiumBypassList '<local>; *.example.test ,localhost') '<local>;*.example.test;localhost'
 }
+
+Scenario 'Keep the port on a bracketed IPv6 bypass entry' {
+    Equal (ConvertTo-ChromiumBypassList '[::1]:443;[::1]:80;[::1]:443') '[::1]:443;[::1]:80'
+}

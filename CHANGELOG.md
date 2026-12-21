@@ -4503,3 +4503,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 91.0.6 - 2026-12-22
 
 - [Regression / bypass-input](docs/RELEASE-91.0.6.md): Leave Chromium local-name and wildcard expressions intact.
+
+## 91.0.7 - 2026-12-22
+
+- [Regression / bypass-input](docs/RELEASE-91.0.7.md): Keep the port on a bracketed IPv6 bypass entry.
