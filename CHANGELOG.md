@@ -5587,3 +5587,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 118.0.7 - 2026-12-22
 
 - [Regression / probe-phases](docs/RELEASE-118.0.7.md): Separate a refused TCP socket from protocol negotiation failures.
+
+## 118.0.8 - 2026-12-22
+
+- [Regression / probe-phases](docs/RELEASE-118.0.8.md): Use one monotonic elapsed time when response delivery exceeds the probe timeout.

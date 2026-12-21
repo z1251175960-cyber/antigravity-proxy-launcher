@@ -49,3 +49,13 @@ Scenario 'Separate a refused TCP socket from protocol negotiation failures' {
         Equal $r.Ok $false
     } finally { $bound.Stop() }
 }
+
+Scenario 'Use one monotonic elapsed time when response delivery exceeds the probe timeout' {
+    $f = Start-LoopbackFixture -Scheme socks5 -ResponseDelayMs 600
+    try {
+        $r = Test-ProxyProtocol $f.Candidate -TimeoutMilliseconds 200
+        Equal $r.Code 'probe_timeout'
+        Equal $r.ProbePhase 'socks5'
+        Check ($r.ProbeElapsedMilliseconds -ge 120 -and $r.ProbeElapsedMilliseconds -lt 1200)
+    } finally { Stop-LoopbackFixture $f }
+}
