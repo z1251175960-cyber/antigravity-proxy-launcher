@@ -6011,3 +6011,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 129.0.3 - 2026-12-22
 
 - [Regression / diagnostic-selection](docs/RELEASE-129.0.3.md): Reject conflicting probe target choices before a connection.
+
+## 129.0.4 - 2026-12-22
+
+- [Regression / diagnostic-selection](docs/RELEASE-129.0.4.md): Reject malformed custom probe targets without printing the supplied value.

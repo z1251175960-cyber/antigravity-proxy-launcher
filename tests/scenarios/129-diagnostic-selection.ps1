@@ -26,3 +26,10 @@ Scenario 'Reject conflicting probe target choices before a connection' {
     Equal $r.Json.proxyDiscoveryErrorCode 'probe_target_invalid'
     Equal $r.Json.selectedProxy $null
 }
+
+Scenario 'Reject malformed custom probe targets without printing the supplied value' {
+    $r = Compare-Connect @{ProxyProbeTarget='private-fixture/path'}
+    Equal $r.Json.probeTarget $null
+    Equal $r.Json.proxyAttempted $false
+    Equal $r.Wire.Count 0
+}
