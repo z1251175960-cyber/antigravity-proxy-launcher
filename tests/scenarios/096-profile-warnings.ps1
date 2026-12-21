@@ -36,3 +36,7 @@ Scenario 'Identify an unused remote permission when automatic discovery is selec
 Scenario 'Call out inactive file bypass rules when Chromium injection is disabled' {
     Assert-Warnings '{"UseChromiumProxy":false,"ChromiumBypassList":"private-fixture"}' @('inactive_bypass_list')
 }
+
+Scenario 'Report when an argv bypass replaces the file setting' {
+    Assert-Warnings '{"ChromiumBypassList":"private-fixture","ArgumentList":["--proxy-bypass-list=localhost"]}' @('file_bypass_overridden')
+}
