@@ -6927,3 +6927,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 152.0.2 - 2026-12-22
 
 - [Regression / profile-metadata](docs/RELEASE-152.0.2.md): Keep the distinction between absent optional settings and a loaded empty profile.
+
+## 152.0.3 - 2026-12-22
+
+- [Regression / profile-metadata](docs/RELEASE-152.0.3.md): Classify an existing directory as a configuration error rather than an absent file.

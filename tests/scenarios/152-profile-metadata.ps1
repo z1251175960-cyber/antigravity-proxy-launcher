@@ -25,3 +25,11 @@ Scenario 'Keep the distinction between absent optional settings and a loaded emp
     Equal $m.errorCode $null
     Equal (Profile-Info '{}').loaded $true
 }
+
+Scenario 'Classify an existing directory as a configuration error rather than an absent file' {
+    $m = Get-LauncherConfigMetadata $temp
+    Equal $m.exists $true
+    Equal $m.bytes $null
+    Equal $m.errorContext 'not_a_file'
+    Equal $m.loaded $false
+}
