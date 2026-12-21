@@ -44,3 +44,9 @@ Scenario 'Treat absent candidates and blank provenance as missing evidence' {
     Equal (Merge-ProxyCandidates @($null,$a,$null)).Sources @('file','backup')
     Equal @(Merge-ProxyCandidates @()) @()
 }
+
+Scenario 'Canonicalize compressed and expanded IPv6 references into one entry' {
+    $r = @(Merge-ProxyCandidates @((Endpoint a 'http://[::1]:80'),(Endpoint b 'http://[0:0:0:0:0:0:0:1]:80/')))
+    Equal $r.Count 1
+    Equal $r[0].Sources @('a','b')
+}
