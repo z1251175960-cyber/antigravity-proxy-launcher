@@ -33,3 +33,8 @@ Scenario 'Never treat a switching-protocols reply as an interim tunnel success' 
     Equal $r.StatusCode 101
     Equal $r.InformationalCount 0
 }
+
+Scenario 'Reject an informational-only stream before it can be mistaken for a final response' {
+    Reject { Parse-Heads $early } 'Incomplete'
+    Reject { Parse-Heads ($early+'HTTP/1.') } 'Incomplete'
+}
