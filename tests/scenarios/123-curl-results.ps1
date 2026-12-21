@@ -56,3 +56,7 @@ Scenario 'Report failed send and receive operations separately' {
     Check-Curl 55 'send_failed'
     Check-Curl 56 'receive_failed'
 }
+
+Scenario 'Explain proxy negotiation failures without including curl stderr' {
+    Check-Curl 97 'proxy_handshake_failed'
+}

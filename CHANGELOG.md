@@ -5791,3 +5791,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 123.0.8 - 2026-12-22
 
 - [Change / curl-results](docs/RELEASE-123.0.8.md): Report failed send and receive operations separately.
+
+## 123.0.9 - 2026-12-22
+
+- [Change / curl-results](docs/RELEASE-123.0.9.md): Explain proxy negotiation failures without including curl stderr.

@@ -55,6 +55,7 @@ function Get-DiagnosticCurlCode {
         77 { return 'ca_file_error' }
         55 { return 'send_failed' }
         56 { return 'receive_failed' }
+        97 { return 'proxy_handshake_failed' }
         default { return 'curl_failure' }
     }
 }
