@@ -40,3 +40,9 @@ Scenario 'Reject command tails, alternate filenames and alternate data streams' 
         Equal (Test-AntigravityExecutableName "C:\App\$x") $false
     }
 }
+
+Scenario 'Require a file even when a directory is named Antigravity.exe' {
+    $path = Join-Path $temp 'Antigravity.exe'
+    $null = [IO.Directory]::CreateDirectory($path)
+    Reject { Find-AntigravityPath $path } 'not found'
+}
