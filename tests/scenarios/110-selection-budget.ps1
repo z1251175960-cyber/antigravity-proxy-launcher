@@ -85,3 +85,11 @@ Scenario 'Avoid mislabeling a completed unsuccessful scan as a scheduling timeou
     Equal (Get-LauncherErrorCode $s.Result.Error) 'proxy_not_found'
     Equal $s.Result.BudgetExhausted $false
 }
+
+Scenario 'Make budgeting available consistently to both command-line tools' {
+    foreach ($name in 'Start-AntigravityWithCurrentProxy.ps1','Get-AntigravityProxyStatus.ps1') {
+        $cmd = Join-Path $root "scripts\$name"
+        Reject { & $cmd -DiscoveryBudgetMilliseconds 50 } 'DiscoveryBudgetMilliseconds'
+    }
+    Reject { & $cmd -ConfigOnly -DiscoveryBudgetMilliseconds 500 } 'without -DiscoveryBudgetMilliseconds'
+}

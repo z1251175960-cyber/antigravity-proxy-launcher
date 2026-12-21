@@ -7,6 +7,7 @@ param(
     [string]$ArgumentsJson = '',
     [int]$StartupTimeoutSeconds = 20,
     [int]$ProxyTimeoutMilliseconds = 1500,
+    [ValidateScript({ $_ -eq 0 -or ($_ -ge 100 -and $_ -le 120000) })] [int]$DiscoveryBudgetMilliseconds = 0,
     [ValidateRange(1,1024)] [int]$DiscoveryMaxCandidates = 256,
     [string]$ProxyProbeTarget = 'www.googleapis.com:443',
     [string]$AdditionalNoProxy = '',
@@ -90,7 +91,7 @@ if ($ValidateOnly) {
     }
 }
 
-$resolution = Resolve-LocalProxy -DiscoveryMaxCandidates $DiscoveryMaxCandidates -DiscoverySource $DiscoverySource -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult
+$resolution = Resolve-LocalProxy -DiscoveryBudgetMilliseconds $DiscoveryBudgetMilliseconds -DiscoveryMaxCandidates $DiscoveryMaxCandidates -DiscoverySource $DiscoverySource -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult
 if ($resolution.Error) { throw $resolution.Error }
 $candidate = $resolution.Candidate
 $proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri

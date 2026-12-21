@@ -5,6 +5,7 @@ param(
     [string]$AppPath = '',
     [string]$ConfigPath = '',
     [int]$ProxyTimeoutMilliseconds = 1500,
+    [ValidateScript({ $_ -eq 0 -or ($_ -ge 100 -and $_ -le 120000) })] [int]$DiscoveryBudgetMilliseconds = 0,
     [ValidateRange(1, 1024)] [int]$DiscoveryMaxCandidates = 256,
     [string]$ProxyProbeTarget = 'www.googleapis.com:443',
     [string]$AdditionalNoProxy = '',
@@ -25,7 +26,7 @@ if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $configPathWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
 if ($ConfigOnly) {
-    foreach ($setting in 'DiscoverySource','AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
+    foreach ($setting in 'DiscoveryBudgetMilliseconds','DiscoverySource','AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
         if ($PSBoundParameters.ContainsKey($setting)) { throw "ConfigOnly checks file settings without -$setting." }
     }
     if ($NoConfig -and $configPathWasExplicit) { throw 'ConfigOnly cannot combine NoConfig with ConfigPath.' }
@@ -88,7 +89,7 @@ if (-not $configError -and -not $proxyError) {
         $normalizedProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
         $probeTargetInput = $ProxyProbeTarget
         $ProxyProbeTarget = $normalizedProbeTarget
-        $resolution = Resolve-LocalProxy -DiscoverySource $DiscoverySource -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult -IncludeDiscoveryReport:$IncludeDiscoveryReport -DiscoveryMaxCandidates $DiscoveryMaxCandidates
+        $resolution = Resolve-LocalProxy -DiscoveryBudgetMilliseconds $DiscoveryBudgetMilliseconds -DiscoverySource $DiscoverySource -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult -IncludeDiscoveryReport:$IncludeDiscoveryReport -DiscoveryMaxCandidates $DiscoveryMaxCandidates
         $candidate = $resolution.Candidate
         $validation = $resolution.Validation
         $validationMode = $resolution.ValidationMode
