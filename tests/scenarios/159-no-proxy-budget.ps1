@@ -43,3 +43,12 @@ Scenario 'Avoid charging the merged budget twice for the same host rule' {
     Equal $a.valueUnits $b.valueUnits
     Equal $a.count $b.count
 }
+
+Scenario 'Return counts rather than oversized private contents on the diagnostic path' {
+    function Get-WindowsProxyBypassValue { Oversized-WindowsRules }
+    $s = Get-ProcessNoProxyValue -AsSummary
+    Equal $s.withinLimit $false
+    Equal $s.valueLimit 32766
+    Check ($s.valueUnits -gt $s.valueLimit)
+    Check (($s | ConvertTo-Json) -notmatch 'private-fixture')
+}
