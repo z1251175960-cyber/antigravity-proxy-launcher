@@ -43,3 +43,9 @@ Scenario 'Preserve a literal escaped quote before a switch-shaped substring' {
     Equal (Inspect-Arguments $raw) "$server $raw"
     Equal @(Split-WindowsArgumentText $raw) @('a " --proxy-server=quoted','--proxy-bypass-list=mine')
 }
+
+Scenario 'Parse tabs between options without rewriting their original spacing' {
+    $raw = "--wide`t--proxy-server=existing`t--proxy-bypass-list=present"
+    Equal (Inspect-Arguments $raw) $raw
+    Equal @(Split-WindowsArgumentText $raw) @('--wide','--proxy-server=existing','--proxy-bypass-list=present')
+}
