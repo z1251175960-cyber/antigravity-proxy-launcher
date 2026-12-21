@@ -6979,3 +6979,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 153.0.5 - 2026-12-22
 
 - [Regression / profile-diff](docs/RELEASE-153.0.5.md): Keep argument boundaries when a separator occurs inside a token.
+
+## 153.0.6 - 2026-12-22
+
+- [Regression / profile-diff](docs/RELEASE-153.0.6.md): Distinguish missing arguments, empty arrays and an array containing an empty string.

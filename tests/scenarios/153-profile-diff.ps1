@@ -41,3 +41,9 @@ Scenario 'Keep argument boundaries when a separator occurs inside a token' {
     $r = Diff-Profiles '{"ArgumentList":["a,b","c"]}' '{"ArgumentList":["a","b,c"]}'
     Equal $r.changedFields @('ArgumentList')
 }
+
+Scenario 'Distinguish missing arguments, empty arrays and an array containing an empty string' {
+    Equal (Diff-Profiles '{}' '{"ArgumentList":[]}').changedFields @('ArgumentList')
+    Equal (Diff-Profiles '{"ArgumentList":[]}' '{"ArgumentList":[""]}').sameSettings $false
+    Equal (Diff-Profiles '{"ArgumentList":[]}' '{"ArgumentList":[]}').sameSettings $true
+}
