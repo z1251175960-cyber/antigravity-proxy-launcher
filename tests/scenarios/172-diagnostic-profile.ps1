@@ -33,3 +33,10 @@ Scenario 'Use the endpoint authority instead of a file target when explicitly re
     $r = Profile-Probe '{"ProxyProbeTarget":"example.test:8443"}' @{Proxy='invalid';UseEndpointAsProbe=$true}
     Equal $r.probeTarget '127.0.0.1:1'
 }
+
+Scenario 'Never contact even a direct route when a selected profile is malformed' {
+    $r = Profile-Probe '{"private-fixture":true}' @{Route='Both'}
+    Equal $r.resultType 'error'
+    Equal $r.errorContext 'unknown_field'
+    Check (-not $r.PSObject.Properties['endpointResults'])
+}
