@@ -64,3 +64,10 @@ Scenario 'Do not enumerate the rest of an allowed prefix after a success without
     Equal $s.Report $null
     Equal $s.Ports @(14001)
 }
+
+Scenario 'Exclude explicit endpoint validation from automatic selection counters' {
+    $s = Select-TestProxy -Proxy 'localhost:14003' -Limit 1 -Good 14003
+    Equal $s.Result.Candidate.Port 14003
+    Equal $s.Result.SelectionAttempts 0
+    Equal $s.Ports @(14003)
+}
