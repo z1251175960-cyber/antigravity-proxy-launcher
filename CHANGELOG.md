@@ -5031,3 +5031,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 104.0.8 - 2026-12-22
 
 - [Regression / clash-settings](docs/RELEASE-104.0.8.md): Respect an explicit end marker and allow comments before a document header.
+
+## 104.0.9 - 2026-12-22
+
+- [Regression / clash-settings](docs/RELEASE-104.0.9.md): Ignore disabled and out-of-range settings without falling back to text extraction.

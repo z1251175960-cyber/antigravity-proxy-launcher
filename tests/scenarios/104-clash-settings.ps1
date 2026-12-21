@@ -38,3 +38,8 @@ Scenario 'Refuse a second YAML document rather than mixing listener settings' {
 Scenario 'Respect an explicit end marker and allow comments before a document header' {
     Equal @(Ports "# header`n---`nport: 7777`n...`nport: 9999") @(7777)
 }
+
+Scenario 'Ignore disabled and out-of-range settings without falling back to text extraction' {
+    Equal @(Ports "mixed-port: 0`nport: 65536`nsocks-port: &alias 8181") @()
+    Equal @(Ports "mixed-port: 1`nsocks-port: 65535") @(1,65535)
+}
