@@ -90,3 +90,8 @@ Scenario 'Keep ordinals contiguous when only a subset has prior evidence' {
     Equal $r.Timeouts @(170)
     Equal $r.Summary.discoveryBudgetMilliseconds 750
 }
+
+Scenario 'Reject unsupported scheduling intervals without starting discovery' {
+    foreach ($v in -1,1,99,120001) { Reject { Get-ProxyDiscoveryReport -Candidates @() -DiscoveryBudgetMilliseconds $v } 'DiscoveryBudgetMilliseconds' }
+    foreach ($v in 0,100,120000) { Equal (Get-ProxyDiscoveryReport -Candidates @() -DiscoveryBudgetMilliseconds $v).candidateCount 0 }
+}
