@@ -72,3 +72,11 @@ Scenario 'Count only distinct normalized bypass entries without revealing their 
     Equal $m.additionalNoProxyCount 2
     Check (($m | ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Withhold supplied fields and timeout values on an invalid schema' {
+    $m = Profile-Info '{"SchemaVersion":2,"StartupTimeoutSeconds":33}'
+    Equal $m.loaded $false
+    Equal $m.errorContext 'schema_version'
+    Equal $m.suppliedFields @()
+    Equal $m.startupTimeoutSeconds $null
+}
