@@ -7039,3 +7039,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 154.0.10 - 2026-12-22
 
 - [Regression / compare-cli](docs/RELEASE-154.0.10.md): Compare identical files even when process, listener and registry commands are unavailable.
+
+## 155.0.1 - 2026-12-22
+
+- [Change / warning-advice](docs/RELEASE-155.0.1.md): Pair offline warning codes with concrete remediation hints. Explain how to remove competing server assignments.

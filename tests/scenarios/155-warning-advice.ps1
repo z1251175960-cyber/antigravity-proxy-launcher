@@ -1,0 +1,16 @@
+# Pair offline warning codes with concrete remediation hints
+
+function Advice([string]$Text) {
+    $path = Join-Path $temp 'private-fixture-profile.json'
+    [IO.File]::WriteAllText($path,$Text)
+    $result = Get-LauncherConfigCheck -Path $path -Required
+    Check (($result | ConvertTo-Json -Depth 6) -notmatch 'private-fixture')
+    $result
+}
+
+Scenario 'Explain how to remove competing server assignments' {
+    $r = Advice '{"ArgumentList":["--proxy-server=private-fixture","--proxy-server=a"]}'
+    Equal $r.warningDetails.Count 1
+    Equal $r.warningDetails[0].code 'multiple_server_switches'
+    Check ($r.warningDetails[0].hint.Contains('--proxy-server'))
+}

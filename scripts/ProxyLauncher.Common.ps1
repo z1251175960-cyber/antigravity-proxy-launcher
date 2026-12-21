@@ -524,6 +524,14 @@ function Get-LauncherConfigurationHint {
     }
 }
 
+function Get-LauncherWarningAdvice {
+    param([string]$Code)
+    switch ($Code) {
+        'multiple_server_switches' { return 'Keep only one --proxy-server option or let the launcher add it.' }
+        default { return 'Review the file settings and command-line arguments together.' }
+    }
+}
+
 function Get-LauncherConfigCheck {
     [CmdletBinding()]
     param([string]$Path = '', [switch]$Required)
@@ -538,6 +546,7 @@ function Get-LauncherConfigCheck {
         source = 'unavailable'
         suppliedFields = @()
         warningCodes = @()
+        warningDetails = @()
         additionalNoProxyCount = $null
         arguments = $null
         hint = $null
@@ -570,6 +579,9 @@ function Get-LauncherConfigCheck {
         $additional = @(ConvertFrom-NoProxyValue @($cfg.AdditionalNoProxy))
         $result.additionalNoProxyCount = $additional.Count
         if ($additional -contains '*') { $result.warningCodes += 'additional_bypass_all' }
+        $result.warningDetails = @(foreach ($code in $result.warningCodes) {
+            [pscustomobject]@{ code=$code; hint=Get-LauncherWarningAdvice $code }
+        })
         $result.valid = $true
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message
