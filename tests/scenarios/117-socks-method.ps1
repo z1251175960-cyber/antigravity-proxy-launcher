@@ -24,3 +24,7 @@ Scenario 'Check the reply version before interpreting a method byte' {
 Scenario 'Distinguish an unoffered GSSAPI method from a password requirement' {
     Probe-Method @(5, 1) 'gssapi_not_offered' 'socks5_handshake_rejected'
 }
+
+Scenario 'Keep the existing authentication-required code without attempting login' {
+    Probe-Method @(5, 2) 'auth_required' 'socks5_auth_required'
+}
