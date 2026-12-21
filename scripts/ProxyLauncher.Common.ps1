@@ -381,6 +381,8 @@ function Get-LauncherConfigMetadata {
         lastWriteTimeUtc = $null
         loaded = $false
         schemaVersion = 1
+        argumentMode = $null
+        argumentCount = $null
         proxySelection = $null
         proxyEndpoint = $null
         proxyIdentity = $null
@@ -402,6 +404,16 @@ function Get-LauncherConfigMetadata {
         $result.lastWriteTimeUtc = $item.LastWriteTimeUtc.ToString('o')
         $config = Read-LauncherConfig -Path $Path
         $result.schemaVersion = $config.SchemaVersion
+        if ($null -ne $config.ArgumentList) {
+            $result.argumentMode = 'list'
+            $result.argumentCount = $config.ArgumentList.Count
+        } elseif ($config.Arguments) {
+            $result.argumentMode = 'raw'
+            $result.argumentCount = @(Split-WindowsArgumentText $config.Arguments).Count
+        } else {
+            $result.argumentMode = 'none'
+            $result.argumentCount = 0
+        }
         $result.proxySelection = if ($config.Proxy -eq 'Auto') { 'auto' } else { 'explicit' }
         if ($config.Proxy -ne 'Auto') {
             $configuredUri = ConvertTo-ProxyUri -Proxy $config.Proxy -AllowRemote:$config.AllowRemoteProxy

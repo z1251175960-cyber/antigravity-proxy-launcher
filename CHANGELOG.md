@@ -4307,3 +4307,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 86.0.7 - 2026-12-22
 
 - [Regression / argument-list](docs/RELEASE-86.0.7.md): Decode Unicode and quoted commas without swallowing a following setting.
+
+## 86.0.8 - 2026-12-22
+
+- [Change / argument-list](docs/RELEASE-86.0.8.md): Report the configured argument mode and token count without the values.

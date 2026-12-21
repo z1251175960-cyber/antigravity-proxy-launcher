@@ -45,3 +45,11 @@ Scenario 'Decode Unicode and quoted commas without swallowing a following settin
     Equal $settings.ArgumentList @('a,b','"',[string][char]0x4e2d)
     Equal $settings.StartupTimeoutSeconds 44
 }
+
+Scenario 'Report the configured argument mode and token count without the values' {
+    $null = Load-ArgFile '{"ArgumentList":["private-fixture",""]}'
+    $meta = Get-LauncherConfigMetadata $path
+    Equal $meta.argumentMode 'list'
+    Equal $meta.argumentCount 2
+    Check (($meta | ConvertTo-Json) -notmatch 'private-fixture')
+}
