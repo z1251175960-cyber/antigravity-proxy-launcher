@@ -11,3 +11,10 @@ Scenario 'Preserve a usable unavailable result when CIM is disabled' {
     Equal $s.rows @()
     Check (($s | ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Return an explicit skip state without ever contacting CIM' {
+    function Get-CimInstance { throw 'CIM should not run' }
+    $s = Get-DiagnosticProcessSnapshot -Skip
+    Equal $s.state 'skipped'
+    Equal $s.truncated $false
+}
