@@ -16,3 +16,9 @@ Scenario 'Use a proxy-only default for an explicit file even when proxy selectio
     Equal $r.endpointResults[0].attempted $false
     Equal $r.endpointResults[1].attempted $false
 }
+
+Scenario 'Use configured probe settings without inheriting application argument contents' {
+    $r = Profile-Probe '{"ProxyTimeoutMilliseconds":870,"ProxyProbeTarget":"EXAMPLE.TEST:8443","Arguments":"private-fixture"}' @{Proxy='invalid'}
+    Equal $r.proxyTimeoutMilliseconds 870
+    Equal $r.probeTarget 'example.test:8443'
+}

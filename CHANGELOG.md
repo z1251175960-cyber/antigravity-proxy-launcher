@@ -7723,3 +7723,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 172.0.1 - 2026-12-22
 
 - [Change / diagnostic-profile](docs/RELEASE-172.0.1.md): Use the same explicit proxy profile in connectivity diagnostics. Use a proxy-only default for an explicit file even when proxy selection fails.
+
+## 172.0.2 - 2026-12-22
+
+- [Regression / diagnostic-profile](docs/RELEASE-172.0.2.md): Use configured probe settings without inheriting application argument contents.
