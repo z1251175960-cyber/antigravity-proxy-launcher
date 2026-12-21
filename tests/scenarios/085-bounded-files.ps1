@@ -42,3 +42,8 @@ Scenario 'Reject incomplete UTF-8 and UTF-16 instead of inserting replacement ch
     Reject { Read-Bytes @(255,254,65) } 'invalid Unicode'
     Equal (Read-Bytes @(239,191,189)) ([string][char]0xfffd)
 }
+
+Scenario 'Distinguish zero bytes from a missing or unreadable settings file' {
+    Equal (Read-Bytes @()) ''
+    Reject { Read-LauncherConfig $file } 'configuration is empty'
+}
