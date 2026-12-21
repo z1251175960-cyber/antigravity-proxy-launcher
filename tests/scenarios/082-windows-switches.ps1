@@ -22,3 +22,8 @@ Scenario 'Recognize a quoted standalone proxy switch followed by its value' {
     $raw = '"--proxy-server" "custom"'
     Equal (Inspect-Arguments $raw) "$bypass $raw"
 }
+
+Scenario 'Recognize quoted bypass tokens without injecting a second copy' {
+    $raw = '"--proxy-bypass-list" "localhost;app.test"'
+    Equal (Inspect-Arguments $raw) "$server $raw"
+}
