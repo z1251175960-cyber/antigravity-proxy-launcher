@@ -6791,3 +6791,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 148.0.8 - 2026-12-22
 
 - [Regression / manifest-inventory](docs/RELEASE-148.0.8.md): Read literal binary content without newline or text conversion.
+
+## 148.0.9 - 2026-12-22
+
+- [Regression / manifest-inventory](docs/RELEASE-148.0.9.md): Fail on a locked source without writing a partial manifest or exposing its filename.

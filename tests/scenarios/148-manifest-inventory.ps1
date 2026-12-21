@@ -63,3 +63,13 @@ Scenario 'Read literal binary content without newline or text conversion' {
     Equal $r.files[1].bytes 5
     Equal $r.files[1].sha256 (Get-FileHash -LiteralPath $path).Hash
 }
+
+Scenario 'Fail on a locked source without writing a partial manifest or exposing its filename' {
+    $dir = Sample-Tree @('private-fixture')
+    $dest = Join-Path $temp 'locked.json'
+    $s = [IO.File]::Open((Join-Path $dir 'private-fixture'),'Open','Read','None')
+    try { Reject { & $generate -Root $dir -OutputPath $dest } 'complete manifest entry' }
+    finally { $s.Dispose() }
+    Check (-not [IO.File]::Exists($dest))
+    Equal @(Paths-In $dir) @('VERSION','private-fixture')
+}
