@@ -22,3 +22,10 @@ Scenario 'Expose an explicit empty list without reclassifying it as raw text' {
     Equal $p.count 0
     Equal $p.hasTerminator $false
 }
+
+Scenario 'Count empty argv items separately from embedded spaces in raw text' {
+    $p = Preview '{"Arguments":"--title=\"private-fixture text\" \"\""}'
+    Equal $p.mode 'raw'
+    Equal $p.count 2
+    Equal $p.serverSwitches 0
+}
