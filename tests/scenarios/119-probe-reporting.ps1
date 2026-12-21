@@ -86,3 +86,14 @@ Scenario 'Keep internal error messages outside the allowlisted observation summa
     Equal $r.elapsedMilliseconds 3
     Equal (Get-ProxyProbeSummary ([pscustomobject]@{Ok=$true})) $null
 }
+
+Scenario 'Deliver a consistent summary on validate-only launcher output' {
+    $f = Start-LoopbackFixture -Scheme socks5
+    try {
+        $cmd = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+        $r = & $cmd -NoConfig -AllowRemoteProxy -ValidateOnly -Proxy $f.Candidate.Uri.AbsoluteUri -AsJson | ConvertFrom-Json
+        Equal $r.proxyProbe.scope 'socks5_greeting'
+        Equal $r.proxyProbe.socksMethod 'no_auth'
+        Equal $r.proxyProbe.elapsedMilliseconds $r.proxyValidation.ProbeElapsedMilliseconds
+    } finally { Stop-LoopbackFixture $f }
+}

@@ -215,6 +215,7 @@ function New-LauncherResult {
         proxyIdentity = if ($ProxyIdentity) { $ProxyIdentity } else { $null }
         proxySourceCount = $ProxySourceCount
         proxyValidation = $ProxyValidation
+        proxyProbe = Get-ProxyProbeSummary $ProxyValidation
         proxyEnvironmentVariables = @('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy', 'NO_PROXY', 'no_proxy')
         validateOnly = $ValidateOnly
         chromiumProxyEnabled = $ChromiumProxyEnabled

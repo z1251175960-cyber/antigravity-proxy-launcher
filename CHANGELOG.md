@@ -5635,3 +5635,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 119.0.9 - 2026-12-22
 
 - [Regression / probe-reporting](docs/RELEASE-119.0.9.md): Keep internal error messages outside the allowlisted observation summary.
+
+## 119.0.10 - 2026-12-22
+
+- [Change / probe-reporting](docs/RELEASE-119.0.10.md): Deliver a consistent summary on validate-only launcher output.
