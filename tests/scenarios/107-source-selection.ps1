@@ -49,3 +49,16 @@ Scenario 'Reject unknown or empty source filters without querying providers' {
     Reject { Get-ProxyCandidates -DiscoverySource '' } 'DiscoverySource'
     Equal $seen.Count 0
 }
+
+Scenario 'Cache one process observation for multiple ports only within an active scan' {
+    $seen.Clear()
+    $calls = [Collections.Generic.List[int]]::new()
+    function Get-LocalTcpListeners {
+        foreach ($p in 7001,7002) { [pscustomobject]@{LocalAddress='127.0.0.1';LocalPort=$p;OwningProcess=20} }
+    }
+    function Get-ProxyOwnerEvidence([int]$ProcessId) {
+        $calls.Add($ProcessId)
+        [pscustomobject]@{ProcessName='mihomo';Recognized=$true}
+    }
+    foreach ($pass in 1..2) { Equal @(& $realListeners).Count 4; Equal $calls.Count $pass }
+}

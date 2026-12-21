@@ -5143,3 +5143,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 107.0.6 - 2026-12-22
 
 - [Regression / source-selection](docs/RELEASE-107.0.6.md): Reject unknown or empty source filters without querying providers.
+
+## 107.0.7 - 2026-12-22
+
+- [Regression / source-selection](docs/RELEASE-107.0.7.md): Cache one process observation for multiple ports only within an active scan.
