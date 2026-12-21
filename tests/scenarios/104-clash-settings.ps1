@@ -43,3 +43,14 @@ Scenario 'Ignore disabled and out-of-range settings without falling back to text
     Equal @(Ports "mixed-port: 0`nport: 65536`nsocks-port: &alias 8181") @()
     Equal @(Ports "mixed-port: 1`nsocks-port: 65535") @(1,65535)
 }
+
+Scenario 'Isolate unreadable runtime files and preserve the filename of a later success' {
+    $dir = Join-Path $temp 'io.github.clash-verge-rev.clash-verge-rev'
+    $null = [IO.Directory]::CreateDirectory($dir)
+    [IO.File]::WriteAllBytes((Join-Path $dir 'clash-verge.yaml'),[byte[]]@(255,254,1))
+    [IO.File]::WriteAllText((Join-Path $dir 'verge.yaml'),'mixed-port: 8001')
+    $r = @(Get-ClashProxyCandidates -AppData $temp)
+    Equal $r.Count 1
+    Equal $r[0].Source 'Clash runtime: verge.yaml/mixed-port'
+    Equal @(Get-ClashProxyCandidates -AppData '') @()
+}

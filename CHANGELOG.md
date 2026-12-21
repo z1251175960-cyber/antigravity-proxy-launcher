@@ -5035,3 +5035,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 104.0.9 - 2026-12-22
 
 - [Regression / clash-settings](docs/RELEASE-104.0.9.md): Ignore disabled and out-of-range settings without falling back to text extraction.
+
+## 104.0.10 - 2026-12-22
+
+- [Regression / clash-settings](docs/RELEASE-104.0.10.md): Isolate unreadable runtime files and preserve the filename of a later success.
