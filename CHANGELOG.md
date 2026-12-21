@@ -7099,3 +7099,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 156.0.5 - 2026-12-22
 
 - [Regression / config-exit](docs/RELEASE-156.0.5.md): Give input errors priority over warning and drift exits.
+
+## 156.0.6 - 2026-12-22
+
+- [Regression / config-exit](docs/RELEASE-156.0.6.md): Use exit four only for a valid comparison with changed settings.

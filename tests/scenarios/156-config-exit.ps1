@@ -39,3 +39,11 @@ Scenario 'Give input errors priority over warning and drift exits' {
     $null = & $tool -ConfigOnly -NoConfig -CompareConfigPath $bad -FailOn Change -Compact
     Equal $LASTEXITCODE 2
 }
+
+Scenario 'Use exit four only for a valid comparison with changed settings' {
+    $json = & $tool -ConfigOnly -NoConfig -CompareConfigPath $warn -FailOn Change -AsJson
+    Equal $LASTEXITCODE 4
+    Equal ($json | ConvertFrom-Json).changedFields @('Arguments')
+    $null = & $tool -ConfigOnly -NoConfig -CompareConfigPath $warn -FailOn Invalid -Compact
+    Equal $LASTEXITCODE 0
+}
