@@ -68,3 +68,10 @@ Scenario 'Prove a proxy-only exchange never contacts the endpoint directly' {
     Equal $s.Data.proxyAttempted $true
     Equal $s.Data.routeVerdict 'proxy_only_failed'
 }
+
+Scenario 'Confirm zero endpoint traffic after a failed proxy-only selection' {
+    $s = Measure-Routes Proxy -Bad
+    Equal $s.Direct 0
+    Equal $s.Proxy 0
+    Equal $s.Data.routeVerdict 'no_route_attempted'
+}
