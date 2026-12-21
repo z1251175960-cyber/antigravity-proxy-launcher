@@ -35,3 +35,8 @@ Scenario 'Reject obsolete folded header continuations' {
     Equal (Test-ProxyHttpField "`tcontinued: value") $false
     Reject { Read-Field "`tcontinued: value" } 'Invalid HTTP header'
 }
+
+Scenario 'Do not accept a control byte embedded in a header value' {
+    Equal (Test-ProxyHttpField ('X-Note: private-fixture'+[char]0+'end')) $false
+    Reject { Read-Field ('X-Note: private-fixture'+[char]0+'end') } 'Invalid HTTP header'
+}

@@ -5503,3 +5503,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 116.0.6 - 2026-12-22
 
 - [Regression / http-fields](docs/RELEASE-116.0.6.md): Reject obsolete folded header continuations.
+
+## 116.0.7 - 2026-12-22
+
+- [Regression / http-fields](docs/RELEASE-116.0.7.md): Do not accept a control byte embedded in a header value.
