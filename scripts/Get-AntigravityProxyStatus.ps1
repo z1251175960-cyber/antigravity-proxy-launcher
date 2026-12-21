@@ -93,6 +93,7 @@ if (-not $PSBoundParameters.ContainsKey('NoProxySource')) { $NoProxySource = $co
 else { $NoProxySource = ConvertTo-LauncherChoice 'NoProxySource' $NoProxySource @('All','Process','Windows','None') }
 if (-not $PSBoundParameters.ContainsKey('AdditionalNoProxy')) { $AdditionalNoProxy = $config.AdditionalNoProxy }
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
+if (-not $PSBoundParameters.ContainsKey('RequireOwnerPath')) { $RequireOwnerPath = $config.RequireOwnerPath }
 if (-not $PSBoundParameters.ContainsKey('AllowRemoteProxy')) { $AllowRemoteProxy = $config.AllowRemoteProxy }
 $proxyError = $null
 try { $ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList }

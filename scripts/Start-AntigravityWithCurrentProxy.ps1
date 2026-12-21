@@ -63,6 +63,7 @@ else { $NoProxySource = ConvertTo-LauncherChoice 'NoProxySource' $NoProxySource 
 if (-not $PSBoundParameters.ContainsKey('AdditionalNoProxy')) { $AdditionalNoProxy = $config.AdditionalNoProxy }
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
 if (-not $PSBoundParameters.ContainsKey('SkipWindowCheck')) { $SkipWindowCheck = $config.SkipWindowCheck }
+if (-not $PSBoundParameters.ContainsKey('RequireOwnerPath')) { $RequireOwnerPath = $config.RequireOwnerPath }
 if (-not $PSBoundParameters.ContainsKey('AllowRemoteProxy')) { $AllowRemoteProxy = $config.AllowRemoteProxy }
 $useChromiumProxy = $config.UseChromiumProxy -and -not $NoChromiumProxy
 
@@ -98,7 +99,7 @@ if ($PlanOnly) {
     $server = ''
     $scheme = $null
     if ($explicit) {
-        if ($RequireOwnerPath -and $AllowRemoteProxy) { throw 'RequireOwnerPath conflicts with protocol-only validation.' }
+        Assert-LauncherOwnerPolicy $Proxy $RequireOwnerPath $AllowRemoteProxy
         $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
         $server = ConvertTo-ProxyEndpointDisplay -Uri $uri
         $scheme = $uri.Scheme

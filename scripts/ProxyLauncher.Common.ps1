@@ -216,6 +216,7 @@ function Get-LauncherConfigurationErrorContext {
 
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
     switch -Regex ($Message) {
+        '^RequireOwnerPath' { return 'owner_policy' }
         '^Launcher configuration must be a file' { return 'not_a_file' }
         '^Launcher configuration must be a JSON object' { return 'expected_object' }
         '^Invalid launcher configuration: malformed JSON' { return 'invalid_json' }
@@ -435,6 +436,7 @@ function Read-LauncherConfig {
         ProxyProbeTarget     = 'www.googleapis.com:443'
         SkipWindowCheck      = $false
         AllowRemoteProxy     = $false
+        RequireOwnerPath     = $false
         UseChromiumProxy     = $true
         ChromiumBypassList   = 'localhost;127.0.0.1;::1'
     }
@@ -518,7 +520,7 @@ function Read-LauncherConfig {
     }
     if ($defaults.ProxyProbeTarget -isnot [string]) { throw 'Configuration field ProxyProbeTarget must be a string.' }
     $null = ConvertTo-ProxyProbeTarget -Target $defaults.ProxyProbeTarget
-    foreach ($name in 'SkipWindowCheck', 'AllowRemoteProxy', 'UseChromiumProxy') {
+    foreach ($name in 'SkipWindowCheck', 'AllowRemoteProxy', 'UseChromiumProxy', 'RequireOwnerPath') {
         if ($defaults[$name] -isnot [bool]) { throw "Configuration field $name must be true or false." }
     }
     if ($AsSnapshot) {
@@ -553,6 +555,7 @@ function Get-LauncherConfigurationHint {
         'discovery_source' { return 'Choose All, Environment, Windows, Clash or Listeners.' }
         'discovery_limit' { return 'Set DiscoveryMaxCandidates to an integer from 1 to 1024.' }
         'discovery_budget' { return 'Use 0 to disable the budget, or 100 to 120000 milliseconds.' }
+        'owner_policy' { return 'Do not combine RequireOwnerPath and AllowRemoteProxy with an explicit proxy.' }
         'no_proxy_source' { return 'Choose All, Process, Windows or None for NoProxySource.' }
         'additional_no_proxy' { return 'Use a string with comma-separated host rules and no URL, credentials or control characters.' }
         'bypass_list' { return 'Supply at least one bypass rule; separate rules with commas or semicolons and omit control characters.' }
@@ -576,6 +579,13 @@ function Get-LauncherWarningAdvice {
     }
 }
 
+function Assert-LauncherOwnerPolicy {
+    param([string]$Proxy, [bool]$RequireOwnerPath, [bool]$AllowRemoteProxy)
+    if ($Proxy -ine 'Auto' -and $RequireOwnerPath -and $AllowRemoteProxy) {
+        throw 'RequireOwnerPath conflicts with protocol-only mode.'
+    }
+}
+
 function Get-LauncherConfigCheck {
     [CmdletBinding()]
     param([string]$Path = '', [switch]$Required)
@@ -591,6 +601,7 @@ function Get-LauncherConfigCheck {
         suppliedFields = @()
         warningCodes = @()
         warningDetails = @()
+        requireOwnerPath = $null
         noProxySource = $null
         discoverySource = $null
         discoveryMaxCandidates = $null
@@ -612,6 +623,8 @@ function Get-LauncherConfigCheck {
         $result.discoverySource = $cfg.DiscoverySource
         $result.discoveryMaxCandidates = $cfg.DiscoveryMaxCandidates
         $result.discoveryBudgetMilliseconds = $cfg.DiscoveryBudgetMilliseconds
+        $result.requireOwnerPath = $cfg.RequireOwnerPath
+        Assert-LauncherOwnerPolicy $cfg.Proxy $cfg.RequireOwnerPath $cfg.AllowRemoteProxy
         if ($cfg.Proxy -ieq 'Auto') {
             $result.proxySelection = 'auto'
         } else {
@@ -647,6 +660,7 @@ function Get-LauncherProfileSnapshot {
     param([string]$Path, [switch]$Required)
     $snapshot = Read-LauncherConfig -Path $Path -Required:$Required -AsSnapshot
     $config = $snapshot.config
+    Assert-LauncherOwnerPolicy $config.Proxy $config.RequireOwnerPath $config.AllowRemoteProxy
     if ($config.Proxy -ieq 'Auto') {
         $config.Proxy = 'Auto'
     } else {
@@ -1827,7 +1841,7 @@ function Resolve-LocalProxy {
     $discoveryClock = $null
     $explicit = $Proxy -ne 'Auto'
     if ($explicit) {
-        if ($RequireOwnerPath -and $AllowRemoteProxy) { throw 'RequireOwnerPath conflicts with protocol-only mode.' }
+        Assert-LauncherOwnerPolicy $Proxy $RequireOwnerPath $AllowRemoteProxy
         $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
         $candidate = [pscustomobject]@{ Uri = $uri; Source = 'Explicit -Proxy'; Sources = @('Explicit -Proxy'); Port = $uri.Port }
         if ($AllowRemoteProxy) {

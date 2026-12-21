@@ -7399,3 +7399,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 163.0.10 - 2026-12-22
 
 - [Regression / profile-discovery](docs/RELEASE-163.0.10.md): Compare discovery policy in canonical order even when input properties are reversed.
+
+## 164.0.1 - 2026-12-22
+
+- [Change / profile-owner](docs/RELEASE-164.0.1.md): Apply the same owner-path requirement in profiles and runtime checks. Keep path evidence optional by default for compatibility.
