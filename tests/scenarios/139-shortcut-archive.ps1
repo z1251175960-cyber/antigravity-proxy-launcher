@@ -48,3 +48,10 @@ Scenario 'Leave an unrelated shortcut unchanged even when archiving was requeste
     Check ([IO.File]::Exists($p))
     Check (-not [IO.File]::Exists($p+'.bak'))
 }
+
+Scenario 'Report no action and no planned archive for an absent shortcut' {
+    $r = Archive-Link absent.lnk
+    Equal $r.action 'none'
+    Equal $r.archivePath $null
+    Equal $r.backups @()
+}
