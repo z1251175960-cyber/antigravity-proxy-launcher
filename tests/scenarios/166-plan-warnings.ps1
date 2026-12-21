@@ -22,3 +22,9 @@ Scenario 'Remove an obsolete PAC warning when the user clears raw profile argume
     Equal $r.warningCodes @()
     Equal $r.argumentSource 'command_line'
 }
+
+Scenario 'Warn on a command-line PAC option even when the profile did not contain it' {
+    $r = Review-Plan '{}' @{ArgumentsJson='["--proxy-pac-url=private-fixture"]'}
+    Equal $r.warningCodes @('pac_switch')
+    Check ($r.warningDetails[0].hint -match 'proxy-pac-url')
+}
