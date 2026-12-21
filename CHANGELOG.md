@@ -6095,3 +6095,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 131.0.4 - 2026-12-22
 
 - [Regression / diagnostic-errors](docs/RELEASE-131.0.4.md): Enforce the upper request time limit before opening a connection.
+
+## 131.0.5 - 2026-12-22
+
+- [Regression / diagnostic-errors](docs/RELEASE-131.0.5.md): Classify an under-budget preflight as a proxy timeout input error.

@@ -29,3 +29,8 @@ Scenario 'Enforce the upper request time limit before opening a connection' {
     $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -RequestTimeoutSeconds 61
     Check-InputError $raw $LASTEXITCODE 'request_timeout_invalid'
 }
+
+Scenario 'Classify an under-budget preflight as a proxy timeout input error' {
+    $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -ProxyTimeoutMilliseconds 99
+    Check-InputError $raw $LASTEXITCODE 'timeout_invalid'
+}
