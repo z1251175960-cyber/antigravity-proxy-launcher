@@ -85,3 +85,15 @@ Status `proxyProbe.scope` distinguishes TCP setup, proxy TLS, an HTTP CONNECT re
 For a concise report use `.\scripts\diagnose.ps1 -Shareable -Route Proxy -Method Head -UseEndpointAsProbe`. This requests only the proxied route, omits process inventory and does not include addresses or free-text errors. `Head` avoids POST data but endpoint behavior can differ from POST. `-UseEndpointAsProbe` uses the endpoint authority in the preflight CONNECT, rather than the default probe target; it cannot be combined with `-ProxyProbeTarget`. A SOCKS preflight only negotiates a method. Use `-SkipProcessCheck` to omit CIM queries in a full report.
 
 JSON validation errors for the endpoint or timeouts return `resultType: error` and a nonzero process exit. For valid inputs, inspect the actual route states even when the script exits successfully.
+
+## Inspect or archive a shortcut
+
+All three shortcut tools accept `-ShortcutDirectory` for an existing folder (default: Desktop) and `-ShortcutName` for the leaf filename. Preview the change before saving. Use the same arguments and launcher folder when inspecting or removing it.
+
+```powershell
+.\scripts\install-auto.ps1 -WhatIf -AsJson
+.\scripts\Get-ShortcutMetadata.ps1 -AsJson
+.\scripts\uninstall-auto.ps1 -Archive -WhatIf -AsJson
+```
+
+Remove `-WhatIf` to perform the indicated action. `-ReplaceExisting` keeps a backup of the prior file. `-Archive` moves an owned link to a free `.bak` or numbered `.bak.N` slot. If you want to restore it, verify the backup and rename it back to its original `.lnk` filename only when that name is free.

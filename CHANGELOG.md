@@ -6435,3 +6435,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 139.0.9 - 2026-12-22
 
 - [Regression / shortcut-archive](docs/RELEASE-139.0.9.md): Keep the normal removal preview independent from archive mode.
+
+## 139.0.10 - 2026-12-22
+
+- [Regression / shortcut-archive](docs/RELEASE-139.0.10.md): Handle a literal shortcut with bracket characters during archive and listing.

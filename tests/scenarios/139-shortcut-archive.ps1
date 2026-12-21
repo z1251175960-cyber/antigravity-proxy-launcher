@@ -87,3 +87,10 @@ Scenario 'Keep the normal removal preview independent from archive mode' {
     Equal $r.archivePath $null
     Check ([IO.File]::Exists($p))
 }
+
+Scenario 'Handle a literal shortcut with bracket characters during archive and listing' {
+    $p = Own-Link 'keep [2].lnk'
+    $r = Archive-Link 'keep [2].lnk'
+    Equal $r.backups @(($p+'.bak'))
+    Equal $r.ownedByProject $true
+}
