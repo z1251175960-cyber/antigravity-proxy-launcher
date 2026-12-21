@@ -52,3 +52,11 @@ Scenario 'Return counts rather than oversized private contents on the diagnostic
     Check ($s.valueUnits -gt $s.valueLimit)
     Check (($s | ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Require a complete value or fail with a stable environment error code' {
+    function Get-WindowsProxyBypassValue { Oversized-WindowsRules }
+    Reject { Get-ProcessNoProxyValue } '^Merged NO_PROXY'
+    $message = $null
+    try { $null = Get-ProcessNoProxyValue } catch { $message = $_.Exception.Message }
+    Equal (Get-LauncherErrorCode $message) 'no_proxy_too_long'
+}

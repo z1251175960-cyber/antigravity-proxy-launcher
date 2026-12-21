@@ -7227,3 +7227,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 159.0.7 - 2026-12-22
 
 - [Regression / no-proxy-budget](docs/RELEASE-159.0.7.md): Return counts rather than oversized private contents on the diagnostic path.
+
+## 159.0.8 - 2026-12-22
+
+- [Regression / no-proxy-budget](docs/RELEASE-159.0.8.md): Require a complete value or fail with a stable environment error code.
