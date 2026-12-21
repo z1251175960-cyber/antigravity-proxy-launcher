@@ -7279,3 +7279,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 160.0.10 - 2026-12-22
 
 - [Regression / bypass-sources](docs/RELEASE-160.0.10.md): Do not cache or transfer a previous selection to subsequent calls.
+
+## 161.0.1 - 2026-12-22
+
+- [Change / inheritance-cli](docs/RELEASE-161.0.1.md): Control bypass inheritance in both runtime commands. Keep both NO_PROXY name variants isolated in a new process environment.

@@ -160,6 +160,8 @@ function Get-ShareableProxyStatus {
         candidateLimitReached = $Status.candidateLimitReached
         discoveryBudgetExhausted = $Status.discoveryBudgetExhausted
         discovery = $coverage
+        noProxySource = $Status.noProxySummary.source
+        noProxyWithinLimit = $Status.noProxySummary.withinLimit
         noProxyHasWildcard = $Status.noProxySummary.hasWildcard
     }
 }
@@ -2296,7 +2298,8 @@ function New-AntigravityStartInfo {
         [AllowEmptyCollection()] [string[]]$ArgumentList = @(),
         [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
         [switch]$UseChromiumProxy,
-        [string]$AdditionalNoProxy = ''
+        [string]$AdditionalNoProxy = '',
+        [ValidateSet('All','Process','Windows','None')] [string]$NoProxySource = 'All'
     )
 
     $command = New-LauncherCommandPlan -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -ArgumentList $ArgumentList -UseChromiumProxy:$UseChromiumProxy -ChromiumBypassList $ChromiumBypassList
@@ -2309,7 +2312,7 @@ function New-AntigravityStartInfo {
     foreach ($name in 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy') {
         $psi.EnvironmentVariables[$name] = $ProxyUrl
     }
-    $noProxy = Get-ProcessNoProxyValue -AdditionalNoProxy $AdditionalNoProxy
+    $noProxy = Get-ProcessNoProxyValue -NoProxySource $NoProxySource -AdditionalNoProxy $AdditionalNoProxy
     $psi.EnvironmentVariables['NO_PROXY'] = $noProxy
     $psi.EnvironmentVariables['no_proxy'] = $noProxy
     return $psi
@@ -2358,9 +2361,10 @@ function Start-AntigravityWithProxy {
         [AllowEmptyCollection()] [string[]]$ArgumentList = @(),
         [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
         [switch]$UseChromiumProxy,
-        [string]$AdditionalNoProxy = ''
+        [string]$AdditionalNoProxy = '',
+        [ValidateSet('All','Process','Windows','None')] [string]$NoProxySource = 'All'
     )
 
-    $psi = New-AntigravityStartInfo -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -ArgumentList $ArgumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$UseChromiumProxy -AdditionalNoProxy $AdditionalNoProxy
+    $psi = New-AntigravityStartInfo -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -ArgumentList $ArgumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$UseChromiumProxy -NoProxySource $NoProxySource -AdditionalNoProxy $AdditionalNoProxy
     return [System.Diagnostics.Process]::Start($psi)
 }

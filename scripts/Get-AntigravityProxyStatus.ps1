@@ -10,6 +10,7 @@ param(
     [ValidateRange(1, 1024)] [int]$DiscoveryMaxCandidates = 256,
     [string]$ProxyProbeTarget = 'www.googleapis.com:443',
     [string]$AdditionalNoProxy = '',
+    [ValidateSet('All','Process','Windows','None')] [string]$NoProxySource = 'All',
     [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [switch]$NoConfig,
     [switch]$RequireOwnerPath,
@@ -43,7 +44,7 @@ if ($PSBoundParameters.ContainsKey('CompareConfigPath') -and -not $ConfigOnly) {
     throw 'CompareConfigPath requires -ConfigOnly.'
 }
 if ($ConfigOnly) {
-    foreach ($setting in 'RequireOwnerPath','DiscoveryBudgetMilliseconds','DiscoverySource','AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
+    foreach ($setting in 'NoProxySource','RequireOwnerPath','DiscoveryBudgetMilliseconds','DiscoverySource','AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
         if ($PSBoundParameters.ContainsKey($setting)) { throw "ConfigOnly checks file settings without -$setting." }
     }
     if ($NoConfig -and $configPathWasExplicit) { throw 'ConfigOnly cannot combine NoConfig with ConfigPath.' }
@@ -98,7 +99,7 @@ catch {
     if (-not $proxyError) { $proxyError = $_.Exception.Message }
     $AdditionalNoProxy = ''
 }
-$noProxySummary = Get-ProcessNoProxyValue -AsSummary -AdditionalNoProxy $AdditionalNoProxy
+$noProxySummary = Get-ProcessNoProxyValue -AsSummary -NoProxySource $NoProxySource -AdditionalNoProxy $AdditionalNoProxy
 $app = $null
 $appError = $null
 $appCheckSkipped = [bool]$SkipAppCheck

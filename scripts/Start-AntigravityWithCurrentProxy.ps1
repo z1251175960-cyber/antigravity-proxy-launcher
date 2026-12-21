@@ -11,6 +11,7 @@ param(
     [ValidateRange(1,1024)] [int]$DiscoveryMaxCandidates = 256,
     [string]$ProxyProbeTarget = 'www.googleapis.com:443',
     [string]$AdditionalNoProxy = '',
+    [ValidateSet('All','Process','Windows','None')] [string]$NoProxySource = 'All',
     [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [string]$ConfigPath = '',
     [switch]$NoConfig,
@@ -115,6 +116,7 @@ if ($PlanOnly) {
             elseif ($hasList -or $Arguments) { 'file' } else { 'defaults' }
         commandUnits = if ($render.complete) { $render.minimumUnits } else { $null }
         commandUnitsLowerBound = $render.minimumUnits
+        noProxySource = $NoProxySource
         additionalNoProxyCount = @(ConvertFrom-NoProxyValue @($AdditionalNoProxy)).Count
         requireOwnerPath = [bool]$RequireOwnerPath
         startupTimeoutSeconds = $StartupTimeoutSeconds
@@ -148,6 +150,7 @@ $proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
 $proxyValidation = $resolution.Validation
 $validationOutput = New-LauncherResult -Version (Get-LauncherVersion) -ProxyUrl $proxyUrl -ProxySource $candidate.Source -ProxySources $candidate.Sources -ProxyPort $candidate.Port -ProxyTransportScheme $candidate.Uri.Scheme -ProxyIdentity (Get-ProxyCandidateIdentity -Candidate $candidate) -ProxySourceCount @($candidate.Sources).Count -ProxyValidation $proxyValidation -ValidateOnly:$ValidateOnly -ChromiumProxyEnabled:$useChromiumProxy -ProxyProbeTarget $ProxyProbeTarget -AppPath $AppPath
 $validationOutput.proxyValidationMode = $resolution.ValidationMode
+$validationOutput | Add-Member -NotePropertyName noProxySource -NotePropertyValue $NoProxySource
 $validationOutput | Add-Member -NotePropertyName additionalNoProxyCount -NotePropertyValue @(ConvertFrom-NoProxyValue @($AdditionalNoProxy)).Count
 if (-not $AsJson) {
     Write-Output "PROXY_URL=$proxyUrl"
@@ -159,7 +162,7 @@ if ($ValidateOnly) {
     return
 }
 
-$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$useChromiumProxy -AdditionalNoProxy $AdditionalNoProxy
+$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$useChromiumProxy -NoProxySource $NoProxySource -AdditionalNoProxy $AdditionalNoProxy
 try {
     $observation = Wait-AntigravityStartup -Started $started -TimeoutSeconds $StartupTimeoutSeconds -SkipWindowCheck:$SkipWindowCheck
     $startedId = $observation.processId
