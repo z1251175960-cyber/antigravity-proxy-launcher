@@ -7599,3 +7599,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 168.0.10 - 2026-12-22
 
 - [Regression / profile-shortcut](docs/RELEASE-168.0.10.md): Require the canonical command even when redundant quoting gives identical tokens.
+
+## 169.0.1 - 2026-12-22
+
+- [Change / install-profile](docs/RELEASE-169.0.1.md): Create independent Windows shortcuts for selected profiles. Create a verified profile-aware shortcut without embedding its endpoint or pinning its app.

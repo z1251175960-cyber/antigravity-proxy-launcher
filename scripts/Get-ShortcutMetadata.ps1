@@ -14,6 +14,7 @@ $result = [ordered]@{
     ownedByProject = $false
     ownershipReason = 'missing'
     appPathPinned = $false
+    configPathPinned = $false
     targetPath = $null
     argumentsPresent = $false
 }
@@ -29,5 +30,6 @@ if ($result.exists) {
     $result.ownedByProject = $owner.owned
     $result.ownershipReason = $owner.reason
     $result.appPathPinned = $owner.appPathPinned
+    $result.configPathPinned = $owner.configPathPinned
 }
 if ($AsJson) { $result | ConvertTo-Json -Depth 3 } else { [pscustomobject]$result | Format-List }

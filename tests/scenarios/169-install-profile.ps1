@@ -1,0 +1,26 @@
+# Create independent Windows shortcuts for selected profiles
+
+$install = Join-Path $root 'scripts\install-auto.ps1'
+$inspect = Join-Path $root 'scripts\Get-ShortcutMetadata.ps1'
+$remove = Join-Path $root 'scripts\uninstall-auto.ps1'
+$exe = Join-Path $temp 'Antigravity.exe'
+[IO.File]::WriteAllText($exe,'inert file for shortcut icon only')
+$file = Join-Path $temp 'private-fixture profile [1].json'
+[IO.File]::WriteAllText($file,(@{AppPath=$exe;Proxy='127.0.0.1:43210'} | ConvertTo-Json -Compress))
+function Profile-Shortcut([string]$Leaf,[hashtable]$Extra=@{}) {
+    & $install -ShortcutDirectory $temp -ShortcutName $Leaf -ConfigPath $file -AsJson @Extra | ConvertFrom-Json
+}
+function Read-Shortcut([string]$Leaf) {
+    (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $temp $Leaf))
+}
+
+Scenario 'Create a verified profile-aware shortcut without embedding its endpoint or pinning its app' {
+    $r = Profile-Shortcut 'team.lnk'
+    Equal $r.action 'created'
+    Equal $r.verified $true
+    Equal $r.configPathPinned $true
+    Equal $r.appPathPinned $false
+    $line = (Read-Shortcut 'team.lnk').Arguments
+    Check ($line -notmatch '43210|-Proxy Auto')
+    Equal @(Split-WindowsArgumentText $line | Select-Object -Last 2) @('-ConfigPath',$file)
+}

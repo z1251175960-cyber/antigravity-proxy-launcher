@@ -3,6 +3,7 @@ param(
     [string]$ShortcutName = 'Antigravity (Auto Proxy).lnk',
     [string]$ShortcutDirectory = '',
     [string]$AppPath = '',
+    [string]$ConfigPath = '',
     [switch]$AsJson,
     [switch]$ReplaceExisting
 )
@@ -12,10 +13,18 @@ $ErrorActionPreference = 'Stop'
 $launcher = Join-Path $PSScriptRoot 'Start-AntigravityWithCurrentProxy.ps1'
 if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) { throw "Launcher not found: $launcher" }
 $resolvedAppPath = $null
+$shortcutProfile = ''
+$selectedProfile = $null
+if ($PSBoundParameters.ContainsKey('ConfigPath')) {
+    $selectedProfile = Get-LauncherProfileSnapshot -Path $ConfigPath -Required
+    $shortcutProfile = $selectedProfile.sourcePath
+    if (-not (Test-ShortcutProfileName $shortcutProfile)) { throw 'Shortcut profile must be a local absolute JSON path.' }
+}
 if ($AppPath) {
     $resolvedAppPath = Find-AntigravityPath -ExplicitPath $AppPath
 } elseif (-not $WhatIfPreference) {
-    $config = Read-LauncherConfig -Path (Join-Path $PSScriptRoot '..\launcher.local.json')
+    $config = if ($selectedProfile) { $selectedProfile.config }
+        else { Read-LauncherConfig -Path (Join-Path $PSScriptRoot '..\launcher.local.json') }
     $resolvedAppPath = Find-AntigravityPath -ExplicitPath $config.AppPath
 }
 # Only pin a CLI override. Otherwise the launcher must re-read its config.
@@ -34,6 +43,7 @@ $result = [ordered]@{
     shortcutPath = $shortcut
     existedBefore = $exists
     appPathPinned = [bool]$shortcutApp
+    configPathPinned = [bool]$shortcutProfile
     appChecked = [bool]$resolvedAppPath
     action = 'skipped'
     backupPath = $null
@@ -53,7 +63,7 @@ if ($WhatIfPreference -and $AsJson) {
         # working directory, hotkey, launch flags or arguments.
         $s = $wsh.CreateShortcut($stage)
         $s.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
-        $s.Arguments = Get-AutoShortcutArguments -Launcher $launcher -AppPath $shortcutApp
+        $s.Arguments = Get-AutoShortcutArguments -Launcher $launcher -AppPath $shortcutApp -ConfigPath $shortcutProfile
         $s.WorkingDirectory = Split-Path -Path $launcher -Parent
         if ($resolvedAppPath) { $s.IconLocation = "$resolvedAppPath,0" }
         $s.Description = 'Antigravity with a verified per-process local proxy'
