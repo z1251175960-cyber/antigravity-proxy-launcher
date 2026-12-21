@@ -42,3 +42,9 @@ Scenario 'Refuse two files claiming the same numeric group' {
     [IO.File]::WriteAllText((Join-Path $d 'tests\scenarios\082-second.ps1'),'x')
     Reject { & $check -Root $d } 'duplicate scenario series'
 }
+
+Scenario 'Check that the series catalog actually links the script' {
+    $d = Index-Tree
+    [IO.File]::WriteAllText((Join-Path $d 'docs\SERIES.md'),'[tests](old.ps1)')
+    Reject { & $check -Root $d } 'Missing scenario link'
+}
