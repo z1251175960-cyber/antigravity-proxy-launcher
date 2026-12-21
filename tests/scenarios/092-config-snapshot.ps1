@@ -12,3 +12,10 @@ Scenario 'Report an optional absent file without inventing supplied settings' {
     Equal $s.suppliedFields @()
     Equal $s.config.Proxy 'Auto'
 }
+
+Scenario 'Keep the existing plain settings API free of wrapper fields' {
+    $a = Read-LauncherConfig -Path ''
+    Equal $a.StartupTimeoutSeconds 20
+    Check (-not $a.PSObject.Properties['suppliedFields'])
+    Equal (Read-LauncherConfig -Path '' -AsSnapshot).source 'defaults'
+}
