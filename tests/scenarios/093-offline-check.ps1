@@ -17,3 +17,12 @@ Scenario 'Add an offline configuration report distinct from runtime health' {
     Equal $r.proxySelection 'auto'
     Check (-not $r.PSObject.Properties['healthy'])
 }
+
+Scenario 'Do not read registry settings or inspect processes in file-only mode' {
+    function Get-ItemProperty { throw 'Registry access' }
+    function Get-Process { throw 'Process access' }
+    function Get-NetTCPConnection { throw 'Listener access' }
+    $r = Inspect-Profile '{"AppPath":"private-fixture","Proxy":"Auto"}'
+    Equal $r.source 'file'
+    Equal $r.valid $true
+}

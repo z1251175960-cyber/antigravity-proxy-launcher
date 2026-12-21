@@ -4563,3 +4563,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 93.0.1 - 2026-12-22
 
 - [Change / offline-check](docs/RELEASE-93.0.1.md): Inspect a profile without discovery, process queries or network traffic. Add an offline configuration report distinct from runtime health.
+
+## 93.0.2 - 2026-12-22
+
+- [Regression / offline-check](docs/RELEASE-93.0.2.md): Do not read registry settings or inspect processes in file-only mode.
