@@ -63,3 +63,10 @@ Scenario 'Exclude an in-tree literal destination on both first generation and re
     Equal (Write-TestReport $report) $first
     Equal ($first | ConvertFrom-Json).fileCount 1
 }
+
+Scenario 'Keep an existing directory ending in json unchanged' {
+    $folder = Join-Path $temp 'directory.json'
+    $null = [IO.Directory]::CreateDirectory($folder)
+    Reject { Write-TestReport $folder } 'Refusing to overwrite'
+    Check ([IO.Directory]::Exists($folder))
+}
