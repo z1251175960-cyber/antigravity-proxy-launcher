@@ -49,3 +49,11 @@ Scenario 'Include hidden backups without changing their attributes' {
         Check ([bool]([IO.File]::GetAttributes($b) -band [IO.FileAttributes]::Hidden))
     } finally { [IO.File]::SetAttributes($b,[IO.FileAttributes]::Normal) }
 }
+
+Scenario 'Show retained backups in shortcut metadata even without the original link' {
+    $p = New-Inventory 'metadata.lnk' @('.bak.1')
+    $r = & (Join-Path $root 'scripts\Get-ShortcutMetadata.ps1') -ShortcutDirectory $temp -ShortcutName metadata.lnk -AsJson | ConvertFrom-Json
+    Equal $r.exists $false
+    Equal $r.backupCount 1
+    Equal $r.backups @(($p+'.bak.1'))
+}

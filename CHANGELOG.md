@@ -6267,3 +6267,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 135.0.7 - 2026-12-22
 
 - [Regression / backup-inventory](docs/RELEASE-135.0.7.md): Include hidden backups without changing their attributes.
+
+## 135.0.8 - 2026-12-22
+
+- [Change / backup-inventory](docs/RELEASE-135.0.8.md): Show retained backups in shortcut metadata even without the original link.

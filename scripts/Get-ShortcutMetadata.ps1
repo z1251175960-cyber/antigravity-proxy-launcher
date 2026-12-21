@@ -15,6 +15,8 @@ $result = [ordered]@{
     targetPath = $null
     argumentsPresent = $false
 }
+$result.backups = @(Get-ShortcutBackupFiles $shortcut)
+$result.backupCount = $result.backups.Count
 if ($result.exists) {
     $wsh = New-Object -ComObject WScript.Shell
     $item = $wsh.CreateShortcut($shortcut)
