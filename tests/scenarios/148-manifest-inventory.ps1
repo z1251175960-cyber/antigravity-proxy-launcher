@@ -20,3 +20,9 @@ Scenario 'Include a legitimate hidden runtime source in the manifest' {
     [IO.File]::SetAttributes((Join-Path $dir 'helper.ps1'),'Hidden')
     Equal @(Paths-In $dir) @('VERSION','helper.ps1')
 }
+
+Scenario 'Descend through hidden workflow folders without entering Git object storage' {
+    $dir = Sample-Tree @('.github/workflows/ci.yml','.git/objects/private-fixture')
+    [IO.File]::SetAttributes((Join-Path $dir '.github'),'Hidden')
+    Equal @(Paths-In $dir) @('.github/workflows/ci.yml','VERSION')
+}

@@ -6763,3 +6763,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 148.0.1 - 2026-12-22
 
 - [Change / manifest-inventory](docs/RELEASE-148.0.1.md): Cover hidden source files and bind hashes to the measured stream. Include a legitimate hidden runtime source in the manifest.
+
+## 148.0.2 - 2026-12-22
+
+- [Regression / manifest-inventory](docs/RELEASE-148.0.2.md): Descend through hidden workflow folders without entering Git object storage.
