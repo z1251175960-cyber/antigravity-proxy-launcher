@@ -21,3 +21,9 @@ Scenario 'Reject missing or coerced schema metadata even when other fields agree
     $r.PSObject.Properties.Remove('resultSchemaVersion')
     Equal (Test-OfflineContractValue $r 'configuration' $v) $false
 }
+
+Scenario 'Reject a wrong program version or mismatched result kind' {
+    $r = Offline-Config
+    Equal (Test-OfflineContractValue $r 'configuration' '0.0.0') $false
+    Equal (Test-OfflineContractValue $r 'launch_plan' $v) $false
+}
