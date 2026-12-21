@@ -60,3 +60,10 @@ Scenario 'Refuse unrecognized extra switches appended to a profile shortcut' {
     Equal (Owner ($line+' -Proxy Auto')).owned $false
     Equal (Owner ($line+' -SkipWindowCheck')).owned $false
 }
+
+Scenario 'Do not authorize an alternate executable or a launcher from a different checkout' {
+    $line = Get-AutoShortcutArguments 'D:\other\start.ps1' -ConfigPath $profilePath
+    Equal (Owner $line).owned $false
+    $bad = Get-AutoShortcutArguments $launcher 'D:\other.exe' $profilePath
+    Equal (Owner $bad).reason 'invalid_app_path'
+}

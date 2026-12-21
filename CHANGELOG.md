@@ -7587,3 +7587,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 168.0.7 - 2026-12-22
 
 - [Regression / profile-shortcut](docs/RELEASE-168.0.7.md): Refuse unrecognized extra switches appended to a profile shortcut.
+
+## 168.0.8 - 2026-12-22
+
+- [Regression / profile-shortcut](docs/RELEASE-168.0.8.md): Do not authorize an alternate executable or a launcher from a different checkout.
