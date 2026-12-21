@@ -75,3 +75,11 @@ Scenario 'Confirm zero endpoint traffic after a failed proxy-only selection' {
     Equal $s.Proxy 0
     Equal $s.Data.routeVerdict 'no_route_attempted'
 }
+
+Scenario 'Preserve a skipped verdict in default comparison mode without an available proxy' {
+    $s = Measure-Routes Both -Bad
+    Equal $s.Direct 1
+    Equal $s.Proxy 0
+    Equal $s.Data.routeVerdict 'direct_only_failed'
+    Equal $s.Data.verdict 'direct_failed_proxy_skipped'
+}

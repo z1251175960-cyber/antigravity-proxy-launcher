@@ -5871,3 +5871,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 125.0.8 - 2026-12-22
 
 - [Regression / diagnostic-routes](docs/RELEASE-125.0.8.md): Confirm zero endpoint traffic after a failed proxy-only selection.
+
+## 125.0.9 - 2026-12-22
+
+- [Regression / diagnostic-routes](docs/RELEASE-125.0.9.md): Preserve a skipped verdict in default comparison mode without an available proxy.
