@@ -18,3 +18,10 @@ Scenario 'Return an explicit skip state without ever contacting CIM' {
     Equal $s.state 'skipped'
     Equal $s.truncated $false
 }
+
+Scenario 'Keep a successful empty inventory distinct from access denied' {
+    function Get-CimInstance { @() }
+    $s = Get-DiagnosticProcessSnapshot
+    Equal $s.state 'complete'
+    Equal $s.rows @()
+}

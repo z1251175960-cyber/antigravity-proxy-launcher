@@ -5887,3 +5887,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 126.0.2 - 2026-12-22
 
 - [Regression / process-snapshot](docs/RELEASE-126.0.2.md): Return an explicit skip state without ever contacting CIM.
+
+## 126.0.3 - 2026-12-22
+
+- [Regression / process-snapshot](docs/RELEASE-126.0.3.md): Keep a successful empty inventory distinct from access denied.
