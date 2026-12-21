@@ -30,3 +30,8 @@ Scenario 'Permit token punctuation without treating it as pattern syntax' {
     Equal (Test-ProxyHttpField 'X!#$%&''*+-.^_`|~: x') $true
     Equal (Read-Field 'X!#$%&''*+-.^_`|~: x').HeaderCount 1
 }
+
+Scenario 'Reject obsolete folded header continuations' {
+    Equal (Test-ProxyHttpField "`tcontinued: value") $false
+    Reject { Read-Field "`tcontinued: value" } 'Invalid HTTP header'
+}
