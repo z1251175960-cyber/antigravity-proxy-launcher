@@ -26,3 +26,8 @@ Scenario 'Add an explicit no-direct diagnostic route even when proxy selection f
     Equal $r.directAttempted $false
     Equal @($r.endpointResults.code) @('not_requested','proxy_unavailable')
 }
+
+Scenario 'Reject an unsupported diagnostic route before selection' {
+    Reject { & $cmd -Route Neither -Proxy invalid -EndpointUrl 'https://127.0.0.1:1/' } 'Route'
+    Reject { & $cmd -Route '' -Proxy invalid -EndpointUrl 'https://127.0.0.1:1/' } 'Route'
+}
