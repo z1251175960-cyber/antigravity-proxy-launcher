@@ -10,3 +10,8 @@ Scenario 'Reject whitespace before a field name separator' {
     Equal (Test-ProxyHttpField 'Proxy-Agent : value') $false
     Reject { Read-Field 'Proxy-Agent : value' } 'Invalid HTTP header'
 }
+
+Scenario 'Require a field name rather than an empty prefix' {
+    Equal (Test-ProxyHttpField ': private-fixture') $false
+    Reject { Read-Field ': private-fixture' } 'Invalid HTTP header'
+}

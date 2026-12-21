@@ -5483,3 +5483,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 116.0.1 - 2026-12-22
 
 - [Change / http-fields](docs/RELEASE-116.0.1.md): Validate response field boundaries without logging proxy headers. Reject whitespace before a field name separator.
+
+## 116.0.2 - 2026-12-22
+
+- [Regression / http-fields](docs/RELEASE-116.0.2.md): Require a field name rather than an empty prefix.
