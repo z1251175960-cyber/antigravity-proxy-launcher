@@ -6507,3 +6507,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 141.0.7 - 2026-12-22
 
 - [Regression / shareable-status](docs/RELEASE-141.0.7.md): Handle a failed discovery report without copying its exception text.
+
+## 141.0.8 - 2026-12-22
+
+- [Regression / shareable-status](docs/RELEASE-141.0.8.md): Preserve health and transport scope from a successful loopback check.

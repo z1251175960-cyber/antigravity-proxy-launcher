@@ -58,3 +58,14 @@ Scenario 'Handle a failed discovery report without copying its exception text' {
     Equal $s.discovery $null
     Check (($s|ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Preserve health and transport scope from a successful loopback check' {
+    $f = Start-LoopbackFixture -Scheme socks5
+    try {
+        $r = Summary-Status @{NoConfig=$true;Proxy=$f.Candidate.Uri.AbsoluteUri;AllowRemoteProxy=$true;SkipAppCheck=$true}
+        Equal $r.healthy $true
+        Equal $r.probeScope 'socks5_greeting'
+        Equal $r.proxyValidationMode 'protocol_only'
+        Equal $f.Requests.Count 1
+    } finally { Stop-LoopbackFixture $f }
+}
