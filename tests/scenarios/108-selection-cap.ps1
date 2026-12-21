@@ -28,3 +28,10 @@ Scenario 'Allow a match on the last available candidate within the bound' {
     Equal $s.Result.SelectionAttempts 2
     Equal $s.Result.CandidateLimitReached $false
 }
+
+Scenario 'Report no truncation for an exhausted set exactly equal to the bound' {
+    $s = Select-TestProxy -Total 2 -Limit 2 -Report
+    Equal $s.Result.CandidateLimitReached $false
+    Equal $s.Report.candidatesTruncated $false
+    Equal $s.Report.rejectedCount 2
+}
