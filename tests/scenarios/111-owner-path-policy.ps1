@@ -28,3 +28,10 @@ Scenario 'Retain compatibility with unavailable paths under the default policy' 
     Equal $s.Result.Validation.OwnerPathVerified $false
     Equal $s.Result.Validation.Ok $true
 }
+
+Scenario 'Do not skip the protocol check for an executable with a matching basename' {
+    $s = Known 'C:\Fixture\Mihomo.exe' -Strict
+    Equal $s.Count 1
+    Equal $s.Result.Validation.OwnerPathVerified $true
+    Equal $s.Result.Validation.ProtocolCode 'ok'
+}
