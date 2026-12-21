@@ -32,3 +32,7 @@ Scenario 'Detect an explicit proxy auto detection option ahead of the delimiter'
 Scenario 'Identify an unused remote permission when automatic discovery is selected' {
     Assert-Warnings '{"AllowRemoteProxy":true}' @('remote_permission_unused')
 }
+
+Scenario 'Call out inactive file bypass rules when Chromium injection is disabled' {
+    Assert-Warnings '{"UseChromiumProxy":false,"ChromiumBypassList":"private-fixture"}' @('inactive_bypass_list')
+}
