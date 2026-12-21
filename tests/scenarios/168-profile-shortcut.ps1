@@ -67,3 +67,10 @@ Scenario 'Do not authorize an alternate executable or a launcher from a differen
     $bad = Get-AutoShortcutArguments $launcher 'D:\other.exe' $profilePath
     Equal (Owner $bad).reason 'invalid_app_path'
 }
+
+Scenario 'Reject a profile path replaced with an option-like relative value' {
+    $line = Get-AutoShortcutArguments $launcher -ConfigPath 'D:\mine.json'
+    $r = Owner ($line.Replace('D:\mine.json','-NoConfig'))
+    Equal $r.owned $false
+    Equal $r.reason 'invalid_profile_path'
+}
