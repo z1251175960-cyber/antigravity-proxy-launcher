@@ -6283,3 +6283,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 136.0.1 - 2026-12-22
 
 - [Change / install-preview](docs/RELEASE-136.0.1.md): Return verified creation and no-write preview results as JSON. Preview installation as a clean JSON document without touching the link.
+
+## 136.0.2 - 2026-12-22
+
+- [Regression / install-preview](docs/RELEASE-136.0.2.md): Do not require an installed application when only previewing the default policy.

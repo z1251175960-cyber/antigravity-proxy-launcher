@@ -15,3 +15,10 @@ Scenario 'Preview installation as a clean JSON document without touching the lin
     Equal $r.verified $false
     Check (-not [IO.File]::Exists($r.shortcutPath))
 }
+
+Scenario 'Do not require an installed application when only previewing the default policy' {
+    $r = Preview defaults.lnk
+    Equal $r.appChecked $false
+    Equal $r.appPathPinned $false
+    Equal $r.backupPath $null
+}
