@@ -15,3 +15,8 @@ Scenario 'Require a field name rather than an empty prefix' {
     Equal (Test-ProxyHttpField ': private-fixture') $false
     Reject { Read-Field ': private-fixture' } 'Invalid HTTP header'
 }
+
+Scenario 'Accept empty field values in a complete head' {
+    Equal (Test-ProxyHttpField 'X-Empty:') $true
+    Equal (Read-Field 'X-Empty:').HeaderCount 1
+}

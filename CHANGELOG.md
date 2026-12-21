@@ -5487,3 +5487,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 116.0.2 - 2026-12-22
 
 - [Regression / http-fields](docs/RELEASE-116.0.2.md): Require a field name rather than an empty prefix.
+
+## 116.0.3 - 2026-12-22
+
+- [Regression / http-fields](docs/RELEASE-116.0.3.md): Accept empty field values in a complete head.
