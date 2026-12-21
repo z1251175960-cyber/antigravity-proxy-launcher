@@ -19,3 +19,9 @@ Scenario 'Preserve both common non-secret Git SSH spellings' {
         Equal (Mask $url) $url
     }
 }
+
+Scenario 'Do not render usernames, passwords or token-only URL authorities' {
+    foreach ($url in 'https://private-fixture@github.com/org/repo','https://user:private-fixture@github.com/org/repo') {
+        Equal (Mask $url) '[configured]'
+    }
+}

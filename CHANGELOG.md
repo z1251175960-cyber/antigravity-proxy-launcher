@@ -7767,3 +7767,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 173.0.2 - 2026-12-22
 
 - [Regression / remote-privacy](docs/RELEASE-173.0.2.md): Preserve both common non-secret Git SSH spellings.
+
+## 173.0.3 - 2026-12-22
+
+- [Regression / remote-privacy](docs/RELEASE-173.0.3.md): Do not render usernames, passwords or token-only URL authorities.
