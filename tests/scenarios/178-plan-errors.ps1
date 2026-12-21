@@ -23,3 +23,10 @@ Scenario 'Reject a raw argument tail that cannot possibly fit before attempting 
     Check ($r.hint -match '32767')
     Equal $r.arguments $null
 }
+
+Scenario 'Account for spaces and quotes added to list arguments in a profile check' {
+    $r = Check-Rendered @{ArgumentList=@(('a '*16381+' \'));UseChromiumProxy=$false}
+    Equal $r.valid $false
+    Equal $r.errorCode 'arguments_invalid'
+    Equal $r.commandUnits $null
+}

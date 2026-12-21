@@ -7963,3 +7963,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 178.0.1 - 2026-12-22
 
 - [Change / plan-errors](docs/RELEASE-178.0.1.md): Catch impossible command sizes during offline checks and give safe next steps. Reject a raw argument tail that cannot possibly fit before attempting an application lookup.
+
+## 178.0.2 - 2026-12-22
+
+- [Regression / plan-errors](docs/RELEASE-178.0.2.md): Account for spaces and quotes added to list arguments in a profile check.
