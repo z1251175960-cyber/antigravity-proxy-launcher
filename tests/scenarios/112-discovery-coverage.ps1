@@ -1,0 +1,12 @@
+# Fix the compatibility of bounded rejection totals and expose inventory coverage
+
+$inventory = @(foreach ($p in 15001,15002,15003) { New-ProxyCandidate "localhost:$p" fixture })
+function Get-LocalTcpListeners { @() }
+
+Scenario 'Restore the bounded report contract and distinguish complete rejection from partial rejection' {
+    $r = Get-ProxyDiscoveryReport -Candidates $inventory -MaxCandidates 1
+    Equal $r.allCandidatesRejected $true
+    Equal $r.allDiscoveredCandidatesRejected $false
+    Equal $r.discoveredCandidateCount 3
+    Equal $r.rejectedCount 1
+}

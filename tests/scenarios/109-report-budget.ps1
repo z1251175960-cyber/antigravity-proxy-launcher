@@ -57,7 +57,8 @@ Scenario 'Keep attempts and rejected totals distinct from omitted candidates' {
     Equal $r.rejectedCount 1
     Equal $r.unattemptedCount 2
     Equal $r.discoveredCandidateCount 3
-    Equal $r.allCandidatesRejected $false
+    Equal $r.allCandidatesRejected $true
+    Equal $r.allDiscoveredCandidatesRejected $false
 }
 
 Scenario 'Record the actual per-attempt allowance in the report' {
@@ -81,7 +82,8 @@ Scenario 'Distinguish a count cap from a time cutoff in report metadata' {
     Equal $r.candidatesTruncated $true
     Equal $r.budgetExhausted $false
     Equal $r.unattemptedCount 2
-    Equal $r.allCandidatesRejected $false
+    Equal $r.allCandidatesRejected $true
+    Equal $r.allDiscoveredCandidatesRejected $false
 }
 
 Scenario 'Keep ordinals contiguous when only a subset has prior evidence' {

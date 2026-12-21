@@ -5319,3 +5319,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 111.0.10 - 2026-12-22
 
 - [Change / owner-path-policy](docs/RELEASE-111.0.10.md): Expose policy conflicts through both user-facing JSON commands.
+
+## 112.0.1 - 2026-12-22
+
+- [Fix / discovery-coverage](docs/RELEASE-112.0.1.md): Fix the compatibility of bounded rejection totals and expose inventory coverage. Restore the bounded report contract and distinguish complete rejection from partial rejection.
