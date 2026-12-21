@@ -6059,3 +6059,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 130.0.5 - 2026-12-22
 
 - [Regression / shareable-diagnostic](docs/RELEASE-130.0.5.md): Keep a null probe scope when the endpoint was never selected.
+
+## 130.0.6 - 2026-12-22
+
+- [Regression / shareable-diagnostic](docs/RELEASE-130.0.6.md): Carry zero or one diagnostic result as an array after JSON serialization.

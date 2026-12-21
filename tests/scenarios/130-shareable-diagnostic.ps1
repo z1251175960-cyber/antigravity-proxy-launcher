@@ -51,3 +51,13 @@ Scenario 'Keep a null probe scope when the endpoint was never selected' {
     Equal $r.probeScope $null
     Equal $r.transport $null
 }
+
+Scenario 'Carry zero or one diagnostic result as an array after JSON serialization' {
+    foreach ($size in 0,1) {
+        $old = Summary-Input
+        $old.endpointResults = @($old.endpointResults | Select-Object -First $size)
+        $r = Get-ShareableDiagnostic $old | ConvertTo-Json -Depth 6 | ConvertFrom-Json
+        Check ($r.endpointResults -is [array])
+        Equal $r.endpointResults.Count $size
+    }
+}
