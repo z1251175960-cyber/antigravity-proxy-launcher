@@ -20,6 +20,17 @@ function ConvertTo-DiagnosticEndpoint {
     return $endpoint
 }
 
+function Get-DiagnosticAuthority {
+    param([Uri]$Endpoint)
+    # .NET Framework expands IPv6 literals; modern .NET compresses them.
+    $name = $Endpoint.DnsSafeHost
+    $address = $null
+    if ([Net.IPAddress]::TryParse($name,[ref]$address)) { $name = $address.ToString() }
+    $authority = if ($name.Contains(':')) { "[$name]" } else { $name }
+    if (-not $Endpoint.IsDefaultPort) { $authority += ":$($Endpoint.Port)" }
+    [pscustomobject]@{ hostName=$name; url="https://$authority" }
+}
+
 function New-DiagnosticEndpointResult {
     param([string]$Label, [string]$Status, [Nullable[int]]$ExitCode)
 

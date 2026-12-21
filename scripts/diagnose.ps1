@@ -43,7 +43,8 @@ try {
     $Proxy = $null
 }
 
-$displayUrl = $endpoint.GetLeftPart([UriPartial]::Authority)
+$authority = Get-DiagnosticAuthority $endpoint
+$displayUrl = $authority.url
 if (-not $AsJson) { Write-Host "== POST to $displayUrl (path and query omitted)" }
 $directResult = Invoke-DiagnosticEndpoint -Endpoint $endpoint -TimeoutSeconds $RequestTimeoutSeconds
 $proxyResult = if ($Proxy) {
@@ -92,7 +93,7 @@ if ($AsJson) {
         url = $displayUrl
         proxyAttempted = [bool]$Proxy
         endpointScheme = $endpoint.Scheme
-        endpointHost = $endpoint.DnsSafeHost
+        endpointHost = $authority.hostName
         endpointPort = $endpoint.Port
         endpointPathLength = $endpoint.AbsolutePath.Length
         endpointHasQuery = [bool]$endpoint.Query

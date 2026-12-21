@@ -5751,3 +5751,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 122.0.8 - 2026-12-22
 
 - [Regression / diagnostic-endpoint](docs/RELEASE-122.0.8.md): Keep user-like text outside the authority as ordinary URL components.
+
+## 122.0.9 - 2026-12-22
+
+- [Change / diagnostic-endpoint](docs/RELEASE-122.0.9.md): Preserve ports and brackets on valid IPv6 diagnostic endpoints.

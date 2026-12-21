@@ -45,3 +45,12 @@ Scenario 'Keep user-like text outside the authority as ordinary URL components' 
     Equal $r.UserInfo ''
     Equal $r.Query '?to=x@y'
 }
+
+Scenario 'Preserve ports and brackets on valid IPv6 diagnostic endpoints' {
+    $r = ConvertTo-DiagnosticEndpoint 'https://[::1]:9443/path'
+    Equal $r.Port 9443
+    $a = Get-DiagnosticAuthority $r
+    Equal $a.hostName '::1'
+    Equal $a.url 'https://[::1]:9443'
+    Equal (Get-DiagnosticAuthority ([uri]'https://example.test:443/')).url 'https://example.test'
+}
