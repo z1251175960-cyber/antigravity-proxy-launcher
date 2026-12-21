@@ -54,3 +54,10 @@ Scenario 'Prevent replacement switches and path overrides during recovery' {
         Reject { Restore 'override.lnk' 0 $opts } 'cannot be combined'
     }
 }
+
+Scenario 'Reject wrong or malformed backup pins before creating any temporary link' {
+    $a = Save-Archive 'digest.lnk'
+    Reject { Restore 'digest.lnk' 0 @{ExpectedBackupSha256=('a'*64)} } 'SHA-256 mismatch'
+    Reject { Restore 'digest.lnk' 0 @{ExpectedBackupSha256='private-fixture'} } '64 hex digits'
+    Check (-not [IO.File]::Exists($a.shortcutPath))
+}
