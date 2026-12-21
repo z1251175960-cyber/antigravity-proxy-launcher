@@ -61,3 +61,11 @@ Scenario 'Carry zero or one diagnostic result as an array after JSON serializati
         Equal $r.endpointResults.Count $size
     }
 }
+
+Scenario 'Return JSON automatically and suppress endpoint identity in shareable mode' {
+    $raw = & $cmd -Shareable -Route Proxy -Proxy invalid -EndpointUrl 'https://private-fixture.test:9000/a?q=1'
+    $r = $raw | ConvertFrom-Json
+    Equal $r.version (Get-LauncherVersion -Root $root)
+    Equal $r.routeVerdict 'no_route_attempted'
+    Check ("$raw" -notmatch 'private-fixture|9000|www.googleapis.com')
+}
