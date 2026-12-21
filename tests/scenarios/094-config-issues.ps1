@@ -33,3 +33,10 @@ Scenario 'Call out the one MiB file size ceiling separately' {
     [IO.File]::WriteAllBytes($path,[byte[]]::new(1048577))
     Assert-ConfigIssue 'size_limit'
 }
+
+Scenario 'Classify sharing errors without disclosing a filesystem path' {
+    [IO.File]::WriteAllText($path,'{}')
+    function Read-BoundedTextFile([string]$Path,[int]$MaxBytes,[int]$RetryCount) { if ($Path -eq $pathUnderTest) { throw 'private-fixture sharing violation' }; [IO.File]::ReadAllText($Path) }
+    $pathUnderTest = $path
+    Assert-ConfigIssue 'read_failed'
+}

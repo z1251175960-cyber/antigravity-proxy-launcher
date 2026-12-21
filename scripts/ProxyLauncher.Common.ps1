@@ -153,6 +153,7 @@ function Get-LauncherConfigurationErrorContext {
         '^Invalid launcher configuration: malformed JSON' { return 'invalid_json' }
         '^Invalid launcher configuration: invalid Unicode' { return 'invalid_encoding' }
         '^Invalid launcher configuration: file exceeds' { return 'size_limit' }
+        '^Invalid launcher configuration: cannot (inspect|read)' { return 'read_failed' }
         '^Launcher configuration not found' { return 'missing_configuration' }
         '^Invalid launcher configuration: duplicate field' { return 'duplicate_field' }
         '(?i)unknown launcher configuration field' { return 'unknown_field' }
@@ -335,7 +336,7 @@ function Read-LauncherConfig {
     catch {
         if ($_.Exception.Message -match 'invalid Unicode') { throw 'Invalid launcher configuration: invalid Unicode.' }
         if ($_.Exception.Message -match '^Text file exceeds') { throw 'Invalid launcher configuration: file exceeds size limit.' }
-        throw 'Invalid launcher configuration: cannot read file within the size limit.'
+        throw 'Invalid launcher configuration: cannot read file.'
     }
     if ([string]::IsNullOrWhiteSpace($raw)) { throw 'Launcher configuration is empty.' }
     if (-not $raw.TrimStart().StartsWith('{')) { throw 'Launcher configuration must be a JSON object.' }

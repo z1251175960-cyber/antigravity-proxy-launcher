@@ -4619,3 +4619,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 94.0.5 - 2026-12-22
 
 - [Change / config-issues](docs/RELEASE-94.0.5.md): Call out the one MiB file size ceiling separately.
+
+## 94.0.6 - 2026-12-22
+
+- [Change / config-issues](docs/RELEASE-94.0.6.md): Classify sharing errors without disclosing a filesystem path.
