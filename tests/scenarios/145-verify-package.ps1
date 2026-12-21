@@ -30,3 +30,9 @@ Scenario 'Reject a mismatched pin before trying to interpret the container' {
     [IO.File]::WriteAllText($bad, 'not a zip')
     Reject { & $verify $bad -ExpectedSha256 ('0'*64) } 'SHA-256 mismatch'
 }
+
+Scenario 'Do not treat blank or malformed explicit digest values as an unpinned check' {
+    foreach ($pin in @('', ('0'*63), ('f'*65), ('z'*64), ($info.sha256+"`n"))) {
+        Reject { & $verify $p -ExpectedSha256 $pin } '64 hex digits'
+    }
+}

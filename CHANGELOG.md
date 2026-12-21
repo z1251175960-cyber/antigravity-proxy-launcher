@@ -6651,3 +6651,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 145.0.3 - 2026-12-22
 
 - [Regression / verify-package](docs/RELEASE-145.0.3.md): Reject a mismatched pin before trying to interpret the container.
+
+## 145.0.4 - 2026-12-22
+
+- [Regression / verify-package](docs/RELEASE-145.0.4.md): Do not treat blank or malformed explicit digest values as an unpinned check.
