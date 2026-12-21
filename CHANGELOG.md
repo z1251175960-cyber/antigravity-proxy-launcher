@@ -5691,3 +5691,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 121.0.3 - 2026-12-22
 
 - [Change / error-precedence](docs/RELEASE-121.0.3.md): Identify a running application without suggesting that the proxy failed.
+
+## 121.0.4 - 2026-12-22
+
+- [Change / error-precedence](docs/RELEASE-121.0.4.md): Classify an early child exit independently from startup timing.

@@ -11,3 +11,7 @@ Scenario 'Distinguish an invalid executable path from an absent installation' {
 Scenario 'Identify a running application without suggesting that the proxy failed' {
     Equal (Get-LauncherErrorCode 'Antigravity is already running. Close it completely and retry.') 'app_already_running'
 }
+
+Scenario 'Classify an early child exit independently from startup timing' {
+    Equal (Get-LauncherErrorCode 'Antigravity exited during startup (PID 10, code 1).') 'app_exited'
+}
