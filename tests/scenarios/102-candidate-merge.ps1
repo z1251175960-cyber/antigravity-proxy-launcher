@@ -72,3 +72,11 @@ Scenario 'Preserve caller metadata on the first occurrence without aliasing its 
     Equal $r.observed 42
     Check (-not [object]::ReferenceEquals($a.Sources,$r.Sources))
 }
+
+Scenario 'Keep repeated source batches idempotent for a large inventory' {
+    $all = @(foreach ($i in 1..64) { Endpoint "source-$i" })
+    $r = Merge-ProxyCandidates ($all + $all + $all)
+    Equal $r.Sources.Count 64
+    Equal $r.Sources[63] 'source-64'
+    Equal (Merge-ProxyCandidates @($r,$r)).Sources $r.Sources
+}
