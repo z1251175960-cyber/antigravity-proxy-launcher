@@ -64,3 +64,9 @@ Scenario 'Check individual uncompressed byte limits before opening any member' {
         Reject { Get-LauncherArchiveIndex $items } 'entry size'
     }
 }
+
+Scenario 'Bound the sum even when each declared entry fits its own limit' {
+    $items = @(Entries)
+    foreach ($item in $items) { $item.Length = 1MB }
+    Reject { Get-LauncherArchiveIndex $items } 'payload exceeds'
+}

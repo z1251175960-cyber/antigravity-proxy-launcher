@@ -6591,3 +6591,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 143.0.8 - 2026-12-22
 
 - [Regression / zip-inventory](docs/RELEASE-143.0.8.md): Check individual uncompressed byte limits before opening any member.
+
+## 143.0.9 - 2026-12-22
+
+- [Regression / zip-inventory](docs/RELEASE-143.0.9.md): Bound the sum even when each declared entry fits its own limit.
