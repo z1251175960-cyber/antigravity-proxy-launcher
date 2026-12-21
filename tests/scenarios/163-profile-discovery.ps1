@@ -15,3 +15,12 @@ Scenario 'Use identical default discovery policy for old and absent profiles' {
         Equal $r.discoveryBudgetMilliseconds 0
     }
 }
+
+Scenario 'Accept exactly the discovery sources offered by the command line' {
+    foreach ($s in 'All','Environment','Windows','Clash','Listeners') {
+        $r = Discovery-Profile ('{"discoverySource":"'+$s.ToLowerInvariant()+'"}')
+        Equal $r.discoverySource $s
+        Equal $r.valid $true
+    }
+    Equal (Discovery-Profile '{"DiscoverySource":"Process"}').errorContext 'discovery_source'
+}
