@@ -42,3 +42,8 @@ Scenario 'Preserve a pre-existing unrelated file at the target even if it is emp
     Reject { & $builder -OutputPath $p } 'Refusing to overwrite'
     Equal (Get-Item -LiteralPath $p).Length 0
 }
+
+Scenario 'Reject a wrong extension before creating parent directories' {
+    Reject { Build-Here 'untouched\package.txt' } 'new .zip file'
+    Check (-not [IO.Directory]::Exists((Join-Path $temp 'untouched')))
+}

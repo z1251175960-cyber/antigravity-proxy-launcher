@@ -6699,3 +6699,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 146.0.5 - 2026-12-22
 
 - [Regression / publish-zip](docs/RELEASE-146.0.5.md): Preserve a pre-existing unrelated file at the target even if it is empty.
+
+## 146.0.6 - 2026-12-22
+
+- [Regression / publish-zip](docs/RELEASE-146.0.6.md): Reject a wrong extension before creating parent directories.
