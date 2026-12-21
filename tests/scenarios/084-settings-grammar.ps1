@@ -41,3 +41,10 @@ Scenario 'Require one complete object and no trailing root value' {
     Reject { Load-Settings '{"Proxy":"Auto"]' } 'malformed JSON'
     Equal (Load-Settings "`t{}`r`n").Proxy 'Auto'
 }
+
+Scenario 'Reject malformed and overflowing integers before binding timeouts' {
+    foreach ($number in '00','1e2','+2','0.1','9223372036854775808') {
+        Reject { Load-Settings ('{"StartupTimeoutSeconds":' + $number + '}') } 'malformed JSON'
+    }
+    Equal (Load-Settings '{"StartupTimeoutSeconds":300}').StartupTimeoutSeconds 300
+}
