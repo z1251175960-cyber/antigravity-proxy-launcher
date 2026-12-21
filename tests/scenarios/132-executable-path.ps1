@@ -46,3 +46,10 @@ Scenario 'Require a file even when a directory is named Antigravity.exe' {
     $null = [IO.Directory]::CreateDirectory($path)
     Reject { Find-AntigravityPath $path } 'not found'
 }
+
+Scenario 'Sanitize an access exception even under verbose lookup' {
+    function Get-Item { throw 'private-fixture' }
+    $v = try { Find-AntigravityPath 'C:\private-fixture\Antigravity.exe' -Verbose 4>&1 } catch { $_.Exception.Message }
+    Check ("$v" -notmatch 'private-fixture')
+    Check ("$v" -match 'not found')
+}
