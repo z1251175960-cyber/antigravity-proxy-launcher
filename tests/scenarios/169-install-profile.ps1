@@ -79,3 +79,12 @@ Scenario 'Archive a profile shortcut even after the profile file has disappeared
     Equal $r.action 'archived'
     Check ([IO.File]::Exists($r.archivePath))
 }
+
+Scenario 'Keep the prior auto link as a byte-identical backup during migration' {
+    $old = & $install -ShortcutDirectory $temp -ShortcutName 'replace.lnk' -AppPath $exe -AsJson | ConvertFrom-Json
+    $oldHash = (Get-FileHash -LiteralPath $old.shortcutPath).Hash
+    $r = Profile-Shortcut 'replace.lnk' @{ReplaceExisting=$true}
+    Equal $r.action 'replaced'
+    Equal (Get-FileHash -LiteralPath $r.backupPath).Hash $oldHash
+    Equal $r.configPathPinned $true
+}

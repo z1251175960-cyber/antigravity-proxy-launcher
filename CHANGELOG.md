@@ -7631,3 +7631,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 169.0.8 - 2026-12-22
 
 - [Regression / install-profile](docs/RELEASE-169.0.8.md): Archive a profile shortcut even after the profile file has disappeared.
+
+## 169.0.9 - 2026-12-22
+
+- [Regression / install-profile](docs/RELEASE-169.0.9.md): Keep the prior auto link as a byte-identical backup during migration.
