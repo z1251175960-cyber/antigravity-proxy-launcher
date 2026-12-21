@@ -47,3 +47,10 @@ Scenario 'Reject decimal glyphs outside the ASCII release tag alphabet' {
     Set-TestVersion ([string][char]0x0661 + '.2.3')
     Reject { & $gen -Root $sourceDir } 'three-part ASCII'
 }
+
+Scenario 'Reject incomplete versions, extra fields and embedded line breaks' {
+    foreach ($value in @('','1.2','1.2.3.4','1-2-3',"1.2.3`n4.5.6")) {
+        Set-TestVersion $value
+        Reject { & $gen -Root $sourceDir } 'three-part ASCII'
+    }
+}

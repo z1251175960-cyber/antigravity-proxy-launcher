@@ -6747,3 +6747,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 147.0.7 - 2026-12-22
 
 - [Regression / manifest-root](docs/RELEASE-147.0.7.md): Reject decimal glyphs outside the ASCII release tag alphabet.
+
+## 147.0.8 - 2026-12-22
+
+- [Regression / manifest-root](docs/RELEASE-147.0.8.md): Reject incomplete versions, extra fields and embedded line breaks.
