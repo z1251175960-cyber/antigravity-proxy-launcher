@@ -44,3 +44,9 @@ Scenario 'Keep plain-text output explicit when neither endpoint request could ru
     Check (("$messages" -match 'not requested') -and ("$messages" -match 'No endpoint requests were attempted'))
     Check ("$messages" -notmatch 'FAIL HTTP')
 }
+
+Scenario 'Use a canonical route label regardless of argument casing' {
+    $r = & $cmd -Route pRoXy -Proxy invalid -EndpointUrl 'https://127.0.0.1:1/' -AsJson | ConvertFrom-Json
+    Equal $r.route 'proxy'
+    Equal @($r.endpointResults.label) @('direct','proxy')
+}

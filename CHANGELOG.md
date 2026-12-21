@@ -5855,3 +5855,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 125.0.4 - 2026-12-22
 
 - [Regression / diagnostic-routes](docs/RELEASE-125.0.4.md): Keep plain-text output explicit when neither endpoint request could run.
+
+## 125.0.5 - 2026-12-22
+
+- [Regression / diagnostic-routes](docs/RELEASE-125.0.5.md): Use a canonical route label regardless of argument casing.
