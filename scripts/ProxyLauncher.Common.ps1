@@ -19,7 +19,13 @@ function ConvertFrom-LauncherFileBytes {
     $encoding = [Text.UTF8Encoding]::new($false, $true)
     $skip = 0
     $length = $Data.Length
-    if ($length -ge 2 -and $Data[0] -eq 255 -and $Data[1] -eq 254) {
+    if ($length -ge 4 -and $Data[0] -eq 255 -and $Data[1] -eq 254 -and $Data[2] -eq 0 -and $Data[3] -eq 0) {
+        $encoding = [Text.UTF32Encoding]::new($false, $true, $true)
+        $skip = 4
+    } elseif ($length -ge 4 -and $Data[0] -eq 0 -and $Data[1] -eq 0 -and $Data[2] -eq 254 -and $Data[3] -eq 255) {
+        $encoding = [Text.UTF32Encoding]::new($true, $true, $true)
+        $skip = 4
+    } elseif ($length -ge 2 -and $Data[0] -eq 255 -and $Data[1] -eq 254) {
         $encoding = [Text.UnicodeEncoding]::new($false, $true, $true)
         $skip = 2
     } elseif ($length -ge 2 -and $Data[0] -eq 254 -and $Data[1] -eq 255) {

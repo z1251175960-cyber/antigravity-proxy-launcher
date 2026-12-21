@@ -31,3 +31,8 @@ Scenario 'Accept marked little and big endian UTF-16 settings' {
     Equal (Read-Bytes @(255,254,65,0,66,0)) 'AB'
     Equal (Read-Bytes @(254,255,0,65,0,66)) 'AB'
 }
+
+Scenario 'Prefer a four-byte Unicode signature over its UTF-16 prefix' {
+    Equal (Read-Bytes @(255,254,0,0,65,0,0,0)) 'A'
+    Equal (Read-Bytes @(0,0,254,255,0,0,0,66)) 'B'
+}
