@@ -17,3 +17,9 @@ Scenario 'Treat EOF after a success line as incomplete rather than a tunnel' {
         Equal $r.Ok $false
     } finally { Stop-LoopbackFixture $f }
 }
+
+Scenario 'Distinguish an empty transport reply from partial header bytes' {
+    Equal (Head '') $null
+    Reject { Head 'HTTP/' } 'Incomplete'
+    Reject { Head ($line+'X: private-fixture') } 'Incomplete'
+}

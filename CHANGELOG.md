@@ -5403,3 +5403,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 114.0.1 - 2026-12-22
 
 - [Fix / http-head](docs/RELEASE-114.0.1.md): Fix truncated CONNECT replies being accepted after only a status line. Treat EOF after a success line as incomplete rather than a tunnel.
+
+## 114.0.2 - 2026-12-22
+
+- [Regression / http-head](docs/RELEASE-114.0.2.md): Distinguish an empty transport reply from partial header bytes.
