@@ -4963,3 +4963,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 103.0.1 - 2026-12-22
 
 - [Fix / windows-inventory](docs/RELEASE-103.0.1.md): Fix disabled and malformed Windows proxy settings participating in discovery. Interpret the string zero as disabled rather than truthy.
+
+## 103.0.2 - 2026-12-22
+
+- [Regression / windows-inventory](docs/RELEASE-103.0.2.md): Recognize enabled boolean, DWORD and textual registry representations.
