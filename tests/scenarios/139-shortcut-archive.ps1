@@ -55,3 +55,12 @@ Scenario 'Report no action and no planned archive for an absent shortcut' {
     Equal $r.archivePath $null
     Equal $r.backups @()
 }
+
+Scenario 'Allow an explicit restore into a free path and recheck ownership' {
+    $p = Own-Link restored.lnk
+    $r = Archive-Link restored.lnk
+    [IO.File]::Move($r.archivePath,$p)
+    $meta = & (Join-Path $root 'scripts\Get-ShortcutMetadata.ps1') -ShortcutDirectory $temp -ShortcutName restored.lnk -AsJson | ConvertFrom-Json
+    Check ($meta.ownedByProject -and $meta.appPathPinned)
+    Equal $meta.backupCount 0
+}

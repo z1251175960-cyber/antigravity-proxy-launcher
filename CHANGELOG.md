@@ -6419,3 +6419,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 139.0.5 - 2026-12-22
 
 - [Regression / shortcut-archive](docs/RELEASE-139.0.5.md): Report no action and no planned archive for an absent shortcut.
+
+## 139.0.6 - 2026-12-22
+
+- [Regression / shortcut-archive](docs/RELEASE-139.0.6.md): Allow an explicit restore into a free path and recheck ownership.
