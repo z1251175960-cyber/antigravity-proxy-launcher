@@ -5627,3 +5627,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 119.0.7 - 2026-12-22
 
 - [Regression / probe-reporting](docs/RELEASE-119.0.7.md): Show a null probe summary for listeners without a verified owner.
+
+## 119.0.8 - 2026-12-22
+
+- [Change / probe-reporting](docs/RELEASE-119.0.8.md): Include per-attempt measurement data without a second handshake.

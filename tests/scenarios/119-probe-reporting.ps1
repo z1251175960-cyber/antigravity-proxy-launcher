@@ -66,3 +66,15 @@ Scenario 'Show a null probe summary for listeners without a verified owner' {
     Equal $v.ProbeSummary $null
     Equal (Get-ProxyProbeSummary $v) $null
 }
+
+Scenario 'Include per-attempt measurement data without a second handshake' {
+    $f = Start-LoopbackFixture
+    try {
+        function Get-LocalTcpListeners { [pscustomobject]@{LocalAddress='127.0.0.1';LocalPort=$f.Candidate.Port;OwningProcess=81} }
+        function Get-Process { [pscustomobject]@{Id=81;ProcessName='mihomo';Path='C:\Test\mihomo.exe'} }
+        $d = Get-ProxyDiscoveryReport -Candidates @($f.Candidate)
+        Equal $d.attempts[0].probe.scope 'http_connect'
+        Equal $d.attempts[0].validation.ProbeSummary.phase 'http'
+        Equal $f.Requests.Count 1
+    } finally { Stop-LoopbackFixture $f }
+}

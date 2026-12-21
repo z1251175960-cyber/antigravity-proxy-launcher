@@ -1467,6 +1467,7 @@ function Get-ProxyDiscoveryReport {
             protocolCode = $validation.ProtocolCode
             protocolStatusCode = $validation.ProtocolStatusCode
             validationReason = $validation.Reason
+            probe = Get-ProxyProbeSummary $validation
             ownerProcessId = $validation.OwnerProcessId
             ownerProcessName = $validation.OwnerProcessName
             ownerPathVerified = $validation.OwnerPathVerified
