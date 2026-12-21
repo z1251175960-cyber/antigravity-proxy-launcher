@@ -7883,3 +7883,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 176.0.1 - 2026-12-22
 
 - [Change / scenario-index](docs/RELEASE-176.0.1.md): Audit release notes against executable scenarios without running test code. Read two top-level declarations without executing the fixture script.
+
+## 176.0.2 - 2026-12-22
+
+- [Regression / scenario-index](docs/RELEASE-176.0.2.md): Require a supported three-part version for the scenario layout.

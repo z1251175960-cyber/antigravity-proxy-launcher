@@ -28,3 +28,11 @@ Scenario 'Read two top-level declarations without executing the fixture script' 
     Equal $r.releaseNotes 2
     Equal $r.valid $true
 }
+
+Scenario 'Require a supported three-part version for the scenario layout' {
+    $d = Index-Tree
+    foreach ($v in '81.0.10','82.1.1','82.0.0','82.0.11') {
+        [IO.File]::WriteAllText((Join-Path $d 'VERSION'),$v)
+        Reject { & $check -Root $d } 'scenario release version'
+    }
+}
