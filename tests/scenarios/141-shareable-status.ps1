@@ -35,3 +35,9 @@ Scenario 'Exclude private check targets even if provided in a valid profile' {
     Equal $r.configurationValid $true
     Equal $r.healthScope 'proxy_only'
 }
+
+Scenario 'Keep sharing compatible with an offline check while disallowing compact text' {
+    $r = Summary-Status @{NoConfig=$true;ConfigOnly=$true}
+    Equal $r.resultType 'configuration'
+    Reject { & $cmd -Compact -Shareable -NoConfig } 'either'
+}
