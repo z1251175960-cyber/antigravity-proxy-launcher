@@ -6607,3 +6607,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 144.0.2 - 2026-12-22
 
 - [Regression / zip-content](docs/RELEASE-144.0.2.md): Honor the current stream position for binary member data.
+
+## 144.0.3 - 2026-12-22
+
+- [Regression / zip-content](docs/RELEASE-144.0.3.md): Refuse unsupported lengths without consuming a single byte.

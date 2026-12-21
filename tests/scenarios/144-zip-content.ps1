@@ -31,3 +31,11 @@ Scenario 'Honor the current stream position for binary member data' {
         Equal $s.Position 4
     }
 }
+
+Scenario 'Refuse unsupported lengths without consuming a single byte' {
+    With-Member @(1,2) {
+        param($s)
+        foreach ($n in -1,0,2097153,4294967296) { Reject { Read-LauncherMember $s $n } 'Invalid member size' }
+        Equal $s.Position 0
+    }
+}
