@@ -63,3 +63,11 @@ Scenario 'Reject a directory collision even with replacement explicitly selected
     $null = [IO.Directory]::CreateDirectory((Join-Path $temp 'folder.lnk'))
     Reject { Preview folder.lnk @{ReplaceExisting=$true} } 'directory'
 }
+
+Scenario 'Reopen and verify an isolated real shortcut without launching it' {
+    $r = & $installer -AppPath $app -ShortcutName verify.lnk -ShortcutDirectory $temp -AsJson | ConvertFrom-Json
+    Equal $r.action 'created'
+    Equal $r.verified $true
+    Equal $r.appPathPinned $true
+    Check ([IO.File]::Exists($r.shortcutPath))
+}

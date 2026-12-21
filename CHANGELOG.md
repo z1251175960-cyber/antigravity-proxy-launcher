@@ -6311,3 +6311,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 136.0.8 - 2026-12-22
 
 - [Regression / install-preview](docs/RELEASE-136.0.8.md): Reject a directory collision even with replacement explicitly selected.
+
+## 136.0.9 - 2026-12-22
+
+- [Regression / install-preview](docs/RELEASE-136.0.9.md): Reopen and verify an isolated real shortcut without launching it.
