@@ -30,3 +30,7 @@ Scenario 'Keep the compact summary free of input paths and show changed field na
 Scenario 'Refuse an accidental runtime request instead of starting discovery' {
     Reject { & $tool -CompareConfigPath $b } 'requires -ConfigOnly'
 }
+
+Scenario 'Prevent a network override from being silently ignored during a file comparison' {
+    Reject { & $tool -ConfigOnly -NoConfig -CompareConfigPath $b -Proxy 'private-fixture' } 'without -Proxy'
+}
