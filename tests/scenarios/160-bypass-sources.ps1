@@ -50,3 +50,10 @@ Scenario 'Do not confuse an explicit wildcard with one inherited from the enviro
     Equal $s.windowsCount 0
     Equal $s.count 4
 }
+
+Scenario 'Avoid emitting source labels or default policy names as bypass tokens' {
+    $value = Get-ProcessNoProxyValue -NoProxySource Windows
+    Check ($value -notmatch 'inherited\.test')
+    Check ($value -match 'windows\.test')
+    Check (($value -split ',') -notcontains 'Windows')
+}

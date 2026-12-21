@@ -7263,3 +7263,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 160.0.6 - 2026-12-22
 
 - [Regression / bypass-sources](docs/RELEASE-160.0.6.md): Do not confuse an explicit wildcard with one inherited from the environment.
+
+## 160.0.7 - 2026-12-22
+
+- [Regression / bypass-sources](docs/RELEASE-160.0.7.md): Avoid emitting source labels or default policy names as bypass tokens.
