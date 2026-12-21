@@ -5955,3 +5955,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 127.0.9 - 2026-12-22
 
 - [Regression / diagnostic-request](docs/RELEASE-127.0.9.md): Validate request methods before invoking curl or discovering a proxy.
+
+## 127.0.10 - 2026-12-22
+
+- [Regression / diagnostic-request](docs/RELEASE-127.0.10.md): Exercise HEAD through the real Windows client without sending external traffic.

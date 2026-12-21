@@ -69,3 +69,13 @@ Scenario 'Validate request methods before invoking curl or discovering a proxy' 
     $r = & $cmd -Method Head -Route Proxy -Proxy invalid -SkipProcessCheck -AsJson | ConvertFrom-Json
     Equal $r.requestMethod 'HEAD'
 }
+
+Scenario 'Exercise HEAD through the real Windows client without sending external traffic' {
+    $t = Start-LoopbackFixture -Scheme https
+    try {
+        $r = Invoke-DiagnosticEndpoint -Endpoint $t.Candidate.Uri -Method Head -TimeoutSeconds 3
+        Equal $r.attempted $true
+        Equal $r.ok $false
+        Equal $t.Requests.Count 1
+    } finally { Stop-LoopbackFixture $t }
+}
