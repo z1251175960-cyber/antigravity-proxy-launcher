@@ -50,3 +50,8 @@ Scenario 'Point to the startup window when the seconds bound is violated' {
     [IO.File]::WriteAllText($path,'{"StartupTimeoutSeconds":301}')
     Assert-ConfigIssue 'startup_timeout_range'
 }
+
+Scenario 'Distinguish a proxy probe range error from a network timeout' {
+    [IO.File]::WriteAllText($path,'{"ProxyTimeoutMilliseconds":99}')
+    Assert-ConfigIssue 'proxy_timeout_range'
+}

@@ -156,6 +156,7 @@ function Get-LauncherConfigurationErrorContext {
         '^Invalid launcher configuration: cannot (inspect|read)' { return 'read_failed' }
         '^Configuration field conflict' { return 'argument_conflict' }
         '^Configuration field StartupTimeoutSeconds must be between' { return 'startup_timeout_range' }
+        '^Configuration field ProxyTimeoutMilliseconds must be between' { return 'proxy_timeout_range' }
         '^Launcher configuration not found' { return 'missing_configuration' }
         '^Invalid launcher configuration: duplicate field' { return 'duplicate_field' }
         '(?i)unknown launcher configuration field' { return 'unknown_field' }
