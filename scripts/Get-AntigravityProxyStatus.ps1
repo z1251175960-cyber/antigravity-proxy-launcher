@@ -20,11 +20,11 @@ $ErrorActionPreference = 'Stop'
 if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.' }
 
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
-if (-not $ConfigPath) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
+if (-not $configPathWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
 $config = $null
 $configError = $null
 try {
-    $config = if ($NoConfig) { Read-LauncherConfig -Path '' } else { Read-LauncherConfig -Path $ConfigPath }
+    $config = if ($NoConfig) { Read-LauncherConfig -Path '' } else { Read-LauncherConfig -Path $ConfigPath -Required:$configPathWasExplicit }
 } catch {
     $configError = $_.Exception.Message
     $config = Read-LauncherConfig -Path ''
@@ -34,7 +34,7 @@ if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath
 if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $config.ProxyProbeTarget }
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
-if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
+if (-not $PSBoundParameters.ContainsKey('AllowRemoteProxy')) { $AllowRemoteProxy = $config.AllowRemoteProxy }
 $ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList
 $processNoProxyValue = Get-ProcessNoProxyValue
 $processNoProxyTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @($processNoProxyValue))
@@ -51,32 +51,43 @@ $proxyError = $null
 $protocol = $null
 $listenerValidation = $null
 $discoveryReport = $null
-$probeTargetInput = $ProxyProbeTarget
+$probeTargetInput = $null
 $normalizedProbeTarget = $null
-try {
-    $normalizedProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
-    $ProxyProbeTarget = $normalizedProbeTarget
-    $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
-    $protocol = Test-ProxyProtocol -Candidate $candidate -ConnectTarget $ProxyProbeTarget
-    $listenerValidation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -AllowUnknownOwner:$AllowRemoteProxy -ConnectTarget $ProxyProbeTarget
-} catch { $proxyError = $_.Exception.Message }
-if ($IncludeDiscoveryReport) {
-    try { $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AllowUnknownOwner:$AllowRemoteProxy -MaxCandidates $DiscoveryMaxCandidates }
-    catch { $discoveryReport = [pscustomobject]@{ error = $_.Exception.Message; attempts = @() } }
+# A supplied bad configuration must never silently trigger Auto discovery.
+if (-not $configError) {
+    try {
+        $normalizedProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
+        $probeTargetInput = $ProxyProbeTarget
+        $ProxyProbeTarget = $normalizedProbeTarget
+        $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
+        $protocol = Test-ProxyProtocol -Candidate $candidate -ConnectTarget $ProxyProbeTarget
+        $listenerValidation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -AllowUnknownOwner:$AllowRemoteProxy -ConnectTarget $ProxyProbeTarget
+    } catch { $proxyError = $_.Exception.Message }
+    if ($IncludeDiscoveryReport -and $normalizedProbeTarget) {
+        try { $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AllowUnknownOwner:$AllowRemoteProxy -MaxCandidates $DiscoveryMaxCandidates }
+        catch { $discoveryReport = [pscustomobject]@{ error = $_.Exception.Message; attempts = @() } }
+    }
 }
 
 $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
 $resolvedConfigPath = $null
-if (-not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
+if (-not $NoConfig -and $ConfigPath -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
     try { $resolvedConfigPath = (Resolve-Path -LiteralPath $ConfigPath -ErrorAction Stop).Path } catch { $resolvedConfigPath = $null }
 }
 $healthScope = if ($SkipAppCheck) { 'proxy_only' } else { 'app_and_proxy' }
-$healthCriteria = if ($SkipAppCheck) { @('proxy_protocol') } else { @('antigravity_app', 'proxy_protocol') }
+$healthCriteria = @(
+    if ($configError -or $resolvedConfigPath) { 'configuration' }
+    if (-not $SkipAppCheck) { 'antigravity_app' }
+    'proxy_protocol'
+)
+$proxySources = @()
+if ($candidate) { $proxySources = @($candidate.Sources) }
 $healthChecks = [pscustomobject]@{
+    configuration = [bool](-not $configError)
     antigravityApp = [bool]$app
     proxyProtocol = [bool]($candidate -and $protocol -and $protocol.Ok)
 }
-$healthy = if ($SkipAppCheck) { [bool]($candidate -and $protocol -and $protocol.Ok) } else { [bool]($app -and $candidate -and $protocol -and $protocol.Ok) }
+$healthy = [bool]($healthChecks.configuration -and ($SkipAppCheck -or $healthChecks.antigravityApp) -and $healthChecks.proxyProtocol)
 $status = [pscustomobject]@{
     resultSchemaVersion       = 1
     resultType                = 'status'
@@ -85,13 +96,13 @@ $status = [pscustomobject]@{
     configPath               = if ($NoConfig) { $null } else { $ConfigPath }
     configPathResolved       = $resolvedConfigPath
     configSchemaVersion      = $config.SchemaVersion
-    configLoaded             = [bool](-not $configError -and -not $NoConfig -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf))
+    configLoaded             = [bool](-not $configError -and $resolvedConfigPath)
     configError              = $configError
     configErrorCode           = Get-LauncherErrorCode -Message $configError
     configErrorContext       = Get-LauncherConfigurationErrorContext -Message $configError
     proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
     discoveryMaxCandidates = $DiscoveryMaxCandidates
-    proxyProbeTarget         = $ProxyProbeTarget
+    proxyProbeTarget         = $normalizedProbeTarget
     proxyProbeTargetInput    = $probeTargetInput
     proxyProbeTargetNormalized = $normalizedProbeTarget
     appPath                  = $app
@@ -101,7 +112,7 @@ $status = [pscustomobject]@{
     proxyUrl                 = if ($candidate) { ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri } else { $null }
     proxyIdentity            = if ($candidate) { Get-ProxyCandidateIdentity -Candidate $candidate } else { $null }
     proxySource              = if ($candidate) { $candidate.Source } else { $null }
-    proxySources             = if ($candidate) { @($candidate.Sources) } else { @() }
+    proxySources             = $proxySources
     proxyListenerValidation  = $listenerValidation
     proxyValidationOk        = if ($listenerValidation) { [bool]$listenerValidation.Ok } else { $false }
     proxyValidationReason    = if ($listenerValidation) { $listenerValidation.Reason } else { $null }

@@ -88,14 +88,17 @@ function Get-LauncherErrorCode {
     switch -Regex ($Message) {
         '^No verified local proxy listener found' { return 'proxy_not_found' }
         '^Proxy listener is not reachable|^Proxy listener validation failed' { return 'proxy_listener_invalid' }
-        '^Remote proxy protocol validation failed' { return 'proxy_protocol_invalid' }
-        '(?i)http_auth_required|socks5_auth_required|requires credentials' { return 'proxy_auth_required' }
-        '(?i)tls_handshake_failed|TLS handshake|SSL|certificate' { return 'proxy_tls_failed' }
-        '(?i)probe_timeout|timed out|timeout' { return 'proxy_timeout' }
-        '(?i)tcp_connect_failed|TCP connect failed' { return 'proxy_tcp_connect_failed' }
+        '^(Invalid|Unknown|Unsupported) launcher configuration|^Launcher configuration|^Configuration field' { return 'configuration_invalid' }
+        '^ArgumentsJson|^Arguments must|^Pass either -Arguments' { return 'arguments_invalid' }
+        '^Proxy URL|^Invalid proxy URL|^Unsupported proxy scheme|^Proxy credentials|^Only a local proxy' { return 'proxy_url_invalid' }
         'ProxyProbeTarget' { return 'probe_target_invalid' }
-        '^(Invalid|Unknown|Unsupported) launcher configuration|^Launcher configuration' { return 'configuration_invalid' }
         'ChromiumBypassList' { return 'bypass_list_invalid' }
+        '^(Proxy|Startup)?Timeout(Milliseconds|Seconds) must' { return 'timeout_invalid' }
+        'http_auth_required|socks5_auth_required|requires credentials' { return 'proxy_auth_required' }
+        'tls_handshake_failed|TLS handshake|SSL|certificate' { return 'proxy_tls_failed' }
+        'probe_timeout|timed out|timeout' { return 'proxy_timeout' }
+        'tcp_connect_failed|TCP connect failed' { return 'proxy_tcp_connect_failed' }
+        '^(Remote )?Proxy protocol validation failed' { return 'proxy_protocol_invalid' }
         default { return 'launcher_error' }
     }
 }
@@ -106,11 +109,12 @@ function Get-LauncherConfigurationErrorContext {
 
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
     switch -Regex ($Message) {
+        '^Launcher configuration not found' { return 'missing_configuration' }
         '(?i)unknown launcher configuration field' { return 'unknown_field' }
         '(?i)schema version' { return 'schema_version' }
         '(?i)ProxyProbeTarget' { return 'probe_target' }
         '(?i)ChromiumBypassList' { return 'bypass_list' }
-        '(?i)Proxy URL|proxy scheme|proxy credentials|field Proxy' { return 'proxy_value' }
+        '(?i)Proxy URL|proxy scheme|proxy credentials|field Proxy\b|^Only a local proxy' { return 'proxy_value' }
         '(?i)Configuration field' { return 'field_type_or_range' }
         '(?i)empty' { return 'empty_configuration' }
         default { return 'configuration_parse_error' }
@@ -214,7 +218,7 @@ function Find-AntigravityPath {
 
 function Read-LauncherConfig {
     [CmdletBinding()]
-    param([string]$Path)
+    param([string]$Path, [switch]$Required)
 
     $defaults = [ordered]@{
         SchemaVersion         = 1
@@ -229,17 +233,26 @@ function Read-LauncherConfig {
         UseChromiumProxy     = $true
         ChromiumBypassList   = 'localhost;127.0.0.1;::1'
     }
-    if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+    if (-not $Path -or -not (Test-Path -LiteralPath $Path)) {
+        if ($Required) { throw 'Launcher configuration not found.' }
         return [pscustomobject]$defaults
     }
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw 'Launcher configuration must be a file.' }
 
-    try { $inputConfig = Read-BoundedTextFile -Path $Path | ConvertFrom-Json -ErrorAction Stop }
-    catch { throw "Invalid launcher configuration '$Path': $($_.Exception.Message)" }
-    if ($null -eq $inputConfig) { throw "Launcher configuration is empty: $Path" }
+    try { $raw = Read-BoundedTextFile -Path $Path }
+    catch { throw 'Invalid launcher configuration: cannot read file within the size limit.' }
+    if ([string]::IsNullOrWhiteSpace($raw)) { throw 'Launcher configuration is empty.' }
+    # ConvertFrom-Json can unwrap a singleton root array on PS7. Check the
+    # original token first and never include parser excerpts in diagnostics.
+    if (-not $raw.TrimStart().StartsWith('{')) { throw 'Launcher configuration must be a JSON object.' }
+    $jsonOptions = @{}
+    if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) { $jsonOptions.DateKind = 'String' }
+    try { $inputConfig = ConvertFrom-Json -InputObject $raw @jsonOptions -ErrorAction Stop }
+    catch { throw 'Invalid launcher configuration: malformed JSON.' }
 
     $allowed = @($defaults.Keys)
     foreach ($property in $inputConfig.PSObject.Properties) {
-        if ($property.Name -notin $allowed) { throw "Unknown launcher configuration field '$($property.Name)'." }
+        if ($property.Name -notin $allowed) { throw 'Unknown launcher configuration field.' }
         $defaults[$property.Name] = $property.Value
     }
     if ($defaults.SchemaVersion -isnot [int] -and $defaults.SchemaVersion -isnot [long]) {
@@ -251,8 +264,13 @@ function Read-LauncherConfig {
     if ($defaults.Proxy -isnot [string] -or [string]::IsNullOrWhiteSpace($defaults.Proxy)) {
         throw 'Configuration field Proxy must be a non-empty string.'
     }
+    if ($defaults.Proxy -ne 'Auto') {
+        # Validate syntax only; the effective CLI/config policy is enforced
+        # during resolution after command-line overrides are known.
+        $null = ConvertTo-ProxyUri -Proxy $defaults.Proxy -AllowRemote
+    }
     foreach ($name in 'AppPath', 'Arguments') {
-        if ($defaults[$name] -isnot [string]) { throw "Configuration field $name must be a string." }
+        if ($defaults[$name] -isnot [string] -or $defaults[$name].IndexOf([char]0) -ge 0) { throw "Configuration field $name must be a string without NUL characters." }
     }
     if ($defaults.ChromiumBypassList -isnot [string]) { throw 'Configuration field ChromiumBypassList must be a string.' }
     $defaults.ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $defaults.ChromiumBypassList
@@ -306,7 +324,6 @@ function Get-LauncherConfigMetadata {
         $result.bytes = [long]$item.Length
         $result.lastWriteTimeUtc = $item.LastWriteTimeUtc.ToString('o')
         $config = Read-LauncherConfig -Path $Path
-        $result.loaded = $true
         $result.schemaVersion = $config.SchemaVersion
         $result.proxySelection = if ($config.Proxy -eq 'Auto') { 'auto' } else { 'explicit' }
         if ($config.Proxy -ne 'Auto') {
@@ -319,6 +336,7 @@ function Get-LauncherConfigMetadata {
         $result.allowRemoteProxy = [bool]$config.AllowRemoteProxy
         $result.useChromiumProxy = [bool]$config.UseChromiumProxy
         $result.proxyProbeTarget = ConvertTo-ProxyProbeTarget -Target $config.ProxyProbeTarget
+        $result.loaded = $true
     } catch {
         $result.error = $_.Exception.Message
         $result.errorCode = Get-LauncherErrorCode -Message $result.error
@@ -337,31 +355,30 @@ function ConvertTo-ProxyUri {
     )
 
     $value = $Proxy.Trim()
-    if ([string]::IsNullOrWhiteSpace($value)) {
-        throw 'Proxy URL is empty.'
+    if (-not $value) { throw 'Proxy URL is empty.' }
+    if ($Proxy -match '[\x00-\x1f\x7f]' -or $value -match '[\s"\\]') {
+        throw 'Proxy URL must not contain control characters, spaces, quotes or backslashes.'
     }
-    if ($value -match '"') {
-        throw 'Proxy URL must not contain double quotes.'
+    if ($value.Contains('@')) {
+        throw 'Proxy credentials are not accepted by this launcher.'
     }
-    if ($value -notmatch '^[a-z][a-z0-9+.-]*://') {
-        $value = "http://$value"
-    }
+    if ($value -notmatch '^[a-z][a-z0-9+.-]*://') { $value = "http://$value" }
 
-    try { $uri = [Uri]$value } catch { throw "Invalid proxy URL: $Proxy" }
-    if (-not $uri.IsAbsoluteUri -or [string]::IsNullOrWhiteSpace($uri.Host) -or $uri.Port -lt 1 -or $uri.Port -gt 65535) {
-        throw "Proxy URL must include a host and port: $Proxy"
+    # Validate raw authority before System.Uri can supply a default port,
+    # strip an empty userinfo component or normalize paths such as /a/...
+    if ($value -notmatch '^[a-z][a-z0-9+.-]*://(?:\[[0-9a-f:.]+\]|[^/:?#%@\[\]]+):[0-9]{1,5}/?$') {
+        throw 'Proxy URL must include an explicit host and port without a path, query or fragment.'
+    }
+    $uri = $null
+    if (-not [Uri]::TryCreate($value, [UriKind]::Absolute, [ref]$uri) -or
+        [string]::IsNullOrWhiteSpace($uri.Host) -or $uri.Port -lt 1 -or $uri.Port -gt 65535) {
+        throw 'Invalid proxy URL: expected a host and port from 1 to 65535.'
     }
     if ($uri.Scheme -notin @('http', 'https', 'socks5', 'socks5h')) {
-        throw "Unsupported proxy scheme '$($uri.Scheme)'. Use http, https, socks5, or socks5h."
-    }
-    if ($uri.UserInfo) {
-        throw 'Proxy credentials are not accepted by this launcher; keep credentials out of process arguments and files.'
-    }
-    if ($uri.AbsolutePath -ne '/' -or $uri.Query -or $uri.Fragment) {
-        throw 'Proxy URL must not contain a path, query, or fragment.'
+        throw 'Unsupported proxy scheme. Use http, https, socks5, or socks5h.'
     }
     if (-not $AllowRemote -and -not (Test-IsLocalProxyHost -HostName $uri.Host)) {
-        throw "Only a local proxy is accepted by default: $Proxy (use -AllowRemoteProxy only when intended)."
+        throw 'Only a local proxy is accepted by default (use -AllowRemoteProxy only when intended).'
     }
     return $uri
 }
@@ -371,7 +388,7 @@ function ConvertTo-ProxyProbeTarget {
     param([Parameter(Mandatory)] [string]$Target)
 
     $value = $Target.Trim()
-    if ($value -notmatch '^(?<host>\[[^\[\]]+\]|[A-Za-z0-9.-]+):(?<port>\d{1,5})$') {
+    if ($Target -match '[\x00-\x1f\x7f]' -or $value -notmatch '^(?<host>\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+):(?<port>[0-9]{1,5})$') {
         throw 'ProxyProbeTarget must be a host:port pair, such as www.googleapis.com:443 or [::1]:443.'
     }
     $port = 0
@@ -382,9 +399,13 @@ function ConvertTo-ProxyProbeTarget {
     if ($hostText.StartsWith('[')) {
         $address = $null
         $rawAddress = $hostText.Trim('[', ']')
-        if (-not [Net.IPAddress]::TryParse($rawAddress, [ref]$address)) { throw 'ProxyProbeTarget contains an invalid IPv6 address.' }
+        if (-not [Net.IPAddress]::TryParse($rawAddress, [ref]$address) -or
+            $address.AddressFamily -ne [Net.Sockets.AddressFamily]::InterNetworkV6) {
+            throw 'ProxyProbeTarget contains an invalid IPv6 address.'
+        }
         $hostText = "[$($address.ToString())]"
     } else {
+        if ([Uri]::CheckHostName($hostText) -notin @('Dns','IPv4')) { throw 'ProxyProbeTarget contains an invalid hostname.' }
         $hostText = $hostText.ToLowerInvariant()
     }
     return "${hostText}:$port"
@@ -405,7 +426,7 @@ function New-ProxyCandidate {
             Port    = $uri.Port
         }
     } catch {
-        Write-Verbose "Ignoring proxy candidate '$Value' from ${Source}: $($_.Exception.Message)"
+        Write-Verbose "Ignoring proxy candidate from ${Source}: $($_.Exception.Message)"
     }
 }
 

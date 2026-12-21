@@ -160,6 +160,7 @@ try {
 }
 
 Write-Host '[3/6] Proxy URL validation'
+& (Join-Path $PSScriptRoot 'Test-InputValidation.ps1')
 $local = ConvertTo-ProxyUri -Proxy 'http://127.0.0.1:7890'
 Assert ($local.Host -eq '127.0.0.1' -and $local.Port -eq 7890) 'local proxy URL parsing'
 $ipv6 = ConvertTo-ProxyUri -Proxy 'http://[::1]:7890'

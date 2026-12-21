@@ -38,11 +38,8 @@ trap {
 }
 
 $configWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
-if (-not $ConfigPath) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
-$config = if ($NoConfig) { Read-LauncherConfig -Path '' } else { Read-LauncherConfig -Path $ConfigPath }
-if (-not $NoConfig -and -not (Test-Path -LiteralPath $ConfigPath) -and $configWasExplicit) {
-    throw "Launcher configuration not found: $ConfigPath"
-}
+if (-not $configWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
+$config = if ($NoConfig) { Read-LauncherConfig -Path '' } else { Read-LauncherConfig -Path $ConfigPath -Required:$configWasExplicit }
 if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
 if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
 $hasArgumentsJson = $PSBoundParameters.ContainsKey('ArgumentsJson')
@@ -51,8 +48,8 @@ if (-not $PSBoundParameters.ContainsKey('StartupTimeoutSeconds')) { $StartupTime
 if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $config.ProxyProbeTarget }
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
-if ($config.SkipWindowCheck) { $SkipWindowCheck = $true }
-if ($config.AllowRemoteProxy) { $AllowRemoteProxy = $true }
+if (-not $PSBoundParameters.ContainsKey('SkipWindowCheck')) { $SkipWindowCheck = $config.SkipWindowCheck }
+if (-not $PSBoundParameters.ContainsKey('AllowRemoteProxy')) { $AllowRemoteProxy = $config.AllowRemoteProxy }
 $useChromiumProxy = $config.UseChromiumProxy -and -not $NoChromiumProxy
 
 if ($hasArgumentsJson -and $PSBoundParameters.ContainsKey('Arguments')) {
