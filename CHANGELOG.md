@@ -5063,3 +5063,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 105.0.6 - 2026-12-22
 
 - [Change / listener-input](docs/RELEASE-105.0.6.md): Require unambiguous IPv4 notation in raw netstat output as well.
+
+## 105.0.7 - 2026-12-22
+
+- [Change / listener-input](docs/RELEASE-105.0.7.md): Refuse a netstat record assembled from multiple output lines.

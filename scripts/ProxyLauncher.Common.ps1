@@ -863,6 +863,7 @@ function ConvertFrom-NetstatListenerLine {
     [CmdletBinding()]
     param([Parameter(Mandatory)] [AllowEmptyString()] [string]$Line)
 
+    if ($Line -match '[\r\n\x00]') { return $null }
     # Use Unicode escapes so a BOM-less script works under legacy code pages.
     if ($Line -notmatch '^\s*TCP(?:v6)?\s+(?:\[(?<ip>[0-9a-f:.]+)\]|(?<ip>[0-9.]+)):(?<port>[0-9]{1,5})\s+\S+\s+(?:LISTENING|LISTEN|(?:\u6b63\u5728)?\u4fa6\u542c)\s+(?<pid>[0-9]+)\s*$') { return $null }
     $ownerId = 0

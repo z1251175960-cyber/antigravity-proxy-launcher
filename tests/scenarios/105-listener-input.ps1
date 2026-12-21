@@ -40,3 +40,8 @@ Scenario 'Require unambiguous IPv4 notation in raw netstat output as well' {
     Equal (ConvertFrom-NetstatListenerLine 'TCP 127.1:7890 0.0.0.0:0 LISTEN 25') $null
     Equal (ConvertFrom-NetstatListenerLine 'TCP 127.0.0.1:7890 0.0.0.0:0 LISTEN 25').OwningProcess 25
 }
+
+Scenario 'Refuse a netstat record assembled from multiple output lines' {
+    Equal (ConvertFrom-NetstatListenerLine "TCP 127.0.0.1:7890 0.0.0.0:0`nLISTENING 25") $null
+    Equal (ConvertFrom-NetstatListenerLine "TCP`t[::1]:80`t[::]:0`tLISTEN`t1").LocalAddress '::1'
+}
