@@ -29,3 +29,9 @@ Scenario 'Report a different host executable separately from an argument mismatc
     Equal $d.reason 'different_target'
     Equal $d.owned $false
 }
+
+Scenario 'Reject arbitrary unrelated command tails without publishing them' {
+    $d = Inspect-Link ($baseLine+' -Other private-fixture')
+    Equal $d.reason 'different_arguments'
+    Equal $d.owned $false
+}
