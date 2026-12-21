@@ -40,3 +40,8 @@ Scenario 'Classify sharing errors without disclosing a filesystem path' {
     $pathUnderTest = $path
     Assert-ConfigIssue 'read_failed'
 }
+
+Scenario 'Separate competing raw and array arguments from field type errors' {
+    [IO.File]::WriteAllText($path,'{"Arguments":"private-fixture","ArgumentList":[]}')
+    Assert-ConfigIssue 'argument_conflict'
+}

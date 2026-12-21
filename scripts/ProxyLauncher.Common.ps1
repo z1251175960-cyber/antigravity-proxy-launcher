@@ -154,6 +154,7 @@ function Get-LauncherConfigurationErrorContext {
         '^Invalid launcher configuration: invalid Unicode' { return 'invalid_encoding' }
         '^Invalid launcher configuration: file exceeds' { return 'size_limit' }
         '^Invalid launcher configuration: cannot (inspect|read)' { return 'read_failed' }
+        '^Configuration field conflict' { return 'argument_conflict' }
         '^Launcher configuration not found' { return 'missing_configuration' }
         '^Invalid launcher configuration: duplicate field' { return 'duplicate_field' }
         '(?i)unknown launcher configuration field' { return 'unknown_field' }
