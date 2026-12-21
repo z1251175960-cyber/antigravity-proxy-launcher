@@ -36,3 +36,8 @@ Scenario 'Reject case-only entry aliases and noncanonical ZIP separators' {
 Scenario 'Reject missing runtime inputs by their logical portable name' {
     Reject { Get-LauncherPayloadFile $temp 'scripts/diagnose.ps1' } 'Missing portable source: scripts/diagnose.ps1'
 }
+
+Scenario 'Reject an empty package input before it can become a zero-byte ZIP entry' {
+    Fake-Source LICENSE 0
+    Reject { Get-LauncherPayloadFile $temp LICENSE } 'outside size limits'
+}
