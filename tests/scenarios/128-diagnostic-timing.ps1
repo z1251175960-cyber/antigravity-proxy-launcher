@@ -31,3 +31,11 @@ Scenario 'Keep skipped rows untimed rather than reporting instantaneous transfer
     Equal (New-SkippedDiagnosticRoute direct not_requested).elapsedMilliseconds $null
     Equal (New-SkippedDiagnosticRoute proxy proxy_unavailable).elapsedMilliseconds $null
 }
+
+Scenario 'Distinguish a timed-out transfer from an unavailable client' {
+    function Invoke-DiagnosticEndpoint { New-DiagnosticEndpointResult direct '' $null }
+    $r = Measure-DiagnosticRoute $target
+    Equal $r.attempted $true
+    Equal $r.code 'client_timeout'
+    Equal $r.state 'failed'
+}
