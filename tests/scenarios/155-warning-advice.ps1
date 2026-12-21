@@ -49,3 +49,10 @@ Scenario 'Recommend the more restrictive local validation mode' {
     Equal $r.warningDetails[0].code 'remote_permission_unused'
     Check ($r.warningDetails[0].hint.Contains('AllowRemoteProxy'))
 }
+
+Scenario 'Explain how to reactivate a bypass list in the file' {
+    $r = Advice '{"UseChromiumProxy":false,"ChromiumBypassList":"private-fixture"}'
+    Equal $r.warningDetails.Count 1
+    Equal $r.warningDetails[0].code 'inactive_bypass_list'
+    Check ($r.warningDetails[0].hint.Contains('UseChromiumProxy'))
+}

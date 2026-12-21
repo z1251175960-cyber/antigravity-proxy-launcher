@@ -7063,3 +7063,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 155.0.6 - 2026-12-22
 
 - [Change / warning-advice](docs/RELEASE-155.0.6.md): Recommend the more restrictive local validation mode.
+
+## 155.0.7 - 2026-12-22
+
+- [Change / warning-advice](docs/RELEASE-155.0.7.md): Explain how to reactivate a bypass list in the file.

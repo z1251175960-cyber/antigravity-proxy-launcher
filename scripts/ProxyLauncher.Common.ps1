@@ -533,6 +533,7 @@ function Get-LauncherWarningAdvice {
         'pac_switch' { return 'Choose either --proxy-pac-url or explicit Chromium proxy options; avoid mixing both.' }
         'auto_detect_switch' { return 'Choose one Chromium proxy policy instead of combining automatic detection with explicit options.' }
         'remote_permission_unused' { return 'Remove AllowRemoteProxy when using Auto or a loopback proxy to keep listener checks enabled.' }
+        'inactive_bypass_list' { return 'Enable UseChromiumProxy or remove the inactive ChromiumBypassList setting.' }
         default { return 'Review the file settings and command-line arguments together.' }
     }
 }
