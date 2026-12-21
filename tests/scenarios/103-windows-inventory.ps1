@@ -21,3 +21,8 @@ Scenario 'Keep compatibility with a snapshot that has no ProxyEnable property' {
     function Get-ItemProperty { [pscustomobject]@{ProxyServer='localhost:80'} }
     Equal (Get-WindowsProxyCandidates).Source 'Windows proxy (http)'
 }
+
+Scenario 'Do not coerce a registry multi-string into a single proxy URL' {
+    Equal @(From-Settings @('localhost:8888')) @()
+    Equal @(From-Settings $null) @()
+}
