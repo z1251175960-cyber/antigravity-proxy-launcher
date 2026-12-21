@@ -40,3 +40,12 @@ Scenario 'Do not inherit arguments or descriptions from a replaced shortcut' {
     Check ($lnk.Description -ne 'fixture')
     Equal $lnk.WorkingDirectory (Join-Path $root 'scripts')
 }
+
+Scenario 'Protect the original backup when replacing a second time' {
+    $p = Old-Link twice.lnk
+    $first = Install-Fresh twice.lnk -Replace
+    $hash = (Get-FileHash -LiteralPath $first.backupPath).Hash
+    $second = Install-Fresh twice.lnk -Replace
+    Equal $second.backupPath ($p+'.bak.1')
+    Equal (Get-FileHash -LiteralPath $first.backupPath).Hash $hash
+}
