@@ -52,3 +52,10 @@ Scenario 'List only supplied fields in canonical rather than JSON property order
     Equal $r.suppliedFields @('SchemaVersion','Proxy','UseChromiumProxy')
     Equal $r.useChromiumProxy $false
 }
+
+Scenario 'Expose timeout values without conflating the seconds and milliseconds defaults' {
+    $r = Profile-Info '{"ProxyTimeoutMilliseconds":900}'
+    Equal $r.startupTimeoutSeconds 20
+    Equal $r.proxyTimeoutMilliseconds 900
+    Equal (Profile-Info '{"StartupTimeoutSeconds":99}').startupTimeoutSeconds 99
+}

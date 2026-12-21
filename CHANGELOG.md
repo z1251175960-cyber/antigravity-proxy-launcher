@@ -6939,3 +6939,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 152.0.5 - 2026-12-22
 
 - [Regression / profile-metadata](docs/RELEASE-152.0.5.md): List only supplied fields in canonical rather than JSON property order.
+
+## 152.0.6 - 2026-12-22
+
+- [Regression / profile-metadata](docs/RELEASE-152.0.6.md): Expose timeout values without conflating the seconds and milliseconds defaults.
