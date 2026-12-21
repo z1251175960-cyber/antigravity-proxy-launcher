@@ -28,3 +28,7 @@ Scenario 'Mark a failed HTTPS proxy negotiation as TLS, not a destination refusa
 Scenario 'Identify a rejected SOCKS selection as a completed greeting exchange' {
     Probe-Phase 'socks5h' @{Reply=[byte[]]@(5, 255)} 'socks5' 'socks5_greeting' 'socks5_handshake_rejected'
 }
+
+Scenario 'Keep status-based refusals at the HTTP phase with no raw response fields' {
+    Probe-Phase 'http' @{Reply=[Text.Encoding]::ASCII.GetBytes("HTTP/1.1 403 private-fixture`r`n`r`n")} 'http' 'http_connect' 'http_connect_rejected'
+}

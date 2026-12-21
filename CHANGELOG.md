@@ -5575,3 +5575,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 118.0.4 - 2026-12-22
 
 - [Regression / probe-phases](docs/RELEASE-118.0.4.md): Identify a rejected SOCKS selection as a completed greeting exchange.
+
+## 118.0.5 - 2026-12-22
+
+- [Regression / probe-phases](docs/RELEASE-118.0.5.md): Keep status-based refusals at the HTTP phase with no raw response fields.
