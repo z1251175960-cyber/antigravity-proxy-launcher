@@ -45,3 +45,12 @@ Scenario 'Refuse a netstat record assembled from multiple output lines' {
     Equal (ConvertFrom-NetstatListenerLine "TCP 127.0.0.1:7890 0.0.0.0:0`nLISTENING 25") $null
     Equal (ConvertFrom-NetstatListenerLine "TCP`t[::1]:80`t[::]:0`tLISTEN`t1").LocalAddress '::1'
 }
+
+Scenario 'Skip inaccessible CIM fields without discarding a later valid observation' {
+    $bad = Row
+    $bad | Add-Member ScriptProperty LocalPort { throw 'private-fixture' } -Force
+    function Get-NetTCPConnection { $bad; Row -Owner 77 }
+    $r = @(Get-LocalTcpListeners)
+    Equal $r.Count 1
+    Equal $r[0].OwningProcess 77
+}
