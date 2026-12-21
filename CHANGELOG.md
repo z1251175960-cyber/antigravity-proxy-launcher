@@ -7435,3 +7435,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 164.0.9 - 2026-12-22
 
 - [Regression / profile-owner](docs/RELEASE-164.0.9.md): Keep the local owner requirement when a proxy is explicitly selected on the CLI.
+
+## 164.0.10 - 2026-12-22
+
+- [Regression / profile-owner](docs/RELEASE-164.0.10.md): Classify an ownership policy change separately from a proxy URL change.

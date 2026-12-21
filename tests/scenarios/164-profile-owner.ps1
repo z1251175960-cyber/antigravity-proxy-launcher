@@ -74,3 +74,8 @@ Scenario 'Keep the local owner requirement when a proxy is explicitly selected o
     Equal $r.requireOwnerPath $true
     Equal $r.proxyTransportScheme 'http'
 }
+
+Scenario 'Classify an ownership policy change separately from a proxy URL change' {
+    $null = Owner-Profile '{"RequireOwnerPath":true,"Proxy":"Auto"}'
+    Equal (Compare-LauncherConfigProfiles -ComparePath $p).changedFields @('RequireOwnerPath')
+}
