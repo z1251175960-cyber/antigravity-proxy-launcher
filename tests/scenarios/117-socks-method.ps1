@@ -44,3 +44,10 @@ Scenario 'Accept the offered no-auth method and stop before a SOCKS destination 
 Scenario 'Retain remote-DNS transport identity when checking a fragmented greeting' {
     Probe-Method @(5,0) 'no_auth' 'ok' -Scheme socks5h -Delay 3
 }
+
+Scenario 'Require a complete two-byte pair when interpreting a method selection' {
+    Equal (Get-Socks5MethodResult $null) 'incomplete'
+    Equal (Get-Socks5MethodResult @()) 'incomplete'
+    Equal (Get-Socks5MethodResult @(5,0,0)) 'incomplete'
+    Equal (Get-Socks5MethodResult @(0,0)) 'wrong_version'
+}

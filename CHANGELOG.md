@@ -5551,3 +5551,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 117.0.8 - 2026-12-22
 
 - [Regression / socks-method](docs/RELEASE-117.0.8.md): Retain remote-DNS transport identity when checking a fragmented greeting.
+
+## 117.0.9 - 2026-12-22
+
+- [Regression / socks-method](docs/RELEASE-117.0.9.md): Require a complete two-byte pair when interpreting a method selection.
