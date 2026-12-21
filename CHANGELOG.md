@@ -7427,3 +7427,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 164.0.7 - 2026-12-22
 
 - [Regression / profile-owner](docs/RELEASE-164.0.7.md): Make an inconsistent comparison profile invalid rather than merely different.
+
+## 164.0.8 - 2026-12-22
+
+- [Regression / profile-owner](docs/RELEASE-164.0.8.md): Do not issue a loopback request when ownership and validation mode conflict.

@@ -56,3 +56,14 @@ Scenario 'Make an inconsistent comparison profile invalid rather than merely dif
     Equal $r.errorSide 'comparison'
     Equal $r.errorContext 'owner_policy'
 }
+
+Scenario 'Do not issue a loopback request when ownership and validation mode conflict' {
+    $null = Owner-Profile '{"RequireOwnerPath":true}'
+    $server = Start-LoopbackFixture
+    try {
+        $r = & $tool -ConfigPath $p -Proxy $server.Candidate.Uri.AbsoluteUri -SkipAppCheck -AllowRemoteProxy -AsJson | ConvertFrom-Json
+        Equal $r.requireOwnerPath $true
+        Equal $r.proxyErrorCode 'owner_policy_conflict'
+        Equal $server.Requests.Count 0
+    } finally { Stop-LoopbackFixture $server }
+}
