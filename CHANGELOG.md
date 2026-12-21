@@ -7687,3 +7687,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 171.0.2 - 2026-12-22
 
 - [Regression / restore-shortcut](docs/RELEASE-171.0.2.md): Preview a restore without creating a link or asserting ownership.
+
+## 171.0.3 - 2026-12-22
+
+- [Regression / restore-shortcut](docs/RELEASE-171.0.3.md): Never restore over a current shortcut even if the archive is still recognized.

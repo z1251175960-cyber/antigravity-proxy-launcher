@@ -33,3 +33,10 @@ Scenario 'Preview a restore without creating a link or asserting ownership' {
     Check (-not [IO.File]::Exists($a.shortcutPath))
     Check ([IO.File]::Exists($a.archivePath))
 }
+
+Scenario 'Never restore over a current shortcut even if the archive is still recognized' {
+    $a = Save-Archive 'busy.lnk'
+    [IO.File]::WriteAllText($a.shortcutPath,'preserve')
+    Reject { Restore 'busy.lnk' 0 } 'free shortcut name'
+    Equal ([IO.File]::ReadAllText($a.shortcutPath)) 'preserve'
+}
