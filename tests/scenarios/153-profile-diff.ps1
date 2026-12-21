@@ -29,3 +29,10 @@ Scenario 'Normalize equivalent IPv6 endpoint spellings and DNS target case' {
     $r = Diff-Profiles '{"Proxy":"http://[::1]:80","ProxyProbeTarget":"EXAMPLE.TEST:0443"}' '{"Proxy":"http://[0:0:0:0:0:0:0:1]:80","ProxyProbeTarget":"example.test:443"}'
     Equal $r.sameSettings $true
 }
+
+Scenario 'Separate actual transport changes from field presence' {
+    $r = Diff-Profiles '{"Proxy":"socks5://127.0.0.1:1234"}' '{"Proxy":"socks5h://127.0.0.1:1234"}'
+    Equal $r.changedFields @('Proxy')
+    Equal $r.onlySuppliedInBase @()
+    Equal $r.sameSettings $false
+}
