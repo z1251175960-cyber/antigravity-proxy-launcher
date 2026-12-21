@@ -7471,3 +7471,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 165.0.8 - 2026-12-22
 
 - [Regression / status-origin](docs/RELEASE-165.0.8.md): Do not report an override for an option absent from the file.
+
+## 165.0.9 - 2026-12-22
+
+- [Regression / status-origin](docs/RELEASE-165.0.9.md): Leave origin paths and profile field inventories out of support output.

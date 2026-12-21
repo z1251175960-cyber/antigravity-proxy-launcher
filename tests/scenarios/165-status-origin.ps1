@@ -81,3 +81,10 @@ Scenario 'Do not report an override for an option absent from the file' {
     Equal $r.configOverriddenFields @()
     Check ($r.healthCriteria -contains 'configuration')
 }
+
+Scenario 'Leave origin paths and profile field inventories out of support output' {
+    $p = Config-File '{"ArgumentList":["private-fixture"]}'
+    $raw = & $statusTool -Shareable -SkipAppCheck -Proxy invalid -ConfigPath $p
+    Check ($raw -notmatch 'private-fixture|configSuppliedFields|configOverriddenFields|configPath')
+    Equal ($raw | ConvertFrom-Json).configurationValid $true
+}
