@@ -7111,3 +7111,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 156.0.8 - 2026-12-22
 
 - [Regression / config-exit](docs/RELEASE-156.0.8.md): Do not use a configuration-only gate for runtime probes.
+
+## 156.0.9 - 2026-12-22
+
+- [Regression / config-exit](docs/RELEASE-156.0.9.md): Refuse a warning policy on reports that compare fields instead of warnings.

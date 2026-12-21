@@ -58,3 +58,7 @@ Scenario 'Do not use a configuration-only gate for runtime probes' {
     Reject { & $tool -FailOn Invalid } 'requires -ConfigOnly'
     Reject { & $tool -ConfigOnly -NoConfig -FailOn Change } 'requires -CompareConfigPath'
 }
+
+Scenario 'Refuse a warning policy on reports that compare fields instead of warnings' {
+    Reject { & $tool -ConfigOnly -NoConfig -CompareConfigPath $warn -FailOn Warning } 'single profile'
+}
