@@ -30,3 +30,9 @@ Scenario 'Suppress both query and fragment values without trying to parse secret
     Equal (Mask 'https://github.com/org/repo?code=private-fixture') '[configured]'
     Equal (Mask 'https://github.com/org/repo#private-fixture') '[configured]'
 }
+
+Scenario 'Do not disclose local paths or custom server addresses' {
+    foreach ($url in 'D:\private-fixture\repo','file:///C:/private-fixture/repo','ssh://private-fixture.test/project') {
+        Equal (Mask $url) '[configured]'
+    }
+}

@@ -7775,3 +7775,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 173.0.4 - 2026-12-22
 
 - [Regression / remote-privacy](docs/RELEASE-173.0.4.md): Suppress both query and fragment values without trying to parse secrets.
+
+## 173.0.5 - 2026-12-22
+
+- [Regression / remote-privacy](docs/RELEASE-173.0.5.md): Do not disclose local paths or custom server addresses.
