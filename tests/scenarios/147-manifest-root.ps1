@@ -54,3 +54,10 @@ Scenario 'Reject incomplete versions, extra fields and embedded line breaks' {
         Reject { & $gen -Root $sourceDir } 'three-part ASCII'
     }
 }
+
+Scenario 'Keep version input bounded even when most of it is whitespace' {
+    Set-TestVersion ((' ' * 1020) + '1.2.3')
+    Reject { & $gen -Root $sourceDir } '1024-byte'
+    Set-TestVersion ((' ' * 1019) + '1.2.3')
+    Equal (& $gen -Root $sourceDir | ConvertFrom-Json).version '1.2.3'
+}

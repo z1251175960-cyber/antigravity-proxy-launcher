@@ -6751,3 +6751,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 147.0.8 - 2026-12-22
 
 - [Regression / manifest-root](docs/RELEASE-147.0.8.md): Reject incomplete versions, extra fields and embedded line breaks.
+
+## 147.0.9 - 2026-12-22
+
+- [Regression / manifest-root](docs/RELEASE-147.0.9.md): Keep version input bounded even when most of it is whitespace.
