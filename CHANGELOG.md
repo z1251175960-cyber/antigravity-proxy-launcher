@@ -7679,3 +7679,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 170.0.10 - 2026-12-22
 
 - [Regression / backup-details](docs/RELEASE-170.0.10.md): Provide a fresh content hash after an equal-length file replacement.
+
+## 171.0.1 - 2026-12-22
+
+- [Change / restore-shortcut](docs/RELEASE-171.0.1.md): Restore a recognized shortcut command from an archived slot. Recreate a recognized shortcut command without consuming its source backup.

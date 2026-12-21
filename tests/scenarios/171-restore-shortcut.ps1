@@ -1,0 +1,25 @@
+# Restore a recognized shortcut command from an archived slot
+
+$install = Join-Path $root 'scripts\install-auto.ps1'
+$archive = Join-Path $root 'scripts\uninstall-auto.ps1'
+$exe = Join-Path $temp 'Antigravity.exe'
+[IO.File]::WriteAllText($exe,'inert icon fixture')
+function Save-Archive([string]$Leaf,[hashtable]$Options=@{}) {
+    $null = & $install -ShortcutDirectory $temp -ShortcutName $Leaf -AppPath $exe -AsJson @Options
+    & $archive -ShortcutDirectory $temp -ShortcutName $Leaf -Archive -AsJson | ConvertFrom-Json
+}
+function Restore([string]$Leaf,[int]$Index,[hashtable]$Extra=@{}) {
+    & $install -ShortcutDirectory $temp -ShortcutName $Leaf -RestoreBackupIndex $Index -AsJson @Extra | ConvertFrom-Json
+}
+
+Scenario 'Recreate a recognized shortcut command without consuming its source backup' {
+    $a = Save-Archive 'restore.lnk'
+    $hash = (Get-FileHash -LiteralPath $a.archivePath).Hash
+    $r = Restore 'restore.lnk' 0 @{ExpectedBackupSha256=$hash}
+    Equal $r.action 'restored'
+    Equal $r.verified $true
+    Equal $r.appPathPinned $true
+    Equal $r.backupPath $a.archivePath
+    Equal (Get-FileHash -LiteralPath $a.archivePath).Hash $hash
+    Check ([IO.File]::Exists($r.shortcutPath))
+}

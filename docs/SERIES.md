@@ -93,3 +93,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 168 | [profile-shortcut](RELEASE-168.0.1.md) | Encode an explicit profile in a canonical shortcut command | [tests](../tests/scenarios/168-profile-shortcut.ps1) |
 | 169 | [install-profile](RELEASE-169.0.1.md) | Create independent Windows shortcuts for selected profiles | [tests](../tests/scenarios/169-install-profile.ps1) |
 | 170 | [backup-details](RELEASE-170.0.1.md) | Inspect individual shortcut backup slots and their digests | [tests](../tests/scenarios/170-backup-details.ps1) |
+| 171 | [restore-shortcut](RELEASE-171.0.1.md) | Restore a recognized shortcut command from an archived slot | [tests](../tests/scenarios/171-restore-shortcut.ps1) |
