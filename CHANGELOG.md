@@ -4915,3 +4915,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 101.0.9 - 2026-12-22
 
 - [Change / bypass-overrides](docs/RELEASE-101.0.9.md): Do not reinterpret a bad file as valid when the CLI hides its problematic setting.
+
+## 101.0.10 - 2026-12-22
+
+- [Regression / bypass-overrides](docs/RELEASE-101.0.10.md): Prove that transient changes do not rewrite the underlying JSON profile.

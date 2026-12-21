@@ -73,3 +73,10 @@ Scenario 'Do not reinterpret a bad file as valid when the CLI hides its problema
         Equal $r.proxyError $null
     } finally { [IO.File]::WriteAllText($profileFile,'{"AdditionalNoProxy":"file.test,office.test"}') }
 }
+
+Scenario 'Prove that transient changes do not rewrite the underlying JSON profile' {
+    $before = [IO.File]::ReadAllText($profileFile)
+    $null = Read-Rules @{AdditionalNoProxy='transient.test'}
+    Equal ([IO.File]::ReadAllText($profileFile)) $before
+    Equal (Read-Rules @{}).noProxySummary.additionalCount 2
+}

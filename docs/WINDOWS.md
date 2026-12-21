@@ -56,3 +56,5 @@ The `arguments` object counts input switches and predicts automatic injection. `
 ## Extra bypass rules
 
 Add `"AdditionalNoProxy": "docs.example.test,assets.example.test"` to a local profile to extend the child process's `NO_PROXY`. The default is empty. The launcher keeps loopback, parent and Windows entries; it never persists the result. Avoid `*` unless all destinations should bypass proxy-aware tools. Chromium has its own `ChromiumBypassList`. Support for wildcards and CIDR depends on the child program.
+
+Use `-AdditionalNoProxy 'one.example.test;two.example.test'` on the start or status command to replace the file contribution for one invocation. Inside PowerShell, `-AdditionalNoProxy ''` clears that contribution. `noProxySummary` on runtime status reports counts and a literal wildcard indicator, not the domain list.
