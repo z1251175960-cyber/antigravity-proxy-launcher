@@ -6659,3 +6659,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 145.0.5 - 2026-12-22
 
 - [Regression / verify-package](docs/RELEASE-145.0.5.md): Reject absent files without disclosing parent paths or private names.
+
+## 145.0.6 - 2026-12-22
+
+- [Regression / verify-package](docs/RELEASE-145.0.6.md): Require a ZIP file rather than a directory or a renamed file.

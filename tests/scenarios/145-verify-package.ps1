@@ -40,3 +40,12 @@ Scenario 'Do not treat blank or malformed explicit digest values as an unpinned 
 Scenario 'Reject absent files without disclosing parent paths or private names' {
     Reject { & $verify (Join-Path $temp 'private-fixture-missing.zip') } 'Cannot locate'
 }
+
+Scenario 'Require a ZIP file rather than a directory or a renamed file' {
+    $folder = Join-Path $temp 'fake.zip'
+    $null = [IO.Directory]::CreateDirectory($folder)
+    Reject { & $verify $folder } 'regular .zip'
+    $other = Join-Path $temp 'archive.bin'
+    [IO.File]::Copy($p, $other)
+    Reject { & $verify $other } 'regular .zip'
+}
