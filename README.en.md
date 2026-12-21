@@ -41,7 +41,7 @@ After launching through this project's launcher:
 
 `dial tcp ...: connectex` is a Go standard-library error: the login itself worked, the backend's token exchange did not.
 
-The launcher sets the variables inside its own `wscript.exe` process (`WScript.Shell.Environment("PROCESS")`) and then starts `Antigravity.exe`, which - together with `language_server.exe` - inherits them. `NO_PROXY=localhost,127.0.0.1,::1` keeps local UI ↔ backend traffic direct. Nothing is written to the registry or to user/system environment variables, so git, npm, pip and everything else are untouched.
+The legacy VBS launcher sets the variables inside its own `wscript.exe` process (`WScript.Shell.Environment("PROCESS")`) and then starts `Antigravity.exe`, which - together with `language_server.exe` - inherits them. `NO_PROXY=localhost,127.0.0.1,::1` keeps local UI ↔ backend traffic direct. Nothing is written to the registry or to user/system environment variables, so git, npm, pip and everything else are untouched.
 
 ## Downstream Windows enhancements
 
@@ -64,6 +64,21 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-
 ```
 
 See [`docs/TESTING.md`](./docs/TESTING.md) for the cross-version release gate and [`docs/GITHUB-UPSTREAM.md`](./docs/GITHUB-UPSTREAM.md) for the upstream/fork boundary.
+
+### Offline first
+
+```powershell
+.\scripts\Get-AntigravityProxyStatus.ps1 -ConfigOnly -ConfigPath .\launcher.example.json -AsJson
+.\scripts\Start-AntigravityWithCurrentProxy.ps1 -PlanOnly -AsJson
+.\scripts\Get-AntigravityProxyStatus.ps1 -NoConfig -ConfigOnly -CompareConfigPath .\launcher.example.json -AsJson
+```
+
+These commands validate settings, preview the resolved launch flags and compare a file against defaults. They do not probe a proxy or start the application. Unlike a plan, `-ValidateOnly` performs an actual proxy check. For automation use `-FailOn Invalid`, `-FailOn Warning` (one file) or `-FailOn Change` (comparison): exit codes are 0 for a pass, 2 for invalid input, 3 for warnings and 4 for drift. The [editor schema](launcher.schema.json) describes canonical names; use external editor associations, not a `$schema` profile field.
+
+- `DiscoverySource` selects All, Environment, Windows, Clash or Listeners. `DiscoveryMaxCandidates` and `DiscoveryBudgetMilliseconds` limit the search. The budget controls scheduling, not cancellation of Windows API calls. `RequireOwnerPath` requires matching local process-path evidence. It cannot be combined with an explicit endpoint in protocol-only mode.
+- `NoProxySource` selects All, Process, Windows or None. Loopback entries and `AdditionalNoProxy` remain in all modes. Chromium has its own bypass list.
+- Add `-ConfigPath .\launcher.local.json -ShortcutName Team.lnk` to `install-auto.ps1` to pin a profile rather than override it with Auto. Preview with `-WhatIf -AsJson`. Use `uninstall-auto.ps1 -Archive` to retain the link. With the same name and folder, inspect `Get-ShortcutMetadata.ps1 -IncludeBackupDetails -AsJson`. Use `install-auto.ps1 -RestoreBackupIndex 0 -ExpectedBackupSha256 $trustedHash` only for a trusted slot. This rebuilds the recognized command, leaves the backup intact and requires an unused name. Preview does not assert ownership.
+- For support use `.\scripts\Get-AntigravityProxyStatus.ps1 -Shareable -SkipAppCheck`. Full status may include local paths and process or proxy information. HTTP CONNECT requires a complete final 2xx response; SOCKS5 checks no-auth negotiation only. Neither verifies sign-in.
 
 ## Legacy fixed-port VBS installation (full source only)
 
@@ -88,9 +103,13 @@ Manual alternative: edit `Const PROXY = "..."` at the top of [`scripts/Antigravi
 
 As an **Agent Skill**: drop the repo into your skills folder; the agent follows [`SKILL.md`](./SKILL.md) (diagnose → install → relaunch → verify).
 
+## Release verification
+
+Compare `Get-FileHash -Algorithm SHA256` with trusted release digests before running scripts. The attached `*-source.zip` is the reference for `release-manifest.json`. Use the matching full source for `Test-LauncherPackage.ps1` and `Test-ReleaseManifest.ps1`; see [verification instructions](docs/TESTING.md) and [series index](docs/SERIES.md). A test-only increment adds coverage rather than a new feature.
+
 ## 🩺 Diagnose
 
-`diagnose.ps1` sends an unauthenticated synthetic POST directly and, if available, through the verified proxy. It ignores curl startup files and isolates both routes from inherited proxy settings. A completed HTTP response (including a 4xx) demonstrates reachability only. The reported URL omits the path, query and fragment. No account, OAuth or model access is verified.
+Without a profile, `diagnose.ps1` defaults to Both and sends an unauthenticated synthetic POST directly and, if available, through the verified proxy. Use `-Route Proxy` to avoid a direct comparison. `-ConfigPath` selects a profile explicitly and defaults to Proxy only. Use `-Method Head` to omit the POST body or `-UseEndpointAsProbe` to preflight the endpoint authority. For a minimal report use `-Shareable`. It ignores curl startup files and isolates both routes from inherited proxy settings. A completed HTTP response (including a 4xx) demonstrates reachability only. The reported URL omits the path, query and fragment. No account, OAuth or model access is verified.
 
 ## Uninstall the legacy VBS launcher
 

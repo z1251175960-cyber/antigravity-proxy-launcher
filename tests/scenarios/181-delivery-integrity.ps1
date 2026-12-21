@@ -27,3 +27,11 @@ Scenario 'Include the portable guide rather than the repository front page' {
     ($files | Where-Object path -eq 'docs/WINDOWS.md').sha256 = '1'*64
     Check ((Get-PortableContentDigest $files -FromSource) -cne $original)
 }
+
+Scenario 'Normalize the order of ZIP member metadata without reordering the input' {
+    $files = @(Inventory)
+    $original = Get-PortableContentDigest $files
+    [array]::Reverse($files)
+    Equal (Get-PortableContentDigest $files) $original
+    Equal $files[0].path 'scripts/uninstall-auto.ps1'
+}

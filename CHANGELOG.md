@@ -8087,3 +8087,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 181.0.2 - 2026-12-22
 
 - [Regression / delivery-integrity](docs/RELEASE-181.0.2.md): Include the portable guide rather than the repository front page.
+
+## 181.0.3 - 2026-12-22
+
+- [Regression / delivery-integrity](docs/RELEASE-181.0.3.md): Normalize the order of ZIP member metadata without reordering the input.
