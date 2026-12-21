@@ -61,3 +61,10 @@ Scenario 'Keep version input bounded even when most of it is whitespace' {
     Set-TestVersion ((' ' * 1019) + '1.2.3')
     Equal (& $gen -Root $sourceDir | ConvertFrom-Json).version '1.2.3'
 }
+
+Scenario 'Use the same decoded version and the exact encoded byte length' {
+    [IO.File]::WriteAllText($versionFile,'4.5.6',[Text.Encoding]::Unicode)
+    $r = & $gen -Root $sourceDir | ConvertFrom-Json
+    Equal $r.version (Get-LauncherVersion $sourceDir)
+    Equal $r.files[0].bytes 12
+}

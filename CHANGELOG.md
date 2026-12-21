@@ -6755,3 +6755,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 147.0.9 - 2026-12-22
 
 - [Regression / manifest-root](docs/RELEASE-147.0.9.md): Keep version input bounded even when most of it is whitespace.
+
+## 147.0.10 - 2026-12-22
+
+- [Regression / manifest-root](docs/RELEASE-147.0.10.md): Use the same decoded version and the exact encoded byte length.
