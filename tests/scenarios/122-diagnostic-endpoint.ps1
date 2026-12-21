@@ -14,3 +14,9 @@ Scenario 'Reject an IPv6 zone suffix that would be lost in the diagnostic author
     Reject { ConvertTo-DiagnosticEndpoint 'https://[::1%25private-fixture]/' } 'HTTPS'
     Reject { ConvertTo-DiagnosticEndpoint 'https://[::1%3]:9000/' } 'HTTPS'
 }
+
+Scenario 'Do not turn an encoded or ambiguous hostname into a curl destination' {
+    Reject { ConvertTo-DiagnosticEndpoint 'https://private-fixture%2Etest/' } 'HTTPS'
+    Reject { ConvertTo-DiagnosticEndpoint 'https://-private-fixture.test/' } 'HTTPS'
+    Reject { ConvertTo-DiagnosticEndpoint 'https://private-fixture..test/' } 'HTTPS'
+}
