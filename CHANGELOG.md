@@ -4163,3 +4163,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 83.0.1 - 2026-12-22
 
 - [Fix / json-arguments](docs/RELEASE-83.0.1.md): Fix host-dependent JSON argument parsing. Reject single-quoted strings on Windows PowerShell.
+
+## 83.0.2 - 2026-12-22
+
+- [Regression / json-arguments](docs/RELEASE-83.0.2.md): Reject a trailing comma even if the host JSON reader tolerates it.
