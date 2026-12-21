@@ -42,3 +42,8 @@ Scenario 'Prevent invalid release text from leaking via errors in either entry p
     Reject { & $gen -Root $sourceDir } 'three-part ASCII'
     Reject { Get-LauncherVersion -Root $sourceDir } 'three-part ASCII'
 }
+
+Scenario 'Reject decimal glyphs outside the ASCII release tag alphabet' {
+    Set-TestVersion ([string][char]0x0661 + '.2.3')
+    Reject { & $gen -Root $sourceDir } 'three-part ASCII'
+}

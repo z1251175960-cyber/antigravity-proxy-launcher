@@ -6743,3 +6743,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 147.0.6 - 2026-12-22
 
 - [Regression / manifest-root](docs/RELEASE-147.0.6.md): Prevent invalid release text from leaking via errors in either entry point.
+
+## 147.0.7 - 2026-12-22
+
+- [Regression / manifest-root](docs/RELEASE-147.0.7.md): Reject decimal glyphs outside the ASCII release tag alphabet.
