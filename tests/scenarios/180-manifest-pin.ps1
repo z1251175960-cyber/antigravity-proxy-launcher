@@ -43,3 +43,10 @@ Scenario 'Stop at the digest mismatch before parsing a modified document' {
     [IO.File]::WriteAllText($bad,'private-fixture')
     Reject { & $check $bad -Root $dir -ExpectedSha256 $hash } 'Manifest SHA-256 mismatch'
 }
+
+Scenario 'Include the trailing line ending rather than hashing a reserialized object' {
+    $other = Join-Path $temp 'crlf.json'
+    [IO.File]::WriteAllText($other,($text+"`r`n"))
+    Reject { & $check $other -Root $dir -ExpectedSha256 $hash } 'Manifest SHA-256 mismatch'
+    Equal (& $check $other -Root $dir -ExpectedSha256 (Get-FileHash -LiteralPath $other).Hash).valid $true
+}
