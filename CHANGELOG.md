@@ -4543,3 +4543,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 92.0.6 - 2026-12-22
 
 - [Regression / config-snapshot](docs/RELEASE-92.0.6.md): Do not lose an intentionally empty argument array in a snapshot.
+
+## 92.0.7 - 2026-12-22
+
+- [Regression / config-snapshot](docs/RELEASE-92.0.7.md): Never accept a directory or a missing required profile as defaults.

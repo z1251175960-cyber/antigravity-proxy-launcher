@@ -44,3 +44,8 @@ Scenario 'Do not lose an intentionally empty argument array in a snapshot' {
     Equal $s.config.ArgumentList @()
     Equal $s.suppliedFields @('ArgumentList')
 }
+
+Scenario 'Never accept a directory or a missing required profile as defaults' {
+    Reject { Read-LauncherConfig -Path $temp -AsSnapshot } 'must be a file'
+    Reject { Read-LauncherConfig -Path (Join-Path $temp 'absent.json') -Required -AsSnapshot } 'not found'
+}
