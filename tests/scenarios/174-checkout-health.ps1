@@ -19,3 +19,10 @@ Scenario 'Reject a nested folder with a VERSION file and a Git ancestor' {
     [IO.File]::WriteAllText((Join-Path $sub 'VERSION'),'1.0.0')
     Reject { Inspect-Tree $sub } 'Git checkout root'
 }
+
+Scenario 'Return an explicit error for an unborn branch with no history' {
+    $dir = Join-Path $temp 'unborn'
+    $null = [IO.Directory]::CreateDirectory($dir)
+    Git-In $dir init -q
+    Reject { Inspect-Tree $dir } 'HEAD commit'
+}
