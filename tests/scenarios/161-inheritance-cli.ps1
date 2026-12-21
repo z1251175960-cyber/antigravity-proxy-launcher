@@ -19,3 +19,9 @@ Scenario 'Honor the process-only choice in actual start info' {
     $value = $psi.EnvironmentVariables['NO_PROXY']
     Check ($value -match 'parent\.test' -and $value -notmatch 'windows\.test')
 }
+
+Scenario 'Honor Windows-only inheritance without canceling explicit additions' {
+    $psi = New-AntigravityStartInfo @base -NoProxySource Windows -AdditionalNoProxy 'extra.test'
+    $value = $psi.EnvironmentVariables['NO_PROXY']
+    Check ($value -match 'windows\.test' -and $value -match 'extra\.test' -and $value -notmatch 'parent\.test')
+}
