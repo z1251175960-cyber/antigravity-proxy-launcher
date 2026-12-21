@@ -26,3 +26,10 @@ Scenario 'Do not read registry settings or inspect processes in file-only mode' 
     Equal $r.source 'file'
     Equal $r.valid $true
 }
+
+Scenario 'Validate an unbound loopback endpoint without requiring a listening port' {
+    $r = Inspect-Profile '{"Proxy":"socks5h://[::1]:1"}'
+    Equal $r.proxySelection 'explicit'
+    Equal $r.proxyTransportScheme 'socks5h'
+    Equal $r.suppliedFields @('Proxy')
+}

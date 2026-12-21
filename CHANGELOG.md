@@ -4567,3 +4567,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 93.0.2 - 2026-12-22
 
 - [Regression / offline-check](docs/RELEASE-93.0.2.md): Do not read registry settings or inspect processes in file-only mode.
+
+## 93.0.3 - 2026-12-22
+
+- [Regression / offline-check](docs/RELEASE-93.0.3.md): Validate an unbound loopback endpoint without requiring a listening port.
