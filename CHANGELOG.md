@@ -4439,3 +4439,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 89.0.10 - 2026-12-22
 
 - [Regression / dns-labels](docs/RELEASE-89.0.10.md): Keep bracketed IPv6 outside the DNS label validator.
+
+## 90.0.1 - 2026-12-22
+
+- [Change / connect-targets](docs/RELEASE-90.0.1.md): Apply hostname validation to CONNECT probe destinations. Reject incomplete dotted decimal CONNECT targets.

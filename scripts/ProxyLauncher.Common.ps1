@@ -522,7 +522,9 @@ function ConvertTo-ProxyProbeTarget {
         }
         $hostText = "[$($address.ToString())]"
     } else {
-        if ([Uri]::CheckHostName($hostText) -notin @('Dns','IPv4')) { throw 'ProxyProbeTarget contains an invalid hostname.' }
+        if (-not (Test-LauncherHostLabels $hostText) -or -not (Test-CanonicalHostNumber $hostText)) {
+            throw 'ProxyProbeTarget contains an invalid hostname.'
+        }
         $hostText = $hostText.ToLowerInvariant()
     }
     return "${hostText}:$port"
