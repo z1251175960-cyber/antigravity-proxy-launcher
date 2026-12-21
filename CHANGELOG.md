@@ -5447,3 +5447,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 115.0.2 - 2026-12-22
 
 - [Regression / http-interim](docs/RELEASE-115.0.2.md): Reset field counters between interim and final responses.
+
+## 115.0.3 - 2026-12-22
+
+- [Regression / http-interim](docs/RELEASE-115.0.3.md): Allow different informational codes without assuming a successful final result.

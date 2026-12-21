@@ -21,3 +21,9 @@ Scenario 'Reset field counters between interim and final responses' {
     Equal $r.HeaderCount 0
     Equal $r.InformationalCount 2
 }
+
+Scenario 'Allow different informational codes without assuming a successful final result' {
+    $r = Parse-Heads ("HTTP/1.1 100 Continue`r`n`r`nHTTP/1.1 102 Processing`r`n`r`n"+$auth)
+    Equal $r.StatusCode 407
+    Equal $r.InformationalCount 2
+}
