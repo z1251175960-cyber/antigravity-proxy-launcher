@@ -84,3 +84,13 @@ Scenario 'Detect a version mismatch before opening a stream of the wrong length'
         Reject { Compare-LauncherMembers $root $index } 'size mismatch: VERSION'
     }
 }
+
+Scenario 'Detect a same-length substitution rather than trusting a length check' {
+    With-MemberIndex {
+        param($index)
+        $fake = [pscustomobject]@{Length=$index['LICENSE'].Length}
+        Add-Member -InputObject $fake -MemberType ScriptMethod -Name Open -Value { [IO.MemoryStream]::new([byte[]]::new($this.Length)) }
+        $index['LICENSE'] = $fake
+        Reject { Compare-LauncherMembers $root $index } 'content mismatch: LICENSE'
+    }
+}
