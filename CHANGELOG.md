@@ -5295,3 +5295,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 111.0.4 - 2026-12-22
 
 - [Regression / owner-path-policy](docs/RELEASE-111.0.4.md): Keep owner mismatches distinct from an unavailable path.
+
+## 111.0.5 - 2026-12-22
+
+- [Regression / owner-path-policy](docs/RELEASE-111.0.5.md): Keep unrecognized executables out of strict and default automatic selection.

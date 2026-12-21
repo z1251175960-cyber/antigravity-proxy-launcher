@@ -42,3 +42,11 @@ Scenario 'Keep owner mismatches distinct from an unavailable path' {
     Equal $s.Result.Validation.Reason 'unrecognized_owner'
     Equal $s.Result.Validation.OwnerReason 'executable_name_mismatch'
 }
+
+Scenario 'Keep unrecognized executables out of strict and default automatic selection' {
+    foreach ($strict in $true,$false) {
+        $r = Known 'C:\Fixture\other.exe' -Name 'other' -Strict:$strict
+        Equal $r.Result.Candidate $null
+        Equal $r.Count 0
+    }
+}
