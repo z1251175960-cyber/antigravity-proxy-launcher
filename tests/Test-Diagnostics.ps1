@@ -24,6 +24,8 @@ foreach ($status in '000','999','200200','200 200','','junk') {
 
 # Two plaintext fixtures intentionally fail HTTPS after receiving a real
 # connection. Count the actual routes instead of trusting curl's arguments.
+$originalEncoding = [Console]::InputEncoding
+Write-Host "curl fixture input: code page $($originalEncoding.CodePage), preamble bytes $($originalEncoding.GetPreamble().Length)"
 $server = Start-LoopbackFixture
 $target = $null
 $saved = @{}
@@ -42,6 +44,8 @@ try {
     Assert ($report.resultSchemaVersion -eq 1 -and $report.resultType -eq 'diagnose' -and $report.endpointScheme -eq 'https' -and $report.endpointHost -eq '127.0.0.1') 'diagnostic metadata'
     Assert ($report.endpointPort -eq $target.Candidate.Port -and $report.endpointHasQuery -and $report.endpointHasFragment -and $report.endpointPathLength -gt 0) 'endpoint structure without values'
     Assert ($report.proxyAttempted -and $report.selectedProxyIdentity -eq $proxy -and $report.selectedProxyTransportScheme -eq 'http' -and $report.selectedProxyPort -eq $server.Candidate.Port) 'selected proxy evidence'
+    $routeCounts = "direct=$($target.Requests.Count),proxy=$($server.Requests.Count),curl=$($report.endpointResults.curlExitCode -join ',')"
+    Write-Host "curl fixture baseline: $routeCounts"
     Assert ($target.Requests.Count -eq 1 -and $server.Requests.Count -eq 2) 'exactly one direct request, one proxy probe and one proxied request despite NO_PROXY=*'
     $requests = $server.Requests.ToArray()
     Assert ($requests[0].StartsWith('CONNECT www.googleapis.com:443 ') -and $requests[1].StartsWith("CONNECT 127.0.0.1:$($target.Candidate.Port) ")) 'curl actually sends CONNECT for selected target'
@@ -49,6 +53,17 @@ try {
     foreach ($row in $report.endpointResults) {
         Assert (-not $row.ok -and $row.curlExitCode -ne 0) 'plaintext fixtures must not be mistaken for valid TLS endpoints'
     }
+    # Reproduce Windows PowerShell running with a UTF-8 preamble even on
+    # machines whose default console encoding uses a legacy code page.
+    try {
+        [Console]::InputEncoding = [Text.UTF8Encoding]::new($true)
+        $uri = ConvertTo-DiagnosticEndpoint $url
+        $direct = Invoke-DiagnosticEndpoint -Endpoint $uri -TimeoutSeconds 3
+        $proxied = Invoke-DiagnosticEndpoint -Endpoint $uri -ProxyUrl $proxy -TimeoutSeconds 3
+        Write-Host "curl fixture UTF-8 BOM: direct=$($target.Requests.Count),proxy=$($server.Requests.Count),curl=$($direct.curlExitCode),$($proxied.curlExitCode)"
+        Assert ($target.Requests.Count -eq 2 -and $server.Requests.Count -eq 3) 'BOM-enabled host must reach both local fixtures'
+        Assert ([Console]::InputEncoding.CodePage -eq 65001 -and [Console]::InputEncoding.GetPreamble().Length -eq 3) 'diagnostics must restore the caller input encoding'
+    } finally { [Console]::InputEncoding = $originalEncoding }
     Assert ($env:NO_PROXY -eq '*' -and $env:HTTPS_PROXY -eq $proxy) 'curl must not change parent proxy settings'
 } finally {
     foreach ($key in $saved.Keys) { [Environment]::SetEnvironmentVariable($key, $saved[$key], 'Process') }

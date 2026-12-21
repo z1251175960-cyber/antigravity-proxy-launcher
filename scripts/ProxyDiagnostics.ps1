@@ -60,7 +60,22 @@ function Invoke-DiagnosticEndpoint {
     $requestUrl = $Endpoint.GetComponents([UriComponents]::HttpRequestUrl, [UriFormat]::UriEscaped)
     $config = 'url = "' + $requestUrl.Replace('\','\\').Replace('"','\"') + '"' + "`n"
     $bytes = [Text.Encoding]::UTF8.GetBytes($config)
-    $process = [Diagnostics.Process]::Start($info)
+    # On .NET Framework the redirected StreamWriter inherits the console
+    # input preamble and writes it before we can access BaseStream. curl
+    # rejects that BOM as an unknown option. Only switch the UTF-8 encoder
+    # around Process.Start, preserving the code page and restoring on error.
+    $restoreEncoding = $null
+    if ($info.PSObject.Properties['StandardInputEncoding']) {
+        $info.StandardInputEncoding = [Text.UTF8Encoding]::new($false)
+    } elseif ([Console]::InputEncoding.CodePage -eq 65001 -and [Console]::InputEncoding.GetPreamble().Length) {
+        $restoreEncoding = [Console]::InputEncoding
+    }
+    try {
+        if ($restoreEncoding) { [Console]::InputEncoding = [Text.UTF8Encoding]::new($false) }
+        $process = [Diagnostics.Process]::Start($info)
+    } finally {
+        if ($restoreEncoding) { [Console]::InputEncoding = $restoreEncoding }
+    }
     try {
         $stdout = $process.StandardOutput.ReadToEndAsync()
         $stderr = $process.StandardError.ReadToEndAsync()
