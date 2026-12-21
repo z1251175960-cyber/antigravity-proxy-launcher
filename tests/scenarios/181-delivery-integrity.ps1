@@ -18,3 +18,12 @@ Scenario 'Give source and portable inventories a common content fingerprint' {
     Equal $fromZip $fromSource
     Check ($fromZip -cmatch '^[a-f0-9]{64}$')
 }
+
+Scenario 'Include the portable guide rather than the repository front page' {
+    $files = @(Inventory -Source)
+    $original = Get-PortableContentDigest $files -FromSource
+    $files += [pscustomobject]@{path='README.md';bytes=10;sha256=('f'*64)}
+    Equal (Get-PortableContentDigest $files -FromSource) $original
+    ($files | Where-Object path -eq 'docs/WINDOWS.md').sha256 = '1'*64
+    Check ((Get-PortableContentDigest $files -FromSource) -cne $original)
+}

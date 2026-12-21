@@ -6,6 +6,23 @@
 
 普通用户可以下载 Release 中的 `*-windows.zip`，完整解压后按 [便携包说明](docs/WINDOWS.md) 操作。以下命令均在解压目录或仓库根目录运行。原版 VBS、测试和发布工具只包含在完整源码中。
 
+## 不联网，先检查配置与启动计划
+
+```powershell
+.\scripts\Get-AntigravityProxyStatus.ps1 -ConfigOnly -ConfigPath .\launcher.example.json -AsJson
+.\scripts\Start-AntigravityWithCurrentProxy.ps1 -PlanOnly -AsJson
+```
+
+第一条只检查示例文件；第二条按实际启动参数和本机配置生成预览，不找应用、不发代理请求。`-ValidateOnly` 不同，它会发起协议探测。配置报错看 `errorContext` 和 `hint`，选项冲突看 `warningDetails`。完整源码有 [JSON 编辑器结构定义](launcher.schema.json)，用编辑器的文件关联功能加载，不要把 `$schema` 填入配置。
+
+替换配置前可以先比较两份文件；报告只列已知字段名，不显示值。用 `-NoConfig` 代替第一个文件可以与内置默认值比较。
+
+```powershell
+.\scripts\Get-AntigravityProxyStatus.ps1 -ConfigOnly -ConfigPath .\launcher.example.json -CompareConfigPath .\launcher.local.json -AsJson
+```
+
+自动化时可加 `-FailOn Invalid`、单文件 `-FailOn Warning` 或比较时 `-FailOn Change`。退出码 0 表示符合所选条件；2 表示输入无效，3 表示存在警告，4 表示设置有变化。
+
 ## 推荐启动方式：每次自动发现当前代理
 
 先完全退出 Antigravity，再运行：
@@ -23,7 +40,7 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File `
   -ValidateOnly
 ```
 
-自动化场景可让启动器只输出 JSON（不会启动软件时也不会要求 Antigravity 已安装）：
+自动化场景可让启动器只输出 JSON。仅校验时不要求安装 Antigravity，除非明确配置了应用路径：
 
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File `
@@ -49,7 +66,7 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\instal
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-auto.ps1
 ```
 
-安装在非标准目录时给 `install-auto.ps1` 指定 `-AppPath`，快捷方式会保留这个绝对路径。未指定时，每次启动仍会重新读取配置。快捷方式使用 `-Proxy Auto`。
+安装在非标准目录时给 `install-auto.ps1` 指定 `-AppPath`，快捷方式会保留这个绝对路径。未指定时，每次启动仍会重新读取配置。默认快捷方式使用 `-Proxy Auto`；指定 `-ConfigPath` 则按文件中的代理设置启动。
 
 查看不启动软件的结构化状态（尚未安装 Antigravity 时可加 `-SkipAppCheck`）：
 
@@ -88,6 +105,13 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninst
 
 在状态 JSON 中，`proxyValidationMode` 区分 `listener_and_protocol` 和 `protocol_only`。后者没有本机监听属主证据。`-SkipAppCheck` 将检查范围改为 `proxy_only`；配置错误仍会导致 `healthy=false`。详见 [协议与发现说明](docs/PROTOCOL-DISCOVERY.md)。
 
+### 选择范围和诊断
+
+- `-DiscoverySource Environment|Windows|Clash|Listeners|All` 控制自动发现。`-DiscoveryMaxCandidates`（默认 256）限制候选数量；`-DiscoveryBudgetMilliseconds`（默认 0，即不限制）限制新检查的调度。它们和 `RequireOwnerPath` 都可以写入配置。
+- `-NoProxySource All|Process|Windows|None` 选择子进程的绕过规则来源，默认合并进程与 Windows 设置。`None` 仍保留回环地址和 `AdditionalNoProxy`。这不改变 Chromium 自己的绕过列表。
+- `.\scripts\diagnose.ps1 -ConfigPath .\launcher.local.json -Shareable` 使用指定配置，默认仅测试代理。无文件时默认 `Both`，包含直连；如不想直连，请明确加 `-Route Proxy`。分享前检查输出，完整 JSON 可能包含本机路径和端点。
+- 快捷方式可以用 `-ShortcutName Team.lnk -ConfigPath .\launcher.local.json` 固定配置文件。`-Archive` 归档，`-IncludeBackupDetails` 查看备份槽位和 SHA-256，`-RestoreBackupIndex` 只在原名称空闲且能确认归属时重建启动命令。先加 `-WhatIf -AsJson` 预览，见 [便携包说明](docs/WINDOWS.md)。
+
 ## 上游固定 VBS 方案
 
 上游脚本仍可使用：
@@ -106,7 +130,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1
 ## 设计边界
 
 - 只给 Antigravity 进程树注入 `HTTP_PROXY`、`HTTPS_PROXY`、`ALL_PROXY` 及大小写兼容变量；不写用户/机器环境变量，不改 Clash，不改注册表。
-- `NO_PROXY` 保留当前进程已有值，并确保 `localhost`、`127.0.0.1`、`::1` 直连。
+- `NO_PROXY` 默认合并进程和 Windows 规则，并确保 `localhost`、`127.0.0.1`、`::1` 直连。
 - 不强制关闭已经运行的 Antigravity；单实例程序必须先完全退出再启动。
 - 当前启动器只负责代理传递和本机网络路径验证，不证明账号、OAuth、上游服务或模型可用性。
 
@@ -119,3 +143,9 @@ pwsh.exe -NoLogo -NoProfile -NonInteractive -File .\scripts\Test-Release.ps1 -Ex
 ```
 
 完整测试说明见 [`docs/TESTING.md`](docs/TESTING.md)，当前上游复核与 fork 边界见 [`docs/GITHUB-UPSTREAM.md`](docs/GITHUB-UPSTREAM.md)。
+
+### 核对下载与历史记录
+
+先用 `Get-FileHash -Algorithm SHA256` 对照发布页上可信的摘要。便携包为 `*-windows.zip`；需要清单逐文件验证时请使用同版本附加的 `*-source.zip`，不要用自动生成的 Source code 压缩包代替。在可信的同版完整源码中运行 `Test-LauncherPackage.ps1` 可核对 12 个运行文件；`Test-ReleaseManifest.ps1` 核对解压后的源码。两者都支持 `-ExpectedSha256`，分别传入 ZIP 和清单文件的摘要。
+
+[系列索引](docs/SERIES.md) 从 `v82.0.1` 开始，每组含 10 个版本化增量。每个增量有回归场景；仅测试或文档的增量不是新的运行功能。可用 `.\scripts\Test-ScenarioIndex.ps1 -AsJson` 检查索引，再用 `.\tests\Test-Scenarios.ps1 -Series 158 -CaseNumber 1` 复现单个场景。
