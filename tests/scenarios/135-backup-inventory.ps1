@@ -57,3 +57,10 @@ Scenario 'Show retained backups in shortcut metadata even without the original l
     Equal $r.backupCount 1
     Equal $r.backups @(($p+'.bak.1'))
 }
+
+Scenario 'Report retained backups in JSON when removal has nothing to do' {
+    $p = New-Inventory 'orphan.lnk' @('.bak','.bak.2')
+    $r = & (Join-Path $root 'scripts\uninstall-auto.ps1') -ShortcutDirectory $temp -ShortcutName orphan.lnk -AsJson -WhatIf | ConvertFrom-Json
+    Equal $r.action 'none'
+    Equal $r.backups @(($p+'.bak'),($p+'.bak.2'))
+}

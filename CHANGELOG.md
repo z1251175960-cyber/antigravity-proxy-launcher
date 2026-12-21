@@ -6271,3 +6271,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 135.0.8 - 2026-12-22
 
 - [Change / backup-inventory](docs/RELEASE-135.0.8.md): Show retained backups in shortcut metadata even without the original link.
+
+## 135.0.9 - 2026-12-22
+
+- [Change / backup-inventory](docs/RELEASE-135.0.9.md): Report retained backups in JSON when removal has nothing to do.

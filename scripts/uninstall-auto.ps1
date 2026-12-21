@@ -14,7 +14,7 @@ $result = [ordered]@{
     exists = [bool](Test-Path -LiteralPath $shortcut -PathType Leaf)
     ownedByProject = $false
     action = 'none'
-    backups = @()
+    backups = @(Get-ShortcutBackupFiles $shortcut)
 }
 if (-not (Test-Path -LiteralPath $shortcut)) {
     if ($AsJson) { [pscustomobject]$result | ConvertTo-Json -Depth 4 } else { Write-Host "[=] Shortcut not found: $shortcut" }
