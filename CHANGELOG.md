@@ -5967,3 +5967,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 128.0.2 - 2026-12-22
 
 - [Regression / diagnostic-timing](docs/RELEASE-128.0.2.md): Report a measured duration even when the client produced no status.
+
+## 128.0.3 - 2026-12-22
+
+- [Regression / diagnostic-timing](docs/RELEASE-128.0.3.md): Keep client exceptions and credentials out of exported route JSON.

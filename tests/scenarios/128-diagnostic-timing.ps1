@@ -20,3 +20,9 @@ Scenario 'Report a measured duration even when the client produced no status' {
     Equal $r.httpStatus ''
     Equal $r.curlExitCode $null
 }
+
+Scenario 'Keep client exceptions and credentials out of exported route JSON' {
+    $r = Unavailable-Route 'http://localhost:8080'
+    Equal $r.label 'proxy'
+    Check (($r | ConvertTo-Json) -notmatch 'private-fixture|localhost')
+}
