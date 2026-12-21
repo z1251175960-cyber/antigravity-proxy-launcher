@@ -17,3 +17,8 @@ Scenario 'Distinguish an omitted list from an explicitly empty one' {
     Equal (Load-ArgFile '{"ArgumentList":[]}').ArgumentList @()
     Equal (Load-ArgFile '{"ArgumentList":[""]}').ArgumentList @('')
 }
+
+Scenario 'Reject raw and structured values in the same settings document' {
+    Reject { Load-ArgFile '{"Arguments":"private-fixture","ArgumentList":[]}' } 'either Arguments or ArgumentList'
+    Equal (Load-ArgFile '{"Arguments":"","ArgumentList":["z"]}').ArgumentList @('z')
+}
