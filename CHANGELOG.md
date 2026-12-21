@@ -4671,3 +4671,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 95.0.8 - 2026-12-22
 
 - [Regression / argument-preview](docs/RELEASE-95.0.8.md): Require the exact end of a switch name rather than matching before a final newline.
+
+## 95.0.9 - 2026-12-22
+
+- [Regression / argument-preview](docs/RELEASE-95.0.9.md): Preserve mixed-case raw options and show the matching injection decision.

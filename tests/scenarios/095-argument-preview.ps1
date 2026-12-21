@@ -64,3 +64,12 @@ Scenario 'Require the exact end of a switch name rather than matching before a f
     Equal $p.serverSwitches 0
     Equal $p.bypassSwitches 0
 }
+
+Scenario 'Preserve mixed-case raw options and show the matching injection decision' {
+    function Get-ProcessNoProxyValue { 'localhost' }
+    $raw = '--Proxy-Server=a --Proxy-Bypass-List=b'
+    $p = Get-LauncherArgumentPlan -Arguments $raw
+    $s = New-AntigravityStartInfo -AppPath 'C:\Fixture\Antigravity.exe' -ProxyUrl 'http://localhost:8080' -UseChromiumProxy -Arguments $raw
+    Equal $s.Arguments $raw
+    Check (-not ($p.injectServer -or $p.injectBypass))
+}
