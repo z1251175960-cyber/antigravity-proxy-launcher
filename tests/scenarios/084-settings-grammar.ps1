@@ -55,3 +55,11 @@ Scenario 'Preserve argument strings that resemble dates, punctuation or object s
     Equal $settings.Proxy 'Auto'
     Equal $settings.ProxyTimeoutMilliseconds 1200
 }
+
+Scenario 'Expose duplicate settings as an actionable context before discovery' {
+    [IO.File]::WriteAllText($configFile, '{"Proxy":"Auto","Proxy":"private-fixture"}')
+    $m = Get-LauncherConfigMetadata $configFile
+    Equal $m.errorContext 'duplicate_field'
+    Equal $m.errorCode 'configuration_invalid'
+    Check (-not $m.loaded -and $m.error -notmatch 'private-fixture')
+}

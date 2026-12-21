@@ -110,6 +110,7 @@ function Get-LauncherConfigurationErrorContext {
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
     switch -Regex ($Message) {
         '^Launcher configuration not found' { return 'missing_configuration' }
+        '^Invalid launcher configuration: duplicate field' { return 'duplicate_field' }
         '(?i)unknown launcher configuration field' { return 'unknown_field' }
         '(?i)schema version' { return 'schema_version' }
         '(?i)ProxyProbeTarget' { return 'probe_target' }
