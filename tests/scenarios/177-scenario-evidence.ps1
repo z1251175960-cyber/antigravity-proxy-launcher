@@ -36,3 +36,7 @@ Scenario 'Do not let one PowerShell host impersonate the other in the release ev
 Scenario 'Require the parsed series count as well as the total number of tests' {
     Reject { Read-ScenarioEvidence @($good.Replace('"series":9','"series":1')) $idx 5 } 'Invalid or mismatched'
 }
+
+Scenario 'Reject a partial pass count even with many recorded assertions' {
+    Reject { Read-ScenarioEvidence @($good.Replace('"passed":90','"passed":89')) $idx 5 } 'Invalid or mismatched'
+}

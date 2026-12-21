@@ -7947,3 +7947,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 177.0.7 - 2026-12-22
 
 - [Regression / scenario-evidence](docs/RELEASE-177.0.7.md): Require the parsed series count as well as the total number of tests.
+
+## 177.0.8 - 2026-12-22
+
+- [Regression / scenario-evidence](docs/RELEASE-177.0.8.md): Reject a partial pass count even with many recorded assertions.
