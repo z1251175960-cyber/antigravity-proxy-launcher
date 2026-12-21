@@ -148,6 +148,7 @@ function Get-LauncherConfigurationErrorContext {
 
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
     switch -Regex ($Message) {
+        '^Launcher configuration must be a file' { return 'not_a_file' }
         '^Launcher configuration not found' { return 'missing_configuration' }
         '^Invalid launcher configuration: duplicate field' { return 'duplicate_field' }
         '(?i)unknown launcher configuration field' { return 'unknown_field' }

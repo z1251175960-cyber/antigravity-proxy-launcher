@@ -16,3 +16,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 91 | [bypass-input](RELEASE-91.0.1.md) | Fix invisible control characters in Chromium bypass settings | [tests](../tests/scenarios/091-bypass-input.ps1) |
 | 92 | [config-snapshot](RELEASE-92.0.1.md) | Read settings and their origin in one pass | [tests](../tests/scenarios/092-config-snapshot.ps1) |
 | 93 | [offline-check](RELEASE-93.0.1.md) | Inspect a profile without discovery, process queries or network traffic | [tests](../tests/scenarios/093-offline-check.ps1) |
+| 94 | [config-issues](RELEASE-94.0.1.md) | Classify file, parsing and field problems in offline status | [tests](../tests/scenarios/094-config-issues.ps1) |
