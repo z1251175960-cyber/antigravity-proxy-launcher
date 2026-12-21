@@ -7827,3 +7827,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 174.0.7 - 2026-12-22
 
 - [Regression / checkout-health](docs/RELEASE-174.0.7.md): Detect a local commit ahead of the cached fork and upstream refs.
+
+## 174.0.8 - 2026-12-22
+
+- [Regression / checkout-health](docs/RELEASE-174.0.8.md): Count untracked files individually while keeping their names out of JSON.

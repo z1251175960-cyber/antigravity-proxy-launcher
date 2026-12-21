@@ -65,3 +65,14 @@ Scenario 'Detect a local commit ahead of the cached fork and upstream refs' {
     Equal $r.aheadOfUpstream 1
     Equal $r.upstreamRelation 'ahead'
 }
+
+Scenario 'Count untracked files individually while keeping their names out of JSON' {
+    $dir = New-HealthFixture $temp
+    $sub = Join-Path $dir 'private-fixture'
+    $null = [IO.Directory]::CreateDirectory($sub)
+    foreach ($name in 'first.txt','second.txt') { [IO.File]::WriteAllText((Join-Path $sub $name),'x') }
+    $r = Inspect-Tree $dir
+    Equal $r.cleanTree $false
+    Equal $r.dirtyCount 2
+    Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+}
