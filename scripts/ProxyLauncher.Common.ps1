@@ -1814,6 +1814,19 @@ function Join-WindowsCommandLineArguments {
     return (($ArgumentList | ForEach-Object { ConvertTo-WindowsCommandLineArgument $_ }) -join ' ')
 }
 
+function Get-ShortcutBackupFiles {
+    param([Parameter(Mandatory)] [string]$TargetPath)
+    $directory = [IO.Path]::GetDirectoryName($TargetPath)
+    $base = [IO.Path]::GetFileName($TargetPath)
+    $pattern = '^'+[regex]::Escape($base)+'\.bak(?:\.(?<n>[1-9][0-9]{0,2}|1000))?\z'
+    $index = [Collections.Generic.SortedDictionary[int,string]]::new()
+    foreach ($file in (Get-ChildItem -LiteralPath $directory -Force -File -ErrorAction Stop)) {
+        if ($file.Name -notmatch $pattern -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) { continue }
+        $index[[int]$Matches['n']] = $file.FullName
+    }
+    return $index.Values
+}
+
 function Get-UniqueBackupPath {
     [CmdletBinding()]
     param([Parameter(Mandatory)] [string]$TargetPath)

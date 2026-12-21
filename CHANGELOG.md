@@ -6239,3 +6239,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 134.0.10 - 2026-12-22
 
 - [Regression / shortcut-directory](docs/RELEASE-134.0.10.md): Keep uninstall preview scoped to the same empty directory.
+
+## 135.0.1 - 2026-12-22
+
+- [Fix / backup-inventory](docs/RELEASE-135.0.1.md): Fix shortcut backup lists including unrelated files and missing previews. Treat brackets and regex punctuation in the shortcut name as literal characters.

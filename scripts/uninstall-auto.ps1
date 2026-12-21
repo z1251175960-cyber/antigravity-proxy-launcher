@@ -34,13 +34,11 @@ if ($AsJson -and $WhatIfPreference) {
 } elseif ($PSCmdlet.ShouldProcess($shortcut, 'Remove dynamic-proxy Antigravity shortcut')) {
     Remove-Item -LiteralPath $shortcut -Force
     $result.action = 'removed'
-    $backupDirectory = Split-Path -Path $shortcut -Parent
-    $backupName = (Split-Path -Path $shortcut -Leaf) + '.bak*'
-    $backups = @(Get-ChildItem -LiteralPath $backupDirectory -Filter $backupName -File -ErrorAction SilentlyContinue)
-    $result.backups = @($backups | ForEach-Object FullName)
+    $backups = @(Get-ShortcutBackupFiles $shortcut)
+    $result.backups = $backups
     if (-not $AsJson) {
         Write-Host "[+] Removed: $shortcut"
-        if ($backups) { Write-Host ("[i] Backups retained: " + (($backups | ForEach-Object FullName) -join ', ')) }
+        if ($backups) { Write-Host ("[i] Backups retained: " + ($backups -join ', ')) }
     }
 } else {
     $result.action = 'skipped'
