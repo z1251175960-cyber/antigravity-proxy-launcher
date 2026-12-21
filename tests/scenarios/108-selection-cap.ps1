@@ -51,3 +51,10 @@ Scenario 'Preserve the total discovered count when selection stops at the cap' {
     Equal $s.Report.candidatesTruncated $true
     Equal $s.Ports @(14001,14002)
 }
+
+Scenario 'Reuse an early success and visit the rest of a requested report only once' {
+    $s = Select-TestProxy -Good 14001 -Limit 2 -Report
+    Equal $s.Result.SelectionAttempts 1
+    Equal $s.Ports @(14001,14002)
+    Equal @($s.Report.attempts.reusedValidation) @($true,$false)
+}
