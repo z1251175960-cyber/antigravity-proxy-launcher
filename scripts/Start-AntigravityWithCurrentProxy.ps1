@@ -32,13 +32,18 @@ trap {
         $message = $_.Exception.Message
         $version = $null
         try { $version = Get-LauncherVersion } catch { $version = $null }
-        [pscustomobject]@{
+        $failure = [ordered]@{
             resultSchemaVersion = 1
             resultType = 'error'
             version = $version
             errorCode = Get-LauncherErrorCode -Message $message
             message = if ($PlanOnly) { 'Cannot build the offline launch plan.' } else { $message }
-        } | ConvertTo-Json -Depth 4
+        }
+        if ($PlanOnly) {
+            $failure.errorContext = Get-LauncherPlanErrorContext -Message $message
+            $failure.hint = Get-LauncherConfigurationHint $failure.errorContext
+        }
+        [pscustomobject]$failure | ConvertTo-Json -Depth 4
         exit 1
     }
     break

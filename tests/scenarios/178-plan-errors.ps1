@@ -1,0 +1,25 @@
+# Catch impossible command sizes during offline checks and give safe next steps
+
+$tool = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+function Check-Rendered([hashtable]$ProfileSettings) {
+    $path = Join-Path $temp 'private-fixture.json'
+    [IO.File]::WriteAllText($path,($ProfileSettings | ConvertTo-Json -Depth 4 -Compress))
+    $r = Get-LauncherConfigCheck $path -Required
+    Check (($r | ConvertTo-Json -Depth 5) -notmatch 'private-fixture')
+    $r
+}
+function Failed-Plan([hashtable]$Settings) {
+    $raw = & $tool -NoConfig -PlanOnly -AsJson @Settings
+    $r = $raw | ConvertFrom-Json
+    Equal $r.resultType 'error'
+    Check ($raw -notmatch 'private-fixture' -and $r.hint.Length -gt 10)
+    $r
+}
+
+Scenario 'Reject a raw argument tail that cannot possibly fit before attempting an application lookup' {
+    $r = Check-Rendered @{Arguments=('private-fixture'+('a'*32768))}
+    Equal $r.valid $false
+    Equal $r.errorContext 'command_limit'
+    Check ($r.hint -match '32767')
+    Equal $r.arguments $null
+}

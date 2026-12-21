@@ -100,3 +100,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 175 | [offline-contract](RELEASE-175.0.1.md) | Check offline JSON shapes and values across PowerShell engines | [tests](../tests/scenarios/175-offline-contract.ps1) |
 | 176 | [scenario-index](RELEASE-176.0.1.md) | Audit release notes against executable scenarios without running test code | [tests](../tests/scenarios/176-scenario-index.ps1) |
 | 177 | [scenario-evidence](RELEASE-177.0.1.md) | Require version-matched test counts from each release-gate host | [tests](../tests/scenarios/177-scenario-evidence.ps1) |
+| 178 | [plan-errors](RELEASE-178.0.1.md) | Catch impossible command sizes during offline checks and give safe next steps | [tests](../tests/scenarios/178-plan-errors.ps1) |

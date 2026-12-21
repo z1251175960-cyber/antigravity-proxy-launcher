@@ -530,6 +530,24 @@ function Read-LauncherConfig {
     return [pscustomobject]$defaults
 }
 
+function Get-LauncherPlanErrorContext {
+    param([string]$Message)
+    switch (Get-LauncherErrorCode $Message) {
+        'mode_conflict' { return 'plan_mode' }
+        'app_path_invalid' { return 'app_path' }
+        'timeout_invalid' {
+            if ($Message -match '^Startup') { return 'startup_timeout_range' }
+            return 'proxy_timeout_range'
+        }
+        'arguments_invalid' {
+            if ($Message -match '^Arguments must fit') { return 'command_limit' }
+            if ($Message -match '^Pass either') { return 'argument_conflict' }
+            return 'argument_input'
+        }
+        default { return Get-LauncherConfigurationErrorContext $Message }
+    }
+}
+
 function Get-LauncherConfigurationHint {
     param([AllowEmptyString()] [string]$Context)
     if (-not $Context) { return $null }
@@ -546,6 +564,10 @@ function Get-LauncherConfigurationHint {
         'duplicate_field' { return 'Remove duplicate properties, including names differing only by case.' }
         'schema_type' { return 'Use an integer for SchemaVersion, not a quoted string.' }
         'schema_version' { return 'Use a compatible launcher or migrate the profile to SchemaVersion 1.' }
+        'plan_mode' { return 'Use PlanOnly for offline rendering or ValidateOnly for a live proxy check, not both.' }
+        'app_path' { return 'Use the absolute path to Antigravity.exe or leave the path empty for discovery.' }
+        'argument_input' { return 'Use a JSON array of strings for ArgumentsJson and omit NUL characters.' }
+        'command_limit' { return 'Shorten the full command to 32767 UTF-16 units including quoting, switches and executable path.' }
         'argument_conflict' { return 'Set ArgumentList to an array of strings or use Arguments, not both.' }
         'field_type_or_range' { return 'Check field types: booleans and integer timeouts must not be quoted.' }
         'startup_timeout_range' { return 'Set StartupTimeoutSeconds to 1 through 300 seconds.' }
@@ -622,6 +644,8 @@ function Get-LauncherConfigCheck {
         discoveryBudgetMilliseconds = $null
         additionalNoProxyCount = $null
         arguments = $null
+        commandUnits = $null
+        commandUnitsLowerBound = $null
         hint = $null
         proxySelection = $null
         proxyTransportScheme = $null
@@ -646,7 +670,12 @@ function Get-LauncherConfigCheck {
             $endpoint = ConvertTo-ProxyUri -Proxy $cfg.Proxy -AllowRemote:$cfg.AllowRemoteProxy
             $result.proxyTransportScheme = $endpoint.Scheme
         }
-        $result.arguments = Get-LauncherArgumentPlan -Arguments $cfg.Arguments -ArgumentList $cfg.ArgumentList -UseChromiumProxy $cfg.UseChromiumProxy
+        $serverText = if ($result.proxySelection -eq 'auto') { '' } else { ConvertTo-ProxyEndpointDisplay $endpoint }
+        $command = New-LauncherCommandPlan -AppPath $cfg.AppPath -ProxyUrl $serverText -Arguments $cfg.Arguments -ArgumentList $cfg.ArgumentList -UseChromiumProxy:$cfg.UseChromiumProxy -ChromiumBypassList $cfg.ChromiumBypassList
+        $result.arguments = $command.options
+        if ($null -ne $cfg.ArgumentList) { $result.arguments.mode = 'list' }
+        $result.commandUnitsLowerBound = $command.minimumUnits
+        if ($command.complete) { $result.commandUnits = $command.minimumUnits }
         $additional = @(ConvertFrom-NoProxyValue @($cfg.AdditionalNoProxy))
         $result.additionalNoProxyCount = $additional.Count
         $local = ($result.proxySelection -eq 'auto' -or (Test-IsLocalProxyHost $endpoint.Host))
@@ -658,7 +687,7 @@ function Get-LauncherConfigCheck {
         $result.valid = $true
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message
-        $result.errorContext = Get-LauncherConfigurationErrorContext -Message $_.Exception.Message
+        $result.errorContext = Get-LauncherPlanErrorContext -Message $_.Exception.Message
         $result.hint = Get-LauncherConfigurationHint $result.errorContext
     }
     return [pscustomobject]$result

@@ -7959,3 +7959,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 177.0.10 - 2026-12-22
 
 - [Regression / scenario-evidence](docs/RELEASE-177.0.10.md): Do not coerce numeric text or accept missing counters as valid evidence.
+
+## 178.0.1 - 2026-12-22
+
+- [Change / plan-errors](docs/RELEASE-178.0.1.md): Catch impossible command sizes during offline checks and give safe next steps. Reject a raw argument tail that cannot possibly fit before attempting an application lookup.
