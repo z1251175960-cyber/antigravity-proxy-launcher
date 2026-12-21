@@ -42,3 +42,12 @@ Scenario 'Surface an HTTP refusal without reporting a selected proxy' {
     Equal $r.proxyProtocolCode 'http_connect_rejected'
     Equal $r.proxyUrl $null
 }
+
+Scenario 'Propagate a received informational count and final header size into JSON status' {
+    $wire = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 100 OK`r`n`r`nHTTP/1.1 200 OK`r`nX: private-fixture`r`n`r`n")
+    $r = Check-Status http @{Reply=$wire}
+    Equal $r.proxyProbe.interimResponses 1
+    Equal $r.proxyProbe.httpHeaderCount 1
+    Equal $r.proxyProbe.httpHeadBytes $wire.Length
+    Equal $r.proxyProbe.timeoutMilliseconds 3000
+}

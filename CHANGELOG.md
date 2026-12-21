@@ -5615,3 +5615,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 119.0.4 - 2026-12-22
 
 - [Regression / probe-reporting](docs/RELEASE-119.0.4.md): Surface an HTTP refusal without reporting a selected proxy.
+
+## 119.0.5 - 2026-12-22
+
+- [Regression / probe-reporting](docs/RELEASE-119.0.5.md): Propagate a received informational count and final header size into JSON status.
