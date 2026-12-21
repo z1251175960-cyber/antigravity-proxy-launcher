@@ -4475,3 +4475,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 90.0.9 - 2026-12-22
 
 - [Regression / connect-targets](docs/RELEASE-90.0.9.md): Normalize DNS case and decimal target ports without changing rooted names.
+
+## 90.0.10 - 2026-12-22
+
+- [Regression / connect-targets](docs/RELEASE-90.0.10.md): Render compressed IPv6 targets with their brackets and explicit port.

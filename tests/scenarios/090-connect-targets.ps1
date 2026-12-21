@@ -49,3 +49,8 @@ Scenario 'Normalize DNS case and decimal target ports without changing rooted na
     Equal (ConvertTo-ProxyProbeTarget ' EXAMPLE.TEST.:00443 ') 'example.test.:443'
     Equal (ConvertTo-ProxyProbeTarget '192.0.2.1:00001') '192.0.2.1:1'
 }
+
+Scenario 'Render compressed IPv6 targets with their brackets and explicit port' {
+    Equal (ConvertTo-ProxyProbeTarget '[2001:DB8:0:0:0:0:0:9]:65535') '[2001:db8::9]:65535'
+    Equal (ConvertTo-ProxyProbeTarget '[::1]:00080') '[::1]:80'
+}
