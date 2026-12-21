@@ -47,3 +47,7 @@ Scenario 'Separate destination or gateway timeout responses from a local stopwat
 Scenario 'Recognize rate limiting without adding hidden retries' {
     Check-ConnectPolicy 429 'rate_limited'
 }
+
+Scenario 'Report a bad gateway separately from a TCP socket failure' {
+    Check-ConnectPolicy 502 'bad_gateway'
+}
