@@ -59,3 +59,9 @@ Scenario 'Forbid type coercion in byte metadata but accept large integer sizes' 
     foreach ($bad in -1,'1',1.1,$false) { Reject { Get-ManifestIndex @((Row 'a' $bad)) } 'byte count' }
     Equal (Get-ManifestIndex @((Row 'big' 4294967296)))['big'].bytes 4294967296
 }
+
+Scenario 'Require canonical uppercase per-file hexadecimal metadata' {
+    foreach ($hex in @(('a'*64),('A'*63),('1'*65),('X'*64),('A'*64+"`n"))) {
+        Reject { Get-ManifestIndex @((Row 'a' 1 $hex)) } 'entry hash'
+    }
+}
