@@ -69,3 +69,13 @@ Scenario 'Preserve the original auto mode and its command-line proxy selection' 
     Equal $r.configPathPinned $false
     Check ((Read-Shortcut 'auto.lnk').Arguments -match '-Proxy Auto')
 }
+
+Scenario 'Archive a profile shortcut even after the profile file has disappeared' {
+    $source = Join-Path $temp 'later.json'
+    [IO.File]::Copy($file,$source)
+    $null = & $install -ShortcutName 'later.lnk' -ShortcutDirectory $temp -ConfigPath $source -AsJson
+    [IO.File]::Move($source,($source+'.renamed'))
+    $r = & $remove -ShortcutName 'later.lnk' -ShortcutDirectory $temp -Archive -AsJson | ConvertFrom-Json
+    Equal $r.action 'archived'
+    Check ([IO.File]::Exists($r.archivePath))
+}
