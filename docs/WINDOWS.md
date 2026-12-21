@@ -81,3 +81,7 @@ Status `proxyProbe.scope` distinguishes TCP setup, proxy TLS, an HTTP CONNECT re
 ```
 
 `Proxy` never sends the diagnostic request directly, including on discovery failure. `Direct` does not resolve a proxy. The default `Both` compares the routes. Inspect `routeVerdict`, then each row's `attempted`, `state` and `code`. HTTP 4xx or 5xx still shows that a server responded, not that sign-in works.
+
+For a concise report use `.\scripts\diagnose.ps1 -Shareable -Route Proxy -Method Head -UseEndpointAsProbe`. This requests only the proxied route, omits process inventory and does not include addresses or free-text errors. `Head` avoids POST data but endpoint behavior can differ from POST. `-UseEndpointAsProbe` uses the endpoint authority in the preflight CONNECT, rather than the default probe target; it cannot be combined with `-ProxyProbeTarget`. A SOCKS preflight only negotiates a method. Use `-SkipProcessCheck` to omit CIM queries in a full report.
+
+JSON validation errors for the endpoint or timeouts return `resultType: error` and a nonzero process exit. For valid inputs, inspect the actual route states even when the script exits successfully.

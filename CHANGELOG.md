@@ -6115,3 +6115,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 131.0.9 - 2026-12-22
 
 - [Regression / diagnostic-errors](docs/RELEASE-131.0.9.md): Accept timeout boundary values while retaining route skip information.
+
+## 131.0.10 - 2026-12-22
+
+- [Regression / diagnostic-errors](docs/RELEASE-131.0.10.md): Preserve a valid endpoint error contract when invoked through a separate Windows shell.

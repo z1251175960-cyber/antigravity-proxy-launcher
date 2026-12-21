@@ -58,3 +58,9 @@ Scenario 'Accept timeout boundary values while retaining route skip information'
         Equal $r.routeVerdict 'no_route_attempted'
     }
 }
+
+Scenario 'Preserve a valid endpoint error contract when invoked through a separate Windows shell' {
+    $exe = (Get-Process -Id $PID).Path
+    $raw = & $exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $cmd -EndpointUrl 'http://private-fixture.test/' -AsJson
+    Check-InputError $raw $LASTEXITCODE endpoint_invalid
+}
