@@ -12,3 +12,7 @@ function Assert-Warnings([string]$Json,[string[]]$Expected) {
 Scenario 'Flag repeated Chromium server assignments only once' {
     Assert-Warnings '{"ArgumentList":["--proxy-server=private-fixture","--proxy-server=private-fixture","--proxy-server=private-fixture"]}' @('multiple_server_switches')
 }
+
+Scenario 'Flag competing bypass assignments in raw arguments' {
+    Assert-Warnings '{"Arguments":"--proxy-bypass-list=a --proxy-bypass-list=b"}' @('multiple_bypass_switches')
+}

@@ -4683,3 +4683,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 96.0.1 - 2026-12-22
 
 - [Change / profile-warnings](docs/RELEASE-96.0.1.md): Identify conflicting and ineffective profile options. Flag repeated Chromium server assignments only once.
+
+## 96.0.2 - 2026-12-22
+
+- [Change / profile-warnings](docs/RELEASE-96.0.2.md): Flag competing bypass assignments in raw arguments.

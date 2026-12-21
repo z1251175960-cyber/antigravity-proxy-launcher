@@ -434,6 +434,7 @@ function Get-LauncherConfigCheck {
         }
         $result.arguments = Get-LauncherArgumentPlan -Arguments $cfg.Arguments -ArgumentList $cfg.ArgumentList -UseChromiumProxy $cfg.UseChromiumProxy
         if ($result.arguments.serverSwitches -gt 1) { $result.warningCodes += 'multiple_server_switches' }
+        if ($result.arguments.bypassSwitches -gt 1) { $result.warningCodes += 'multiple_bypass_switches' }
         $result.valid = $true
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message
