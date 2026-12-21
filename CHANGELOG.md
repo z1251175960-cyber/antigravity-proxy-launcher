@@ -5939,3 +5939,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 127.0.5 - 2026-12-22
 
 - [Regression / diagnostic-request](docs/RELEASE-127.0.5.md): Limit both methods to HTTPS without implicit redirects or a curl config file.
+
+## 127.0.6 - 2026-12-22
+
+- [Regression / diagnostic-request](docs/RELEASE-127.0.6.md): Omit fragments while preserving query encoding in the private stdin payload.

@@ -42,3 +42,10 @@ Scenario 'Limit both methods to HTTPS without implicit redirects or a curl confi
         Check ($t -notcontains '--location' -and $t -notcontains '--insecure')
     }
 }
+
+Scenario 'Omit fragments while preserving query encoding in the private stdin payload' {
+    $b = ConvertTo-CurlRequestBytes ([uri]'https://example.test/path?text=a%20b#private-fixture')
+    Check ($b -is [byte[]])
+    Equal $b[0] ([byte]117)
+    Equal ([Text.Encoding]::UTF8.GetString($b)) ('url = "https://example.test/path?text=a%20b"'+[char]10)
+}
