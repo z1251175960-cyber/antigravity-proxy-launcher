@@ -48,3 +48,9 @@ Scenario 'Require strictly increasing paths rather than silently taking the last
     Reject { Get-ManifestIndex @((Row 'b'),(Row 'a')) } 'strictly ordered'
     Equal (Get-ManifestIndex @((Row 'Z'),(Row 'a'))).Count 2
 }
+
+Scenario 'Reject path traversal, host paths and separators that break digest framing' {
+    foreach ($s in '','/abs','x\y','../file','a/../b','a/.','a//b','x/','a:b','a|b',"a`nb") {
+        Reject { Get-ManifestIndex @((Row $s)) } 'entry path'
+    }
+}
