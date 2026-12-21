@@ -38,3 +38,11 @@ Scenario 'Expose the inheritance choice in a no-network launch preview' {
     Equal $r.noProxySource 'Windows'
     Equal $r.networkChecked $false
 }
+
+Scenario 'Report the resulting rule counts during runtime status inspection' {
+    $r = & $statusTool -NoConfig -NoProxySource None -Proxy 'invalid' -AdditionalNoProxy 'extra.test' -SkipAppCheck -AsJson | ConvertFrom-Json
+    Equal $r.noProxySummary.source 'None'
+    Equal $r.noProxyTokenCount 4
+    Equal $r.noProxySummary.windowsCount 0
+    Equal $r.noProxySummary.inheritedCount 0
+}

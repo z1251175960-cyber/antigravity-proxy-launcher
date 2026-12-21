@@ -7299,3 +7299,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 161.0.5 - 2026-12-22
 
 - [Regression / inheritance-cli](docs/RELEASE-161.0.5.md): Expose the inheritance choice in a no-network launch preview.
+
+## 161.0.6 - 2026-12-22
+
+- [Regression / inheritance-cli](docs/RELEASE-161.0.6.md): Report the resulting rule counts during runtime status inspection.
