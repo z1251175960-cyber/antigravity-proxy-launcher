@@ -62,3 +62,10 @@ Scenario 'Preview the named profile shortcut without writing to the desktop' {
     Equal $r.action 'would_create'
     Check (-not [IO.File]::Exists($r.shortcutPath))
 }
+
+Scenario 'Use the packaged backup inspector on a folder with no existing link' {
+    $inspect = Join-Path $bundle 'scripts\Get-ShortcutMetadata.ps1'
+    $r = & $inspect -ShortcutDirectory $temp -ShortcutName Team.lnk -IncludeBackupDetails -AsJson | ConvertFrom-Json
+    Equal $r.exists $false
+    Equal $r.backupDetails @()
+}
