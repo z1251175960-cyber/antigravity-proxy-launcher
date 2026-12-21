@@ -32,3 +32,8 @@ Scenario 'Reject an empty explicit pin rather than silently making it optional' 
         Reject { & $check $path -Root $dir -ExpectedSha256 $pin } '64 hex digits'
     }
 }
+
+Scenario 'Reject an inventory hash supplied as the whole-file hash' {
+    $content = ($text | ConvertFrom-Json).contentSha256
+    Reject { & $check $path -Root $dir -ExpectedSha256 $content } 'Manifest SHA-256 mismatch'
+}
