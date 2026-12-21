@@ -4595,3 +4595,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 93.0.9 - 2026-12-22
 
 - [Regression / offline-check](docs/RELEASE-93.0.9.md): Offer single-line compact failure output for a missing explicit profile.
+
+## 93.0.10 - 2026-12-22
+
+- [Regression / offline-check](docs/RELEASE-93.0.10.md): Exercise the distributed example as an offline configuration check.

@@ -69,3 +69,10 @@ Scenario 'Offer single-line compact failure output for a missing explicit profil
     $line = & $tool -ConfigOnly -ConfigPath (Join-Path $temp 'absent.json') -Compact
     Equal $line 'valid=False; source=unavailable; code=configuration_invalid; context=missing_configuration'
 }
+
+Scenario 'Exercise the distributed example as an offline configuration check' {
+    $r = & $tool -ConfigOnly -ConfigPath (Join-Path $root 'launcher.example.json') -AsJson | ConvertFrom-Json
+    Equal $r.valid $true
+    Equal $r.version (Get-LauncherVersion -Root $root)
+    Equal $r.errorCode $null
+}

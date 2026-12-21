@@ -42,3 +42,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall-auto
 `scripts\diagnose.ps1 -AsJson` 使用 Windows 自带的 curl 向默认 Google OAuth 端点发送不含账号凭据的测试 POST，分别尝试直连和已验证的代理。HTTP 400 等响应只代表网络可达，不能证明账号、OAuth 或模型可用。
 
 [源代码与版本记录](https://github.com/z1251175960-cyber/antigravity-proxy-launcher)
+
+## Offline profile inspection
+
+```powershell
+.\scripts\Get-AntigravityProxyStatus.ps1 -ConfigOnly -ConfigPath .\launcher.example.json -AsJson
+```
+
+This checks only the specified settings and the file's own remote permission. It does not contact a proxy or check the executable. Look at `valid`, not the shell exit code. Use `-NoConfig` instead of `-ConfigPath` to see the defaults. The report omits paths, hostnames and argument text.
