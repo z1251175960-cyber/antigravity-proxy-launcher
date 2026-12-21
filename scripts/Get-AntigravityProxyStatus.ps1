@@ -11,6 +11,7 @@ param(
     [string]$AdditionalNoProxy = '',
     [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [switch]$NoConfig,
+    [switch]$RequireOwnerPath,
     [switch]$AllowRemoteProxy,
     [switch]$AsJson,
     [switch]$Compact,
@@ -26,7 +27,7 @@ if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $configPathWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
 if ($ConfigOnly) {
-    foreach ($setting in 'DiscoveryBudgetMilliseconds','DiscoverySource','AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
+    foreach ($setting in 'RequireOwnerPath','DiscoveryBudgetMilliseconds','DiscoverySource','AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
         if ($PSBoundParameters.ContainsKey($setting)) { throw "ConfigOnly checks file settings without -$setting." }
     }
     if ($NoConfig -and $configPathWasExplicit) { throw 'ConfigOnly cannot combine NoConfig with ConfigPath.' }
@@ -90,7 +91,7 @@ if (-not $configError -and -not $proxyError) {
         $normalizedProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
         $probeTargetInput = $ProxyProbeTarget
         $ProxyProbeTarget = $normalizedProbeTarget
-        $resolution = Resolve-LocalProxy -DiscoveryBudgetMilliseconds $DiscoveryBudgetMilliseconds -DiscoverySource $DiscoverySource -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult -IncludeDiscoveryReport:$IncludeDiscoveryReport -DiscoveryMaxCandidates $DiscoveryMaxCandidates
+        $resolution = Resolve-LocalProxy -RequireOwnerPath:$RequireOwnerPath -DiscoveryBudgetMilliseconds $DiscoveryBudgetMilliseconds -DiscoverySource $DiscoverySource -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult -IncludeDiscoveryReport:$IncludeDiscoveryReport -DiscoveryMaxCandidates $DiscoveryMaxCandidates
         $candidate = $resolution.Candidate
         $validation = $resolution.Validation
         $validationMode = $resolution.ValidationMode
@@ -177,6 +178,7 @@ $status = [pscustomobject]@{
     selectionAttempts        = $selectionAttempts
     candidateLimitReached    = $candidateLimitReached
     antigravityProcessCount  = $processes.Count
+    requireOwnerPath          = [bool]$RequireOwnerPath
     allowRemoteProxy         = [bool]$AllowRemoteProxy
     useChromiumProxy         = [bool]$config.UseChromiumProxy
     chromiumBypassList       = $ChromiumBypassList

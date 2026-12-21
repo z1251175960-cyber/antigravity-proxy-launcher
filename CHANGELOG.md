@@ -5315,3 +5315,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 111.0.9 - 2026-12-22
 
 - [Regression / owner-path-policy](docs/RELEASE-111.0.9.md): Use the strict policy on previously unchecked report entries too.
+
+## 111.0.10 - 2026-12-22
+
+- [Change / owner-path-policy](docs/RELEASE-111.0.10.md): Expose policy conflicts through both user-facing JSON commands.

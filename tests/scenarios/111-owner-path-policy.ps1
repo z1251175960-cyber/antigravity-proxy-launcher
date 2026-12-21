@@ -78,3 +78,13 @@ Scenario 'Use the strict policy on previously unchecked report entries too' {
     Equal $r.attempts[0].validationReason 'owner_path_required'
     Equal $r.attempts[0].reusedValidation $false
 }
+
+Scenario 'Expose policy conflicts through both user-facing JSON commands' {
+    $a = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+    $s = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+    $options = @{NoConfig=$true;RequireOwnerPath=$true;AllowRemoteProxy=$true;Proxy='localhost:8080';AsJson=$true}
+    $r = & $s -SkipAppCheck @options | ConvertFrom-Json
+    Equal $r.requireOwnerPath $true
+    Equal $r.proxyErrorCode 'owner_policy_conflict'
+    Equal (& $a -ValidateOnly @options | ConvertFrom-Json).errorCode 'owner_policy_conflict'
+}
