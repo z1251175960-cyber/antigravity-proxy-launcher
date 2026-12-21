@@ -44,3 +44,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 119 | [probe-reporting](RELEASE-119.0.1.md) | Carry transport scope and timing through status, reports and validation output | [tests](../tests/scenarios/119-probe-reporting.ps1) |
 | 120 | [connect-disposition](RELEASE-120.0.1.md) | Explain HTTP CONNECT outcomes without exposing gateway messages | [tests](../tests/scenarios/120-connect-disposition.ps1) |
 | 121 | [error-precedence](RELEASE-121.0.1.md) | Fix launcher issues being classified as unrelated proxy failures | [tests](../tests/scenarios/121-error-precedence.ps1) |
+| 122 | [diagnostic-endpoint](RELEASE-122.0.1.md) | Fix ambiguous diagnostic endpoint authorities before URI normalization | [tests](../tests/scenarios/122-diagnostic-endpoint.ps1) |

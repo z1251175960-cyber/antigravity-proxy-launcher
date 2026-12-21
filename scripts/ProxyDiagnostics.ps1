@@ -1,12 +1,21 @@
 # Loaded by diagnose.ps1 after ProxyLauncher.Common.ps1.
 function ConvertTo-DiagnosticEndpoint {
     param([string]$Value)
-
+    $invalid = 'EndpointUrl must be an absolute HTTPS URL without credentials or control characters.'
+    # Validate the supplied authority before System.Uri can elide an empty
+    # port, interpret a short numeric host, or strip a zone identifier.
+    if ($Value.Length -gt 8192 -or $Value -match '[\x00-\x20\x7f-\x9f\u2028\u2029"\\]' -or
+        $Value -notmatch '^https://(?<name>\[[0-9a-f:.]+\]|[0-9a-z.-]+)(?::(?<port>[0-9]{1,5}))?(?:[/?#]|\z)') {
+        throw $invalid
+    }
+    $name = $Matches.name
+    if (-not $name.StartsWith('[') -and (-not (Test-LauncherHostLabels $name) -or -not (Test-CanonicalHostNumber $name))) {
+        throw $invalid
+    }
     $endpoint = $null
-    if ($Value -notmatch '^https://' -or $Value -match '[\x00-\x20\x7f"\\]|^https://[^/?#]*@' -or
-        -not [Uri]::TryCreate($Value, [UriKind]::Absolute, [ref]$endpoint) -or
+    if (-not [Uri]::TryCreate($Value, [UriKind]::Absolute, [ref]$endpoint) -or
         $endpoint.Scheme -ne 'https' -or -not $endpoint.Host -or $endpoint.Port -lt 1 -or $endpoint.UserInfo) {
-        throw 'EndpointUrl must be an absolute HTTPS URL without credentials or control characters.'
+        throw $invalid
     }
     return $endpoint
 }

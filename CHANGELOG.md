@@ -5719,3 +5719,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 121.0.10 - 2026-12-22
 
 - [Change / error-precedence](docs/RELEASE-121.0.10.md): Return application error codes in status without conflating skipped checks.
+
+## 122.0.1 - 2026-12-22
+
+- [Fix / diagnostic-endpoint](docs/RELEASE-122.0.1.md): Fix ambiguous diagnostic endpoint authorities before URI normalization. Require an explicit port to contain digits rather than accepting an empty colon.
