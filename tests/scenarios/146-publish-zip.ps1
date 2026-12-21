@@ -76,3 +76,13 @@ Scenario 'Remove the temporary file when a verifier raises a terminating error' 
         Equal ([IO.Directory]::GetFiles([IO.Path]::GetDirectoryName($dest))).Length 0
     }
 }
+
+Scenario 'Do not publish when the staged verifier reports a different version' {
+    With-BuildCopy {
+        param($copy,$cmd,$dest)
+        $mock = '[pscustomobject]@{verified=$true;version="0.0.0"}'
+        [IO.File]::WriteAllText((Join-Path $copy 'scripts\Test-LauncherPackage.ps1'),$mock)
+        Reject { & $cmd -OutputPath $dest } 'verification failed'
+        Equal ([IO.Directory]::GetFiles([IO.Path]::GetDirectoryName($dest))).Length 0
+    }
+}

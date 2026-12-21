@@ -6715,3 +6715,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 146.0.9 - 2026-12-22
 
 - [Regression / publish-zip](docs/RELEASE-146.0.9.md): Remove the temporary file when a verifier raises a terminating error.
+
+## 146.0.10 - 2026-12-22
+
+- [Regression / publish-zip](docs/RELEASE-146.0.10.md): Do not publish when the staged verifier reports a different version.
