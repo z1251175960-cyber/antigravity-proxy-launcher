@@ -78,3 +78,11 @@ Scenario 'Include per-attempt measurement data without a second handshake' {
         Equal $f.Requests.Count 1
     } finally { Stop-LoopbackFixture $f }
 }
+
+Scenario 'Keep internal error messages outside the allowlisted observation summary' {
+    $p = [pscustomobject]@{ProbeScope='tcp_connect'; ProbePhase='connect'; ProbeTimeoutMilliseconds=500; ProbeElapsedMilliseconds=3; SocksMethodResult=$null; InformationalCount=0; HttpHeaderCount=$null; HttpHeadBytes=$null; Detail='private-fixture'}
+    $r = Get-ProxyProbeSummary $p
+    Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+    Equal $r.elapsedMilliseconds 3
+    Equal (Get-ProxyProbeSummary ([pscustomobject]@{Ok=$true})) $null
+}
