@@ -58,3 +58,8 @@ Scenario 'Reuse negative strict evidence instead of rerunning a more permissive 
     Equal $s.Report.attempts[0].reusedValidation $true
     Equal $s.Count 0
 }
+
+Scenario 'Refuse to combine a required local owner with protocol-only explicit mode' {
+    Reject { Resolve-LocalProxy -Proxy 'localhost:8080' -RequireOwnerPath -AllowRemoteProxy } 'RequireOwnerPath'
+    Equal (Get-LauncherErrorCode 'RequireOwnerPath conflicts with protocol-only mode.') 'owner_policy_conflict'
+}

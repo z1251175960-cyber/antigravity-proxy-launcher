@@ -5303,3 +5303,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 111.0.6 - 2026-12-22
 
 - [Regression / owner-path-policy](docs/RELEASE-111.0.6.md): Reuse negative strict evidence instead of rerunning a more permissive check.
+
+## 111.0.7 - 2026-12-22
+
+- [Regression / owner-path-policy](docs/RELEASE-111.0.7.md): Refuse to combine a required local owner with protocol-only explicit mode.
