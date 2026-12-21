@@ -36,3 +36,10 @@ Scenario 'Count duplicate server options without exposing either endpoint' {
     Equal $p.injectServer $false
     Equal $p.injectBypass $true
 }
+
+Scenario 'Leave an explicit bypass alone while proposing the missing server switch' {
+    $p = Preview '{"Arguments":"--proxy-bypass-list=\"private-fixture site\""}'
+    Equal $p.bypassSwitches 1
+    Equal $p.injectBypass $false
+    Equal $p.injectServer $true
+}
