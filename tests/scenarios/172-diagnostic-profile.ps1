@@ -47,3 +47,9 @@ Scenario 'Require explicitly selected files rather than falling back to automati
     Check ($raw -notmatch 'private-fixture')
     Equal ($raw | ConvertFrom-Json).errorContext 'missing_configuration'
 }
+
+Scenario 'Reject a direct-only profile combination rather than ignoring the file' {
+    $r = Profile-Probe '{}' @{Route='Direct'}
+    Equal $r.errorCode 'mode_conflict'
+    Equal $r.errorContext 'route'
+}
