@@ -47,3 +47,9 @@ Scenario 'Distinguish zero bytes from a missing or unreadable settings file' {
     Equal (Read-Bytes @()) ''
     Reject { Read-LauncherConfig $file } 'configuration is empty'
 }
+
+Scenario 'Release a read handle after a decoder failure and allow an immediate rewrite' {
+    Reject { Read-Bytes @(240,159) } 'invalid Unicode'
+    [IO.File]::WriteAllText($file,'{"Proxy":"Auto"}')
+    Equal (Read-LauncherConfig $file -Required).Proxy 'Auto'
+}
