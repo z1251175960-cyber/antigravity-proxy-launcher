@@ -6911,3 +6911,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 151.0.8 - 2026-12-22
 
 - [Regression / verify-source](docs/RELEASE-151.0.8.md): Do not trust a changed file row paired with a stale content digest.
+
+## 151.0.9 - 2026-12-22
+
+- [Regression / verify-source](docs/RELEASE-151.0.9.md): Reject malformed and unsupported reports with a bounded generic error.

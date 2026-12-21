@@ -93,3 +93,13 @@ Scenario 'Do not trust a changed file row paired with a stale content digest' {
         Reject { & $verify $m -Root $d } 'schema-2'
     }
 }
+
+Scenario 'Reject malformed and unsupported reports with a bounded generic error' {
+    With-Report {
+        param($d,$m,$text)
+        foreach ($bad in @('private-fixture','{}',('['+$text+']'),$text.Replace('"schemaVersion":2','"schemaVersion":3'))) {
+            [IO.File]::WriteAllText($m,$bad)
+            Reject { & $verify $m -Root $d } 'schema-2'
+        }
+    }
+}
