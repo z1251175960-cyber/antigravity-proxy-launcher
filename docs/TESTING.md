@@ -75,6 +75,10 @@ Excluded from the inventory: Git metadata, output directories, reparse points, l
 
 Use `.\scripts\Test-ScenarioIndex.ps1 -AsJson` to audit the executable series and their release notes. The release gate compares the index with scenario counts emitted by each host and requires both the original runtime contract and the offline configuration, comparison and launch-plan checks. This does not imply one GitHub Actions run per tag. See `scenarioIndex` and `scenarioEvidence` in the gate result.
 
+For either verifier, `-Root` defaults to the parent of the script directory, not the current working directory. The suite also starts the host with `-File` from an unrelated directory and omits `-Root`. This catches parameter-binding failures that an in-process call with an explicit root cannot detect.
+
+An increment `M.0.N` checks up to case N in group M (1–10). A subsequent maintenance release with a nonzero middle number must have its own changelog entry and release note with the exact line `Scenario baseline: vM.0.10` (replace M with the major version). The index then requires all ten cases from that group and every preceding group, retaining the actual maintenance version in the test evidence. Maintenance notes do not add to the scenario count.
+
 You can add `-ExpectedSha256 $trustedManifestFileHash` to `Test-ReleaseManifest.ps1` to check the report bytes before reading the inventory. Get the **file** hash of release-manifest.json from a trusted source; do not use the contentSha256 field. A pin checks the exact bytes, not the publisher. The manifest packed with a release describes the contents of its attached `*-source.zip` after extraction, not the 12-file portable ZIP, the GitHub auto-generated archives or an arbitrary checkout with different line endings.
 
 ### Comparing the two packages

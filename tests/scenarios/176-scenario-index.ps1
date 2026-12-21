@@ -31,10 +31,26 @@ Scenario 'Read two top-level declarations without executing the fixture script' 
 
 Scenario 'Require a supported three-part version for the scenario layout' {
     $d = Index-Tree
-    foreach ($v in '81.0.10','82.1.1','82.0.0','82.0.11') {
+    foreach ($v in '81.0.10','82.1.1','82.0.0','82.0.11','82.01.0','82.0.02') {
         [IO.File]::WriteAllText((Join-Path $d 'VERSION'),$v)
         Reject { & $check -Root $d } 'scenario release version'
     }
+    [IO.File]::WriteAllText((Join-Path $d 'VERSION'),'82.1.0')
+    $note = Join-Path $d 'docs\RELEASE-82.1.0.md'
+    $release = "# Release v82.1.0`n"
+    $anchor = "Scenario baseline: v82.0.10`n"
+    foreach ($bad in '', 'Scenario baseline: v81.0.10', 'Scenario baseline: v82.0.2', ($anchor + $anchor)) {
+        [IO.File]::WriteAllText($note, $release + $bad)
+        Reject { & $check -Root $d } 'Invalid maintenance scenario baseline'
+    }
+    [IO.File]::WriteAllText($note, "# Release v82.1.1`n" + $anchor)
+    Reject { & $check -Root $d } 'Invalid maintenance scenario baseline'
+    [IO.File]::WriteAllText($note, $release + $anchor)
+    Reject { & $check -Root $d } 'maintenance changelog entry'
+    [IO.File]::AppendAllText((Join-Path $d 'CHANGELOG.md'), "`n## 82.1.0 - date`n")
+    Reject { & $check -Root $d } 'Unexpected scenario count'
+    [IO.File]::AppendAllText((Join-Path $d 'CHANGELOG.md'), "## 82.1.0 - duplicate`n")
+    Reject { & $check -Root $d } 'maintenance changelog entry'
 }
 
 Scenario 'Refuse two files claiming the same numeric group' {
@@ -82,7 +98,9 @@ Scenario 'Catch drift between a release note and the scenario name it documents'
 Scenario 'Audit the real source tree through the current version rather than a fixed count' {
     $r = & $check -Root $root
     $v = [version](Get-LauncherVersion $root)
-    Equal $r.cases ((($v.Major-82)*10)+$v.Build)
+    $lastCount = if ($v.Minor -eq 0) { $v.Build } else { 10 }
+    Equal $r.cases ((($v.Major-82)*10)+$lastCount)
+    Equal $r.version $v.ToString()
     Equal $r.groups ($v.Major-81)
     Equal $r.releaseNotes $r.cases
 }

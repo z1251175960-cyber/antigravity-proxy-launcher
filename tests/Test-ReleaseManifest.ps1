@@ -7,7 +7,8 @@ $root = Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'TestSupport.ps1')
 
 $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
-$manifestJson = & $manifestScript | ConvertFrom-Json
+$manifestText = & $manifestScript
+$manifestJson = $manifestText | ConvertFrom-Json
 Assert ($manifestJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'release manifest version'
 Assert (@($manifestJson.files).Count -gt 5) 'release manifest file inventory'
 Assert ($manifestJson.schemaVersion -eq 2 -and $manifestJson.deterministic -and $manifestJson.fileCount -eq @($manifestJson.files).Count -and $manifestJson.contentSha256 -match '^[0-9a-f]{64}$' -and $null -eq $manifestJson.generatedAtUtc) 'deterministic release manifest metadata'
@@ -33,6 +34,27 @@ try {
 # escapes, a wildcard and a non-ASCII name, without writing in the checkout.
 $fixture = New-LauncherTestDirectory
 try {
+    # The release gate supplies -Root. Also exercise the standalone -File
+    # path, where Windows PowerShell binds parameters before PSScriptRoot
+    # is available. Use an unrelated working directory to rule out CWD.
+    $enginePath = (Get-Process -Id $PID).Path
+    $reference = Join-Path $fixture 'source.json'
+    [IO.File]::WriteAllText($reference, $manifestText, [Text.UTF8Encoding]::new($false))
+    $expectedHash = (Get-FileHash -LiteralPath $reference -Algorithm SHA256).Hash
+    $native = @('-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File')
+    Push-Location -LiteralPath $fixture
+    try {
+        $raw = & $enginePath @native (Join-Path $root 'scripts\Test-ScenarioIndex.ps1') -AsJson
+        Assert ($LASTEXITCODE -eq 0) 'standalone scenario index without -Root'
+        $index = $raw | ConvertFrom-Json
+        Assert ($index.valid -and $index.version -ceq $manifestJson.version -and $index.cases -gt 0 -and $index.cases -eq $index.releaseNotes) 'standalone index reported the wrong source tree'
+        $raw = & $enginePath @native (Join-Path $root 'scripts\Test-ReleaseManifest.ps1') -ManifestPath $reference -ExpectedSha256 $expectedHash -RequireMatch -AsJson
+        Assert ($LASTEXITCODE -eq 0) 'standalone manifest check without -Root'
+        $verified = $raw | ConvertFrom-Json
+        Assert ($verified.valid -and $verified.pinned -and $verified.contentSha256 -ceq $manifestJson.contentSha256) 'standalone manifest compared the wrong source tree'
+        Write-Host 'Standalone scenario and manifest checks passed without -Root.'
+    } finally { Pop-Location }
+
     $nested = Join-Path $fixture 'output\repo'
     $report = Join-Path $nested 'dist\custom.json'
     $special = "Z&'[$([char]0x03b2)].txt"

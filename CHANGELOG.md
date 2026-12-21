@@ -8119,3 +8119,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 181.0.10 - 2026-12-22
 
 - [Regression / delivery-integrity](docs/RELEASE-181.0.10.md): Verify the final portable ZIP against a fully regenerated and pinned source manifest.
+
+## 181.1.0 - 2026-12-22
+
+- [Fix / standalone verification](docs/RELEASE-181.1.0.md): Resolve the source root after Windows PowerShell 5.1 parameter binding. Test both verification commands as native processes from another directory. This maintenance release retains the completed 100-series index.

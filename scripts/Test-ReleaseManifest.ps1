@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [string]$ManifestPath,
-    [string]$Root = (Split-Path $PSScriptRoot -Parent),
+    [ValidateNotNullOrEmpty()] [string]$Root,
     [switch]$IncludePaths,
     [switch]$RequireMatch,
     [switch]$AsJson,
@@ -10,6 +10,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+# Resolve after parameter binding so powershell.exe -File has a script root.
+if (-not $PSBoundParameters.ContainsKey('Root')) { $Root = Split-Path $PSScriptRoot -Parent }
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
 . (Join-Path $PSScriptRoot 'ReleaseManifest.Common.ps1')
 
