@@ -5211,3 +5211,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 109.0.3 - 2026-12-22
 
 - [Regression / report-budget](docs/RELEASE-109.0.3.md): Use the exact minimum probe size instead of rounding up a shorter interval.
+
+## 109.0.4 - 2026-12-22
+
+- [Regression / report-budget](docs/RELEASE-109.0.4.md): Stop before the first listener lookup after budget exhaustion.

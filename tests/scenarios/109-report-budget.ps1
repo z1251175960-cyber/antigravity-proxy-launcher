@@ -42,3 +42,11 @@ Scenario 'Use the exact minimum probe size instead of rounding up a shorter inte
     Equal (Window 401) 0
     Equal (Window 500) 0
 }
+
+Scenario 'Stop before the first listener lookup after budget exhaustion' {
+    $r = Report-Slice @(0)
+    Equal $r.Timeouts @()
+    Equal $r.Summary.budgetExhausted $true
+    Equal $r.Summary.attempts @()
+    Equal $r.Summary.allCandidatesRejected $false
+}
