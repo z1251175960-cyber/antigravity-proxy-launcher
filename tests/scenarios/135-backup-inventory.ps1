@@ -33,3 +33,9 @@ Scenario 'Do not list a directory that happens to occupy a backup name' {
     Equal @(Get-ShortcutBackupFiles $p) @()
     Equal (Get-UniqueBackupPath $p) ($p+'.bak.1')
 }
+
+Scenario 'Return the first unused slot without overwriting a later numbered backup' {
+    $p = New-Inventory 'gap.lnk' @('.bak','.bak.1','.bak.3')
+    Equal (Get-UniqueBackupPath $p) ($p+'.bak.2')
+    Equal ([IO.File]::ReadAllText($p+'.bak.3')) 'fixture'
+}

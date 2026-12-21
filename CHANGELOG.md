@@ -6259,3 +6259,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 135.0.5 - 2026-12-22
 
 - [Regression / backup-inventory](docs/RELEASE-135.0.5.md): Do not list a directory that happens to occupy a backup name.
+
+## 135.0.6 - 2026-12-22
+
+- [Regression / backup-inventory](docs/RELEASE-135.0.6.md): Return the first unused slot without overwriting a later numbered backup.
