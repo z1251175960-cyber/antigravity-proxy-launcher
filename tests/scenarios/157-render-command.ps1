@@ -32,3 +32,9 @@ Scenario 'Keep switch insertion before an explicit end-of-options marker' {
     Equal $argsOut[2] '--'
     Equal $argsOut[3] '--proxy-server=x'
 }
+
+Scenario 'Distinguish a partial preview from a fully determined command length' {
+    Equal (New-LauncherCommandPlan -AppPath $base.AppPath -UseChromiumProxy).complete $false
+    Equal (New-LauncherCommandPlan -AppPath $base.AppPath).complete $true
+    Equal (New-LauncherCommandPlan -ProxyUrl $base.ProxyUrl).complete $false
+}

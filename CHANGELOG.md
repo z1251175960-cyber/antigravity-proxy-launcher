@@ -7135,3 +7135,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 157.0.4 - 2026-12-22
 
 - [Regression / render-command](docs/RELEASE-157.0.4.md): Keep switch insertion before an explicit end-of-options marker.
+
+## 157.0.5 - 2026-12-22
+
+- [Regression / render-command](docs/RELEASE-157.0.5.md): Distinguish a partial preview from a fully determined command length.
