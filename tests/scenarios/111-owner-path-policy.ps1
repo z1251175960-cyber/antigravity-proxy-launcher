@@ -68,3 +68,13 @@ Scenario 'Reject inconsistent owner policies on direct discovery reports' {
     Reject { Get-ProxyDiscoveryReport -Candidates @() -RequireOwnerPath -AllowUnknownOwner } 'RequireOwnerPath'
     Reject { Get-ProxyListenerValidation -Candidate (New-ProxyCandidate 'localhost:8000' test) -RequireOwnerPath -AllowUnknownOwner } 'RequireOwnerPath'
 }
+
+Scenario 'Use the strict policy on previously unchecked report entries too' {
+    function Get-LocalTcpListeners { [pscustomobject]@{LocalAddress='127.0.0.1';LocalPort=8811;OwningProcess=11} }
+    function Get-Process { [pscustomobject]@{Id=11;ProcessName='mihomo';Path=$null} }
+    function Test-ProxyProtocol { throw 'unexpected probe' }
+    $r = Get-ProxyDiscoveryReport -Candidates @((New-ProxyCandidate 'localhost:8811' test)) -RequireOwnerPath
+    Equal $r.rejectedCount 1
+    Equal $r.attempts[0].validationReason 'owner_path_required'
+    Equal $r.attempts[0].reusedValidation $false
+}

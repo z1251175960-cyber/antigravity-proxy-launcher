@@ -5311,3 +5311,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 111.0.8 - 2026-12-22
 
 - [Regression / owner-path-policy](docs/RELEASE-111.0.8.md): Reject inconsistent owner policies on direct discovery reports.
+
+## 111.0.9 - 2026-12-22
+
+- [Regression / owner-path-policy](docs/RELEASE-111.0.9.md): Use the strict policy on previously unchecked report entries too.
