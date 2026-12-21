@@ -333,7 +333,10 @@ function Read-LauncherConfig {
     $inputConfig = ConvertFrom-LauncherSettingsJson $raw
     foreach ($field in $inputConfig.psbase.Keys) {
         if (-not $defaults.Contains($field)) { throw 'Unknown launcher configuration field.' }
-        $defaults[$field] = $inputConfig[$field]
+    }
+    # OrderedDictionary can replace the original key spelling on assignment.
+    foreach ($key in @($defaults.psbase.Keys)) {
+        if ($inputConfig.Contains($key)) { $defaults[$key] = $inputConfig[$key] }
     }
     if ($defaults.SchemaVersion -isnot [int] -and $defaults.SchemaVersion -isnot [long]) {
         throw 'Configuration field SchemaVersion must be an integer.'

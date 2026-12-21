@@ -32,3 +32,9 @@ Scenario 'Recognize an explicitly specified false that matches the default' {
     Equal $s.suppliedFields @('AllowRemoteProxy')
     Equal $s.config.AllowRemoteProxy $false
 }
+
+Scenario 'Normalize field spelling and order independently of input property order' {
+    $s = Snapshot '{"arguments":"a b","PROXY":"Auto","schemaversion":1}'
+    Equal $s.suppliedFields @('SchemaVersion','Proxy','Arguments')
+    Equal $s.config.Arguments 'a b'
+}
