@@ -83,3 +83,10 @@ Scenario 'Distinguish a count cap from a time cutoff in report metadata' {
     Equal $r.unattemptedCount 2
     Equal $r.allCandidatesRejected $false
 }
+
+Scenario 'Keep ordinals contiguous when only a subset has prior evidence' {
+    $r = Report-Slice @(170,0) -Reused 1
+    Equal @($r.Summary.attempts.ordinal) @(1,2)
+    Equal $r.Timeouts @(170)
+    Equal $r.Summary.discoveryBudgetMilliseconds 750
+}
