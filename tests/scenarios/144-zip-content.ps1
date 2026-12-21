@@ -43,3 +43,11 @@ Scenario 'Refuse unsupported lengths without consuming a single byte' {
 Scenario 'Treat a short final read as data loss rather than zero padding' {
     With-Member @(1,2,3) { param($s) Reject { Read-LauncherMember $s 4 } 'Truncated member' }
 }
+
+Scenario 'Stop reading immediately after the first surplus byte' {
+    With-Member @(0,0,1,1,2,2) {
+        param($s)
+        Reject { Read-LauncherMember $s 2 } 'exceeded its declared length'
+        Equal $s.Position 3
+    }
+}
