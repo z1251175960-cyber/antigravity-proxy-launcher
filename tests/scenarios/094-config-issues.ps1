@@ -45,3 +45,8 @@ Scenario 'Separate competing raw and array arguments from field type errors' {
     [IO.File]::WriteAllText($path,'{"Arguments":"private-fixture","ArgumentList":[]}')
     Assert-ConfigIssue 'argument_conflict'
 }
+
+Scenario 'Point to the startup window when the seconds bound is violated' {
+    [IO.File]::WriteAllText($path,'{"StartupTimeoutSeconds":301}')
+    Assert-ConfigIssue 'startup_timeout_range'
+}
