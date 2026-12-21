@@ -58,3 +58,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 133 | [app-discovery](RELEASE-133.0.1.md) | Fix missing installation roots and validate registered application paths | [tests](../tests/scenarios/133-app-discovery.ps1) |
 | 134 | [shortcut-directory](RELEASE-134.0.1.md) | Support non-desktop shortcut locations with literal Windows filename checks | [tests](../tests/scenarios/134-shortcut-directory.ps1) |
 | 135 | [backup-inventory](RELEASE-135.0.1.md) | Fix shortcut backup lists including unrelated files and missing previews | [tests](../tests/scenarios/135-backup-inventory.ps1) |
+| 136 | [install-preview](RELEASE-136.0.1.md) | Return verified creation and no-write preview results as JSON | [tests](../tests/scenarios/136-install-preview.ps1) |

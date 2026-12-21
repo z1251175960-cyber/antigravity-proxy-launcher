@@ -1,0 +1,17 @@
+# Return verified creation and no-write preview results as JSON
+
+$installer = Join-Path $root 'scripts\install-auto.ps1'
+$metadataTool = Join-Path $root 'scripts\Get-ShortcutMetadata.ps1'
+$app = Join-Path $temp 'Antigravity.exe'
+[IO.File]::WriteAllText($app,'test data, never executed')
+function Preview([string]$Name,[hashtable]$Extras=@{}) {
+    & $installer -ShortcutDirectory $temp -ShortcutName $Name -AsJson -WhatIf @Extras | ConvertFrom-Json
+}
+
+Scenario 'Preview installation as a clean JSON document without touching the link' {
+    $r = Preview new.lnk
+    Equal $r.resultType 'shortcut_install'
+    Equal $r.action 'would_create'
+    Equal $r.verified $false
+    Check (-not [IO.File]::Exists($r.shortcutPath))
+}

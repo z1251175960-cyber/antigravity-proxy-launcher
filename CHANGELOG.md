@@ -6279,3 +6279,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 135.0.10 - 2026-12-22
 
 - [Regression / backup-inventory](docs/RELEASE-135.0.10.md): List existing backups on an owned shortcut removal preview without touching files.
+
+## 136.0.1 - 2026-12-22
+
+- [Change / install-preview](docs/RELEASE-136.0.1.md): Return verified creation and no-write preview results as JSON. Preview installation as a clean JSON document without touching the link.

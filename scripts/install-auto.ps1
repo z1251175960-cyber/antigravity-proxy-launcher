@@ -3,6 +3,7 @@ param(
     [string]$ShortcutName = 'Antigravity (Auto Proxy).lnk',
     [string]$ShortcutDirectory = '',
     [string]$AppPath = '',
+    [switch]$AsJson,
     [switch]$ReplaceExisting
 )
 
@@ -20,16 +21,36 @@ if ($AppPath) {
 # Only pin a CLI override. Otherwise the launcher must re-read its config.
 $shortcutApp = if ($AppPath) { $resolvedAppPath } else { '' }
 $shortcut = Get-DesktopShortcutPath -ShortcutName $ShortcutName -ShortcutDirectory $ShortcutDirectory
-if ((Test-Path -LiteralPath $shortcut) -and -not $ReplaceExisting) {
-    throw "Shortcut already exists: $shortcut (use -ReplaceExisting to back it up and replace it)."
+$exists = [bool](Test-Path -LiteralPath $shortcut)
+if ($exists -and -not (Test-Path -LiteralPath $shortcut -PathType Leaf)) {
+    throw 'Shortcut destination must not be a directory.'
+}
+if ($exists -and -not $ReplaceExisting) {
+    throw 'Shortcut already exists. Use -ReplaceExisting to back it up and replace it.'
+}
+$result = [ordered]@{
+    resultSchemaVersion = 1
+    resultType = 'shortcut_install'
+    shortcutPath = $shortcut
+    existedBefore = $exists
+    appPathPinned = [bool]$shortcutApp
+    appChecked = [bool]$resolvedAppPath
+    action = 'skipped'
+    backupPath = $null
+    verified = $false
 }
 
-if ($PSCmdlet.ShouldProcess($shortcut, 'Create dynamic-proxy Antigravity shortcut')) {
+if ($WhatIfPreference -and $AsJson) {
+    $result.action = if ($exists) { 'would_replace' } else { 'would_create' }
+    if ($exists) { $result.backupPath = Get-UniqueBackupPath -TargetPath $shortcut }
+} elseif ($PSCmdlet.ShouldProcess($shortcut, 'Create dynamic-proxy Antigravity shortcut')) {
     $wsh = New-Object -ComObject WScript.Shell
     if (Test-Path -LiteralPath $shortcut) {
+        if (-not $exists) { throw 'Shortcut destination changed during installation.' }
         $backupPath = Get-UniqueBackupPath -TargetPath $shortcut
         [IO.File]::Copy($shortcut, $backupPath, $false)
-        Write-Host "[i] Existing shortcut backed up to: $backupPath"
+        $result.backupPath = $backupPath
+        if (-not $AsJson) { Write-Host "[i] Existing shortcut backed up to: $backupPath" }
     }
     $s = $wsh.CreateShortcut($shortcut)
     $s.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -38,6 +59,12 @@ if ($PSCmdlet.ShouldProcess($shortcut, 'Create dynamic-proxy Antigravity shortcu
     if ($resolvedAppPath) { $s.IconLocation = "$resolvedAppPath,0" }
     $s.Description = 'Antigravity with a verified per-process local proxy'
     $s.Save()
-    Write-Host "[+] Created: $shortcut"
-    Write-Host '[!] Fully quit Antigravity before using this shortcut; it will not force-close an existing instance.'
+    $result.verified = Test-AutoShortcutOwnership -Shortcut ($wsh.CreateShortcut($shortcut)) -Launcher $launcher
+    if (-not $result.verified) { throw 'Shortcut verification failed after saving.' }
+    $result.action = if ($exists) { 'replaced' } else { 'created' }
+    if (-not $AsJson) {
+        Write-Host "[+] Created: $shortcut"
+        Write-Host '[!] Fully quit Antigravity before using this shortcut; it will not force-close an existing instance.'
+    }
 }
+if ($AsJson) { [pscustomobject]$result | ConvertTo-Json -Depth 4 }
