@@ -82,3 +82,18 @@ Scenario 'Tie the reported builder fingerprint to a fresh verification of the wr
     Equal $report.portableContentSha256 (Get-PortableContentDigest $report.files)
     Check ($report.portableContentSha256 -cne $built.sha256)
 }
+
+Scenario 'Verify the final portable ZIP against a fully regenerated and pinned source manifest' {
+    $file = Join-Path $temp 'complete.json'
+    $path = Join-Path $temp 'complete.zip'
+    $manifest = & (Join-Path $root 'scripts\New-ReleaseManifest.ps1') -Root $root -OutputPath $file | ConvertFrom-Json
+    $hash = (Get-FileHash -LiteralPath $file).Hash
+    $result = & (Join-Path $root 'scripts\Test-ReleaseManifest.ps1') -ManifestPath $file -ExpectedSha256 $hash -Root $root -RequireMatch
+    $package = & (Join-Path $root 'scripts\New-LauncherPackage.ps1') -OutputPath $path
+    Equal $result.valid $true
+    Equal $result.pinned $true
+    Equal $result.fileCount $manifest.files.Count
+    Equal $result.version $package.version
+    Equal $package.portableContentSha256 (Get-PortableContentDigest $manifest.files -FromSource)
+    Equal $package.fileCount 12
+}

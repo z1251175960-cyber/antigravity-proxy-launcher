@@ -8115,3 +8115,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 181.0.9 - 2026-12-22
 
 - [Regression / delivery-integrity](docs/RELEASE-181.0.9.md): Tie the reported builder fingerprint to a fresh verification of the written archive.
+
+## 181.0.10 - 2026-12-22
+
+- [Regression / delivery-integrity](docs/RELEASE-181.0.10.md): Verify the final portable ZIP against a fully regenerated and pinned source manifest.
