@@ -15,3 +15,10 @@ Scenario 'Share an argument plan between offline checks and real process constru
     Equal $p.injectServer $true
     Equal $p.injectBypass $true
 }
+
+Scenario 'Expose an explicit empty list without reclassifying it as raw text' {
+    $p = Preview '{"ArgumentList":[]}'
+    Equal $p.mode 'list'
+    Equal $p.count 0
+    Equal $p.hasTerminator $false
+}
