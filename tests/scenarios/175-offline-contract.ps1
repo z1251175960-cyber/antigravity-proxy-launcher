@@ -51,3 +51,9 @@ Scenario 'Reject contradictory comparison results with a nonempty change list' {
     $r.changedFields = @('Proxy')
     Equal (Test-OfflineContractValue $r 'configuration_comparison' $v) $false
 }
+
+Scenario 'Catch a single warning serialized as a scalar instead of a JSON array' {
+    $r = Offline-Plan
+    $r.warningCodes = $r.warningCodes[0]
+    Equal (Test-OfflineContractValue $r 'launch_plan' $v) $false
+}
