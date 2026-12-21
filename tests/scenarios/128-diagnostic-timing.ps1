@@ -53,3 +53,9 @@ Scenario 'Preserve an HTTP response despite an unavailable second route' {
     Equal $a.httpStatus '503'
     Equal (Get-DiagnosticVerdict $a $b) 'direct_only_reachable'
 }
+
+Scenario 'Do not hide a successful proxy route if the direct client was unavailable' {
+    $a = Unavailable-Route
+    $b = New-DiagnosticEndpointResult proxy '204' 0
+    Equal (Get-DiagnosticVerdict $a $b) 'proxy_only_reachable'
+}
