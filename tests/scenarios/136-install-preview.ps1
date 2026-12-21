@@ -41,3 +41,12 @@ Scenario 'Require an opt-in before replacing any existing shortcut' {
     Reject { Preview prior.lnk } 'ReplaceExisting'
     Equal ([IO.File]::ReadAllText($p)) 'preserved'
 }
+
+Scenario 'Show a literal backup destination without creating it in preview' {
+    $p = Join-Path $temp 'proposal.lnk'
+    [IO.File]::WriteAllText($p,'existing')
+    $r = Preview proposal.lnk @{ReplaceExisting=$true}
+    Equal $r.action 'would_replace'
+    Equal $r.backupPath ($p+'.bak')
+    Check (-not [IO.File]::Exists($r.backupPath))
+}

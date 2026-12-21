@@ -6299,3 +6299,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 136.0.5 - 2026-12-22
 
 - [Regression / install-preview](docs/RELEASE-136.0.5.md): Require an opt-in before replacing any existing shortcut.
+
+## 136.0.6 - 2026-12-22
+
+- [Regression / install-preview](docs/RELEASE-136.0.6.md): Show a literal backup destination without creating it in preview.
