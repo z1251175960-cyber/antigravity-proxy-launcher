@@ -16,8 +16,19 @@ if ($source -isnot [IO.DirectoryInfo] -or ($source.Attributes -band [IO.FileAttr
 $Root = $source.FullName
 $prefix = $Root.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
 $version = Get-LauncherVersion -Root $Root
-$outputFullPath = if ($OutputPath) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath) } else { $null }
-
+$outputFullPath = $null
+if ($OutputPath) {
+    $provider = $drive = $null
+    $outputFullPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(
+        $OutputPath,[ref]$provider,[ref]$drive)
+    if ($provider.Name -ne 'FileSystem' -or [IO.Path]::GetExtension($outputFullPath) -ine '.json') {
+        throw 'Manifest output must be a JSON file on disk.'
+    }
+    if ([IO.Path]::GetFileName($outputFullPath) -in 'launcher.local.json','launcher.example.json' -or
+        $outputFullPath -match '(^|[\\/])\.git([\\/]|$)') {
+        throw 'Reserved manifest output location.'
+    }
+}
 # Prune relative directory entries before descending. The checkout itself can
 # live under a parent called "output"; never follow a junction outside it.
 $pending = [Collections.Generic.Stack[string]]::new()
@@ -71,7 +82,29 @@ if ((Get-Command ConvertTo-Json).Parameters.ContainsKey('EscapeHandling')) {
 }
 $json = $manifest | ConvertTo-Json -Depth 5 -Compress @jsonOptions
 if ($outputFullPath) {
-    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($outputFullPath))
-    [IO.File]::WriteAllText($outputFullPath, $json + "`n", [Text.UTF8Encoding]::new($false))
+    $bytes = [Text.UTF8Encoding]::new($false).GetBytes($json + "`n")
+    if (Test-Path -LiteralPath $outputFullPath) {
+        # Deterministic builds can be repeated; never replace unrelated data.
+        $prior = Get-Item -LiteralPath $outputFullPath -Force
+        if ($prior -isnot [IO.FileInfo] -or ($prior.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            $prior.Length -ne $bytes.Length) { throw 'Refusing to overwrite manifest destination.' }
+        $hash = [Security.Cryptography.SHA256]::Create()
+        try { $expected = [BitConverter]::ToString($hash.ComputeHash($bytes)).Replace('-', '') }
+        finally { $hash.Dispose() }
+        if ((Get-FileHash -LiteralPath $outputFullPath).Hash -cne $expected) {
+            throw 'Refusing to overwrite manifest destination.'
+        }
+    } else {
+        $folder = [IO.Path]::GetDirectoryName($outputFullPath)
+        $null = [IO.Directory]::CreateDirectory($folder)
+        $stage = Join-Path $folder ('.manifest-' + [guid]::NewGuid().ToString('N') + '.tmp')
+        $file = [IO.File]::Open($stage, 'CreateNew', 'Write', 'None')
+        try {
+            try { $file.Write($bytes,0,$bytes.Length) } finally { $file.Dispose() }
+            [IO.File]::Move($stage,$outputFullPath)
+            $stage = $null
+        } finally { if ($stage) { [IO.File]::Delete($stage) } }
+    }
 }
+
 $json

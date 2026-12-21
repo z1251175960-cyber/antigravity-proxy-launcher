@@ -6799,3 +6799,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 148.0.10 - 2026-12-22
 
 - [Regression / manifest-inventory](docs/RELEASE-148.0.10.md): Remove checkout location and modification time from the content digest.
+
+## 149.0.1 - 2026-12-22
+
+- [Change / manifest-publish](docs/RELEASE-149.0.1.md): Prevent a manifest output from overwriting unrelated data. Write a new file through a staged rename without leaving any temporary files.
