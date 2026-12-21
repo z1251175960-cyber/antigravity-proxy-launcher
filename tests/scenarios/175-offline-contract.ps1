@@ -39,3 +39,9 @@ Scenario 'Refuse a string where a JSON boolean was expected' {
     $r.sameSettings = 'true'
     Equal (Test-OfflineContractValue $r 'configuration_comparison' $v) $false
 }
+
+Scenario 'Require concrete evidence that the right example file was compared' {
+    $r = Offline-Compare
+    $r.onlySuppliedInComparison = @()
+    Equal (Test-OfflineContractValue $r 'configuration_comparison' $v) $false
+}
