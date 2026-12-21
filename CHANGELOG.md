@@ -6003,3 +6003,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 129.0.1 - 2026-12-22
 
 - [Change / diagnostic-selection](docs/RELEASE-129.0.1.md): Choose the CONNECT target and reuse launcher discovery policy in diagnostics. Select the explicit HTTPS endpoint port without copying a request path.
+
+## 129.0.2 - 2026-12-22
+
+- [Regression / diagnostic-selection](docs/RELEASE-129.0.2.md): Render implicit HTTPS ports and IPv6 authorities consistently.

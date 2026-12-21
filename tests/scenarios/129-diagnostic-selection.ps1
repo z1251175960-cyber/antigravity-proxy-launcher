@@ -14,3 +14,8 @@ function Compare-Connect([hashtable]$Extra) {
 Scenario 'Select the explicit HTTPS endpoint port without copying a request path' {
     Equal (Get-DiagnosticProbeTarget ([uri]'https://example.test:8888/private-fixture?secret=1')) 'example.test:8888'
 }
+
+Scenario 'Render implicit HTTPS ports and IPv6 authorities consistently' {
+    Equal (Get-DiagnosticProbeTarget ([uri]'https://[::1]/test')) '[::1]:443'
+    Equal (Get-DiagnosticProbeTarget ([uri]'https://EXAMPLE.TEST/')) 'example.test:443'
+}
