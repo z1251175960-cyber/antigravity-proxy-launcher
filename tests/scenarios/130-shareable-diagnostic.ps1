@@ -69,3 +69,11 @@ Scenario 'Return JSON automatically and suppress endpoint identity in shareable 
     Equal $r.routeVerdict 'no_route_attempted'
     Check ("$raw" -notmatch 'private-fixture|9000|www.googleapis.com')
 }
+
+Scenario 'Skip the process inventory entirely when sharing a diagnostic' {
+    $calls = [Collections.Generic.List[int]]::new()
+    function Get-CimInstance { $calls.Add(1) }
+    $r = & $cmd -Shareable -AsJson -Route Proxy -Proxy invalid | ConvertFrom-Json
+    Equal $calls.Count 0
+    Equal $r.resultType 'diagnose_summary'
+}

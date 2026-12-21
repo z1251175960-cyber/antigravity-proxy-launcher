@@ -6067,3 +6067,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 130.0.7 - 2026-12-22
 
 - [Regression / shareable-diagnostic](docs/RELEASE-130.0.7.md): Return JSON automatically and suppress endpoint identity in shareable mode.
+
+## 130.0.8 - 2026-12-22
+
+- [Regression / shareable-diagnostic](docs/RELEASE-130.0.8.md): Skip the process inventory entirely when sharing a diagnostic.
