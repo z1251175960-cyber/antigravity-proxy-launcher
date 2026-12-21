@@ -36,3 +36,8 @@ Scenario 'Separate actual transport changes from field presence' {
     Equal $r.onlySuppliedInBase @()
     Equal $r.sameSettings $false
 }
+
+Scenario 'Keep argument boundaries when a separator occurs inside a token' {
+    $r = Diff-Profiles '{"ArgumentList":["a,b","c"]}' '{"ArgumentList":["a","b,c"]}'
+    Equal $r.changedFields @('ArgumentList')
+}
