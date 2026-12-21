@@ -43,3 +43,8 @@ Scenario 'Accept a complete head using the exact permitted number of bytes' {
     Equal (Head $headText $headText.Length).HeadBytes $headText.Length
     Reject { Head $headText ($headText.Length-1) } 'oversized'
 }
+
+Scenario 'Count both line terminator bytes against the status cap' {
+    Equal (Head ($line+$blank) 256 $line.Length).StatusCode 200
+    Reject { Head ($line+$blank) 256 ($line.Length-1) } 'oversized'
+}

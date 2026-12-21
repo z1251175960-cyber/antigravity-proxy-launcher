@@ -5419,3 +5419,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 114.0.5 - 2026-12-22
 
 - [Regression / http-head](docs/RELEASE-114.0.5.md): Accept a complete head using the exact permitted number of bytes.
+
+## 114.0.6 - 2026-12-22
+
+- [Regression / http-head](docs/RELEASE-114.0.6.md): Count both line terminator bytes against the status cap.
