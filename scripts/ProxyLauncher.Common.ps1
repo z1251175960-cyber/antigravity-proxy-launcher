@@ -894,6 +894,7 @@ function ConvertFrom-ClashPortValue {
 function ConvertTo-LocalListenerAddress {
     param([string]$Address)
     $ip = $null
+    if (-not $Address -or $Address -match '\s' -or -not (Test-CanonicalHostNumber $Address)) { return $null }
     if (-not [Net.IPAddress]::TryParse($Address, [ref]$ip)) { return $null }
     if ($ip.IsIPv4MappedToIPv6) { $ip = $ip.MapToIPv4() }
     if ([Net.IPAddress]::IsLoopback($ip) -or $ip.Equals([Net.IPAddress]::Any) -or $ip.Equals([Net.IPAddress]::IPv6Any)) {

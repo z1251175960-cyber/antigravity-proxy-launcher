@@ -28,3 +28,10 @@ Scenario 'Normalize IPv4-mapped loopback and wildcard addresses consistently' {
     Equal (ConvertTo-LocalListenerRow (Row '::ffff:0.0.0.0')).LocalAddress '0.0.0.0'
     Equal @(ConvertTo-LocalListenerRow (Row '::ffff:192.0.2.1')) @()
 }
+
+Scenario 'Reject abbreviated all-numeric local addresses in listener snapshots' {
+    foreach ($ip in '127.1','127.0.01.1','127.0.0.1 ',' 127.0.0.1') {
+        Equal @(ConvertTo-LocalListenerRow (Row $ip)) @()
+    }
+    Equal (ConvertTo-LocalListenerRow (Row '127.0.0.2')).LocalAddress '127.0.0.2'
+}
