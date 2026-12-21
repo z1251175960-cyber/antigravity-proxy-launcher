@@ -6383,3 +6383,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 138.0.6 - 2026-12-22
 
 - [Regression / staged-shortcut](docs/RELEASE-138.0.6.md): Do not consume a backup name during a preview of a staged installation.
+
+## 138.0.7 - 2026-12-22
+
+- [Regression / staged-shortcut](docs/RELEASE-138.0.7.md): Keep a locked existing shortcut intact and remove only the staging file on failure.

@@ -66,3 +66,14 @@ Scenario 'Do not consume a backup name during a preview of a staged installation
     Check (-not [IO.File]::Exists($r.backupPath))
     Equal $r.verified $false
 }
+
+Scenario 'Keep a locked existing shortcut intact and remove only the staging file on failure' {
+    $p = Old-Link locked.lnk
+    $before = (Get-FileHash -LiteralPath $p).Hash
+    $lock = [IO.File]::Open($p,'Open','ReadWrite','None')
+    $failed = $false
+    try { $null = Install-Fresh locked.lnk -Replace } catch { $failed = $true } finally { $lock.Dispose() }
+    Check $failed
+    Equal (Get-FileHash -LiteralPath $p).Hash $before
+    Equal @([IO.Directory]::GetFiles($temp,'.launcher-*.lnk')) @()
+}
