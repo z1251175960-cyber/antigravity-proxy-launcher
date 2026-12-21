@@ -34,3 +34,13 @@ Scenario 'Refuse an accidental runtime request instead of starting discovery' {
 Scenario 'Prevent a network override from being silently ignored during a file comparison' {
     Reject { & $tool -ConfigOnly -NoConfig -CompareConfigPath $b -Proxy 'private-fixture' } 'without -Proxy'
 }
+
+Scenario 'Keep an explicit missing comparison distinct from a missing optional base' {
+    $absent = Join-Path $temp 'private-fixture-missing'
+    $raw = & $tool -ConfigOnly -NoConfig -CompareConfigPath $absent -AsJson
+    Check ($raw -notmatch 'private-fixture')
+    $r = $raw | ConvertFrom-Json
+    Equal $r.errorSide 'comparison'
+    Equal $r.errorContext 'missing_configuration'
+    Equal $r.sameSettings $null
+}
