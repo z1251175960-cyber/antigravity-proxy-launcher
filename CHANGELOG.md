@@ -7403,3 +7403,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 164.0.1 - 2026-12-22
 
 - [Change / profile-owner](docs/RELEASE-164.0.1.md): Apply the same owner-path requirement in profiles and runtime checks. Keep path evidence optional by default for compatibility.
+
+## 164.0.2 - 2026-12-22
+
+- [Regression / profile-owner](docs/RELEASE-164.0.2.md): Require a JSON boolean for the ownership policy.
