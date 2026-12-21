@@ -6735,3 +6735,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 147.0.4 - 2026-12-22
 
 - [Regression / manifest-root](docs/RELEASE-147.0.4.md): Fail before writing reports when VERSION cannot be found.
+
+## 147.0.5 - 2026-12-22
+
+- [Regression / manifest-root](docs/RELEASE-147.0.5.md): Do not mistake a directory for version text.

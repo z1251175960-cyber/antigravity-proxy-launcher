@@ -30,3 +30,9 @@ Scenario 'Fail before writing reports when VERSION cannot be found' {
     Reject { & $gen -Root $dir -OutputPath $report } 'Cannot read VERSION'
     Check (-not [IO.File]::Exists($report))
 }
+
+Scenario 'Do not mistake a directory for version text' {
+    $dir = Join-Path $temp 'badroot'
+    $null = [IO.Directory]::CreateDirectory((Join-Path $dir 'VERSION'))
+    Reject { & $gen -Root $dir } 'regular file'
+}
