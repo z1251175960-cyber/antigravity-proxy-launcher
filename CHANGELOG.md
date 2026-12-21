@@ -5007,3 +5007,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 104.0.2 - 2026-12-22
 
 - [Regression / clash-settings](docs/RELEASE-104.0.2.md): Support CR-only runtime files without treating a comment as the next line.
+
+## 104.0.3 - 2026-12-22
+
+- [Regression / clash-settings](docs/RELEASE-104.0.3.md): Keep mixed, HTTP and SOCKS priority independent of input order.

@@ -11,3 +11,10 @@ Scenario 'Do not select a stale duplicate port when another listener key remains
 Scenario 'Support CR-only runtime files without treating a comment as the next line' {
     Equal @(Ports "port: 2222 # first`rmixed-port: 1111`rsocks-port: 3333") @(1111,2222,3333)
 }
+
+Scenario 'Keep mixed, HTTP and SOCKS priority independent of input order' {
+    $r = @(ConvertFrom-ClashListenerSettings "socks-port: 3300`r`nport: 2200`r`nmixed-port: 1100" -FileName verge.yaml)
+    Equal @($r.Port) @(1100,2200,3300)
+    Equal $r[2].Uri.Scheme 'socks5'
+    Equal $r[0].Source 'Clash runtime: verge.yaml/mixed-port'
+}
