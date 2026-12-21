@@ -51,3 +51,12 @@ Scenario 'Distinguish explicitly disabled configuration from a missing file' {
     Equal $r.configLoaded $false
     Equal $r.configError $null
 }
+
+Scenario 'Preserve a failed read as unavailable rather than reporting the fallback as the source' {
+    $r = Inspect-Origin (Config-File '{"private-fixture":true}')
+    Equal $r.configSource 'unavailable'
+    Equal $r.configLoaded $false
+    Equal $r.configSuppliedFields @()
+    Equal $r.configErrorContext 'unknown_field'
+    Equal $r.selectionAttempts 0
+}
