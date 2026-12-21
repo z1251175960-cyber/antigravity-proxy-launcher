@@ -1,0 +1,21 @@
+# Explain HTTP CONNECT outcomes without exposing gateway messages
+
+function Check-ConnectPolicy([int]$Number,[string]$Expected) {
+    $wire = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 $Number private-fixture`r`nX-Info: private-fixture`r`n`r`n")
+    $f = Start-LoopbackFixture -Reply $wire
+    try {
+        $r = Test-ProxyProtocol $f.Candidate
+        Equal $r.StatusCode $Number
+        Equal $r.HttpDisposition $Expected
+        Equal (Get-ProxyProbeSummary $r).httpDisposition $Expected
+        Equal $r.Ok ([bool]($Number -ge 200 -and $Number -lt 300))
+        Equal $f.Requests.Count 1
+        Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+    } finally { Stop-LoopbackFixture $f }
+}
+
+Scenario 'Expose a disposition for successful responses and proxy authentication refusals' {
+    Check-ConnectPolicy 200 'tunnel_acknowledged'
+    Check-ConnectPolicy 407 'authentication_required'
+    Equal (Get-ConnectDisposition $null) $null
+}

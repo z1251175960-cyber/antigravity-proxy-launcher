@@ -736,6 +736,16 @@ function Get-Socks5MethodResult {
     }
 }
 
+function Get-ConnectDisposition {
+    param($Status)
+    if ($null -eq $Status) { return $null }
+    if ($Status -ge 200 -and $Status -lt 300) { return 'tunnel_acknowledged' }
+    switch ($Status) {
+        407 { return 'authentication_required' }
+        default { return 'rejected' }
+    }
+}
+
 function Test-ProxyProtocol {
     [CmdletBinding()]
     param(
@@ -749,6 +759,7 @@ function Test-ProxyProtocol {
     $scheme = $Candidate.Uri.Scheme
     $result = [pscustomobject]@{
         Ok = $false; Protocol = $scheme; TransportScheme = $scheme
+        HttpDisposition = $null
         HttpHeaderCount = $null
         HttpHeadBytes = $null
         InformationalCount = 0
@@ -807,6 +818,7 @@ function Test-ProxyProtocol {
         $head = Read-ProxyHttpResponse -Stream $stream @budget
         if ($head) {
             $result.StatusCode = $head.StatusCode
+            $result.HttpDisposition = Get-ConnectDisposition $head.StatusCode
             $result.InformationalCount = $head.InformationalCount
             $result.HttpHeaderCount = $head.HeaderCount
             $result.HttpHeadBytes = $head.HeadBytes
@@ -1289,6 +1301,7 @@ function Get-ProxyProbeSummary {
         interimResponses = $Validation.InformationalCount
         httpHeaderCount = $Validation.HttpHeaderCount
         httpHeadBytes = $Validation.HttpHeadBytes
+        httpDisposition = if ($Validation.PSObject.Properties['HttpDisposition']) { $Validation.HttpDisposition } else { $null }
     }
 }
 

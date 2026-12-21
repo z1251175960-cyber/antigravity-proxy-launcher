@@ -42,3 +42,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 117 | [socks-method](RELEASE-117.0.1.md) | Explain SOCKS5 greeting results without attempting authentication | [tests](../tests/scenarios/117-socks-method.ps1) |
 | 118 | [probe-phases](RELEASE-118.0.1.md) | Make transport failures and the limits of successful probes explicit | [tests](../tests/scenarios/118-probe-phases.ps1) |
 | 119 | [probe-reporting](RELEASE-119.0.1.md) | Carry transport scope and timing through status, reports and validation output | [tests](../tests/scenarios/119-probe-reporting.ps1) |
+| 120 | [connect-disposition](RELEASE-120.0.1.md) | Explain HTTP CONNECT outcomes without exposing gateway messages | [tests](../tests/scenarios/120-connect-disposition.ps1) |

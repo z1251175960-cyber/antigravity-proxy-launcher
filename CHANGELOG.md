@@ -5639,3 +5639,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 119.0.10 - 2026-12-22
 
 - [Change / probe-reporting](docs/RELEASE-119.0.10.md): Deliver a consistent summary on validate-only launcher output.
+
+## 120.0.1 - 2026-12-22
+
+- [Change / connect-disposition](docs/RELEASE-120.0.1.md): Explain HTTP CONNECT outcomes without exposing gateway messages. Expose a disposition for successful responses and proxy authentication refusals.
