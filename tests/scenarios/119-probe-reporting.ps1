@@ -51,3 +51,10 @@ Scenario 'Propagate a received informational count and final header size into JS
     Equal $r.proxyProbe.httpHeadBytes $wire.Length
     Equal $r.proxyProbe.timeoutMilliseconds 3000
 }
+
+Scenario 'Keep probe evidence absent when validation stops before TCP' {
+    $r = & $statusTool -NoConfig -SkipAppCheck -Proxy 'invalid' -AsJson | ConvertFrom-Json
+    Equal $r.proxyProbe $null
+    Equal $r.proxyErrorCode 'proxy_url_invalid'
+    Equal (Get-ProxyProbeSummary $null) $null
+}
