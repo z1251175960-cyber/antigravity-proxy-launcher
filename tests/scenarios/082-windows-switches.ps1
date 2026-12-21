@@ -12,3 +12,8 @@ Scenario 'Keep the proxy when a quoted description mentions a server switch' {
     $raw = '"note --proxy-server=inside"'
     Equal (Inspect-Arguments $raw) "$bypass $server $raw"
 }
+
+Scenario 'Keep the bypass rules when a quoted description resembles a bypass switch' {
+    $raw = '--title="note --proxy-bypass-list=example"'
+    Equal (Inspect-Arguments $raw) "$bypass $server $raw"
+}

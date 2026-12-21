@@ -4123,3 +4123,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 82.0.1 - 2026-12-22
 
 - [Fix / windows-switches](docs/RELEASE-82.0.1.md): Fix proxy switch detection in raw Windows argument strings. Keep the proxy when a quoted description mentions a server switch.
+
+## 82.0.2 - 2026-12-22
+
+- [Regression / windows-switches](docs/RELEASE-82.0.2.md): Keep the bypass rules when a quoted description resembles a bypass switch.
