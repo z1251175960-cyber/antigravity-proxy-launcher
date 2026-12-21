@@ -42,3 +42,10 @@ Scenario 'Keep the default source order stable across all four providers' {
     Equal @($r.Port) @(7111,7222,7333,7444)
     Equal $seen.ToArray() @('Environment','Windows','Clash','Listeners')
 }
+
+Scenario 'Reject unknown or empty source filters without querying providers' {
+    $seen.Clear()
+    Reject { Get-ProxyCandidates -DiscoverySource Other } 'DiscoverySource'
+    Reject { Get-ProxyCandidates -DiscoverySource '' } 'DiscoverySource'
+    Equal $seen.Count 0
+}

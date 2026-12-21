@@ -5139,3 +5139,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 107.0.5 - 2026-12-22
 
 - [Regression / source-selection](docs/RELEASE-107.0.5.md): Keep the default source order stable across all four providers.
+
+## 107.0.6 - 2026-12-22
+
+- [Regression / source-selection](docs/RELEASE-107.0.6.md): Reject unknown or empty source filters without querying providers.
