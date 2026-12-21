@@ -65,3 +65,8 @@ Scenario 'Require canonical uppercase per-file hexadecimal metadata' {
         Reject { Get-ManifestIndex @((Row 'a' 1 $hex)) } 'entry hash'
     }
 }
+
+Scenario 'Match an independently calculated schema-2 inventory digest with no CRLF' {
+    $rows = @((Row 'VERSION' 8),(Row 'src/a.ps1' 42 ('B'*64)))
+    Equal (Get-ManifestContentDigest $rows) 'c3d17e4627a0d058fc8bf2de2076fd74a97b28047465e5784468a33832a7eb42'
+}

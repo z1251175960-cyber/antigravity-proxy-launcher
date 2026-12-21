@@ -6875,3 +6875,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 150.0.9 - 2026-12-22
 
 - [Regression / manifest-delta](docs/RELEASE-150.0.9.md): Require canonical uppercase per-file hexadecimal metadata.
+
+## 150.0.10 - 2026-12-22
+
+- [Regression / manifest-delta](docs/RELEASE-150.0.10.md): Match an independently calculated schema-2 inventory digest with no CRLF.
