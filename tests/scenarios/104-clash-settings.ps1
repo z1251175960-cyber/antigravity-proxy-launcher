@@ -34,3 +34,7 @@ Scenario 'Ignore nested endpoints, mapping-like comments and unrelated port keys
 Scenario 'Refuse a second YAML document rather than mixing listener settings' {
     Equal @(Ports "---`nport: 7777`n--- # next`nsocks-port: 9999") @()
 }
+
+Scenario 'Respect an explicit end marker and allow comments before a document header' {
+    Equal @(Ports "# header`n---`nport: 7777`n...`nport: 9999") @(7777)
+}
