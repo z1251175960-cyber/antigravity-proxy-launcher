@@ -31,3 +31,12 @@ Scenario 'Preserve the exact previous shortcut bytes under the reported backup p
     Equal (Get-FileHash -LiteralPath $r.backupPath).Hash $before
     Check ((Get-FileHash -LiteralPath $p).Hash -ne $before)
 }
+
+Scenario 'Do not inherit arguments or descriptions from a replaced shortcut' {
+    $p = Old-Link previous.lnk
+    $null = Install-Fresh previous.lnk -Replace
+    $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut($p)
+    Check ($lnk.Arguments -notmatch 'old')
+    Check ($lnk.Description -ne 'fixture')
+    Equal $lnk.WorkingDirectory (Join-Path $root 'scripts')
+}

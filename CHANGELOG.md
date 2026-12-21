@@ -6367,3 +6367,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 138.0.2 - 2026-12-22
 
 - [Regression / staged-shortcut](docs/RELEASE-138.0.2.md): Preserve the exact previous shortcut bytes under the reported backup path.
+
+## 138.0.3 - 2026-12-22
+
+- [Regression / staged-shortcut](docs/RELEASE-138.0.3.md): Do not inherit arguments or descriptions from a replaced shortcut.
