@@ -4275,3 +4275,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 85.0.9 - 2026-12-22
 
 - [Regression / bounded-files](docs/RELEASE-85.0.9.md): Release a read handle after a decoder failure and allow an immediate rewrite.
+
+## 85.0.10 - 2026-12-22
+
+- [Regression / bounded-files](docs/RELEASE-85.0.10.md): Report an exclusive sharing conflict without exposing a local path.

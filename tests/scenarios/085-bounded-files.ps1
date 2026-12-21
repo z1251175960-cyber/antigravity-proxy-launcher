@@ -53,3 +53,11 @@ Scenario 'Release a read handle after a decoder failure and allow an immediate r
     [IO.File]::WriteAllText($file,'{"Proxy":"Auto"}')
     Equal (Read-LauncherConfig $file -Required).Proxy 'Auto'
 }
+
+Scenario 'Report an exclusive sharing conflict without exposing a local path' {
+    [IO.File]::WriteAllText($file,'retry')
+    $hold = [IO.File]::Open($file,'Open','ReadWrite','None')
+    try { Reject { Read-BoundedTextFile -Path $file -RetryCount 1 -RetryDelayMilliseconds 1 } 'cannot read' }
+    finally { $hold.Dispose() }
+    Equal (Read-BoundedTextFile $file) 'retry'
+}
