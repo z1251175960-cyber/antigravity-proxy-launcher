@@ -6675,3 +6675,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 145.0.9 - 2026-12-22
 
 - [Regression / verify-package](docs/RELEASE-145.0.9.md): Reject a genuine ZIP containing an unexpected file even with a matching container pin.
+
+## 145.0.10 - 2026-12-22
+
+- [Regression / verify-package](docs/RELEASE-145.0.10.md): Reject a modified VERSION inside a real package and leave the original untouched.

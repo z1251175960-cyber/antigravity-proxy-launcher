@@ -76,3 +76,16 @@ Scenario 'Reject a genuine ZIP containing an unexpected file even with a matchin
     Reject { & $verify $extra -ExpectedSha256 (Get-FileHash -LiteralPath $extra).Hash } 'Unexpected portable'
     Check (-not [IO.File]::Exists((Join-Path $temp 'private-fixture')))
 }
+
+Scenario 'Reject a modified VERSION inside a real package and leave the original untouched' {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $bad = Join-Path $temp 'different-version.zip'
+    [IO.File]::Copy($p,$bad)
+    $zip = [IO.Compression.ZipFile]::Open($bad, 'Update')
+    try {
+        $s = $zip.GetEntry('VERSION').Open()
+        try { $s.WriteByte(0) } finally { $s.Dispose() }
+    } finally { $zip.Dispose() }
+    Reject { & $verify $bad } 'content mismatch: VERSION'
+    Equal (Get-FileHash -LiteralPath $p).Hash.ToLowerInvariant() $info.sha256
+}
