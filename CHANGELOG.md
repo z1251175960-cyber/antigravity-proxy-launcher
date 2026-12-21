@@ -7423,3 +7423,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 164.0.6 - 2026-12-22
 
 - [Regression / profile-owner](docs/RELEASE-164.0.6.md): Allow removal of a conflicting remote permission before enforcing effective settings.
+
+## 164.0.7 - 2026-12-22
+
+- [Regression / profile-owner](docs/RELEASE-164.0.7.md): Make an inconsistent comparison profile invalid rather than merely different.

@@ -48,3 +48,11 @@ Scenario 'Allow removal of a conflicting remote permission before enforcing effe
     Equal $r.requireOwnerPath $true
     Equal $r.proxySelection 'explicit'
 }
+
+Scenario 'Make an inconsistent comparison profile invalid rather than merely different' {
+    $null = Owner-Profile '{"Proxy":"127.0.0.1:8123","RequireOwnerPath":true,"AllowRemoteProxy":true}'
+    $r = Compare-LauncherConfigProfiles -ComparePath $p
+    Equal $r.valid $false
+    Equal $r.errorSide 'comparison'
+    Equal $r.errorContext 'owner_policy'
+}
