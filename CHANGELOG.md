@@ -4479,3 +4479,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 90.0.10 - 2026-12-22
 
 - [Regression / connect-targets](docs/RELEASE-90.0.10.md): Render compressed IPv6 targets with their brackets and explicit port.
+
+## 91.0.1 - 2026-12-22
+
+- [Fix / bypass-input](docs/RELEASE-91.0.1.md): Fix invisible control characters in Chromium bypass settings. Reject a tab instead of accepting an invisible token boundary.

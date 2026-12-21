@@ -13,3 +13,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 88 | [numeric-endpoints](RELEASE-88.0.1.md) | Restrict numeric host parsing to dotted decimal | [tests](../tests/scenarios/088-numeric-endpoints.ps1) |
 | 89 | [dns-labels](RELEASE-89.0.1.md) | Validate proxy DNS labels before constructing a URI | [tests](../tests/scenarios/089-dns-labels.ps1) |
 | 90 | [connect-targets](RELEASE-90.0.1.md) | Apply hostname validation to CONNECT probe destinations | [tests](../tests/scenarios/090-connect-targets.ps1) |
+| 91 | [bypass-input](RELEASE-91.0.1.md) | Fix invisible control characters in Chromium bypass settings | [tests](../tests/scenarios/091-bypass-input.ps1) |
