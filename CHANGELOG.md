@@ -6959,3 +6959,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 152.0.10 - 2026-12-22
 
 - [Regression / profile-metadata](docs/RELEASE-152.0.10.md): Do not leak a previous call into an empty-path result.
+
+## 153.0.1 - 2026-12-22
+
+- [Change / profile-diff](docs/RELEASE-153.0.1.md): Compare resolved configuration settings without returning their values. Report explicit defaults without claiming the settings changed.

@@ -579,6 +579,79 @@ function Get-LauncherConfigCheck {
     return [pscustomobject]$result
 }
 
+function Get-LauncherProfileSnapshot {
+    param([string]$Path, [switch]$Required)
+    $snapshot = Read-LauncherConfig -Path $Path -Required:$Required -AsSnapshot
+    $config = $snapshot.config
+    if ($config.Proxy -ieq 'Auto') {
+        $config.Proxy = 'Auto'
+    } else {
+        $uri = ConvertTo-ProxyUri -Proxy $config.Proxy -AllowRemote:$config.AllowRemoteProxy
+        $config.Proxy = Get-ProxyCandidateIdentity ([pscustomobject]@{ Uri=$uri })
+    }
+    $config.ProxyProbeTarget = ConvertTo-ProxyProbeTarget $config.ProxyProbeTarget
+    return $snapshot
+}
+
+function Test-LauncherSettingEqual {
+    param($Left, $Right)
+    if ($null -eq $Left -or $null -eq $Right) { return ($null -eq $Left -and $null -eq $Right) }
+    if ($Left -is [array] -or $Right -is [array]) {
+        if ($Left -isnot [array] -or $Right -isnot [array] -or $Left.Count -ne $Right.Count) { return $false }
+        for ($i=0; $i -lt $Left.Count; $i++) {
+            if (-not [StringComparer]::Ordinal.Equals($Left[$i],$Right[$i])) { return $false }
+        }
+        return $true
+    }
+    if ($Left -is [string]) { return [StringComparer]::Ordinal.Equals($Left,$Right) }
+    return ($Left -eq $Right)
+}
+
+function Compare-LauncherConfigProfiles {
+    [CmdletBinding()]
+    param([string]$Path, [switch]$Required, [Parameter(Mandatory)] [AllowEmptyString()] [string]$ComparePath)
+
+    $report = [ordered]@{
+        resultSchemaVersion = 1
+        resultType = 'configuration_comparison'
+        version = Get-LauncherVersion
+        valid = $false
+        sameSettings = $null
+        source = 'unavailable'
+        changedFields = @()
+        onlySuppliedInBase = @()
+        onlySuppliedInComparison = @()
+        errorSide = $null
+        errorCode = $null
+        errorContext = $null
+        hint = $null
+    }
+    try {
+        $side = 'base'
+        $a = Get-LauncherProfileSnapshot -Path $Path -Required:$Required
+        $report.source = $a.source
+        $side = 'comparison'
+        $b = Get-LauncherProfileSnapshot -Path $ComparePath -Required
+        # Only known property names ever leave this function. No values,
+        # path strings, hashes of private settings or free-form errors.
+        foreach ($field in $a.config.PSObject.Properties.Name) {
+            if (-not (Test-LauncherSettingEqual $a.config.$field $b.config.$field)) { $report.changedFields += $field }
+            $left = $a.suppliedFields -contains $field
+            $right = $b.suppliedFields -contains $field
+            if ($left -and -not $right) { $report.onlySuppliedInBase += $field }
+            if ($right -and -not $left) { $report.onlySuppliedInComparison += $field }
+        }
+        $report.valid = $true
+        $report.sameSettings = ($report.changedFields.Count -eq 0)
+    } catch {
+        $report.errorSide = $side
+        $report.errorCode = Get-LauncherErrorCode $_.Exception.Message
+        $report.errorContext = Get-LauncherConfigurationErrorContext $_.Exception.Message
+        $report.hint = Get-LauncherConfigurationHint $report.errorContext
+    }
+    return [pscustomobject]$report
+}
+
 function Get-LauncherConfigMetadata {
     [CmdletBinding()]
     param([string]$Path = '')
