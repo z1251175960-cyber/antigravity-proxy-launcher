@@ -1290,7 +1290,7 @@ function ConvertFrom-LauncherArgumentsJson {
     param([AllowEmptyString()] [string]$Json = '')
 
     $invalid = 'ArgumentsJson must be a JSON array of strings.'
-    if ([string]::IsNullOrWhiteSpace($Json)) { throw $invalid }
+    if ($Json.Length -gt 1048576 -or [string]::IsNullOrWhiteSpace($Json)) { throw $invalid }
     $values = [Collections.Generic.List[string]]::new()
     $offset = 0
     try {

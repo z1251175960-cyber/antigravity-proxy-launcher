@@ -45,3 +45,8 @@ Scenario 'Accept JSON spaces and line breaks but not a non-breaking delimiter' {
     Equal @(ConvertFrom-LauncherArgumentsJson ("`r`n[" + ' "abc"' + "`t,`n" + '"def"] ')) @('abc','def')
     Reject-Arguments ('["x",' + [char]160 + '"y"]')
 }
+
+Scenario 'Bound an oversized argument document before tokenization' {
+    Reject-Arguments ('["' + ('x' * 1048576) + '"]')
+    Equal @(ConvertFrom-LauncherArgumentsJson ('["' + ('a' * 5000) + '"]')) @(('a' * 5000))
+}

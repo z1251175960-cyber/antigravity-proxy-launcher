@@ -4195,3 +4195,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 83.0.9 - 2026-12-22
 
 - [Regression / json-arguments](docs/RELEASE-83.0.9.md): Accept JSON spaces and line breaks but not a non-breaking delimiter.
+
+## 83.0.10 - 2026-12-22
+
+- [Change / json-arguments](docs/RELEASE-83.0.10.md): Bound an oversized argument document before tokenization.
