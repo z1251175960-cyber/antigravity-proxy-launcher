@@ -33,3 +33,10 @@ Scenario 'Validate an unbound loopback endpoint without requiring a listening po
     Equal $r.proxyTransportScheme 'socks5h'
     Equal $r.suppliedFields @('Proxy')
 }
+
+Scenario 'Enforce the file remote policy without doing a DNS lookup' {
+    $r = Inspect-Profile '{"Proxy":"private-fixture.invalid:8080"}'
+    Equal $r.valid $false
+    Equal $r.errorContext 'proxy_value'
+    Equal $r.errorCode 'proxy_url_invalid'
+}
