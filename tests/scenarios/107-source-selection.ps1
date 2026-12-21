@@ -21,3 +21,10 @@ Scenario 'Use registry discovery without inspecting application runtime files' {
     Equal @($found.Port) @(7222)
     Equal $seen.ToArray() @('Windows')
 }
+
+Scenario 'Select only supported Clash settings and skip listener enumeration' {
+    $seen.Clear()
+    $found = @(Get-ProxyCandidates -DiscoverySource Clash)
+    Equal @($found.Port) @(7333)
+    Equal $seen.ToArray() @('Clash')
+}
