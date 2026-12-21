@@ -37,3 +37,9 @@ Scenario 'Do not interpret data following a successful tunnel boundary as header
     Equal $r.HeaderCount 0
     Equal $r.HeadBytes ($line.Length+2)
 }
+
+Scenario 'Accept a complete head using the exact permitted number of bytes' {
+    $headText = $line+$blank
+    Equal (Head $headText $headText.Length).HeadBytes $headText.Length
+    Reject { Head $headText ($headText.Length-1) } 'oversized'
+}

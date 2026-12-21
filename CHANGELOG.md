@@ -5415,3 +5415,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 114.0.4 - 2026-12-22
 
 - [Regression / http-head](docs/RELEASE-114.0.4.md): Do not interpret data following a successful tunnel boundary as headers.
+
+## 114.0.5 - 2026-12-22
+
+- [Regression / http-head](docs/RELEASE-114.0.5.md): Accept a complete head using the exact permitted number of bytes.
