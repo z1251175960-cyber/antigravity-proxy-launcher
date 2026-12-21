@@ -21,3 +21,8 @@ Scenario 'Count UTF-8 bytes rather than decoded characters at the safety boundar
     Equal (Read-Bytes ([Text.Encoding]::UTF8.GetBytes($pair * 512))) ($pair * 512)
     Reject { Read-Bytes ([Text.Encoding]::UTF8.GetBytes($pair * 513)) } 'safety limit'
 }
+
+Scenario 'Remove a single UTF-8 byte-order mark but keep a second content marker' {
+    Equal (Read-Bytes @(239,187,191,239,187,191,65)) ([string][char]0xfeff + 'A')
+    Equal (Read-Bytes @(239,187,191)) ''
+}
