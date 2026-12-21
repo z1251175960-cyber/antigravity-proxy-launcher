@@ -55,3 +55,11 @@ Scenario 'Require each interim status line to stand on its own before accepting 
     Equal $r.StatusCode $null
     Equal $r.InformationalCount 1
 }
+
+Scenario 'Carry a partially read final status across a multi-kilobyte interim response' {
+    $long = $early.Replace('private-fixture',('a'*(4092-$early.Length+15)))
+    Equal $long.Length 4092
+    $r = Parse-Heads ($long+$ok)
+    Equal $r.StatusCode 200
+    Equal $r.InformationalCount 1
+}
