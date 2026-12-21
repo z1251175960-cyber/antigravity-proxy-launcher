@@ -69,3 +69,11 @@ Scenario 'Validate the observation interval before any process operation' {
     foreach ($limit in 0,301) { Reject { Wait-AntigravityStartup $p $limit } 'TimeoutSeconds' }
     Equal $p.Seen 0
 }
+
+Scenario 'Check a real one-second wait against the monotonic deadline' {
+    $watch = [Diagnostics.Stopwatch]::StartNew()
+    $p = Fake-Process 0
+    Reject { Wait-AntigravityStartup $p -TimeoutSeconds 1 } 'visible window within 1 seconds'
+    Check ($watch.ElapsedMilliseconds -ge 950 -and $watch.ElapsedMilliseconds -lt 5000)
+    Check (-not $p.HasExited)
+}

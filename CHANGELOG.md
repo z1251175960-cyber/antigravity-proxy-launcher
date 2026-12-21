@@ -6475,3 +6475,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 140.0.9 - 2026-12-22
 
 - [Regression / startup-observation](docs/RELEASE-140.0.9.md): Validate the observation interval before any process operation.
+
+## 140.0.10 - 2026-12-22
+
+- [Regression / startup-observation](docs/RELEASE-140.0.10.md): Check a real one-second wait against the monotonic deadline.
