@@ -22,3 +22,12 @@ Scenario 'Preserve a one-byte array and leave its stream open for the caller' {
         Check $s.CanRead
     }
 }
+
+Scenario 'Honor the current stream position for binary member data' {
+    With-Member @(99,128,255,0) {
+        param($s)
+        $s.Position = 1
+        Equal ([BitConverter]::ToString((Read-LauncherMember $s 3))) '80-FF-00'
+        Equal $s.Position 4
+    }
+}

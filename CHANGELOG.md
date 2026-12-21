@@ -6603,3 +6603,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 144.0.1 - 2026-12-22
 
 - [Change / zip-content](docs/RELEASE-144.0.1.md): Check bounded decompression against the source payload. Preserve a one-byte array and leave its stream open for the caller.
+
+## 144.0.2 - 2026-12-22
+
+- [Regression / zip-content](docs/RELEASE-144.0.2.md): Honor the current stream position for binary member data.
