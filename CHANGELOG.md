@@ -6731,3 +6731,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 147.0.3 - 2026-12-22
 
 - [Regression / manifest-root](docs/RELEASE-147.0.3.md): Reject a file masquerading as the source root.
+
+## 147.0.4 - 2026-12-22
+
+- [Regression / manifest-root](docs/RELEASE-147.0.4.md): Fail before writing reports when VERSION cannot be found.

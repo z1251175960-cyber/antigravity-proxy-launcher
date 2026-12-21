@@ -22,3 +22,11 @@ Scenario 'Reject a file masquerading as the source root' {
     Set-TestVersion '1.2.3'
     Reject { & $gen -Root $versionFile } 'manifest root directory'
 }
+
+Scenario 'Fail before writing reports when VERSION cannot be found' {
+    $dir = Join-Path $temp 'empty'
+    $null = [IO.Directory]::CreateDirectory($dir)
+    $report = Join-Path $temp 'missing.json'
+    Reject { & $gen -Root $dir -OutputPath $report } 'Cannot read VERSION'
+    Check (-not [IO.File]::Exists($report))
+}
