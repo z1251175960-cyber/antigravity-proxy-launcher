@@ -29,3 +29,7 @@ Scenario 'Represent a missing verified proxy as skipped rather than failed' {
 Scenario 'Do not blame an unavailable proxy for a failed direct request' {
     Compare-Routes failed skipped direct_only_failed
 }
+
+Scenario 'Recognize direct reachability even when a proxy was not attempted' {
+    Compare-Routes reachable skipped direct_only_reachable
+}

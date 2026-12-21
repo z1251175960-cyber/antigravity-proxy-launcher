@@ -5807,3 +5807,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 124.0.2 - 2026-12-22
 
 - [Regression / route-verdict](docs/RELEASE-124.0.2.md): Do not blame an unavailable proxy for a failed direct request.
+
+## 124.0.3 - 2026-12-22
+
+- [Regression / route-verdict](docs/RELEASE-124.0.3.md): Recognize direct reachability even when a proxy was not attempted.
