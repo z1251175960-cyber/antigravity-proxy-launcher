@@ -21,3 +21,9 @@ Scenario 'Apply a one-shot list instead of appending to the profile list' {
     Equal $r.noProxySummary.additionalCount 1
     Equal $r.noProxySummary.hasLocalhost $true
 }
+
+Scenario 'Allow an empty CLI value to clear only the profile contribution' {
+    $r = Read-Rules @{AdditionalNoProxy=''}
+    Equal $r.noProxySummary.additionalCount 0
+    Check ($r.noProxyTokenCount -ge 3)
+}
