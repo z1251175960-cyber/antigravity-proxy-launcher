@@ -19,3 +19,10 @@ Scenario 'Do not disclose paths in the default change summary' {
     Equal $d.addedCount 1
     Check (($d | ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Detect missing files when the new inventory is empty' {
+    $d = Compare-ManifestInventory @((Row 'one'),(Row 'two')) @() -IncludePaths
+    Equal $d.removed @('one','two')
+    Equal $d.removedCount 2
+    Equal $d.changedCount 0
+}
