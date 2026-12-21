@@ -24,3 +24,7 @@ Scenario 'Keep SOCKS method selection distinct from a destination tunnel' {
 Scenario 'Mark a failed HTTPS proxy negotiation as TLS, not a destination refusal' {
     Probe-Phase 'https' @{} 'tls' 'proxy_tls' 'tls_handshake_failed'
 }
+
+Scenario 'Identify a rejected SOCKS selection as a completed greeting exchange' {
+    Probe-Phase 'socks5h' @{Reply=[byte[]]@(5, 255)} 'socks5' 'socks5_greeting' 'socks5_handshake_rejected'
+}

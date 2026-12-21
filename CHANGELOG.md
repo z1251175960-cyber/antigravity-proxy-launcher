@@ -5571,3 +5571,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 118.0.3 - 2026-12-22
 
 - [Regression / probe-phases](docs/RELEASE-118.0.3.md): Mark a failed HTTPS proxy negotiation as TLS, not a destination refusal.
+
+## 118.0.4 - 2026-12-22
+
+- [Regression / probe-phases](docs/RELEASE-118.0.4.md): Identify a rejected SOCKS selection as a completed greeting exchange.
