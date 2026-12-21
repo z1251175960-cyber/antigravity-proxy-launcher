@@ -4771,3 +4771,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 98.0.3 - 2026-12-22
 
 - [Regression / bypass-environment](docs/RELEASE-98.0.3.md): Allow tab padding while excluding tabs inside a hostname.
+
+## 98.0.4 - 2026-12-22
+
+- [Regression / bypass-environment](docs/RELEASE-98.0.4.md): Filter Unicode line separators before Trim can discard them.

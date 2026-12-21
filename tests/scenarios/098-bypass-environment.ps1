@@ -11,3 +11,7 @@ Scenario 'Skip an embedded NUL without dropping adjacent usable tokens' {
 Scenario 'Allow tab padding while excluding tabs inside a hostname' {
     Equal @(ConvertFrom-NoProxyValue -Values "`tapp.test`t;no`ttest") @('app.test')
 }
+
+Scenario 'Filter Unicode line separators before Trim can discard them' {
+    Equal @(ConvertFrom-NoProxyValue -Values ('safe.test;'+[char]0x2028+'line;other'+[char]0x2029)) @('safe.test')
+}
