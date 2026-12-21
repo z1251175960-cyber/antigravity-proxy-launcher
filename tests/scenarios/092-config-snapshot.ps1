@@ -58,3 +58,16 @@ Scenario 'Read hidden local profile files using literal paths' {
         Equal (Read-LauncherConfig -Path $fixture -AsSnapshot).config.SkipWindowCheck $true
     } finally { [IO.File]::SetAttributes($fixture,$attrs) }
 }
+
+Scenario 'Read the file only once when returning values and provenance' {
+    $calls = [Collections.Generic.List[string]]::new()
+    function Read-BoundedTextFile([string]$Path) {
+        $calls.Add($Path)
+        if ($calls.Count -eq 1) { return '{"Arguments":"first"}' }
+        return '{"Proxy":"Auto"}'
+    }
+    $s = Snapshot '{}'
+    Equal $calls.Count 1
+    Equal $s.suppliedFields @('Arguments')
+    Equal $s.config.Arguments 'first'
+}
