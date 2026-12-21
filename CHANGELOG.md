@@ -8019,3 +8019,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 179.0.5 - 2026-12-22
 
 - [Regression / portable-recipes](docs/RELEASE-179.0.5.md): Run the documented structured argument form including a final empty argument.
+
+## 179.0.6 - 2026-12-22
+
+- [Regression / portable-recipes](docs/RELEASE-179.0.6.md): Exercise an isolated bypass policy in a portable support report.

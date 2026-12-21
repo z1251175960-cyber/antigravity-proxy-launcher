@@ -47,3 +47,10 @@ Scenario 'Run the documented structured argument form including a final empty ar
     Equal $r.arguments.mode 'list'
     Equal $r.argumentSource 'command_line'
 }
+
+Scenario 'Exercise an isolated bypass policy in a portable support report' {
+    $r = & $checkTool -Proxy invalid -SkipAppCheck -NoProxySource None -Shareable | ConvertFrom-Json
+    Equal $r.noProxySource 'None'
+    Equal $r.healthScope 'proxy_only'
+    Equal $r.appCheckSkipped $true
+}
