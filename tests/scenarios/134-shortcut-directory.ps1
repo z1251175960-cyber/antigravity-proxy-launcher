@@ -59,3 +59,9 @@ Scenario 'Preview a custom installation without creating files in the target fol
     Check ("$log".Contains($leafName))
     Equal @([IO.Directory]::EnumerateFiles($folder)) @()
 }
+
+Scenario 'Keep uninstall preview scoped to the same empty directory' {
+    $r = & (Join-Path $bin 'uninstall-auto.ps1') @choice -WhatIf -AsJson | ConvertFrom-Json
+    Equal $r.action 'none'
+    Equal $r.shortcutPath (Join-Path $folder $leafName)
+}
