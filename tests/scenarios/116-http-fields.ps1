@@ -25,3 +25,8 @@ Scenario 'Handle horizontal tabs and colons inside a field value' {
     Equal (Test-ProxyHttpField "Link:`t<https://example.test:443/>") $true
     Equal (Read-Field "Link:`t<https://example.test:443/>").HeaderCount 1
 }
+
+Scenario 'Permit token punctuation without treating it as pattern syntax' {
+    Equal (Test-ProxyHttpField 'X!#$%&''*+-.^_`|~: x') $true
+    Equal (Read-Field 'X!#$%&''*+-.^_`|~: x').HeaderCount 1
+}

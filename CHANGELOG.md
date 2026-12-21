@@ -5495,3 +5495,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 116.0.4 - 2026-12-22
 
 - [Regression / http-fields](docs/RELEASE-116.0.4.md): Handle horizontal tabs and colons inside a field value.
+
+## 116.0.5 - 2026-12-22
+
+- [Regression / http-fields](docs/RELEASE-116.0.5.md): Permit token punctuation without treating it as pattern syntax.
