@@ -74,3 +74,14 @@ Scenario 'Refuse an unrelated Windows link even when its backup digest is correc
     Check (-not [IO.File]::Exists($path))
     Equal @([IO.Directory]::GetFiles($temp,'.launcher-*.lnk')) @()
 }
+
+Scenario 'Preserve the exact profile and executable selections of an archived command' {
+    $profileName = Join-Path $temp 'private-fixture.json'
+    [IO.File]::WriteAllText($profileName,'{}')
+    $a = Save-Archive 'profile.lnk' @{ConfigPath=$profileName}
+    $r = Restore 'profile.lnk' 0
+    Equal $r.configPathPinned $true
+    Equal $r.appPathPinned $true
+    $line = (New-Object -ComObject WScript.Shell).CreateShortcut($a.shortcutPath).Arguments
+    Equal @(Split-WindowsArgumentText $line | Select-Object -Last 4) @('-ConfigPath',$profileName,'-AppPath',$exe)
+}
