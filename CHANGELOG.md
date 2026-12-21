@@ -5427,3 +5427,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 114.0.7 - 2026-12-22
 
 - [Regression / http-head](docs/RELEASE-114.0.7.md): Reject bare line feeds in either the status or field section.
+
+## 114.0.8 - 2026-12-22
+
+- [Regression / http-head](docs/RELEASE-114.0.8.md): Find a field terminator when CR and LF straddle a read boundary.
