@@ -15,3 +15,8 @@ Scenario 'Convert a failed process query to negative evidence rather than aborti
     Equal $p.Reason 'process_query_failed'
     Check (($p | ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Ignore invalid system IDs before issuing process queries' {
+    function Get-Process { throw 'should not run' }
+    foreach ($id in 0,-1) { Equal (Get-ProxyOwnerEvidence $id).Reason 'process_not_found' }
+}
