@@ -92,6 +92,7 @@ function ConvertTo-ChromiumBypassList {
     [CmdletBinding()]
     param([Parameter(Mandatory)] [AllowEmptyString()] [string]$Value)
 
+    if ($Value.Length -gt 32767) { throw 'ChromiumBypassList exceeds the Windows command line limit.' }
     if ([string]::IsNullOrWhiteSpace($Value) -or $Value -match '["\x00-\x1f\x7f-\x9f\u2028\u2029]') {
         throw 'ChromiumBypassList must be non-empty and must not contain quotes, control characters or line separators.'
     }

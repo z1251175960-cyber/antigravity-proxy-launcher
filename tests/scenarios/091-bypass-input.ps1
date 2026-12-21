@@ -41,3 +41,8 @@ Scenario 'Surface invalid settings as a bypass-specific configuration context' {
     Equal $m.errorContext 'bypass_list'
     Equal $m.errorCode 'bypass_list_invalid'
 }
+
+Scenario 'Check the bypass field size before allocating token collections' {
+    Reject { ConvertTo-ChromiumBypassList ('a' * 32768) } 'ChromiumBypassList.*limit'
+    Equal (ConvertTo-ChromiumBypassList 'a; b ;,a') 'a;b'
+}

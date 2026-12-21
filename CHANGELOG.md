@@ -4515,3 +4515,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 91.0.9 - 2026-12-22
 
 - [Regression / bypass-input](docs/RELEASE-91.0.9.md): Surface invalid settings as a bypass-specific configuration context.
+
+## 91.0.10 - 2026-12-22
+
+- [Change / bypass-input](docs/RELEASE-91.0.10.md): Check the bypass field size before allocating token collections.
