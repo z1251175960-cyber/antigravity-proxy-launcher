@@ -54,3 +54,9 @@ Scenario 'Skip inaccessible CIM fields without discarding a later valid observat
     Equal $r.Count 1
     Equal $r[0].OwningProcess 77
 }
+
+Scenario 'Avoid looking up an unrelated port when candidates share an address' {
+    function Get-NetTCPConnection { Row -Port 20; Row -Port 21; Row -Port 22 }
+    Equal @(Get-LocalTcpListeners -LocalPort 99) @()
+    Equal (Get-LocalTcpListeners -LocalPort 21).LocalPort 21
+}
