@@ -6531,3 +6531,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 142.0.3 - 2026-12-22
 
 - [Regression / package-map](docs/RELEASE-142.0.3.md): Verify all mapped runtime sources exist and fit the package size policy.
+
+## 142.0.4 - 2026-12-22
+
+- [Regression / package-map](docs/RELEASE-142.0.4.md): Do not expose user settings even when a local profile exists beside the package inputs.

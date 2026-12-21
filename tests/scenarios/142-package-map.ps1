@@ -20,3 +20,9 @@ Scenario 'Verify all mapped runtime sources exist and fit the package size polic
         Check ($f -is [IO.FileInfo] -and $f.Length -gt 0 -and $f.Length -le 2MB)
     }
 }
+
+Scenario 'Do not expose user settings even when a local profile exists beside the package inputs' {
+    Fake-Source launcher.local.json 3
+    Reject { Get-LauncherPayloadFile $temp 'launcher.local.json' } 'Unknown portable'
+    Reject { Get-LauncherPayloadFile $temp '../private-fixture' } 'Unknown portable'
+}
