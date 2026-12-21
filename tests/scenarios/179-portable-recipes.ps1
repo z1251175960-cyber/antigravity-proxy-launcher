@@ -40,3 +40,10 @@ Scenario 'Verify the example and built-in defaults do not drift after packaging'
     Equal $LASTEXITCODE 0
     Equal ($r | ConvertFrom-Json).sameSettings $true
 }
+
+Scenario 'Run the documented structured argument form including a final empty argument' {
+    $r = & $planTool -ConfigPath $example -PlanOnly -ArgumentsJson '["two words",""]' -AsJson | ConvertFrom-Json
+    Equal $r.arguments.count 2
+    Equal $r.arguments.mode 'list'
+    Equal $r.argumentSource 'command_line'
+}
