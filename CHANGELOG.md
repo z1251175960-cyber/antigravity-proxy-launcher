@@ -7323,3 +7323,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 162.0.1 - 2026-12-22
 
 - [Change / profile-inheritance](docs/RELEASE-162.0.1.md): Persist NO_PROXY source selection in a profile. Preserve the default for old profiles and built-in settings.
+
+## 162.0.2 - 2026-12-22
+
+- [Regression / profile-inheritance](docs/RELEASE-162.0.2.md): Normalize allowed source spelling to a predictable enumeration.
