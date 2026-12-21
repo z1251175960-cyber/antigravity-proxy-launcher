@@ -16,3 +16,7 @@ Scenario 'Reject comments between values and after the closing bracket' {
     Reject-Arguments '["x",/*private-fixture*/"y"]'
     Reject-Arguments '["x"]//private-fixture'
 }
+
+Scenario 'Preserve literal date syntax and its original timezone spelling' {
+    Equal @(ConvertFrom-LauncherArgumentsJson '["\/Date(0)\/","2027-03-01T04:05:00+03:00"]') @('/Date(0)/','2027-03-01T04:05:00+03:00')
+}
