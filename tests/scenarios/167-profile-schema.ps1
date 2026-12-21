@@ -28,3 +28,11 @@ Scenario 'Match each documented default with the corresponding runtime type and 
         Check (-not [string]::IsNullOrWhiteSpace($keys.$k.description))
     }
 }
+
+Scenario 'Record the mutually exclusive argument representations without requiring both' {
+    Equal $keys.ArgumentList.type 'array'
+    Equal $keys.ArgumentList.items.type 'string'
+    Equal $schemaDoc.if.required @('ArgumentList')
+    Equal $schemaDoc.then.properties.Arguments.const ''
+    Check (-not $keys.ArgumentList.PSObject.Properties['default'])
+}
