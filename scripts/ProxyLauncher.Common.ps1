@@ -250,6 +250,47 @@ function Test-AntigravityExecutableName {
     return $true
 }
 
+function Get-AntigravityRegistryPaths {
+    foreach ($keyPath in @(
+        'HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\Antigravity.exe',
+        'HKLM:\Software\Microsoft\Windows\CurrentVersion\App Paths\Antigravity.exe',
+        'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths\Antigravity.exe'
+    )) {
+        try {
+            $key = Get-Item -LiteralPath $keyPath -ErrorAction Stop
+            $value = $key.GetValue('')
+            if ($value -isnot [string]) { continue }
+            $candidate = $value.Trim()
+            if ($candidate.Length -gt 1 -and $candidate.StartsWith('"') -and $candidate.EndsWith('"')) {
+                $candidate = $candidate.Substring(1,$candidate.Length-2)
+            }
+            # App Paths must point at an executable, not a command line.
+            if ($candidate -match '^[a-z]:[\\/]' -and (Test-AntigravityExecutableName $candidate)) { $candidate }
+        } catch { Write-Verbose 'An App Paths record was unavailable.' }
+    }
+}
+
+function Get-AntigravityInstallCandidates {
+    param([string]$LocalRoot = $env:LOCALAPPDATA, [string]$ProgramRoot = $env:ProgramFiles,
+          [string]$ProgramRootX86 = ${env:ProgramFiles(x86)}, [switch]$SkipRegistry)
+    $locations = @(
+        if ($LocalRoot) {
+            foreach ($name in 'Antigravity','Antigravity IDE','antigravity-ide') {
+                [IO.Path]::Combine($LocalRoot,'Programs',$name,'Antigravity.exe')
+            }
+        }
+        foreach ($base in $ProgramRoot,$ProgramRootX86) {
+            if ($base) { [IO.Path]::Combine($base,'Antigravity','Antigravity.exe') }
+        }
+        if (-not $SkipRegistry) { Get-AntigravityRegistryPaths }
+    )
+    $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($location in $locations) {
+        $path = $location.Replace('/','\')
+        if ((Test-AntigravityExecutableName $path) -and $seen.Add($path)) { $path }
+    }
+}
+
 function Find-AntigravityPath {
     [CmdletBinding()]
     param([string]$ExplicitPath = '')
@@ -264,32 +305,10 @@ function Find-AntigravityPath {
         } catch { Write-Verbose 'Explicit executable lookup failed.' }
         throw 'Antigravity.exe not found at the supplied AppPath.'
     }
-    $candidates = @(
-        (Join-Path $env:LOCALAPPDATA 'Programs\antigravity\Antigravity.exe'),
-        (Join-Path $env:LOCALAPPDATA 'Programs\Antigravity\Antigravity.exe'),
-        (Join-Path $env:LOCALAPPDATA 'Programs\Antigravity IDE\Antigravity.exe'),
-        (Join-Path $env:LOCALAPPDATA 'Programs\antigravity-ide\Antigravity.exe'),
-        (Join-Path $env:ProgramFiles 'Antigravity\Antigravity.exe')
-    )
-    if (${env:ProgramFiles(x86)}) {
-        $candidates += Join-Path ${env:ProgramFiles(x86)} 'Antigravity\Antigravity.exe'
-    }
-    foreach ($registryPath in @(
-        'HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\Antigravity.exe',
-        'HKLM:\Software\Microsoft\Windows\CurrentVersion\App Paths\Antigravity.exe',
-        'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths\Antigravity.exe'
-    )) {
-        try {
-            $registryApp = [string](Get-ItemPropertyValue -LiteralPath $registryPath -Name '(default)' -ErrorAction Stop)
-            if ($registryApp) { $candidates += $registryApp.Trim().Trim('"') }
-        } catch {
-            Write-Verbose "Antigravity App Paths lookup skipped for ${registryPath}: $($_.Exception.Message)"
-        }
-    }
-    foreach ($candidate in ($candidates | Select-Object -Unique)) {
-        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
-            return (Get-Item -LiteralPath $candidate).FullName
-        }
+    foreach ($candidate in (Get-AntigravityInstallCandidates)) {
+        if (-not (Test-AntigravityExecutableName $candidate)) { continue }
+        try { return Find-AntigravityPath -ExplicitPath $candidate }
+        catch { continue }
     }
     throw 'Antigravity.exe not found. Pass -AppPath with an absolute path.'
 }

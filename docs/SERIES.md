@@ -55,3 +55,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 130 | [shareable-diagnostic](RELEASE-130.0.1.md) | Provide a shareable diagnostic summary without machine or endpoint identifiers | [tests](../tests/scenarios/130-shareable-diagnostic.ps1) |
 | 131 | [diagnostic-errors](RELEASE-131.0.1.md) | Return structured input errors from the JSON diagnostic command | [tests](../tests/scenarios/131-diagnostic-errors.ps1) |
 | 132 | [executable-path](RELEASE-132.0.1.md) | Fix path disclosure and unsafe executable lookup in explicit app selection | [tests](../tests/scenarios/132-executable-path.ps1) |
+| 133 | [app-discovery](RELEASE-133.0.1.md) | Fix missing installation roots and validate registered application paths | [tests](../tests/scenarios/133-app-discovery.ps1) |

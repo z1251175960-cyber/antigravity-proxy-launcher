@@ -6159,3 +6159,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 132.0.10 - 2026-12-22
 
 - [Regression / executable-path](docs/RELEASE-132.0.10.md): Keep JSON launcher error output free of a supplied local path.
+
+## 133.0.1 - 2026-12-22
+
+- [Fix / app-discovery](docs/RELEASE-133.0.1.md): Fix missing installation roots and validate registered application paths. Handle an empty set of installation roots without building relative candidates.
