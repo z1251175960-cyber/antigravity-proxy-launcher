@@ -56,3 +56,10 @@ Scenario 'Skip nonexistent earlier files while keeping literal names in a later 
     function Get-AntigravityInstallCandidates { Join-Path $temp 'absent\Antigravity.exe'; $app }
     Equal (Find-AntigravityPath) $app
 }
+
+Scenario 'Do not auto-select an unrelated file even if an inventory source returns it' {
+    $unrelated = Join-Path $temp 'other.exe'
+    [IO.File]::WriteAllText($unrelated,'fixture only')
+    function Get-AntigravityInstallCandidates { $unrelated }
+    Reject { Find-AntigravityPath } 'not found'
+}
