@@ -5219,3 +5219,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 109.0.5 - 2026-12-22
 
 - [Regression / report-budget](docs/RELEASE-109.0.5.md): Keep attempts and rejected totals distinct from omitted candidates.
+
+## 109.0.6 - 2026-12-22
+
+- [Regression / report-budget](docs/RELEASE-109.0.6.md): Record the actual per-attempt allowance in the report.

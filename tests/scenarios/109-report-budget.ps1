@@ -59,3 +59,11 @@ Scenario 'Keep attempts and rejected totals distinct from omitted candidates' {
     Equal $r.discoveredCandidateCount 3
     Equal $r.allCandidatesRejected $false
 }
+
+Scenario 'Record the actual per-attempt allowance in the report' {
+    $r = Report-Slice @(350,170,100)
+    Equal $r.Timeouts @(350,170,100)
+    Equal @($r.Summary.attempts.timeoutMilliseconds) @(350,170,100)
+    Equal $r.Summary.budgetExhausted $false
+    Equal $r.Summary.allCandidatesRejected $true
+}
