@@ -7335,3 +7335,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 162.0.4 - 2026-12-22
 
 - [Regression / profile-inheritance](docs/RELEASE-162.0.4.md): Require a real JSON string rather than booleans, integers or null.
+
+## 162.0.5 - 2026-12-22
+
+- [Regression / profile-inheritance](docs/RELEASE-162.0.5.md): Use profile inheritance in the offline preview without registry access.

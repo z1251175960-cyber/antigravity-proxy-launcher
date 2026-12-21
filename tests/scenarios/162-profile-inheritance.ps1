@@ -38,3 +38,9 @@ Scenario 'Require a real JSON string rather than booleans, integers or null' {
         Equal $r.noProxySource $null
     }
 }
+
+Scenario 'Use profile inheritance in the offline preview without registry access' {
+    function Get-ItemProperty { throw 'no live source' }
+    $null = Select-Rules '{"NoProxySource":"Process"}'
+    Equal (& $startTool -PlanOnly -ConfigPath $file -AsJson | ConvertFrom-Json).noProxySource 'Process'
+}
