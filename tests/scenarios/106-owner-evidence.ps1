@@ -46,3 +46,9 @@ Scenario 'Reject a namesake library or script masquerading as an executable base
         Equal $e.PathMatched $false
     }
 }
+
+Scenario 'Reject relative, control-bearing and non-text process path observations' {
+    foreach ($s in 'mihomo.exe','C:relative\mihomo.exe',"C:\bad`n\mihomo.exe",42) {
+        Equal (Evidence (Record -Path $s)).Recognized $false
+    }
+}
