@@ -7607,3 +7607,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 169.0.2 - 2026-12-22
 
 - [Regression / install-profile](docs/RELEASE-169.0.2.md): Preview the file-backed shortcut without writing it or checking application existence.
+
+## 169.0.3 - 2026-12-22
+
+- [Regression / install-profile](docs/RELEASE-169.0.3.md): Expose profile pin presence in metadata without revealing the command.

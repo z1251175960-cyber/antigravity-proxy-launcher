@@ -32,3 +32,13 @@ Scenario 'Preview the file-backed shortcut without writing it or checking applic
     Equal $r.configPathPinned $true
     Check (-not [IO.File]::Exists($r.shortcutPath))
 }
+
+Scenario 'Expose profile pin presence in metadata without revealing the command' {
+    $null = Profile-Shortcut 'meta.lnk'
+    $json = & $inspect -ShortcutDirectory $temp -ShortcutName 'meta.lnk' -AsJson
+    Check ($json -notmatch 'private-fixture|43210')
+    $r = $json | ConvertFrom-Json
+    Equal $r.ownedByProject $true
+    Equal $r.configPathPinned $true
+    Equal $r.appPathPinned $false
+}
