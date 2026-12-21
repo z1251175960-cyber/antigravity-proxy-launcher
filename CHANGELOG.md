@@ -4775,3 +4775,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 98.0.4 - 2026-12-22
 
 - [Regression / bypass-environment](docs/RELEASE-98.0.4.md): Filter Unicode line separators before Trim can discard them.
+
+## 98.0.5 - 2026-12-22
+
+- [Regression / bypass-environment](docs/RELEASE-98.0.5.md): Ignore an empty input set and strings with separators only.

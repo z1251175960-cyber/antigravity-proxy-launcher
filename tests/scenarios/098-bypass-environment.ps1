@@ -15,3 +15,7 @@ Scenario 'Allow tab padding while excluding tabs inside a hostname' {
 Scenario 'Filter Unicode line separators before Trim can discard them' {
     Equal @(ConvertFrom-NoProxyValue -Values ('safe.test;'+[char]0x2028+'line;other'+[char]0x2029)) @('safe.test')
 }
+
+Scenario 'Ignore an empty input set and strings with separators only' {
+    Equal @(ConvertFrom-NoProxyValue -Values @($null,'',' ;, ;')) @()
+}
