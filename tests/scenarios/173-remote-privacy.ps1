@@ -36,3 +36,8 @@ Scenario 'Do not disclose local paths or custom server addresses' {
         Equal (Mask $url) '[configured]'
     }
 }
+
+Scenario 'Anchor the GitHub authority rather than accepting suffix and prefix lookalikes' {
+    Equal (Mask 'https://github.com.private-fixture.test/org/repo') '[configured]'
+    Equal (Mask 'https://private-fixture.github.com/org/repo') '[configured]'
+}
