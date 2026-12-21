@@ -25,3 +25,10 @@ Scenario 'Check target lengths before building a request' {
     Reject { ConvertTo-ProxyProbeTarget 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.test:443' } '^ProxyProbeTarget'
     Reject { ConvertTo-ProxyProbeTarget 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:443' } '^ProxyProbeTarget'
 }
+
+Scenario 'Only allow explicit ports in range' {
+    Reject { ConvertTo-ProxyProbeTarget 'one.test:0' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget 'one.test:65536' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget 'one.test' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget 'one.test:' } '^ProxyProbeTarget'
+}
