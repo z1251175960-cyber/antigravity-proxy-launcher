@@ -1,8 +1,9 @@
 [CmdletBinding()]
-param()
+param([switch]$Live)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
+$testEngine = (Get-Process -Id $PID).Path
 $common = Join-Path $root 'scripts\ProxyLauncher.Common.ps1'
 . $common
 
@@ -11,35 +12,27 @@ $common = Join-Path $root 'scripts\ProxyLauncher.Common.ps1'
 Write-Host '[1/6] PowerShell parse checks'
 $version = Get-LauncherVersion
 Assert ($version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'bounded semantic version helper'
-foreach ($file in Get-ChildItem (Join-Path $root 'scripts') -Filter '*.ps1' -File) {
+$scriptRoots = @((Join-Path $root 'scripts'), $PSScriptRoot)
+foreach ($file in Get-ChildItem -LiteralPath $scriptRoots -Filter '*.ps1' -File) {
     $tokens = $null
     $errors = $null
     [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
-    Assert ($errors.Count -eq 0) "$($file.Name): $($errors | ForEach-Object Message -join '; ')"
+    Assert ($errors.Count -eq 0) "$($file.Name): $(($errors | ForEach-Object Message) -join '; ')"
 }
 
 Write-Host '[2/6] Antigravity path validation'
 $exampleConfig = Get-Content -LiteralPath (Join-Path $root 'launcher.example.json') -Raw | ConvertFrom-Json
 Assert ($exampleConfig.SchemaVersion -eq 1 -and $exampleConfig.ProxyTimeoutMilliseconds -eq 1500 -and $exampleConfig.ChromiumBypassList) 'example configuration schema'
-$foundApp = $null
-try { $foundApp = Find-AntigravityPath } catch { Write-Host '  Antigravity is not installed in this test environment; using a fixture.' }
-$fixtureApp = $null
-$fixtureDir = $null
-if (-not $foundApp) {
-    $fixtureDir = Join-Path ([IO.Path]::GetTempPath()) "antigravity-fixture-$PID"
-    New-Item -ItemType Directory -Path $fixtureDir -Force | Out-Null
+$fixtureDir = New-LauncherTestDirectory
+try {
     $fixtureApp = Join-Path $fixtureDir 'Antigravity.exe'
     Set-Content -LiteralPath $fixtureApp -Value 'fixture' -Encoding ASCII
     $foundApp = Find-AntigravityPath -ExplicitPath $fixtureApp
-}
-Assert ([IO.Path]::GetFileName($foundApp) -ieq 'Antigravity.exe') 'app path resolution'
-$pathRejected = $false
-try { Find-AntigravityPath -ExplicitPath 'relative\Antigravity.exe' | Out-Null } catch { $pathRejected = $true }
-Assert $pathRejected 'relative app path must be rejected'
-if ($fixtureDir -and (Test-Path -LiteralPath $fixtureDir)) { Remove-Item -LiteralPath $fixtureDir -Recurse -Force }
-
-$tempConfig = Join-Path ([IO.Path]::GetTempPath()) "antigravity-config-test-$PID.json"
-try {
+    Assert ($foundApp -eq $fixtureApp) 'app path resolution'
+    $pathRejected = $false
+    try { Find-AntigravityPath -ExplicitPath 'relative\Antigravity.exe' | Out-Null } catch { $pathRejected = $true }
+    Assert $pathRejected 'relative app path must be rejected'
+    $tempConfig = Join-Path $fixtureDir 'launcher.json'
     Set-Content -LiteralPath $tempConfig -Value '{"SchemaVersion":1,"Proxy":"http://127.0.0.1:7890","StartupTimeoutSeconds":30,"ProxyTimeoutMilliseconds":2500,"ProxyProbeTarget":"example.test:8443","ChromiumBypassList":"localhost;example.test"}' -Encoding UTF8
     $loaded = Read-LauncherConfig -Path $tempConfig
     Assert ($loaded.Proxy -eq 'http://127.0.0.1:7890' -and $loaded.StartupTimeoutSeconds -eq 30 -and $loaded.ProxyTimeoutMilliseconds -eq 2500) 'configuration loading'
@@ -54,7 +47,7 @@ try {
     Assert $configRejected 'unknown configuration field must be rejected'
     Set-Content -LiteralPath $tempConfig -Value '{"SchemaVersion":1,"Proxy":"http://127.0.0.1:7890","UseChromiumProxy":false,"ProxyTimeoutMilliseconds":2500,"ProxyProbeTarget":"example.test:8443","ChromiumBypassList":"localhost;example.test"}' -Encoding UTF8
     $statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
-    $configuredStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy 'http://127.0.0.1:7890' -ConfigPath $tempConfig -AsJson | ConvertFrom-Json
+    $configuredStatus = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy 'http://127.0.0.1:1' -ConfigPath $tempConfig -SkipAppCheck -AsJson | ConvertFrom-Json
     Assert ($configuredStatus.configLoaded -and $configuredStatus.configPathResolved -eq (Resolve-Path -LiteralPath $tempConfig).Path -and $configuredStatus.configSchemaVersion -eq 1 -and $configuredStatus.useChromiumProxy -eq $false -and $configuredStatus.proxyTimeoutMilliseconds -eq 2500 -and $configuredStatus.proxyProbeTarget -eq 'example.test:8443' -and $configuredStatus.chromiumBypassList -eq 'localhost;example.test') 'status should load and report launcher configuration'
     Assert ($configuredStatus.proxyProbeTargetNormalized -eq 'example.test:8443' -and $configuredStatus.proxyProbeTargetInput -eq 'example.test:8443') 'status should retain normalized probe target metadata'
     Set-Content -LiteralPath $tempConfig -Value '{"SchemaVersion":2}' -Encoding UTF8
@@ -70,13 +63,14 @@ try {
     Set-Content -LiteralPath $tempConfig -Value '{"unknown":true}' -Encoding UTF8
     $invalidMetadata = Get-LauncherConfigMetadata -Path $tempConfig
     Assert (-not $invalidMetadata.loaded -and $invalidMetadata.errorCode -eq 'configuration_invalid' -and $invalidMetadata.errorContext -eq 'unknown_field') 'configuration metadata should expose a stable error context'
-    $invalidStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy 'http://127.0.0.1:1' -ConfigPath $tempConfig -AsJson | ConvertFrom-Json
+    $invalidStatus = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy 'http://127.0.0.1:1' -ConfigPath $tempConfig -AsJson | ConvertFrom-Json
     Assert ($invalidStatus.configErrorCode -eq 'configuration_invalid' -and $invalidStatus.configErrorContext -eq 'unknown_field') 'status should expose a stable configuration error context'
 } finally {
-    if (Test-Path -LiteralPath $tempConfig) { Remove-Item -LiteralPath $tempConfig -Force }
+    Remove-LauncherTestDirectory $fixtureDir
 }
-$boundedFile = Join-Path ([IO.Path]::GetTempPath()) "antigravity-bounded-test-$PID.txt"
+$fixtureDir = New-LauncherTestDirectory
 try {
+    $boundedFile = Join-Path $fixtureDir 'bounded.txt'
     Set-Content -LiteralPath $boundedFile -Value ('x' * 2048) -Encoding ASCII
     $boundedRejected = $false
     try { Read-BoundedTextFile -Path $boundedFile -MaxBytes 1024 -RetryCount 5 | Out-Null } catch { $boundedRejected = $true }
@@ -84,7 +78,7 @@ try {
     Set-Content -LiteralPath $boundedFile -Value 'retry-safe' -Encoding UTF8
     Assert ((Read-BoundedTextFile -Path $boundedFile -RetryCount 1 -RetryDelayMilliseconds 1).Trim() -eq 'retry-safe') 'bounded text retry read'
 } finally {
-    if (Test-Path -LiteralPath $boundedFile) { Remove-Item -LiteralPath $boundedFile -Force }
+    Remove-LauncherTestDirectory $fixtureDir
 }
 
 Write-Host '[3/6] Proxy URL validation'
@@ -133,7 +127,8 @@ Assert $nullJsonRejected 'JSON argument list must reject null items'
 $malformedJsonRejected = $false
 try { ConvertFrom-LauncherArgumentsJson -Json '["unterminated]' | Out-Null } catch { $malformedJsonRejected = $true }
 Assert $malformedJsonRejected 'JSON argument list must reject malformed JSON'
-$backupRoot = Join-Path ([IO.Path]::GetTempPath()) "antigravity-backup-test-$PID.lnk"
+$fixtureDir = New-LauncherTestDirectory
+$backupRoot = Join-Path $fixtureDir 'backup.lnk'
 try {
     $backupPath = Get-UniqueBackupPath -TargetPath $backupRoot
     Assert ($backupPath -eq "$backupRoot.bak") 'first shortcut backup path'
@@ -141,7 +136,7 @@ try {
     $backupPath2 = Get-UniqueBackupPath -TargetPath $backupRoot
     Assert ($backupPath2 -eq "$backupRoot.bak.1") 'backup path must not overwrite existing backup'
 } finally {
-    Get-ChildItem -LiteralPath ([IO.Path]::GetDirectoryName($backupRoot)) -Filter (([IO.Path]::GetFileName($backupRoot)) + '.bak*') -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+    Remove-LauncherTestDirectory $fixtureDir
 }
 $safeShortcut = Get-DesktopShortcutPath -ShortcutName 'Antigravity (Auto Proxy).lnk'
 Assert ($safeShortcut -eq (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Antigravity (Auto Proxy).lnk')) 'desktop shortcut path resolution'
@@ -192,16 +187,6 @@ Assert ($orderedCandidates.Count -eq 2 -and $orderedCandidates[0].Port -eq 7896 
 Assert ((ConvertFrom-ClashPortValue -Value '"7897"') -eq 7897) 'quoted Clash port parsing'
 Assert ((ConvertFrom-ClashPortValue -Value "'7898'") -eq 7898) 'single-quoted Clash port parsing'
 Assert ($null -eq (ConvertFrom-ClashPortValue -Value '70000')) 'invalid Clash port range'
-$discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds 100 -ConnectTarget 'example.test:8443'
-Assert ($null -ne $discoveryReport.attempts -and $discoveryReport.candidateCount -ge 0 -and $discoveryReport.timeoutMilliseconds -eq 100) 'proxy discovery report shape'
- $boundedDiscoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds 100 -ConnectTarget 'example.test:8443' -MaxCandidates 1
-Assert ($boundedDiscoveryReport.candidateLimit -eq 1 -and $boundedDiscoveryReport.candidateCount -le 1 -and $boundedDiscoveryReport.discoveredCandidateCount -ge $boundedDiscoveryReport.candidateCount) 'proxy discovery candidate bound'
-if (@($discoveryReport.attempts).Count -gt 0) {
-Assert ($discoveryReport.attempts[0].ordinal -eq 1 -and $discoveryReport.attempts[0].sourceCount -ge 1 -and $discoveryReport.attempts[0].scheme -and $discoveryReport.attempts[0].identity -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'protocolCode' -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'ownerProcessName' -and $discoveryReport.attempts[0].PSObject.Properties.Name -contains 'listenerCount' -and $discoveryReport.attempts[0].elapsedMilliseconds -ge 0) 'discovery attempts should expose ordering, sources, owner, transport details, and timing'
-}
-Assert ($discoveryReport.elapsedMilliseconds -ge 0) 'discovery report should expose bounded total timing'
-Assert ($discoveryReport.rejectedCount -eq ($discoveryReport.candidateCount - $discoveryReport.acceptedCount) -and $discoveryReport.hasAcceptedCandidate -eq ($discoveryReport.acceptedCount -gt 0)) 'discovery report should expose stable summary fields'
-Assert ($null -ne $discoveryReport.protocolCodeCounts) 'discovery report should expose protocol code aggregation'
 $probeTarget = ConvertTo-ProxyProbeTarget -Target 'example.test:8443'
 Assert ($probeTarget -eq 'example.test:8443') 'proxy probe target parsing'
 Assert ((ConvertTo-ProxyProbeTarget -Target 'WWW.Example.TEST:443') -eq 'www.example.test:443') 'proxy probe hostname normalization'
@@ -226,7 +211,7 @@ try { Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds 99 | Out-Null } catch
 Assert $timeoutRejected 'proxy timeout helper must reject values below the safety bound'
 Assert ((Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds 500) -eq 500) 'proxy timeout helper should preserve valid values'
 $failureStatusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
-$failureStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $failureStatusScript -Proxy 'http://127.0.0.1:1' -ProxyTimeoutMilliseconds 100 -NoConfig -AsJson | ConvertFrom-Json
+$failureStatus = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $failureStatusScript -Proxy 'http://127.0.0.1:1' -ProxyTimeoutMilliseconds 100 -NoConfig -AsJson | ConvertFrom-Json
 Assert ($failureStatus.proxyErrorCode -eq 'proxy_listener_invalid') 'status structured proxy failure code'
 $rejected = $false
 try { ConvertTo-ProxyUri -Proxy 'http://example.invalid:8080' | Out-Null } catch { $rejected = $true }
@@ -243,9 +228,6 @@ $remoteValidation = Get-ProxyListenerValidation -Candidate ([pscustomobject]@{
     Port = 8080
 })
 Assert (-not $remoteValidation.Ok -and $remoteValidation.Reason -eq 'non_local_host') 'listener validation should explain remote rejection'
-$remoteProtocolRejected = $false
-try { Resolve-LocalProxy -Proxy 'http://example.invalid:8080' -AllowRemoteProxy -TimeoutMilliseconds 100 | Out-Null } catch { $remoteProtocolRejected = $_.Exception.Message -match 'Remote proxy protocol validation failed' }
-Assert $remoteProtocolRejected 'remote proxy mode must still validate the protocol'
 & (Join-Path $PSScriptRoot 'Test-Protocols.ps1')
 & (Join-Path $PSScriptRoot 'Test-Resolution.ps1')
 
@@ -265,22 +247,24 @@ $orderedNoProxyB = @(ConvertTo-DeterministicNoProxyTokens -Values @('example.tes
 Assert (($orderedNoProxyA -join ',') -ceq ($orderedNoProxyB -join ',') -and $orderedNoProxyA.Count -eq 3) 'NO_PROXY normalization must be deterministic'
 & (Join-Path $PSScriptRoot 'Test-Shortcuts.ps1')
 $workflowScript = Join-Path $root 'scripts\Test-Workflow.ps1'
-$workflowCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $workflowScript | ConvertFrom-Json
+$workflowCheck = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $workflowScript | ConvertFrom-Json
 Assert ($workflowCheck.valid -and $workflowCheck.dynamicShellExpression -eq $false) 'static workflow check'
 Assert ($workflowCheck.missing.Count -eq 0) 'workflow policy requirements'
 Assert ($workflowCheck.unsafeTrigger -eq $false) 'workflow must not use pull_request_target'
 Assert ($workflowCheck.missingJobs.Count -eq 0 -and $workflowCheck.releaseGateNeedsBoth) 'workflow required job graph'
 Assert $workflowCheck.concurrencyConfigured 'workflow should cancel superseded runs'
 Assert ($workflowCheck.timeoutPolicyConfigured -and $workflowCheck.timeoutCount -eq 3 -and $workflowCheck.readOnlyPermissions) 'workflow timeout and permission policy'
-$contractScript = Join-Path $root 'scripts\Test-JsonContract.ps1'
-$contractCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $contractScript -AsJson | ConvertFrom-Json
-Assert ($contractCheck.valid -and $contractCheck.status.Count -eq 2 -and $contractCheck.launcherError.Count -eq 2) 'cross-PowerShell JSON contract'
-Assert ($contractCheck.status[0].paths.Count -gt $contractCheck.status[0].properties.Count -and $contractCheck.launcherError[0].paths.Count -eq $contractCheck.launcherError[0].properties.Count) 'nested JSON contract paths'
+if (Get-Command pwsh.exe -ErrorAction SilentlyContinue) {
+    $contractScript = Join-Path $root 'scripts\Test-JsonContract.ps1'
+    $contractCheck = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $contractScript -AsJson | ConvertFrom-Json
+    Assert ($contractCheck.valid -and $contractCheck.status.Count -eq 2 -and $contractCheck.launcherError.Count -eq 2) 'cross-PowerShell JSON contract'
+    Assert ($contractCheck.status[0].paths.Count -gt $contractCheck.status[0].properties.Count -and $contractCheck.launcherError[0].paths.Count -eq $contractCheck.launcherError[0].properties.Count) 'nested JSON contract paths'
+}
 $documentationScript = Join-Path $root 'scripts\Test-Documentation.ps1'
-$documentationCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $documentationScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -AsJson | ConvertFrom-Json
+$documentationCheck = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $documentationScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -AsJson | ConvertFrom-Json
 Assert ($documentationCheck.valid -and $documentationCheck.releaseDocumentHeading -and $documentationCheck.testingGuideMentionsReleaseGate -and $documentationCheck.testingGuideMentionsBothHosts) 'version and documentation consistency'
 $healthScript = Join-Path $root 'scripts\Get-RepositoryHealth.ps1'
-$health = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $healthScript -AsJson | ConvertFrom-Json
+$health = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $healthScript -AsJson | ConvertFrom-Json
 Assert ($health.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -and $health.trackedFileCount -gt 5 -and $health.head) 'repository health summary'
 Assert ($health.PSObject.Properties.Name -contains 'headTags' -and $health.PSObject.Properties.Name -contains 'upstreamRelation' -and $health.upstreamRelation -in @('in_sync', 'ahead', 'behind', 'diverged', 'unavailable')) 'repository health relation metadata'
 Assert ($health.PSObject.Properties.Name -contains 'originUrl' -and $health.PSObject.Properties.Name -contains 'upstreamUrl' -and $health.remoteProvenance -in @('origin_and_upstream', 'origin_only', 'unavailable')) 'repository remote provenance metadata'
@@ -290,9 +274,9 @@ if ($health.upstreamAvailable) {
     Assert ($null -eq $health.upstreamHead -and $null -eq $health.aheadOfUpstream -and $null -eq $health.behindUpstream) 'repository health should tolerate an absent optional upstream ref'
 }
 $metadataScript = Join-Path $root 'scripts\Test-ReleaseMetadata.ps1'
-$releaseMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $metadataScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -AsJson | ConvertFrom-Json
+$releaseMetadata = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $metadataScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -AsJson | ConvertFrom-Json
 Assert ($releaseMetadata.versionMatches -and $releaseMetadata.changelogEntry -and $releaseMetadata.tagName) 'release metadata summary'
-$priorTagMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $metadataScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -TagName v1.2.6 -AsJson | ConvertFrom-Json
+$priorTagMetadata = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $metadataScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -TagName v1.2.6 -AsJson | ConvertFrom-Json
 Assert ($priorTagMetadata.tagExists -and $priorTagMetadata.tagType -eq 'tag' -and $priorTagMetadata.tagAnnotated -and $priorTagMetadata.tagSubject -and $priorTagMetadata.tagSubjectContract) 'annotated release tag metadata'
 $releaseScript = Join-Path $root 'scripts\Test-Release.ps1'
 $releaseSource = Get-Content -LiteralPath $releaseScript -Raw
@@ -310,71 +294,32 @@ try {
 Write-Host '[5/6] Environment injection without parent mutation'
 & (Join-Path $PSScriptRoot 'Test-LauncherArguments.ps1')
 $before = [Environment]::GetEnvironmentVariable('HTTP_PROXY', 'Process')
-$output = Join-Path ([IO.Path]::GetTempPath()) "antigravity-launch-test-$PID.txt"
+$fixtureDir = New-LauncherTestDirectory
+$output = Join-Path $fixtureDir 'child.txt'
 try {
-    $args = '/d /c echo %HTTP_PROXY%>"' + $output + '"'
+    $rawArguments = '/d /c echo %HTTP_PROXY%>"' + $output + '"'
     $child = $null
-    $child = Start-AntigravityWithProxy -AppPath $env:ComSpec -ProxyUrl 'http://127.0.0.1:7890' -Arguments $args
+    $child = Start-AntigravityWithProxy -AppPath $env:ComSpec -ProxyUrl 'http://127.0.0.1:7890' -Arguments $rawArguments
     if (-not $child.WaitForExit(5000)) { throw 'test child did not exit' }
     Assert ((Get-Content -LiteralPath $output -Raw).Trim() -eq 'http://127.0.0.1:7890') 'child did not inherit HTTP_PROXY'
     Assert ([Environment]::GetEnvironmentVariable('HTTP_PROXY', 'Process') -eq $before) 'parent HTTP_PROXY changed'
 } finally {
     if ($child) { $child.Dispose() }
-    if (Test-Path -LiteralPath $output) { Remove-Item -LiteralPath $output -Force }
+    Remove-LauncherTestDirectory $fixtureDir
 }
 
-Write-Host '[6/6] Live auto-discovery (informational)'
-$savedEnvironmentProxyValues = @{}
-try {
-    foreach ($name in 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy') {
-        $savedEnvironmentProxyValues[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
-        [Environment]::SetEnvironmentVariable($name, $null, 'Process')
-    }
-    $env:HTTP_PROXY = 'http://127.0.0.1:7899'
-    $environmentCandidates = @(Get-ProxyCandidates | Where-Object { $_.Uri.Port -eq 7899 })
-    Assert ($environmentCandidates.Count -eq 1 -and @($environmentCandidates[0].Sources) -contains 'Environment: HTTP_PROXY') 'environment proxy discovery'
-} finally {
-    foreach ($name in $savedEnvironmentProxyValues.Keys) { [Environment]::SetEnvironmentVariable($name, $savedEnvironmentProxyValues[$name], 'Process') }
-}
-try {
-    $allCandidates = @(Get-ProxyCandidates)
-    foreach ($discovered in $allCandidates) {
-        Assert (@($discovered.Sources).Count -gt 0) 'discovered candidate must retain source metadata'
-    }
-    foreach ($socksCandidate in ($allCandidates | Where-Object Source -match 'socks-port')) {
-        Assert ($socksCandidate.Uri.Scheme -eq 'socks5') 'Clash socks-port must remain a SOCKS5 candidate'
-    }
-    $candidate = Resolve-LocalProxy
-    $protocol = Test-ProxyProtocol -Candidate $candidate
-    Assert $protocol.Ok "live proxy protocol handshake failed: $($protocol.Detail)"
-    $startScript = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
-    $launchJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -ValidateOnly -AsJson | ConvertFrom-Json
-Assert ($launchJson.resultSchemaVersion -eq 1 -and $launchJson.resultType -eq 'launcher' -and @($launchJson.proxyEnvironmentVariables) -contains 'HTTP_PROXY' -and @($launchJson.proxyEnvironmentVariables) -contains 'NO_PROXY' -and $launchJson.proxyValidation.Ok -and $launchJson.proxyValidation.ProtocolCode -eq 'ok' -and $launchJson.proxyTransportScheme -eq $candidate.Uri.Scheme -and $launchJson.proxyIdentity -eq (Get-ProxyCandidateIdentity -Candidate $candidate) -and $launchJson.proxySourceCount -ge 1 -and $launchJson.validateOnly -eq $true -and $launchJson.proxyPort -eq $candidate.Port -and $launchJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'structured launcher output'
-    $statusDetailed = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson | ConvertFrom-Json
-    Assert ($null -ne $statusDetailed.proxyListenerValidation -and $statusDetailed.proxyListenerValidation.Ok -and $statusDetailed.proxyValidationOk -and $statusDetailed.proxyValidationReason -eq 'validated' -and $statusDetailed.proxyListenerCount -ge 1 -and $statusDetailed.proxyIdentity -eq (Get-ProxyCandidateIdentity -Candidate $candidate)) 'status listener validation and identity details'
-    $proxyOnlyStatus = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -SkipAppCheck -AsJson | ConvertFrom-Json
-    Assert ($proxyOnlyStatus.healthScope -eq 'proxy_only' -and $proxyOnlyStatus.healthy) 'skip app check should use proxy-only health semantics'
-    $statusWithDiscovery = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -AsJson -IncludeDiscoveryReport | ConvertFrom-Json
-    Assert ($null -ne $statusWithDiscovery.discoveryReport -and $statusWithDiscovery.discoveryReport.candidateCount -ge 0) 'status discovery report'
-    $diagnoseLive = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'scripts\diagnose.ps1') -Proxy $candidate.Uri.AbsoluteUri -EndpointUrl 'https://example.invalid/token' -ProxyTimeoutMilliseconds 100 -RequestTimeoutSeconds 1 -AsJson | ConvertFrom-Json
-    Assert ($diagnoseLive.selectedProxyIdentity -eq (Get-ProxyCandidateIdentity -Candidate $candidate) -and $diagnoseLive.selectedProxyTransportScheme -eq $candidate.Uri.Scheme -and $diagnoseLive.selectedProxyPort -eq $candidate.Port) 'diagnose should report selected proxy identity metadata'
-    $statusCompact = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy $candidate.Uri.AbsoluteUri -NoConfig -Compact
-    Assert (($statusCompact -join "`n") -match 'healthy=') 'compact status summary'
-    Write-Host "  $($candidate.Uri.AbsoluteUri) from $($candidate.Source)"
-} catch {
-    Write-Warning "No live proxy was available; static tests still passed: $($_.Exception.Message)"
-}
-
+Write-Host '[6/6] Status, diagnostics and release artifacts'
+if ($Live) { & (Join-Path $PSScriptRoot 'Test-LiveProxy.ps1') }
 $statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
-$statusJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -AsJson | ConvertFrom-Json
+$statusJson = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -Proxy 'http://127.0.0.1:1' -NoConfig -AsJson | ConvertFrom-Json
 Assert ($statusJson.resultSchemaVersion -eq 1 -and $statusJson.resultType -eq 'status' -and $statusJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'status version reporting'
 Assert ($null -ne $statusJson.persistentProxyVariables) 'status persistent proxy summary'
-$statusSkipped = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -NoConfig -Proxy 'http://127.0.0.1:1' -SkipAppCheck -AsJson | ConvertFrom-Json
+$statusSkipped = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $statusScript -NoConfig -Proxy 'http://127.0.0.1:1' -SkipAppCheck -AsJson | ConvertFrom-Json
 Assert ($statusSkipped.appCheckSkipped -and $statusSkipped.healthScope -eq 'proxy_only' -and -not $statusSkipped.appFound -and $null -eq $statusSkipped.appError) 'status should support skipping optional app discovery'
 Assert ((@($statusSkipped.healthCriteria) -contains 'proxy_protocol') -and $statusSkipped.healthChecks.proxyProtocol -eq $false) 'proxy-only status should expose matching health criteria'
 Assert ($statusSkipped.noProxyTokenCount -ge 3 -and $statusSkipped.noProxyHasLocalhost -and $statusSkipped.noProxyHasLoopbackIpv4 -and $statusSkipped.noProxyHasLoopbackIpv6) 'status should report safe NO_PROXY metadata'
 $startScript = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
-$launcherErrorLines = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy 'http://127.0.0.1:1' -ProxyTimeoutMilliseconds 100 -NoConfig -ValidateOnly -AsJson 2>$null)
+$launcherErrorLines = @(& $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $startScript -Proxy 'http://127.0.0.1:1' -ProxyTimeoutMilliseconds 100 -NoConfig -ValidateOnly -AsJson 2>$null)
 $launcherErrorExit = $LASTEXITCODE
 $launcherError = ($launcherErrorLines -join "`n") | ConvertFrom-Json
 Assert ($launcherErrorExit -ne 0 -and $launcherError.resultSchemaVersion -eq 1 -and $launcherError.resultType -eq 'error' -and $launcherError.errorCode -eq 'proxy_listener_invalid') 'launcher JSON errors should be structured'
@@ -383,7 +328,7 @@ $diagnoseScript = Join-Path $root 'scripts\diagnose.ps1'
 $savedErrorActionPreference = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
 try {
-    $diagnoseFailure = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $diagnoseScript -EndpointUrl 'http://example.invalid/token' -AsJson 2>&1)
+    $diagnoseFailure = @(& $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $diagnoseScript -EndpointUrl 'http://example.invalid/token' -AsJson 2>&1)
     $diagnoseExitCode = $LASTEXITCODE
 } finally {
     $ErrorActionPreference = $savedErrorActionPreference

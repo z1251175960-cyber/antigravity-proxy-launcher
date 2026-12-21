@@ -37,7 +37,10 @@ try {
     Assert ($row.proxyErrorCode -eq 'proxy_auth_required' -and $row.proxyError -notmatch '{{PASSWORD_n2vrbadr}}' -and $null -eq $row.proxyUrl) 'failed endpoint must not be selected'
     $failedLaunch = & $start -ValidateOnly @options | ConvertFrom-Json
     Assert ($failedLaunch.resultType -eq 'error' -and $failedLaunch.errorCode -eq 'proxy_auth_required' -and $failedLaunch.message -notmatch '{{PASSWORD_n2vrbadr}}') 'authentication error for explicit protocol-only mode'
-    Assert ($server.Requests.Count -eq 2) 'one request per rejected invocation'
+    $rejected = $false
+    try { $null = Resolve-LocalProxy -Proxy $server.Candidate.Uri.AbsoluteUri -AllowRemoteProxy }
+    catch { $rejected = $_.Exception.Message -match '^Remote proxy protocol validation failed' }
+    Assert ($rejected -and $server.Requests.Count -eq 3) 'plain resolver still throws after one rejected protocol check'
 } finally { Stop-LoopbackFixture $server }
 
 & {
@@ -57,6 +60,7 @@ try {
         Assert ($result.Candidate.Port -eq $good.Candidate.Port -and $result.ValidationMode -eq 'listener_and_protocol' -and $result.Validation.OwnerPathVerified) 'Auto always requires a verified listener'
         $report = $result.DiscoveryReport
         Assert ($report.candidateCount -eq 2 -and $report.acceptedCount -eq 1 -and $report.rejectedCount -eq 1 -and $report.hasAcceptedCandidate) 'automatic discovery count and ordering'
+        Assert ($report.elapsedMilliseconds -ge 0 -and $report.attempts[0].ordinal -eq 1 -and $report.attempts[0].elapsedMilliseconds -ge 0 -and $report.attempts[0].sourceCount -gt 0) 'report timing, source and order'
         Assert ($report.protocolCodeCounts.http_auth_required -eq 1 -and $report.protocolCodeCounts.ok -eq 1) 'report protocol counts'
         Assert ($report.attempts[0].reusedValidation -and $report.attempts[1].reusedValidation -and $report.attempts[1].ownerProcessId -eq 123) 'report reuses resolution observations including rejection'
         Assert ($good.Requests.Count -eq 1 -and $bad.Requests.Count -eq 1) 'one handshake per candidate across selection and report'
