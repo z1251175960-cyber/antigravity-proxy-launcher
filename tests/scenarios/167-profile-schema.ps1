@@ -86,3 +86,11 @@ Scenario 'Reject unknown fields, mixed arguments and invalid ranges in both avai
         Equal $rejected $true
     }
 }
+
+Scenario 'Use case-sensitive canonical editor spelling without removing runtime compatibility' {
+    $p = Join-Path $temp 'legacy.json'
+    [IO.File]::WriteAllText($p,'{"proxy":"AUTO","discoverySource":"clash"}')
+    Equal (Read-LauncherConfig $p).DiscoverySource 'Clash'
+    Check (@($keys.PSObject.Properties.Name) -ccontains 'DiscoverySource')
+    Check (@($keys.PSObject.Properties.Name) -cnotcontains 'discoverySource')
+}

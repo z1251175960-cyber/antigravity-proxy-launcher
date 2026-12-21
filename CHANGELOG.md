@@ -7555,3 +7555,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 167.0.9 - 2026-12-22
 
 - [Regression / profile-schema](docs/RELEASE-167.0.9.md): Reject unknown fields, mixed arguments and invalid ranges in both available validators.
+
+## 167.0.10 - 2026-12-22
+
+- [Regression / profile-schema](docs/RELEASE-167.0.10.md): Use case-sensitive canonical editor spelling without removing runtime compatibility.
