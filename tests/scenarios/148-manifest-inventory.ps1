@@ -41,3 +41,8 @@ Scenario 'Distinguish reserved output directories from ordinary filenames and ne
     $dir = Sample-Tree @('OutPut/tmp','x/output/release.zip','outputs/info','x/output.txt','out/output')
     Equal @(Paths-In $dir) @('VERSION','out/output','outputs/info','x/output.txt')
 }
+
+Scenario 'Filter numbered backup files and legacy test launchers without treating infixes as extensions' {
+    $dir = Sample-Tree @('copy.bak.12','copy.BAK','copy.bak.md','try.test.vbs','try.test.vbs.md')
+    Equal @(Paths-In $dir) @('VERSION','copy.bak.md','try.test.vbs.md')
+}
