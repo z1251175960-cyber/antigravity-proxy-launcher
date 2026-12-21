@@ -6455,3 +6455,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 140.0.4 - 2026-12-22
 
 - [Regression / startup-observation](docs/RELEASE-140.0.4.md): Never treat an early exit as success even when a window check was skipped.
+
+## 140.0.5 - 2026-12-22
+
+- [Regression / startup-observation](docs/RELEASE-140.0.5.md): Prioritize an observed exit over a stale window handle.

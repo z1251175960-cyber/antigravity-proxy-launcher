@@ -37,3 +37,7 @@ Scenario 'Do not access the native window handle when the check is disabled' {
 Scenario 'Never treat an early exit as success even when a window check was skipped' {
     Reject { Wait-AntigravityStartup (Fake-Process 0 1) -SkipWindowCheck } 'exited.*PID 199, code 4'
 }
+
+Scenario 'Prioritize an observed exit over a stale window handle' {
+    Reject { Wait-AntigravityStartup (Fake-Process 1 1) } 'exited during startup'
+}
