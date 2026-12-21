@@ -733,6 +733,7 @@ function Test-ProxyProtocol {
     $scheme = $Candidate.Uri.Scheme
     $result = [pscustomobject]@{
         Ok = $false; Protocol = $scheme; TransportScheme = $scheme
+        InformationalCount = 0
         StatusCode = $null; Code = 'probe_exception'; Detail = 'Proxy exchange failed.'
     }
     $connectHost = ConvertTo-ProxyConnectHost -Uri $Candidate.Uri
@@ -780,7 +781,10 @@ function Test-ProxyProtocol {
         $bytes = [Text.Encoding]::ASCII.GetBytes($request)
         Wait-ProxyTask -Task $stream.WriteAsync($bytes, 0, $bytes.Length) @budget
         $head = Read-ProxyHttpResponse -Stream $stream @budget
-        if ($head) { $result.StatusCode = $head.StatusCode }
+        if ($head) {
+            $result.StatusCode = $head.StatusCode
+            $result.InformationalCount = $head.InformationalCount
+        }
         # RFC 9110 section 9.3.6: any 2xx CONNECT response establishes a tunnel.
         if ($result.StatusCode -ge 200 -and $result.StatusCode -lt 300) {
             $result.Ok = $true

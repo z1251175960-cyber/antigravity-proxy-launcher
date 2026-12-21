@@ -63,3 +63,14 @@ Scenario 'Carry a partially read final status across a multi-kilobyte interim re
     Equal $r.StatusCode 200
     Equal $r.InformationalCount 1
 }
+
+Scenario 'Return the final authentication verdict from a real multi-response proxy exchange' {
+    $f = Start-LoopbackFixture -Reply ([Text.Encoding]::ASCII.GetBytes($early+$auth))
+    try {
+        $r = Test-ProxyProtocol -Candidate $f.Candidate
+        Equal $r.Code 'http_auth_required'
+        Equal $r.InformationalCount 1
+        Equal $f.Requests.Count 1
+        Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+    } finally { Stop-LoopbackFixture $f }
+}
