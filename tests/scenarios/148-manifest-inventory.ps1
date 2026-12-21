@@ -36,3 +36,8 @@ Scenario 'Skip private named settings and shortcut files without hiding the exam
     $dir = Sample-Tree @('launcher.local.json','x/LAUNCHER.LOCAL.JSON','launcher.example.json','x/user.LNK','x/user.lnk.txt')
     Equal @(Paths-In $dir) @('VERSION','launcher.example.json','x/user.lnk.txt')
 }
+
+Scenario 'Distinguish reserved output directories from ordinary filenames and near matches' {
+    $dir = Sample-Tree @('OutPut/tmp','x/output/release.zip','outputs/info','x/output.txt','out/output')
+    Equal @(Paths-In $dir) @('VERSION','out/output','outputs/info','x/output.txt')
+}

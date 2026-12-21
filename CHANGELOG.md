@@ -6775,3 +6775,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 148.0.4 - 2026-12-22
 
 - [Regression / manifest-inventory](docs/RELEASE-148.0.4.md): Skip private named settings and shortcut files without hiding the example configuration.
+
+## 148.0.5 - 2026-12-22
+
+- [Regression / manifest-inventory](docs/RELEASE-148.0.5.md): Distinguish reserved output directories from ordinary filenames and near matches.
