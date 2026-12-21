@@ -63,3 +63,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 138 | [staged-shortcut](RELEASE-138.0.1.md) | Verify a staged Windows shortcut before publishing it | [tests](../tests/scenarios/138-staged-shortcut.ps1) |
 | 139 | [shortcut-archive](RELEASE-139.0.1.md) | Offer reversible removal of a verified project shortcut | [tests](../tests/scenarios/139-shortcut-archive.ps1) |
 | 140 | [startup-observation](RELEASE-140.0.1.md) | Use the launched process handle and a monotonic startup deadline | [tests](../tests/scenarios/140-startup-observation.ps1) |
+| 141 | [shareable-status](RELEASE-141.0.1.md) | Create a minimal status report for support requests | [tests](../tests/scenarios/141-shareable-status.ps1) |

@@ -119,6 +119,46 @@ function ConvertTo-ProxyEndpointDisplay {
     return '{0}://{1}:{2}' -f $Uri.Scheme, $displayHost, $Uri.Port
 }
 
+function Get-ShareableProxyStatus {
+    param([Parameter(Mandatory)]$Status)
+    $report = $Status.discoveryReport
+    $coverage = $null
+    if ($report -and $report.PSObject.Properties['stopReason']) {
+        $coverage = [pscustomobject]@{
+            stopReason = $report.stopReason
+            discovered = $report.discoveredCandidateCount
+            attempted = $report.candidateCount
+            accepted = $report.acceptedCount
+            omitted = $report.unattemptedCount
+        }
+    }
+    [pscustomobject]@{
+        resultSchemaVersion = 1
+        resultType = 'status_summary'
+        version = $Status.version
+        healthy = $Status.healthy
+        healthScope = $Status.healthScope
+        configurationValid = $Status.healthChecks.configuration
+        configErrorCode = $Status.configErrorCode
+        configErrorContext = $Status.configErrorContext
+        appCheckSkipped = $Status.appCheckSkipped
+        appFound = $Status.appFound
+        appErrorCode = $Status.appErrorCode
+        proxyErrorCode = $Status.proxyErrorCode
+        proxyValidationMode = $Status.proxyValidationMode
+        proxyValidationReason = $Status.proxyValidationReason
+        proxyTransportScheme = $Status.proxyTransportScheme
+        proxyProtocolCode = $Status.proxyProtocolCode
+        proxyProtocolStatus = $Status.proxyProtocolStatusCode
+        probeScope = if ($Status.proxyProbe) { $Status.proxyProbe.scope } else { $null }
+        selectionAttempts = $Status.selectionAttempts
+        candidateLimitReached = $Status.candidateLimitReached
+        discoveryBudgetExhausted = $Status.discoveryBudgetExhausted
+        discovery = $coverage
+        noProxyHasWildcard = $Status.noProxySummary.hasWildcard
+    }
+}
+
 function Get-LauncherErrorCode {
     [CmdletBinding()]
     param([AllowEmptyString()] [string]$Message = '')

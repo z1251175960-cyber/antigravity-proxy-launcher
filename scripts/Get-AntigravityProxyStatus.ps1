@@ -15,6 +15,7 @@ param(
     [switch]$AllowRemoteProxy,
     [switch]$AsJson,
     [switch]$Compact,
+    [switch]$Shareable,
     [switch]$IncludeDiscoveryReport,
     [switch]$ConfigOnly,
     [switch]$SkipAppCheck
@@ -22,6 +23,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+if ($Shareable) { $AsJson = $true }
 if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.' }
 
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
@@ -198,7 +200,9 @@ $status = [pscustomobject]@{
     healthy                  = $healthy
 }
 
-if ($AsJson) {
+if ($Shareable) {
+    Get-ShareableProxyStatus $status | ConvertTo-Json -Depth 5
+} elseif ($AsJson) {
     $status | ConvertTo-Json -Depth 9
 } elseif ($Compact) {
     $proxyLabel = if ($candidate) { "$($candidate.Uri.Host):$($candidate.Port)" } else { '-' }

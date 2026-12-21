@@ -1,0 +1,16 @@
+# Create a minimal status report for support requests
+
+$cmd = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+function Summary-Status([hashtable]$Options) {
+    $raw = & $cmd -Shareable @Options
+    Check ("$raw" -notmatch 'private-fixture|www.googleapis.com|127\.0\.0\.1|executablePath')
+    $raw | ConvertFrom-Json
+}
+
+Scenario 'Provide a minimal status document with independent app and proxy error codes' {
+    $r = Summary-Status @{NoConfig=$true;Proxy='invalid';AppPath='private-fixture'}
+    Equal $r.resultType 'status_summary'
+    Equal $r.appErrorCode 'app_path_invalid'
+    Equal $r.proxyErrorCode 'proxy_url_invalid'
+    Equal $r.healthy $false
+}
