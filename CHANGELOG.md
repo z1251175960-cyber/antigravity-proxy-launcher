@@ -8023,3 +8023,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 179.0.6 - 2026-12-22
 
 - [Regression / portable-recipes](docs/RELEASE-179.0.6.md): Exercise an isolated bypass policy in a portable support report.
+
+## 179.0.7 - 2026-12-22
+
+- [Regression / portable-recipes](docs/RELEASE-179.0.7.md): Preview the named profile shortcut without writing to the desktop.

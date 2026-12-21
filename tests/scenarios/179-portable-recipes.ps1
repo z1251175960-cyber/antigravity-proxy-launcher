@@ -54,3 +54,11 @@ Scenario 'Exercise an isolated bypass policy in a portable support report' {
     Equal $r.healthScope 'proxy_only'
     Equal $r.appCheckSkipped $true
 }
+
+Scenario 'Preview the named profile shortcut without writing to the desktop' {
+    $install = Join-Path $bundle 'scripts\install-auto.ps1'
+    $r = & $install -ShortcutDirectory $temp -ConfigPath $example -ShortcutName Team.lnk -WhatIf -AsJson | ConvertFrom-Json
+    Equal $r.configPathPinned $true
+    Equal $r.action 'would_create'
+    Check (-not [IO.File]::Exists($r.shortcutPath))
+}
