@@ -908,6 +908,7 @@ function Read-ProxyHttpResponse {
                 $field = [Text.Encoding]::ASCII.GetString($buffer, $lineStart, $length)
                 if (-not (Test-ProxyHttpField $field)) { throw [FormatException]::new('Invalid HTTP header field.') }
                 $fields++
+                if ($fields -gt 128) { throw [FormatException]::new('Too many HTTP header fields.') }
             }
             $cursor = $lineStart = $end + 1
         }

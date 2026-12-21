@@ -5511,3 +5511,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 116.0.8 - 2026-12-22
 
 - [Regression / http-fields](docs/RELEASE-116.0.8.md): Prevent a second status line from masquerading as a response field.
+
+## 116.0.9 - 2026-12-22
+
+- [Change / http-fields](docs/RELEASE-116.0.9.md): Bound work on a response carrying many tiny fields.

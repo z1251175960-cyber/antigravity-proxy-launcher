@@ -45,3 +45,8 @@ Scenario 'Prevent a second status line from masquerading as a response field' {
     Equal (Test-ProxyHttpField 'HTTP/1.1 407 Denied') $false
     Reject { Read-Field 'HTTP/1.1 407 Denied' } 'Invalid HTTP header'
 }
+
+Scenario 'Bound work on a response carrying many tiny fields' {
+    Equal (Read-Field (("X:a`r`n"*127)+'Y:b')).HeaderCount 128
+    Reject { Read-Field (("X:a`r`n"*128)+'X:private-fixture') } 'Too many HTTP'
+}
