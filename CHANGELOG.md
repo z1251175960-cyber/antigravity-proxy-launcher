@@ -6087,3 +6087,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 131.0.2 - 2026-12-22
 
 - [Regression / diagnostic-errors](docs/RELEASE-131.0.2.md): Keep user information and query text out of input diagnostics.
+
+## 131.0.3 - 2026-12-22
+
+- [Regression / diagnostic-errors](docs/RELEASE-131.0.3.md): Report a zero request timeout as a settings problem rather than endpoint latency.

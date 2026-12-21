@@ -19,3 +19,8 @@ Scenario 'Keep user information and query text out of input diagnostics' {
     $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -EndpointUrl 'https://private-fixture@localhost/?key=private-fixture'
     Check-InputError $raw $LASTEXITCODE 'endpoint_invalid'
 }
+
+Scenario 'Report a zero request timeout as a settings problem rather than endpoint latency' {
+    $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -RequestTimeoutSeconds 0
+    Check-InputError $raw $LASTEXITCODE 'request_timeout_invalid'
+}
