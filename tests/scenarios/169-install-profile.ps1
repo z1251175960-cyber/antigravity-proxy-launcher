@@ -50,3 +50,9 @@ Scenario 'Pin both file and application only when the application override is ex
     $line = (Read-Shortcut 'both.lnk').Arguments
     Equal @(Split-WindowsArgumentText $line | Select-Object -Last 4) @('-ConfigPath',$file,'-AppPath',$exe)
 }
+
+Scenario 'Reject an explicit absent profile even for a dry run' {
+    $missing = Join-Path $temp 'private-fixture-missing.json'
+    Reject { & $install -ShortcutDirectory $temp -ShortcutName 'absent.lnk' -ConfigPath $missing -WhatIf -AsJson } 'configuration not found'
+    Check (-not [IO.File]::Exists((Join-Path $temp 'absent.lnk')))
+}
