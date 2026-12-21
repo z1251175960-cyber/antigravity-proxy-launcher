@@ -25,3 +25,10 @@ Scenario 'Honor Windows-only inheritance without canceling explicit additions' {
     $value = $psi.EnvironmentVariables['NO_PROXY']
     Check ($value -match 'windows\.test' -and $value -match 'extra\.test' -and $value -notmatch 'parent\.test')
 }
+
+Scenario 'Keep explicit Chromium settings independent of environment inheritance' {
+    $s = New-AntigravityStartInfo @base -NoProxySource None -UseChromiumProxy -ChromiumBypassList 'office.test'
+    Check ($s.Arguments -match '--proxy-bypass-list=office\.test')
+    Check ($s.EnvironmentVariables['NO_PROXY'] -notmatch 'office\.test')
+    Equal $s.EnvironmentVariables['HTTP_PROXY'] $base.ProxyUrl
+}
