@@ -6023,3 +6023,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 129.0.6 - 2026-12-22
 
 - [Regression / diagnostic-selection](docs/RELEASE-129.0.6.md): Do not allow protocol-only mode to silently override owner path requirements.
+
+## 129.0.7 - 2026-12-22
+
+- [Regression / diagnostic-selection](docs/RELEASE-129.0.7.md): Keep the default handshake independent of a custom endpoint.

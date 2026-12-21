@@ -45,3 +45,10 @@ Scenario 'Do not allow protocol-only mode to silently override owner path requir
     Equal $r.Json.proxyDiscoveryErrorCode 'owner_policy_conflict'
     Equal $r.Wire.Count 0
 }
+
+Scenario 'Keep the default handshake independent of a custom endpoint' {
+    $r = Compare-Connect @{}
+    Equal $r.Json.probeTarget 'www.googleapis.com:443'
+    Check ($r.Wire[0].StartsWith('CONNECT www.googleapis.com:443 '))
+    Equal $r.Json.proxyProbe.scope 'http_connect'
+}
