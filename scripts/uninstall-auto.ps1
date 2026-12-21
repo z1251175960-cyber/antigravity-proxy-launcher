@@ -1,13 +1,14 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [string]$ShortcutName = 'Antigravity (Auto Proxy).lnk',
+    [string]$ShortcutDirectory = '',
     [switch]$AsJson
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
 
-$shortcut = Get-DesktopShortcutPath -ShortcutName $ShortcutName
+$shortcut = Get-DesktopShortcutPath -ShortcutName $ShortcutName -ShortcutDirectory $ShortcutDirectory
 $result = [ordered]@{
     shortcutPath = $shortcut
     exists = [bool](Test-Path -LiteralPath $shortcut -PathType Leaf)

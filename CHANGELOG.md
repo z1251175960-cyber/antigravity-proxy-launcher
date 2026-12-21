@@ -6199,3 +6199,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 133.0.10 - 2026-12-22
 
 - [Regression / app-discovery](docs/RELEASE-133.0.10.md): Keep explicit executable resolution independent of automatic search failures.
+
+## 134.0.1 - 2026-12-22
+
+- [Change / shortcut-directory](docs/RELEASE-134.0.1.md): Support non-desktop shortcut locations with literal Windows filename checks. Resolve a literal non-desktop directory and bracketed shortcut name.

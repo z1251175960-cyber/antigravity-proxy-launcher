@@ -1,6 +1,7 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [string]$ShortcutName = 'Antigravity (Auto Proxy).lnk',
+    [string]$ShortcutDirectory = '',
     [string]$AppPath = '',
     [switch]$ReplaceExisting
 )
@@ -18,7 +19,7 @@ if ($AppPath) {
 }
 # Only pin a CLI override. Otherwise the launcher must re-read its config.
 $shortcutApp = if ($AppPath) { $resolvedAppPath } else { '' }
-$shortcut = Get-DesktopShortcutPath -ShortcutName $ShortcutName
+$shortcut = Get-DesktopShortcutPath -ShortcutName $ShortcutName -ShortcutDirectory $ShortcutDirectory
 if ((Test-Path -LiteralPath $shortcut) -and -not $ReplaceExisting) {
     throw "Shortcut already exists: $shortcut (use -ReplaceExisting to back it up and replace it)."
 }

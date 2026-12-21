@@ -1829,16 +1829,26 @@ function Get-UniqueBackupPath {
 
 function Get-DesktopShortcutPath {
     [CmdletBinding()]
-    param([Parameter(Mandatory)] [string]$ShortcutName)
+    param([Parameter(Mandatory)] [string]$ShortcutName, [string]$ShortcutDirectory = '')
 
-    if ([string]::IsNullOrWhiteSpace($ShortcutName) -or [IO.Path]::IsPathRooted($ShortcutName) -or
-        $ShortcutName -match '[\\/]' -or $ShortcutName -notmatch '(?i)\.lnk$' -or
-        $ShortcutName -match '[<>:"|?*\x00-\x1f]' -or
-        $ShortcutName -match '^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)' -or
-        [string]::IsNullOrWhiteSpace([IO.Path]::GetFileNameWithoutExtension($ShortcutName))) {
+    # A Windows leaf name only. COM/LPT superscript digits are DOS devices,
+    # too. Never let a shortcut name select a different directory.
+    if ([string]::IsNullOrWhiteSpace($ShortcutName) -or $ShortcutName.Length -gt 255 -or
+        $ShortcutName -notmatch '\.lnk\z' -or $ShortcutName -match '[\\/<>:"|?*\x00-\x1f\x7f]' -or
+        $ShortcutName -match '^(?:CON|PRN|AUX|NUL|(?:COM|LPT)[1-9\u00b9\u00b2\u00b3]) *(?:\.|\z)' -or
+        -not [IO.Path]::GetFileNameWithoutExtension($ShortcutName).Trim(' ','.')) {
         throw 'ShortcutName must be a relative .lnk filename without path separators or invalid Windows filename characters.'
     }
-    return Join-Path ([Environment]::GetFolderPath('Desktop')) $ShortcutName
+    $directory = [Environment]::GetFolderPath('Desktop')
+    if ($ShortcutDirectory) {
+        try {
+            $folder = Get-Item -LiteralPath $ShortcutDirectory -Force -ErrorAction Stop
+            if ($folder -isnot [IO.DirectoryInfo]) { throw 'Expected folder.' }
+            $directory = $folder.FullName
+        } catch { throw 'ShortcutDirectory must be an existing filesystem directory.' }
+    }
+    if (-not $directory) { throw 'Desktop directory unavailable. Pass -ShortcutDirectory.' }
+    return [IO.Path]::Combine($directory,$ShortcutName)
 }
 
 function Get-AutoShortcutArguments {
