@@ -14,3 +14,8 @@ Scenario 'Resolve a literal application path containing brackets and spaces' {
     [IO.File]::WriteAllText($file,'fixture')
     Equal (Find-AntigravityPath $file) $file
 }
+
+Scenario 'Permit canonical Windows paths using either slash style' {
+    Equal (Test-AntigravityExecutableName 'D:/Program Files/IDE/Antigravity.exe') $true
+    Equal (Test-AntigravityExecutableName 'D:\Apps\ANTIGRAVITY.EXE') $true
+}
