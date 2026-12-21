@@ -51,3 +51,10 @@ Scenario 'Stop switch detection at a quoted terminator but retain the full argv 
     Equal $p.injectBypass $true
     Equal $p.injectServer $false
 }
+
+Scenario 'Explain disabled automatic injection even when the caller supplies options' {
+    $p = Preview '{"UseChromiumProxy":false,"ArgumentList":["--proxy-server=private-fixture"]}'
+    Equal $p.injectBypass $false
+    Equal $p.injectServer $false
+    Equal $p.serverSwitches 1
+}

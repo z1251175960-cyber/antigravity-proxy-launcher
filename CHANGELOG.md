@@ -4663,3 +4663,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 95.0.6 - 2026-12-22
 
 - [Regression / argument-preview](docs/RELEASE-95.0.6.md): Stop switch detection at a quoted terminator but retain the full argv count.
+
+## 95.0.7 - 2026-12-22
+
+- [Regression / argument-preview](docs/RELEASE-95.0.7.md): Explain disabled automatic injection even when the caller supplies options.
