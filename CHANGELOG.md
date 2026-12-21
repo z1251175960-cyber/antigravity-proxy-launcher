@@ -4263,3 +4263,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 85.0.6 - 2026-12-22
 
 - [Change / bounded-files](docs/RELEASE-85.0.6.md): Prefer a four-byte Unicode signature over its UTF-16 prefix.
+
+## 85.0.7 - 2026-12-22
+
+- [Regression / bounded-files](docs/RELEASE-85.0.7.md): Reject incomplete UTF-8 and UTF-16 instead of inserting replacement characters.

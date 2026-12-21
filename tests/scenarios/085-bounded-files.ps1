@@ -36,3 +36,9 @@ Scenario 'Prefer a four-byte Unicode signature over its UTF-16 prefix' {
     Equal (Read-Bytes @(255,254,0,0,65,0,0,0)) 'A'
     Equal (Read-Bytes @(0,0,254,255,0,0,0,66)) 'B'
 }
+
+Scenario 'Reject incomplete UTF-8 and UTF-16 instead of inserting replacement characters' {
+    Reject { Read-Bytes @(97,194) } 'invalid Unicode'
+    Reject { Read-Bytes @(255,254,65) } 'invalid Unicode'
+    Equal (Read-Bytes @(239,191,189)) ([string][char]0xfffd)
+}
