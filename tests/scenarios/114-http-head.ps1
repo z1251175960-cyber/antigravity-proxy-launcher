@@ -48,3 +48,8 @@ Scenario 'Count both line terminator bytes against the status cap' {
     Equal (Head ($line+$blank) 256 $line.Length).StatusCode 200
     Reject { Head ($line+$blank) 256 ($line.Length-1) } 'oversized'
 }
+
+Scenario 'Reject bare line feeds in either the status or field section' {
+    Reject { Head "HTTP/1.1 200 OK`n`n" } 'Incomplete'
+    Reject { Head ($line+"X: private-fixture`n`r`n") } 'Incomplete'
+}
