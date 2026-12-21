@@ -62,3 +62,10 @@ Scenario 'Do not use a configuration-only gate for runtime probes' {
 Scenario 'Refuse a warning policy on reports that compare fields instead of warnings' {
     Reject { & $tool -ConfigOnly -NoConfig -CompareConfigPath $warn -FailOn Warning } 'single profile'
 }
+
+Scenario 'Propagate invalid-profile status to a separate PowerShell process with parseable stdout' {
+    $exe = if ($PSVersionTable.PSEdition -eq 'Core') { Join-Path $PSHOME 'pwsh.exe' } else { Join-Path $PSHOME 'powershell.exe' }
+    $json = & $exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $tool -ConfigOnly -ConfigPath $bad -FailOn Invalid -AsJson
+    Equal $LASTEXITCODE 2
+    Equal (($json -join "`n") | ConvertFrom-Json).valid $false
+}

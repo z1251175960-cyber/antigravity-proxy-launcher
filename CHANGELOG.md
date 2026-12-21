@@ -7115,3 +7115,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 156.0.9 - 2026-12-22
 
 - [Regression / config-exit](docs/RELEASE-156.0.9.md): Refuse a warning policy on reports that compare fields instead of warnings.
+
+## 156.0.10 - 2026-12-22
+
+- [Regression / config-exit](docs/RELEASE-156.0.10.md): Propagate invalid-profile status to a separate PowerShell process with parseable stdout.
