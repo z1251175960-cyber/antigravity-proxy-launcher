@@ -165,6 +165,7 @@ function Get-LauncherConfigurationErrorContext {
         '(?i)ProxyProbeTarget' { return 'probe_target' }
         '(?i)ChromiumBypassList' { return 'bypass_list' }
         '(?i)Proxy URL|proxy scheme|proxy credentials|field Proxy\b|^Only a local proxy' { return 'proxy_value' }
+        '^Configuration field AdditionalNoProxy' { return 'additional_no_proxy' }
         '(?i)Configuration field' { return 'field_type_or_range' }
         '(?i)empty' { return 'empty_configuration' }
         default { return 'configuration_parse_error' }
@@ -425,6 +426,7 @@ function Get-LauncherConfigurationHint {
         'proxy_timeout_range' { return 'Set ProxyTimeoutMilliseconds to 100 through 10000 milliseconds.' }
         'proxy_value' { return 'Use Auto or a local host with an explicit port, without credentials or a URL path.' }
         'probe_target' { return 'Use host:port or [IPv6]:port without a scheme, path or credentials.' }
+        'additional_no_proxy' { return 'Use a string with comma-separated host rules and no URL, credentials or control characters.' }
         'bypass_list' { return 'Supply at least one bypass rule; separate rules with commas or semicolons and omit control characters.' }
         default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
     }

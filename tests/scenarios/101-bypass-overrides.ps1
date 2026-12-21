@@ -63,3 +63,13 @@ Scenario 'Show an effective count in validate-only mode against an actual loopba
         Check ("$raw" -notmatch 'private-fixture')
     } finally { Stop-LoopbackFixture $server }
 }
+
+Scenario 'Do not reinterpret a bad file as valid when the CLI hides its problematic setting' {
+    [IO.File]::WriteAllText($profileFile,'{"AdditionalNoProxy":"private-fixture value"}')
+    try {
+        $r = Read-Rules @{AdditionalNoProxy='valid.test'}
+        Equal $r.configLoaded $false
+        Equal $r.configErrorContext 'additional_no_proxy'
+        Equal $r.proxyError $null
+    } finally { [IO.File]::WriteAllText($profileFile,'{"AdditionalNoProxy":"file.test,office.test"}') }
+}
