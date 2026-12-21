@@ -12,3 +12,7 @@ Scenario 'Interpret the string zero as disabled rather than truthy' {
 Scenario 'Recognize enabled boolean, DWORD and textual registry representations' {
     foreach ($flag in '1',1,([uint32]1),$true) { Equal (From-Settings 'localhost:7777' $flag).Port 7777 }
 }
+
+Scenario 'Fail closed on null, unknown and composite enable flags' {
+    foreach ($flag in $null,'disabled',2,-1,'true',@('1','0')) { Equal @(From-Settings 'localhost:7777' $flag) @() }
+}
