@@ -21,3 +21,10 @@ Scenario 'Stop before a working candidate outside the configured prefix' {
     Equal $s.Result.Candidate $null
     Equal $s.Result.CandidateLimitReached $true
 }
+
+Scenario 'Allow a match on the last available candidate within the bound' {
+    $s = Select-TestProxy -Limit 2 -Good 14002
+    Equal $s.Result.Candidate.Port 14002
+    Equal $s.Result.SelectionAttempts 2
+    Equal $s.Result.CandidateLimitReached $false
+}
