@@ -44,3 +44,9 @@ Scenario 'Reject empty visible basenames and overlong Windows leaf names' {
 Scenario 'Keep Windows separators and drive syntax out of the shortcut name' {
     foreach ($bad in 'D:other.lnk','.\nested.lnk','Dir/a.lnk','..\.lnk','other.lnk:payload.lnk') { Reject { Get-DesktopShortcutPath $bad $folder } 'ShortcutName' }
 }
+
+Scenario 'Use the exact requested folder for metadata even if the shortcut is absent' {
+    $r = & (Join-Path $bin 'Get-ShortcutMetadata.ps1') @choice -AsJson | ConvertFrom-Json
+    Equal $r.shortcutPath (Join-Path $folder $leafName)
+    Equal $r.exists $false
+}
