@@ -6103,3 +6103,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 131.0.6 - 2026-12-22
 
 - [Regression / diagnostic-errors](docs/RELEASE-131.0.6.md): Classify an excessive probe timeout without calling discovery.
+
+## 131.0.7 - 2026-12-22
+
+- [Regression / diagnostic-errors](docs/RELEASE-131.0.7.md): Preserve non-JSON terminating errors for interactive callers.

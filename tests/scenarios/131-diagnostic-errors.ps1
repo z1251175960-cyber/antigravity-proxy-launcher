@@ -39,3 +39,8 @@ Scenario 'Classify an excessive probe timeout without calling discovery' {
     $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -ProxyTimeoutMilliseconds 10001
     Check-InputError $raw $LASTEXITCODE 'timeout_invalid'
 }
+
+Scenario 'Preserve non-JSON terminating errors for interactive callers' {
+    Reject { & $cmd -Route Proxy -Proxy invalid -EndpointUrl 'invalid-private-fixture' } 'HTTPS'
+    Reject { & $cmd -Route Proxy -Proxy invalid -RequestTimeoutSeconds -1 } 'RequestTimeoutSeconds'
+}
