@@ -66,3 +66,9 @@ Scenario 'Do not echo the configured application path or raw arguments' {
     Equal $m.argumentCount 1
     Check (($m | ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Count only distinct normalized bypass entries without revealing their names' {
+    $m = Profile-Info '{"AdditionalNoProxy":"private-fixture.test,private-fixture.test;other.test"}'
+    Equal $m.additionalNoProxyCount 2
+    Check (($m | ConvertTo-Json) -notmatch 'private-fixture')
+}

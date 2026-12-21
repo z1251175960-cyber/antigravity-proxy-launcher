@@ -6947,3 +6947,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 152.0.7 - 2026-12-22
 
 - [Regression / profile-metadata](docs/RELEASE-152.0.7.md): Do not echo the configured application path or raw arguments.
+
+## 152.0.8 - 2026-12-22
+
+- [Regression / profile-metadata](docs/RELEASE-152.0.8.md): Count only distinct normalized bypass entries without revealing their names.
