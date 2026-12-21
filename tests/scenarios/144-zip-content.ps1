@@ -76,3 +76,11 @@ Scenario 'Match all portable names and compare the mapped readme digest with the
         Equal $report[1].sha256 (Get-FileHash -LiteralPath (Join-Path $root 'docs\WINDOWS.md')).Hash.ToLowerInvariant()
     }
 }
+
+Scenario 'Detect a version mismatch before opening a stream of the wrong length' {
+    With-MemberIndex {
+        param($index)
+        $index['VERSION'] = [pscustomobject]@{Length=0}
+        Reject { Compare-LauncherMembers $root $index } 'size mismatch: VERSION'
+    }
+}
