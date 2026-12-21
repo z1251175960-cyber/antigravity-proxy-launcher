@@ -4335,3 +4335,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 87.0.4 - 2026-12-22
 
 - [Regression / command-budget](docs/RELEASE-87.0.4.md): Include both Chromium switches in the final process budget.
+
+## 87.0.5 - 2026-12-22
+
+- [Regression / command-budget](docs/RELEASE-87.0.5.md): Measure supplementary characters as two UTF-16 units.

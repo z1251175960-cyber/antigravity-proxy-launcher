@@ -26,3 +26,9 @@ Scenario 'Include both Chromium switches in the final process budget' {
     $short = New-AntigravityStartInfo @base -UseChromiumProxy
     Check ((Get-LauncherCommandLength $app $short.Arguments) -gt (Get-LauncherCommandLength $app ''))
 }
+
+Scenario 'Measure supplementary characters as two UTF-16 units' {
+    $emoji = [char]::ConvertFromUtf32(0x1f4ce)
+    Equal (Get-LauncherCommandLength $app $emoji) ($app.Length + 6)
+    Reject { New-AntigravityStartInfo @base -Arguments (('a' * ($room-1)) + $emoji) } 'Arguments must fit'
+}
