@@ -37,3 +37,7 @@ Scenario 'Read quoted registry paths as data without calling a shell' {
     $r = @(Registry-Values @('  "C:\Apps Here\Antigravity.exe"  ','D:\IDE\Antigravity.exe',$null))
     Equal $r @('C:\Apps Here\Antigravity.exe','D:\IDE\Antigravity.exe')
 }
+
+Scenario 'Reject registry command lines and values pointing to a different application' {
+    Equal @(Registry-Values @('"C:\App\Antigravity.exe" --extra','C:\App\other.exe','C:\program.cmd')) @()
+}

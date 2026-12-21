@@ -6175,3 +6175,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 133.0.4 - 2026-12-22
 
 - [Regression / app-discovery](docs/RELEASE-133.0.4.md): Read quoted registry paths as data without calling a shell.
+
+## 133.0.5 - 2026-12-22
+
+- [Regression / app-discovery](docs/RELEASE-133.0.5.md): Reject registry command lines and values pointing to a different application.
