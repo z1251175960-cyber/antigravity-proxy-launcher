@@ -73,3 +73,11 @@ Scenario 'Retain stable numeric order across gaps, including the unnumbered orig
     Equal @($r.backupDetails | ForEach-Object { $_.index }) @(0,2,3,11)
     Equal $r.backupCount 4
 }
+
+Scenario 'Ignore noncanonical numbered backups and preserve wildcard-like names literally' {
+    $t = Target 'brackets [A]'
+    foreach ($tail in '.bak.01','.bak.0','.bak.1001','.bak.1') { [IO.File]::WriteAllText(($t+$tail),'data') }
+    $r = Details 'brackets [A]'
+    Equal $r.backupCount 1
+    Equal $r.backupDetails[0].index 1
+}

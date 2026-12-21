@@ -7671,3 +7671,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 170.0.8 - 2026-12-22
 
 - [Regression / backup-details](docs/RELEASE-170.0.8.md): Retain stable numeric order across gaps, including the unnumbered original.
+
+## 170.0.9 - 2026-12-22
+
+- [Regression / backup-details](docs/RELEASE-170.0.9.md): Ignore noncanonical numbered backups and preserve wildcard-like names literally.
