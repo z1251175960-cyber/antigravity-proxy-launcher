@@ -4463,3 +4463,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 90.0.6 - 2026-12-22
 
 - [Regression / connect-targets](docs/RELEASE-90.0.6.md): Only allow explicit ports in range.
+
+## 90.0.7 - 2026-12-22
+
+- [Regression / connect-targets](docs/RELEASE-90.0.7.md): Require complete bracketed IPv6 destinations.

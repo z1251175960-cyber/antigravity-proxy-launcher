@@ -32,3 +32,9 @@ Scenario 'Only allow explicit ports in range' {
     Reject { ConvertTo-ProxyProbeTarget 'one.test' } '^ProxyProbeTarget'
     Reject { ConvertTo-ProxyProbeTarget 'one.test:' } '^ProxyProbeTarget'
 }
+
+Scenario 'Require complete bracketed IPv6 destinations' {
+    Reject { ConvertTo-ProxyProbeTarget '::1:443' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget '[2001:db8:::]:80' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget '[fe80::1%4]:80' } '^ProxyProbeTarget'
+}
