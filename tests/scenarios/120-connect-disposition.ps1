@@ -38,3 +38,8 @@ Scenario 'Identify method rejection or missing gateway support' {
     Check-ConnectPolicy 405 'connect_not_supported'
     Check-ConnectPolicy 501 'connect_not_supported'
 }
+
+Scenario 'Separate destination or gateway timeout responses from a local stopwatch timeout' {
+    Check-ConnectPolicy 408 'response_timeout'
+    Check-ConnectPolicy 504 'response_timeout'
+}
