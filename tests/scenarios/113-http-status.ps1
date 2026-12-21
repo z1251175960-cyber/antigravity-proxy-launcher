@@ -20,3 +20,8 @@ Scenario 'Read a numeric status from a legacy proxy with no phrase' {
     Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.0 200') 200
     Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1 200 ') 200
 }
+
+Scenario 'Allow compatibility tabs without accepting status text as a number' {
+    Equal (ConvertFrom-ProxyStatusLine "HTTP/1.0`t407`tRequired") 407
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1   407 auth') 407
+}
