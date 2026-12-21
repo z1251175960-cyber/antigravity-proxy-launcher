@@ -26,3 +26,7 @@ Scenario 'Keep the compact summary free of input paths and show changed field na
     $line = & $tool -ConfigOnly -ConfigPath $a -CompareConfigPath $b -Compact
     Equal $line 'valid=True; sameSettings=False; changed=SkipWindowCheck,UseChromiumProxy; side=; context='
 }
+
+Scenario 'Refuse an accidental runtime request instead of starting discovery' {
+    Reject { & $tool -CompareConfigPath $b } 'requires -ConfigOnly'
+}

@@ -7011,3 +7011,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 154.0.3 - 2026-12-22
 
 - [Regression / compare-cli](docs/RELEASE-154.0.3.md): Keep the compact summary free of input paths and show changed field names.
+
+## 154.0.4 - 2026-12-22
+
+- [Regression / compare-cli](docs/RELEASE-154.0.4.md): Refuse an accidental runtime request instead of starting discovery.
