@@ -78,3 +78,9 @@ Scenario 'Validate remote policy without opening any proxy connection' {
     Equal $r.networkChecked $false
     Equal $r.proxySelection 'explicit'
 }
+
+Scenario 'Reject incompatible owner and protocol-only policies during preview' {
+    $r = Plan @{Proxy='127.0.0.1:54321';AllowRemoteProxy=$true;RequireOwnerPath=$true}
+    Equal $r.errorCode 'owner_policy_conflict'
+    Equal $r.message 'Cannot build the offline launch plan.'
+}

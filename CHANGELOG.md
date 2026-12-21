@@ -7191,3 +7191,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 158.0.8 - 2026-12-22
 
 - [Regression / offline-plan](docs/RELEASE-158.0.8.md): Validate remote policy without opening any proxy connection.
+
+## 158.0.9 - 2026-12-22
+
+- [Regression / offline-plan](docs/RELEASE-158.0.9.md): Reject incompatible owner and protocol-only policies during preview.
