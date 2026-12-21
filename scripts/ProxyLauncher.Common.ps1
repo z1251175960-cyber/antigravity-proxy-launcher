@@ -976,6 +976,30 @@ function ConvertFrom-WindowsProxyServerEntry {
     [pscustomobject]@{ Kind = $kind; Proxy = $proxyValue }
 }
 
+function Get-WindowsProxyCandidates {
+    [CmdletBinding()]
+    param()
+    try {
+        $settings = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction Stop
+    } catch {
+        Write-Verbose 'Windows proxy settings unavailable.'
+        return
+    }
+    if (-not $settings -or -not $settings.PSObject.Properties['ProxyServer'] -or $settings.ProxyServer -isnot [string]) { return }
+    if ($settings.PSObject.Properties['ProxyEnable']) {
+        $flag = $settings.ProxyEnable
+        # [bool]'0' is true in PowerShell; accept only explicit enabled values.
+        if ($flag -is [bool]) { if (-not $flag) { return } }
+        elseif ($flag -is [int] -or $flag -is [long] -or $flag -is [uint32] -or $flag -is [string]) {
+            if ([string]$flag -cne '1') { return }
+        } else { return }
+    }
+    foreach ($part in ($settings.ProxyServer -split ';')) {
+        $entry = ConvertFrom-WindowsProxyServerEntry -Value $part
+        if ($entry) { New-ProxyCandidate -Value $entry.Proxy -Source "Windows proxy ($($entry.Kind))" }
+    }
+}
+
 function Get-ProxyCandidates {
     [CmdletBinding()]
     param()
@@ -987,24 +1011,7 @@ function Get-ProxyCandidates {
         $candidate = New-ProxyCandidate -Value $environmentValue -Source "Environment: $name"
         if ($candidate) { [void]$result.Add($candidate) }
     }
-    $settings = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
-    $proxyEnabled = $true
-    if ($settings -and $settings.PSObject.Properties['ProxyEnable']) {
-        $proxyEnabled = [bool]$settings.ProxyEnable
-    }
-    if ($settings -and $proxyEnabled -and $settings.PSObject.Properties['ProxyServer']) {
-        $raw = [string]$settings.ProxyServer
-        if (-not [string]::IsNullOrWhiteSpace($raw)) {
-            foreach ($part in ($raw -split ';')) {
-                $entry = ConvertFrom-WindowsProxyServerEntry -Value $part
-                if ($entry) {
-                    $candidate = New-ProxyCandidate -Value $entry.Proxy -Source "Windows proxy ($($entry.Kind))"
-                    if ($candidate) { $result.Add($candidate) }
-                }
-            }
-        }
-    }
-
+    foreach ($candidate in (Get-WindowsProxyCandidates)) { $result.Add($candidate) }
     $configPaths = if ($env:APPDATA) { @(
         (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\clash-verge.yaml'),
         (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\config.yaml'),

@@ -4959,3 +4959,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 102.0.10 - 2026-12-22
 
 - [Regression / candidate-merge](docs/RELEASE-102.0.10.md): Keep repeated source batches idempotent for a large inventory.
+
+## 103.0.1 - 2026-12-22
+
+- [Fix / windows-inventory](docs/RELEASE-103.0.1.md): Fix disabled and malformed Windows proxy settings participating in discovery. Interpret the string zero as disabled rather than truthy.

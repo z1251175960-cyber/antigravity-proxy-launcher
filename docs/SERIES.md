@@ -25,3 +25,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 100 | [additional-no-proxy](RELEASE-100.0.1.md) | Add profile-specific bypass rules to the child environment | [tests](../tests/scenarios/100-additional-no-proxy.ps1) |
 | 101 | [bypass-overrides](RELEASE-101.0.1.md) | Support per-launch NO_PROXY additions and explicit clearing | [tests](../tests/scenarios/101-bypass-overrides.ps1) |
 | 102 | [candidate-merge](RELEASE-102.0.1.md) | Fix candidate metadata leaking across independent discovery calls | [tests](../tests/scenarios/102-candidate-merge.ps1) |
+| 103 | [windows-inventory](RELEASE-103.0.1.md) | Fix disabled and malformed Windows proxy settings participating in discovery | [tests](../tests/scenarios/103-windows-inventory.ps1) |
