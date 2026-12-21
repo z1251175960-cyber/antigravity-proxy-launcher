@@ -24,7 +24,7 @@ $pending = [Collections.Generic.Stack[string]]::new()
 $pending.Push($Root)
 $files = [Collections.Generic.SortedDictionary[string,object]]::new([StringComparer]::Ordinal)
 while ($pending.Count) {
-    foreach ($entry in Get-ChildItem -LiteralPath $pending.Pop()) {
+    foreach ($entry in Get-ChildItem -LiteralPath $pending.Pop() -Force -ErrorAction Stop) {
         if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
         if ($entry.Name -eq '.git') { continue }
         if ($entry.PSIsContainer) {
@@ -32,14 +32,20 @@ while ($pending.Count) {
             continue
         }
         if ($entry.Name -in @('launcher.local.json', 'release-manifest.json') -or
-            $entry.Name -match '\.bak(?:\.\d+)?$|\.test\.vbs$' -or
+            $entry.Name -match '^\.env(?:\.|$)|\.lnk$|\.bak(?:\.\d+)?$|\.test\.vbs$' -or
             [StringComparer]::OrdinalIgnoreCase.Equals($entry.FullName, $outputFullPath)) { continue }
         $path = $entry.FullName.Substring($prefix.Length).Replace('\', '/')
-        $files.Add($path, [pscustomobject]@{
-            path = $path
-            bytes = $entry.Length
-            sha256 = (Get-FileHash -LiteralPath $entry.FullName -Algorithm SHA256).Hash
-        })
+        # Bytes and hash must describe the same locked read, not a directory
+        # listing sampled before the file was opened.
+        try {
+            $stream = $entry.OpenRead()
+            try {
+                $size = $stream.Length
+                $hash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash
+                if ($stream.Position -ne $size) { throw 'short manifest read' }
+            } finally { $stream.Dispose() }
+        } catch { throw 'Cannot read a complete manifest entry.' }
+        $files.Add($path, [pscustomobject]@{ path=$path; bytes=$size; sha256=$hash })
     }
 }
 $manifest = [pscustomobject]@{

@@ -70,3 +70,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 145 | [verify-package](RELEASE-145.0.1.md) | Verify a Windows ZIP against a trusted source copy | [tests](../tests/scenarios/145-verify-package.ps1) |
 | 146 | [publish-zip](RELEASE-146.0.1.md) | Stage and verify a portable build before revealing its final name | [tests](../tests/scenarios/146-publish-zip.ps1) |
 | 147 | [manifest-root](RELEASE-147.0.1.md) | Validate the manifest root and share the bounded version reader | [tests](../tests/scenarios/147-manifest-root.ps1) |
+| 148 | [manifest-inventory](RELEASE-148.0.1.md) | Cover hidden source files and bind hashes to the measured stream | [tests](../tests/scenarios/148-manifest-inventory.ps1) |

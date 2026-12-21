@@ -6759,3 +6759,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 147.0.10 - 2026-12-22
 
 - [Regression / manifest-root](docs/RELEASE-147.0.10.md): Use the same decoded version and the exact encoded byte length.
+
+## 148.0.1 - 2026-12-22
+
+- [Change / manifest-inventory](docs/RELEASE-148.0.1.md): Cover hidden source files and bind hashes to the measured stream. Include a legitimate hidden runtime source in the manifest.

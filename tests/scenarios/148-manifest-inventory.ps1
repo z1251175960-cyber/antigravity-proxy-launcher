@@ -1,0 +1,22 @@
+# Cover hidden source files and bind hashes to the measured stream
+
+$generate = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
+function Sample-Tree([string[]]$Paths) {
+    $tree = Join-Path $temp ([guid]::NewGuid().ToString('N'))
+    foreach ($rel in (@('VERSION') + $Paths)) {
+        $f = Join-Path $tree $rel
+        $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($f))
+        [IO.File]::WriteAllText($f,'1.0.0')
+    }
+    $tree
+}
+function Paths-In([string]$Where) {
+    $r = & $generate -Root $Where | ConvertFrom-Json
+    foreach ($f in $r.files) { $f.path }
+}
+
+Scenario 'Include a legitimate hidden runtime source in the manifest' {
+    $dir = Sample-Tree @('helper.ps1')
+    [IO.File]::SetAttributes((Join-Path $dir 'helper.ps1'),'Hidden')
+    Equal @(Paths-In $dir) @('VERSION','helper.ps1')
+}
