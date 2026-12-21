@@ -4331,3 +4331,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 87.0.3 - 2026-12-22
 
 - [Regression / command-budget](docs/RELEASE-87.0.3.md): Permit the exact command line budget and reject the next character.
+
+## 87.0.4 - 2026-12-22
+
+- [Regression / command-budget](docs/RELEASE-87.0.4.md): Include both Chromium switches in the final process budget.

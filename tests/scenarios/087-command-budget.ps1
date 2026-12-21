@@ -20,3 +20,9 @@ Scenario 'Permit the exact command line budget and reject the next character' {
     Equal (New-AntigravityStartInfo @base -Arguments $raw).Arguments.Length $room
     Reject { New-AntigravityStartInfo @base -Arguments ($raw + 'a') } 'Arguments must fit'
 }
+
+Scenario 'Include both Chromium switches in the final process budget' {
+    Reject { New-AntigravityStartInfo @base -Arguments ('a' * $room) -UseChromiumProxy } 'Arguments must fit'
+    $short = New-AntigravityStartInfo @base -UseChromiumProxy
+    Check ((Get-LauncherCommandLength $app $short.Arguments) -gt (Get-LauncherCommandLength $app ''))
+}
