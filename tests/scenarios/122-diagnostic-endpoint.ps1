@@ -54,3 +54,10 @@ Scenario 'Preserve ports and brackets on valid IPv6 diagnostic endpoints' {
     Equal $a.url 'https://[::1]:9443'
     Equal (Get-DiagnosticAuthority ([uri]'https://example.test:443/')).url 'https://example.test'
 }
+
+Scenario 'Accept case-insensitive HTTPS with percent-encoded path data' {
+    $r = ConvertTo-DiagnosticEndpoint 'HTTPS://EXAMPLE.TEST/%E6%B5%8B%E8%AF%95?q=a%20b'
+    Equal $r.Port 443
+    Equal $r.Host 'example.test'
+    Equal $r.AbsolutePath '/%E6%B5%8B%E8%AF%95'
+}
