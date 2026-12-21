@@ -1,0 +1,14 @@
+# Read settings and their origin in one pass
+
+$fixture = Join-Path $temp 'profile[1].json'
+function Snapshot([string]$Text) {
+    [IO.File]::WriteAllText($fixture,$Text)
+    Read-LauncherConfig -AsSnapshot -Path $fixture -Required
+}
+
+Scenario 'Report an optional absent file without inventing supplied settings' {
+    $s = Read-LauncherConfig -Path $fixture -AsSnapshot
+    Equal $s.source 'defaults'
+    Equal $s.suppliedFields @()
+    Equal $s.config.Proxy 'Auto'
+}

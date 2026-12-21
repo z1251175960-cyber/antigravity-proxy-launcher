@@ -14,3 +14,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 89 | [dns-labels](RELEASE-89.0.1.md) | Validate proxy DNS labels before constructing a URI | [tests](../tests/scenarios/089-dns-labels.ps1) |
 | 90 | [connect-targets](RELEASE-90.0.1.md) | Apply hostname validation to CONNECT probe destinations | [tests](../tests/scenarios/090-connect-targets.ps1) |
 | 91 | [bypass-input](RELEASE-91.0.1.md) | Fix invisible control characters in Chromium bypass settings | [tests](../tests/scenarios/091-bypass-input.ps1) |
+| 92 | [config-snapshot](RELEASE-92.0.1.md) | Read settings and their origin in one pass | [tests](../tests/scenarios/092-config-snapshot.ps1) |

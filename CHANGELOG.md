@@ -4519,3 +4519,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 91.0.10 - 2026-12-22
 
 - [Change / bypass-input](docs/RELEASE-91.0.10.md): Check the bypass field size before allocating token collections.
+
+## 92.0.1 - 2026-12-22
+
+- [Change / config-snapshot](docs/RELEASE-92.0.1.md): Read settings and their origin in one pass. Report an optional absent file without inventing supplied settings.

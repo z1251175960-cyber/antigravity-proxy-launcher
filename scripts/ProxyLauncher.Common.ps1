@@ -296,7 +296,7 @@ function ConvertFrom-LauncherSettingsJson {
 
 function Read-LauncherConfig {
     [CmdletBinding()]
-    param([string]$Path, [switch]$Required)
+    param([string]$Path, [switch]$Required, [switch]$AsSnapshot)
 
     $defaults = [ordered]@{
         SchemaVersion         = 1
@@ -312,12 +312,20 @@ function Read-LauncherConfig {
         UseChromiumProxy     = $true
         ChromiumBypassList   = 'localhost;127.0.0.1;::1'
     }
-    if (-not $Path -or -not (Test-Path -LiteralPath $Path)) {
+    $item = $null
+    if ($Path) {
+        try { $item = Get-Item -LiteralPath $Path -Force -ErrorAction Stop }
+        catch [System.Management.Automation.ItemNotFoundException] { $item = $null }
+        catch { throw 'Invalid launcher configuration: cannot inspect file.' }
+    }
+    if ($null -eq $item) {
         if ($Required) { throw 'Launcher configuration not found.' }
+        if ($AsSnapshot) {
+            return [pscustomobject]@{ config = [pscustomobject]$defaults; source = 'defaults'; suppliedFields = @() }
+        }
         return [pscustomobject]$defaults
     }
-    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw 'Launcher configuration must be a file.' }
-
+    if ($item -isnot [IO.FileInfo]) { throw 'Launcher configuration must be a file.' }
     try { $raw = Read-BoundedTextFile -Path $Path }
     catch { throw 'Invalid launcher configuration: cannot read file within the size limit.' }
     if ([string]::IsNullOrWhiteSpace($raw)) { throw 'Launcher configuration is empty.' }
@@ -367,6 +375,10 @@ function Read-LauncherConfig {
     $null = ConvertTo-ProxyProbeTarget -Target $defaults.ProxyProbeTarget
     foreach ($name in 'SkipWindowCheck', 'AllowRemoteProxy', 'UseChromiumProxy') {
         if ($defaults[$name] -isnot [bool]) { throw "Configuration field $name must be true or false." }
+    }
+    if ($AsSnapshot) {
+        $names = @($defaults.psbase.Keys | Where-Object { $inputConfig.Contains($_) })
+        return [pscustomobject]@{ config = [pscustomobject]$defaults; source = 'file'; suppliedFields = $names }
     }
     return [pscustomobject]$defaults
 }
