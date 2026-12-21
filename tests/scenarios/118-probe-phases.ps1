@@ -16,3 +16,7 @@ function Probe-Phase([string]$Scheme,[hashtable]$Options,[string]$Phase,[string]
 Scenario 'Expose HTTP success as a CONNECT acknowledgement, not end-to-end app health' {
     Probe-Phase 'http' @{} 'http' 'http_connect' 'ok'
 }
+
+Scenario 'Keep SOCKS method selection distinct from a destination tunnel' {
+    Probe-Phase 'socks5' @{} 'socks5' 'socks5_greeting' 'ok'
+}

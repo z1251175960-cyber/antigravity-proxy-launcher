@@ -5563,3 +5563,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 118.0.1 - 2026-12-22
 
 - [Change / probe-phases](docs/RELEASE-118.0.1.md): Make transport failures and the limits of successful probes explicit. Expose HTTP success as a CONNECT acknowledgement, not end-to-end app health.
+
+## 118.0.2 - 2026-12-22
+
+- [Regression / probe-phases](docs/RELEASE-118.0.2.md): Keep SOCKS method selection distinct from a destination tunnel.
