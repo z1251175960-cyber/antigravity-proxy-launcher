@@ -35,3 +35,11 @@ Scenario 'Report the length of the actual normalized process value including inh
     Equal $summary.withinLimit $true
     Equal $summary.windowsCount 1
 }
+
+Scenario 'Avoid charging the merged budget twice for the same host rule' {
+    function Get-WindowsProxyBypassValue { 'LOCALHOST','localhost','::1' }
+    $a = Get-ProcessNoProxyValue -AsSummary
+    $b = Get-ProcessNoProxyValue -AsSummary -AdditionalNoProxy 'localhost,::1,127.0.0.1'
+    Equal $a.valueUnits $b.valueUnits
+    Equal $a.count $b.count
+}
