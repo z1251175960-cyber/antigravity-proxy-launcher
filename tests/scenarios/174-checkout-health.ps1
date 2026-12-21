@@ -85,3 +85,14 @@ Scenario 'Exclude aliases and four-part tags from numeric latest-version selecti
     Equal $r.tagCount 4
     Equal $r.versionTagCount 2
 }
+
+Scenario 'Keep a detached release tag visible without claiming a current branch' {
+    $dir = New-HealthFixture $temp
+    Git-In $dir tag -a v1.0.0 -m 'Release v1.0.0'
+    Git-In $dir checkout -q --detach HEAD
+    $r = Inspect-Tree $dir
+    Equal $r.branch ''
+    Equal $r.headTags @('v1.0.0')
+    Equal $r.headTagged $true
+    Equal $r.cleanTree $true
+}

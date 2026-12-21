@@ -7835,3 +7835,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 174.0.9 - 2026-12-22
 
 - [Regression / checkout-health](docs/RELEASE-174.0.9.md): Exclude aliases and four-part tags from numeric latest-version selection.
+
+## 174.0.10 - 2026-12-22
+
+- [Regression / checkout-health](docs/RELEASE-174.0.10.md): Keep a detached release tag visible without claiming a current branch.
