@@ -14,3 +14,8 @@ Scenario 'Return parseable endpoint errors instead of a stack trace on JSON requ
     $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -EndpointUrl 'http://private-fixture.test/'
     Check-InputError $raw $LASTEXITCODE 'endpoint_invalid'
 }
+
+Scenario 'Keep user information and query text out of input diagnostics' {
+    $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -EndpointUrl 'https://private-fixture@localhost/?key=private-fixture'
+    Check-InputError $raw $LASTEXITCODE 'endpoint_invalid'
+}

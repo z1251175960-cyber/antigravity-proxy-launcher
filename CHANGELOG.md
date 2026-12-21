@@ -6083,3 +6083,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 131.0.1 - 2026-12-22
 
 - [Change / diagnostic-errors](docs/RELEASE-131.0.1.md): Return structured input errors from the JSON diagnostic command. Return parseable endpoint errors instead of a stack trace on JSON requests.
+
+## 131.0.2 - 2026-12-22
+
+- [Regression / diagnostic-errors](docs/RELEASE-131.0.2.md): Keep user information and query text out of input diagnostics.
