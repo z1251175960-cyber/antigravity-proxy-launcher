@@ -4555,3 +4555,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 92.0.9 - 2026-12-22
 
 - [Regression / config-snapshot](docs/RELEASE-92.0.9.md): Read the file only once when returning values and provenance.
+
+## 92.0.10 - 2026-12-22
+
+- [Regression / config-snapshot](docs/RELEASE-92.0.10.md): Fail closed on unreadable optional settings without leaking the path.

@@ -71,3 +71,9 @@ Scenario 'Read the file only once when returning values and provenance' {
     Equal $s.suppliedFields @('Arguments')
     Equal $s.config.Arguments 'first'
 }
+
+Scenario 'Fail closed on unreadable optional settings without leaking the path' {
+    function Get-Item { throw 'private-fixture access denied' }
+    Reject { Read-LauncherConfig -Path $fixture -AsSnapshot } 'cannot inspect'
+    Equal (Read-LauncherConfig -Path '' -AsSnapshot).source 'defaults'
+}
