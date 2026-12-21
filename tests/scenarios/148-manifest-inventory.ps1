@@ -31,3 +31,8 @@ Scenario 'Exclude environment files at any depth without excluding similar sourc
     $dir = Sample-Tree @('.env','.env.production','src/.ENV.local','src/.environment','src/env.ps1')
     Equal @(Paths-In $dir) @('VERSION','src/.environment','src/env.ps1')
 }
+
+Scenario 'Skip private named settings and shortcut files without hiding the example configuration' {
+    $dir = Sample-Tree @('launcher.local.json','x/LAUNCHER.LOCAL.JSON','launcher.example.json','x/user.LNK','x/user.lnk.txt')
+    Equal @(Paths-In $dir) @('VERSION','launcher.example.json','x/user.lnk.txt')
+}

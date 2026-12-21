@@ -6771,3 +6771,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 148.0.3 - 2026-12-22
 
 - [Regression / manifest-inventory](docs/RELEASE-148.0.3.md): Exclude environment files at any depth without excluding similar source names.
+
+## 148.0.4 - 2026-12-22
+
+- [Regression / manifest-inventory](docs/RELEASE-148.0.4.md): Skip private named settings and shortcut files without hiding the example configuration.
