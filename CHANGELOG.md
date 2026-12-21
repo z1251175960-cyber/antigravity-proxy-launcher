@@ -6403,3 +6403,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 139.0.1 - 2026-12-22
 
 - [Change / shortcut-archive](docs/RELEASE-139.0.1.md): Offer reversible removal of a verified project shortcut. Archive the actual link bytes instead of permanently removing them.
+
+## 139.0.2 - 2026-12-22
+
+- [Regression / shortcut-archive](docs/RELEASE-139.0.2.md): Preview an archive path without moving the owned shortcut.

@@ -21,3 +21,11 @@ Scenario 'Archive the actual link bytes instead of permanently removing them' {
     Equal (Get-FileHash -LiteralPath $r.archivePath).Hash $hash
     Check (-not [IO.File]::Exists($p))
 }
+
+Scenario 'Preview an archive path without moving the owned shortcut' {
+    $p = Own-Link preview.lnk
+    $r = Archive-Link preview.lnk -Preview
+    Equal $r.action 'would_archive'
+    Equal $r.archivePath ($p+'.bak')
+    Check ([IO.File]::Exists($p) -and -not [IO.File]::Exists($r.archivePath))
+}
