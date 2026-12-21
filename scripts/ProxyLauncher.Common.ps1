@@ -1276,6 +1276,16 @@ function Test-ProxyListener {
     return [bool](Get-ProxyListenerValidation -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget).Ok
 }
 
+function Get-DiscoveryStepTimeout {
+    # Scheduling budget: no new attempt may start without enough time for
+    # the minimum supported probe. Never round the remaining time upward.
+    param($Clock, [int]$Budget, [int]$PerProbe)
+    if (-not $Budget) { return $PerProbe }
+    $remaining = [long]$Budget - $Clock.ElapsedMilliseconds
+    if ($remaining -lt 100) { return 0 }
+    return [int][Math]::Min([long]$PerProbe, $remaining)
+}
+
 function Get-ProxyDiscoveryReport {
     [CmdletBinding()]
     param(
@@ -1285,11 +1295,15 @@ function Get-ProxyDiscoveryReport {
         [ValidateRange(1, 1024)] [int]$MaxCandidates = 256,
         [AllowEmptyCollection()] [object[]]$Candidates,
         [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
+        [ValidateScript({ $_ -eq 0 -or ($_ -ge 100 -and $_ -le 120000) })] [int]$DiscoveryBudgetMilliseconds = 0,
+        [Diagnostics.Stopwatch]$DiscoveryClock,
         [hashtable]$Observed = @{}
     )
 
     $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
     $reportClock = [Diagnostics.Stopwatch]::StartNew()
+    if (-not $DiscoveryClock) { $DiscoveryClock = $reportClock }
+    $budgetExhausted = $false
     $attempts = New-Object 'System.Collections.Generic.List[object]'
     $sourceError = $null
     if (-not $PSBoundParameters.ContainsKey('Candidates')) {
@@ -1307,8 +1321,13 @@ function Get-ProxyDiscoveryReport {
         $attemptClock = [Diagnostics.Stopwatch]::StartNew()
         $identity = Get-ProxyCandidateIdentity -Candidate $candidate
         $reused = $Observed.ContainsKey($identity)
+        $stepTimeout = $null
+        if (-not $reused) {
+            $stepTimeout = Get-DiscoveryStepTimeout $DiscoveryClock $DiscoveryBudgetMilliseconds $TimeoutMilliseconds
+            if (-not $stepTimeout) { $budgetExhausted = $true; break }
+        }
         $validation = if ($reused) { $Observed[$identity] } else {
-            Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
+            Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $stepTimeout -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
         }
         $attemptClock.Stop()
         [void]$attempts.Add([pscustomobject]@{
@@ -1316,6 +1335,7 @@ function Get-ProxyDiscoveryReport {
             proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
             identity = $identity
             reusedValidation = $reused
+            timeoutMilliseconds = $stepTimeout
             scheme = $candidate.Uri.Scheme
             source = $candidate.Source
             sources = @($candidate.Sources)
@@ -1348,7 +1368,7 @@ function Get-ProxyDiscoveryReport {
     foreach ($code in ($protocolCodeCounts.Keys | Sort-Object)) { $orderedProtocolCodeCounts[$code] = $protocolCodeCounts[$code] }
     $reportClock.Stop()
     $attemptArray = $attempts.ToArray()
-    $rejectedCount = $candidates.Count - $acceptedCount
+    $rejectedCount = $attemptArray.Length - $acceptedCount
     [pscustomobject]@{
         generatedAtUtc = [DateTime]::UtcNow.ToString('o')
         connectTarget = $ConnectTarget
@@ -1358,11 +1378,14 @@ function Get-ProxyDiscoveryReport {
         discoveredCandidateCount = $discoveredCandidateCount
         candidatesTruncated = $candidatesTruncated
         elapsedMilliseconds = [int][Math]::Min([int]::MaxValue, $reportClock.ElapsedMilliseconds)
-        candidateCount = $candidates.Count
+        candidateCount = $attemptArray.Length
+        unattemptedCount = $discoveredCandidateCount - $attemptArray.Length
+        discoveryBudgetMilliseconds = $DiscoveryBudgetMilliseconds
+        budgetExhausted = $budgetExhausted
         acceptedCount = $acceptedCount
         rejectedCount = $rejectedCount
         hasAcceptedCandidate = [bool]($acceptedCount -gt 0)
-        allCandidatesRejected = [bool]($candidates.Count -gt 0 -and $acceptedCount -eq 0)
+        allCandidatesRejected = [bool]($discoveredCandidateCount -gt 0 -and $rejectedCount -eq $discoveredCandidateCount)
         protocolCodeCounts = [pscustomobject]$orderedProtocolCodeCounts
         sourceError = $sourceError
         attempts = $attemptArray

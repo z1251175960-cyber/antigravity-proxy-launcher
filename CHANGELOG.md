@@ -5199,3 +5199,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 108.0.10 - 2026-12-22
 
 - [Change / selection-cap](docs/RELEASE-108.0.10.md): Give launcher and status the same validated discovery cap and report selection counts.
+
+## 109.0.1 - 2026-12-22
+
+- [Change / report-budget](docs/RELEASE-109.0.1.md): Limit the time spent scheduling discovery report probes. Cap each report step by both the remaining time and the per-probe timeout.
