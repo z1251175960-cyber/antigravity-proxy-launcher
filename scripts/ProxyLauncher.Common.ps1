@@ -48,7 +48,7 @@ function Read-BoundedTextFile {
     )
 
     try {
-        $item = Get-Item -LiteralPath $Path -ErrorAction Stop
+        $item = Get-Item -LiteralPath $Path -Force -ErrorAction Stop
         if ($item -isnot [IO.FileInfo]) { throw 'not a file' }
     } catch { throw 'Text file: cannot read input.' }
     $limitError = "Text file exceeds the $MaxBytes-byte safety limit."

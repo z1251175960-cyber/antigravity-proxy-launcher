@@ -49,3 +49,12 @@ Scenario 'Never accept a directory or a missing required profile as defaults' {
     Reject { Read-LauncherConfig -Path $temp -AsSnapshot } 'must be a file'
     Reject { Read-LauncherConfig -Path (Join-Path $temp 'absent.json') -Required -AsSnapshot } 'not found'
 }
+
+Scenario 'Read hidden local profile files using literal paths' {
+    [IO.File]::WriteAllText($fixture,'{"SkipWindowCheck":true}')
+    $attrs = [IO.File]::GetAttributes($fixture)
+    try {
+        [IO.File]::SetAttributes($fixture,($attrs -bor [IO.FileAttributes]::Hidden))
+        Equal (Read-LauncherConfig -Path $fixture -AsSnapshot).config.SkipWindowCheck $true
+    } finally { [IO.File]::SetAttributes($fixture,$attrs) }
+}
