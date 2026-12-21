@@ -62,3 +62,14 @@ Scenario 'Cache one process observation for multiple ports only within an active
     }
     foreach ($pass in 1..2) { Equal @(& $realListeners).Count 4; Equal $calls.Count $pass }
 }
+
+Scenario 'Do not invent multiple Windows source labels for one case-insensitive variable' {
+    $seen.Clear()
+    $prior = [Environment]::GetEnvironmentVariable('HTTP_PROXY','Process')
+    try {
+        $env:HTTP_PROXY = 'http://127.0.0.1:24157'
+        $r = @(& $realEnv | Where-Object { $_.Source -ieq 'Environment: HTTP_PROXY' })
+        Equal $r.Count 1
+        Equal $r[0].Port 24157
+    } finally { [Environment]::SetEnvironmentVariable('HTTP_PROXY',$prior,'Process') }
+}

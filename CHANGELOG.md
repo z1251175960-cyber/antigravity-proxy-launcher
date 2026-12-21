@@ -5147,3 +5147,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 107.0.7 - 2026-12-22
 
 - [Regression / source-selection](docs/RELEASE-107.0.7.md): Cache one process observation for multiple ports only within an active scan.
+
+## 107.0.8 - 2026-12-22
+
+- [Regression / source-selection](docs/RELEASE-107.0.8.md): Do not invent multiple Windows source labels for one case-insensitive variable.
