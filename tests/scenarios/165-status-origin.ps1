@@ -28,3 +28,16 @@ Scenario 'Keep hidden profiles loaded even without a successful Resolve-Path cal
     Equal $r.configLoaded $true
     Equal $r.useChromiumProxy $false
 }
+
+Scenario 'Do not erase evidence of an earlier load if a profile is renamed during status collection' {
+    $p = Config-File '{"ProxyTimeoutMilliseconds":910}'
+    function Get-ItemProperty {
+        if ([IO.File]::Exists($p)) { [IO.File]::Move($p,($p+'.moved')) }
+        [pscustomobject]@{}
+    }
+    $r = Inspect-Origin $p @{NoProxySource='Windows'}
+    Check ([IO.File]::Exists($p+'.moved'))
+    Equal $r.configSource 'file'
+    Equal $r.configLoaded $true
+    Equal $r.proxyTimeoutMilliseconds 910
+}

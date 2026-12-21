@@ -7447,3 +7447,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 165.0.2 - 2026-12-22
 
 - [Regression / status-origin](docs/RELEASE-165.0.2.md): Keep hidden profiles loaded even without a successful Resolve-Path call.
+
+## 165.0.3 - 2026-12-22
+
+- [Regression / status-origin](docs/RELEASE-165.0.3.md): Do not erase evidence of an earlier load if a profile is renamed during status collection.
