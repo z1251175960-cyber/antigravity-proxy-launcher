@@ -5895,3 +5895,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 126.0.4 - 2026-12-22
 
 - [Regression / process-snapshot](docs/RELEASE-126.0.4.md): Retain the child name and ID if the parent query fails.
+
+## 126.0.5 - 2026-12-22
+
+- [Regression / process-snapshot](docs/RELEASE-126.0.5.md): Query the same parent only once for several matching workers.

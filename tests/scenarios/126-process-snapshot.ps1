@@ -33,3 +33,15 @@ Scenario 'Retain the child name and ID if the parent query fails' {
     Equal $r.rows[0].parent '?'
     Equal $r.rows[0].pid 42
 }
+
+Scenario 'Query the same parent only once for several matching workers' {
+    $calls = [Collections.Generic.List[string]]::new()
+    function Get-CimInstance($Class,$Filter) {
+        if ($Filter -like 'ProcessId=*') { $calls.Add($Filter); return [pscustomobject]@{Name='parent.exe'} }
+        Proc 20; Proc 21 'language_server_x64.exe'
+    }
+    $s = Get-DiagnosticProcessSnapshot
+    Equal $calls.ToArray() @('ProcessId=10')
+    Equal @($s.rows.parent) @('parent.exe','parent.exe')
+    Check (($s | ConvertTo-Json) -notmatch 'private-fixture')
+}
