@@ -40,3 +40,7 @@ Scenario 'Mark a short greeting incomplete instead of treating it as an authenti
 Scenario 'Accept the offered no-auth method and stop before a SOCKS destination request' {
     Probe-Method @(5, 0) 'no_auth' 'ok'
 }
+
+Scenario 'Retain remote-DNS transport identity when checking a fragmented greeting' {
+    Probe-Method @(5,0) 'no_auth' 'ok' -Scheme socks5h -Delay 3
+}
