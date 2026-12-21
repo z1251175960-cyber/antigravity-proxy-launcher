@@ -72,3 +72,9 @@ Scenario 'Keep individual timeout hints tied to the correct units' {
     Equal (Failed-Plan @{StartupTimeoutSeconds=0}).errorContext 'startup_timeout_range'
     Equal (Failed-Plan @{ProxyTimeoutMilliseconds=42}).errorContext 'proxy_timeout_range'
 }
+
+Scenario 'Tell the user which check is offline for incompatible switches' {
+    $r = Failed-Plan @{ValidateOnly=$true}
+    Equal $r.errorContext 'plan_mode'
+    Check ($r.hint -match 'offline')
+}

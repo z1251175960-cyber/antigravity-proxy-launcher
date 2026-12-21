@@ -7991,3 +7991,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 178.0.8 - 2026-12-22
 
 - [Regression / plan-errors](docs/RELEASE-178.0.8.md): Keep individual timeout hints tied to the correct units.
+
+## 178.0.9 - 2026-12-22
+
+- [Regression / plan-errors](docs/RELEASE-178.0.9.md): Tell the user which check is offline for incompatible switches.
