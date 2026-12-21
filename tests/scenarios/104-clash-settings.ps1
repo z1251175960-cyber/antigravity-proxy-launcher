@@ -26,3 +26,7 @@ Scenario 'Read quoted decimal values followed by a separated YAML comment' {
 Scenario 'Skip numeric-looking strings with an attached fragment' {
     Equal @(Ports "port: 7890#fragment`nsocks-port: '8080#note'") @()
 }
+
+Scenario 'Ignore nested endpoints, mapping-like comments and unrelated port keys' {
+    Equal @(Ports "# port: 1`nproxies:`n  - name: local`n    port: 443`nredir-port: 99`nmixed-port: 88") @(88)
+}
