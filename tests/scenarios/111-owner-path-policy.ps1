@@ -1,0 +1,23 @@
+# Offer stricter local selection that requires matching process paths
+
+function Known([string]$Path,[switch]$Strict,[switch]$Explicit,[switch]$Report,[string]$Name='mihomo') {
+    $calls = [Collections.Generic.List[int]]::new()
+    $endpoint = New-ProxyCandidate '127.0.0.1:8800' local
+    function Get-ProxyCandidates { $endpoint }
+    function Get-LocalTcpListeners { [pscustomobject]@{LocalAddress='127.0.0.1';LocalPort=8800;OwningProcess=62} }
+    function Get-Process { [pscustomobject]@{ProcessName=$Name;Id=62;Path=$Path} }
+    function Test-ProxyProtocol {
+        $calls.Add(1)
+        [pscustomobject]@{Ok=$true;Protocol='http';TransportScheme='http';Code='ok';StatusCode=200;Detail='fixture'}
+    }
+    $choice = if ($Explicit) { '127.0.0.1:8800' } else { 'Auto' }
+    $r = Resolve-LocalProxy -Proxy $choice -RequireOwnerPath:$Strict -AsResult -IncludeDiscoveryReport:$Report
+    [pscustomobject]@{Count=$calls.Count;Result=$r;Report=$r.DiscoveryReport}
+}
+
+Scenario 'Stop before probing a name-only listener when a path is required' {
+    $s = Known '' -Strict -Explicit
+    Equal $s.Count 0
+    Equal $s.Result.Validation.Reason 'owner_path_required'
+    Equal $s.Result.Candidate $null
+}

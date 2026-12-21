@@ -33,3 +33,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 108 | [selection-cap](RELEASE-108.0.1.md) | Fix discovery limits applying to reports but not automatic selection | [tests](../tests/scenarios/108-selection-cap.ps1) |
 | 109 | [report-budget](RELEASE-109.0.1.md) | Limit the time spent scheduling discovery report probes | [tests](../tests/scenarios/109-report-budget.ps1) |
 | 110 | [selection-budget](RELEASE-110.0.1.md) | Share a scheduling deadline between Auto selection and its optional report | [tests](../tests/scenarios/110-selection-budget.ps1) |
+| 111 | [owner-path-policy](RELEASE-111.0.1.md) | Offer stricter local selection that requires matching process paths | [tests](../tests/scenarios/111-owner-path-policy.ps1) |

@@ -5279,3 +5279,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 110.0.10 - 2026-12-22
 
 - [Change / selection-budget](docs/RELEASE-110.0.10.md): Expose the requested budget and no false timeout before a probe can start.
+
+## 111.0.1 - 2026-12-22
+
+- [Change / owner-path-policy](docs/RELEASE-111.0.1.md): Offer stricter local selection that requires matching process paths. Stop before probing a name-only listener when a path is required.

@@ -125,6 +125,7 @@ function Get-LauncherErrorCode {
 
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
     switch -Regex ($Message) {
+        '^RequireOwnerPath' { return 'owner_policy_conflict' }
         '^Discovery budget exhausted' { return 'discovery_budget_exhausted' }
         '^DiscoveryMaxCandidates reached' { return 'discovery_limit_reached' }
         '^No verified local proxy listener found' { return 'proxy_not_found' }
@@ -1189,9 +1190,11 @@ function Get-ProxyListenerValidation {
         [Parameter(Mandatory)] [pscustomobject]$Candidate,
         [int]$TimeoutMilliseconds = 1500,
         [switch]$AllowUnknownOwner,
+        [switch]$RequireOwnerPath,
         [string]$ConnectTarget = 'www.googleapis.com:443'
     )
 
+    if ($RequireOwnerPath -and $AllowUnknownOwner) { throw 'RequireOwnerPath conflicts with AllowUnknownOwner.' }
     $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
     $base = [ordered]@{
         Ok = $false
@@ -1251,6 +1254,11 @@ function Get-ProxyListenerValidation {
         $base.Detail = 'The matching listener does not belong to a recognized proxy process.'
         return [pscustomobject]$base
     }
+    if ($RequireOwnerPath -and -not $ownerEvidence.PathMatched) {
+        $base.Reason = 'owner_path_required'
+        $base.Detail = 'The listener owner must have a readable, matching executable path.'
+        return [pscustomobject]$base
+    }
     $base.OwnerProcessName = $ownerEvidence.ProcessName
     $base.OwnerProcessId = [int]$owners[0]
     $base.OwnerExecutablePath = $ownerEvidence.ExecutablePath
@@ -1293,6 +1301,7 @@ function Get-ProxyDiscoveryReport {
         [int]$TimeoutMilliseconds = 1500,
         [string]$ConnectTarget = 'www.googleapis.com:443',
         [switch]$AllowUnknownOwner,
+        [switch]$RequireOwnerPath,
         [ValidateRange(1, 1024)] [int]$MaxCandidates = 256,
         [AllowEmptyCollection()] [object[]]$Candidates,
         [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
@@ -1302,6 +1311,7 @@ function Get-ProxyDiscoveryReport {
     )
 
     $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
+    if ($RequireOwnerPath -and $AllowUnknownOwner) { throw 'RequireOwnerPath conflicts with AllowUnknownOwner.' }
     $reportClock = [Diagnostics.Stopwatch]::StartNew()
     if (-not $DiscoveryClock) { $DiscoveryClock = $reportClock }
     $budgetExhausted = $false
@@ -1328,7 +1338,7 @@ function Get-ProxyDiscoveryReport {
             if (-not $stepTimeout) { $budgetExhausted = $true; break }
         }
         $validation = if ($reused) { $Observed[$identity] } else {
-            Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $stepTimeout -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
+            Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $stepTimeout -RequireOwnerPath:$RequireOwnerPath -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
         }
         $attemptClock.Stop()
         [void]$attempts.Add([pscustomobject]@{
@@ -1374,6 +1384,7 @@ function Get-ProxyDiscoveryReport {
         generatedAtUtc = [DateTime]::UtcNow.ToString('o')
         connectTarget = $ConnectTarget
         timeoutMilliseconds = $TimeoutMilliseconds
+        requireOwnerPath = [bool]$RequireOwnerPath
         discoverySource = $DiscoverySource
         candidateLimit = $MaxCandidates
         discoveredCandidateCount = $discoveredCandidateCount
@@ -1401,6 +1412,7 @@ function Resolve-LocalProxy {
         [int]$TimeoutMilliseconds = 1500,
         [string]$ConnectTarget = 'www.googleapis.com:443',
         [switch]$AsResult,
+        [switch]$RequireOwnerPath,
         [switch]$IncludeDiscoveryReport,
         [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
         [ValidateScript({ $_ -eq 0 -or ($_ -ge 100 -and $_ -le 120000) })] [int]$DiscoveryBudgetMilliseconds = 0,
@@ -1425,6 +1437,7 @@ function Resolve-LocalProxy {
     $discoveryClock = $null
     $explicit = $Proxy -ne 'Auto'
     if ($explicit) {
+        if ($RequireOwnerPath -and $AllowRemoteProxy) { throw 'RequireOwnerPath conflicts with protocol-only mode.' }
         $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
         $candidate = [pscustomobject]@{ Uri = $uri; Source = 'Explicit -Proxy'; Sources = @('Explicit -Proxy'); Port = $uri.Port }
         if ($AllowRemoteProxy) {
@@ -1435,7 +1448,7 @@ function Resolve-LocalProxy {
                 $result.Error = "Remote proxy protocol validation failed [$($validation.Code)]: $($validation.Detail)"
             }
         } else {
-            $validation = Get-ProxyListenerValidation -Candidate $candidate @probe
+            $validation = Get-ProxyListenerValidation -Candidate $candidate -RequireOwnerPath:$RequireOwnerPath @probe
             $observed[(Get-ProxyCandidateIdentity $candidate)] = $validation
             if (-not $validation.Ok) {
                 if ($validation.Reason -eq 'protocol_rejected') {
@@ -1458,7 +1471,7 @@ function Resolve-LocalProxy {
             $step = Get-DiscoveryStepTimeout $discoveryClock $DiscoveryBudgetMilliseconds $TimeoutMilliseconds
             if (-not $step) { $result.BudgetExhausted = $true; break }
             $result.SelectionAttempts++
-            $validation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $step -ConnectTarget $probe.ConnectTarget
+            $validation = Get-ProxyListenerValidation -Candidate $candidate -RequireOwnerPath:$RequireOwnerPath -TimeoutMilliseconds $step -ConnectTarget $probe.ConnectTarget
             $observed[(Get-ProxyCandidateIdentity $candidate)] = $validation
             if ($validation.Ok) {
                 $result.Candidate = $candidate
@@ -1478,7 +1491,7 @@ function Resolve-LocalProxy {
     if ($IncludeDiscoveryReport) {
         # Only reuse observations from this call with the same budget/target.
         # Protocol-only checks must never stand in for local owner checks.
-        $reportOptions = @{ DiscoveryClock = $discoveryClock; DiscoveryBudgetMilliseconds = $DiscoveryBudgetMilliseconds; DiscoverySource = $DiscoverySource; Observed = $observed; MaxCandidates = $DiscoveryMaxCandidates }
+        $reportOptions = @{ RequireOwnerPath = [bool]$RequireOwnerPath; DiscoveryClock = $discoveryClock; DiscoveryBudgetMilliseconds = $DiscoveryBudgetMilliseconds; DiscoverySource = $DiscoverySource; Observed = $observed; MaxCandidates = $DiscoveryMaxCandidates }
         if (-not $explicit) { $reportOptions.Candidates = $candidates }
         try { $result.DiscoveryReport = Get-ProxyDiscoveryReport @probe @reportOptions }
         catch { $result.DiscoveryReport = [pscustomobject]@{ error = 'Proxy discovery report failed.'; attempts = @() } }
