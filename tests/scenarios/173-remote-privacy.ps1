@@ -51,3 +51,9 @@ Scenario 'Reject multiple records and control characters as one unsafe display v
     Equal (Mask "https://github.com/org/repo`nprivate-fixture") '[configured]'
     Equal (Mask "https://github.com/org/repo`n") '[configured]'
 }
+
+Scenario 'Distinguish absent remotes from configured but hidden locations' {
+    Equal (ConvertTo-RepositoryDisplayUrl '') $null
+    Equal (ConvertTo-RepositoryDisplayUrl $null) $null
+    Equal (Mask 'git@private-fixture:project') '[configured]'
+}

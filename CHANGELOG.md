@@ -7791,3 +7791,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 173.0.8 - 2026-12-22
 
 - [Regression / remote-privacy](docs/RELEASE-173.0.8.md): Reject multiple records and control characters as one unsafe display value.
+
+## 173.0.9 - 2026-12-22
+
+- [Regression / remote-privacy](docs/RELEASE-173.0.9.md): Distinguish absent remotes from configured but hidden locations.
