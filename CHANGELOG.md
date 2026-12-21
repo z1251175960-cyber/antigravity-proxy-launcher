@@ -5467,3 +5467,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 115.0.7 - 2026-12-22
 
 - [Regression / http-interim](docs/RELEASE-115.0.7.md): Enforce a bounded interim response count independently of header sizes.
+
+## 115.0.8 - 2026-12-22
+
+- [Regression / http-interim](docs/RELEASE-115.0.8.md): Require each interim status line to stand on its own before accepting a final reply.

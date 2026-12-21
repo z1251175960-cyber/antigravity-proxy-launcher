@@ -49,3 +49,9 @@ Scenario 'Enforce a bounded interim response count independently of header sizes
     Equal (Parse-Heads (($early*8)+$ok)).InformationalCount 8
     Reject { Parse-Heads (($early*9)+$ok) } 'informational'
 }
+
+Scenario 'Require each interim status line to stand on its own before accepting a final reply' {
+    $r = Parse-Heads ($early+"HTTP/1.1 1xx invalid`r`n`r`n"+$ok)
+    Equal $r.StatusCode $null
+    Equal $r.InformationalCount 1
+}
