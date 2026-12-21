@@ -15,3 +15,7 @@ Scenario 'Read the single evidence record from mixed test output without matchin
 Scenario 'Do not treat a successful human-readable message as a scenario count' {
     Reject { Read-ScenarioEvidence @('All launcher tests passed.') $idx 5 } 'exactly one'
 }
+
+Scenario 'Reject repeated evidence even if the records are identical' {
+    Reject { Read-ScenarioEvidence @($good,$good) $idx 5 } 'exactly one'
+}
