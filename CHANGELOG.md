@@ -5259,3 +5259,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 110.0.5 - 2026-12-22
 
 - [Regression / selection-budget](docs/RELEASE-110.0.5.md): Prefer the candidate limit if no further attempt was permitted anyway.
+
+## 110.0.6 - 2026-12-22
+
+- [Regression / selection-budget](docs/RELEASE-110.0.6.md): Retain the explicit proxy timeout when automatic discovery is not requested.

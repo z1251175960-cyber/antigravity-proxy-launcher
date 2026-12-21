@@ -65,3 +65,10 @@ Scenario 'Prefer the candidate limit if no further attempt was permitted anyway'
     Equal $s.Result.BudgetExhausted $false
     Equal $s.Clocks.Count 1
 }
+
+Scenario 'Retain the explicit proxy timeout when automatic discovery is not requested' {
+    $s = Timed-Selection @() -Direct -Success 12001
+    Equal $s.Clocks.Count 0
+    Equal $s.Costs @(450)
+    Equal $s.Result.Candidate.Port 12001
+}
