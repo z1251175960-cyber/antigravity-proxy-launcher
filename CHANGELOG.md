@@ -4491,3 +4491,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 91.0.3 - 2026-12-22
 
 - [Change / bypass-input](docs/RELEASE-91.0.3.md): Reject Unicode line and paragraph separators.
+
+## 91.0.4 - 2026-12-22
+
+- [Regression / bypass-input](docs/RELEASE-91.0.4.md): Treat a list of separators as an explicit invalid setting.

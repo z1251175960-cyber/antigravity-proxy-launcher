@@ -11,3 +11,7 @@ Scenario 'Reject an embedded terminal escape and the delete control' {
 Scenario 'Reject Unicode line and paragraph separators' {
     foreach ($c in 0x2028,0x2029) { Reject { ConvertTo-ChromiumBypassList ('a' + [char]$c + 'b') } 'ChromiumBypassList' }
 }
+
+Scenario 'Treat a list of separators as an explicit invalid setting' {
+    Reject { ConvertTo-ChromiumBypassList ' , ; ;, ' } 'at least one token'
+}
