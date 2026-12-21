@@ -27,3 +27,11 @@ Scenario 'Ignore an inherited wildcard when only Windows rules are selected' {
     Equal $s.inheritedCount 0
     Equal $s.windowsCount 2
 }
+
+Scenario 'Read neither source when an isolated child environment is requested' {
+    function Get-WindowsProxyBypassValue { throw 'unexpected registry access' }
+    function Get-InheritedNoProxyValue { throw 'unexpected parent read' }
+    $s = Get-ProcessNoProxyValue -AsSummary -NoProxySource None
+    Equal $s.count 3
+    Check ($s.hasLocalhost -and $s.hasLoopbackIpv4 -and $s.hasLoopbackIpv6)
+}
