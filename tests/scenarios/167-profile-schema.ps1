@@ -20,3 +20,11 @@ Scenario 'Keep the distributed example equivalent to all built-in defaults' {
     Equal $r.onlySuppliedInComparison.Count ($keys.PSObject.Properties.Name.Count - 1)
     Equal (Get-LauncherConfigCheck $sampleFile).warningCodes @()
 }
+
+Scenario 'Match each documented default with the corresponding runtime type and value' {
+    foreach ($k in $keys.PSObject.Properties.Name) {
+        if ($k -eq 'ArgumentList') { continue }
+        Equal $keys.$k.default $builtIn.$k
+        Check (-not [string]::IsNullOrWhiteSpace($keys.$k.description))
+    }
+}
