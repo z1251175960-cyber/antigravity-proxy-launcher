@@ -50,3 +50,14 @@ Scenario 'Bound work on a response carrying many tiny fields' {
     Equal (Read-Field (("X:a`r`n"*127)+'Y:b')).HeaderCount 128
     Reject { Read-Field (("X:a`r`n"*128)+'X:private-fixture') } 'Too many HTTP'
 }
+
+Scenario 'Classify invalid fields separately from a truncated reply on a live fixture' {
+    $wire = [Text.Encoding]::ASCII.GetBytes("HTTP/1.0 200 OK`r`nprivate-fixture`r`n`r`n")
+    $f = Start-LoopbackFixture -Reply $wire
+    try {
+        $r = Test-ProxyProtocol -Candidate $f.Candidate
+        Equal $r.Ok $false
+        Equal $r.Code 'http_headers_invalid'
+        Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+    } finally { Stop-LoopbackFixture $f }
+}
