@@ -54,3 +54,14 @@ Scenario 'Recognize a locally synchronized fork and upstream without network tra
     Equal $r.behindUpstream 0
     Equal $r.aheadOfUpstream 0
 }
+
+Scenario 'Detect a local commit ahead of the cached fork and upstream refs' {
+    $dir = New-HealthFixture $temp
+    Git-In $dir update-ref refs/remotes/origin/main HEAD
+    Git-In $dir update-ref refs/remotes/upstream/main HEAD
+    Git-In $dir commit -q --allow-empty -m second
+    $r = Inspect-Tree $dir
+    Equal $r.headMatchesOrigin $false
+    Equal $r.aheadOfUpstream 1
+    Equal $r.upstreamRelation 'ahead'
+}
