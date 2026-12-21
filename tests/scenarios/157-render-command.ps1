@@ -24,3 +24,11 @@ Scenario 'Retain the original raw tail after adding both proxy options' {
     Equal $p.options.mode 'raw'
     Equal $p.complete $true
 }
+
+Scenario 'Keep switch insertion before an explicit end-of-options marker' {
+    $p = New-LauncherCommandPlan @base -ArgumentList @('--','--proxy-server=x') -UseChromiumProxy
+    $argsOut = @(Split-WindowsArgumentText $p.tail)
+    Equal $argsOut[1] '--proxy-server=http://localhost:3128'
+    Equal $argsOut[2] '--'
+    Equal $argsOut[3] '--proxy-server=x'
+}
