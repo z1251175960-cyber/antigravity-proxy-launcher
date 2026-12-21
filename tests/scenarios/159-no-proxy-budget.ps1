@@ -26,3 +26,12 @@ Scenario 'Count non-BMP characters as UTF-16 pairs in inherited names' {
     $emoji = [char]::ConvertFromUtf32(0x1f4ce)
     Equal (Get-LauncherNoProxyBudget @($emoji,'x')).units 4
 }
+
+Scenario 'Report the length of the actual normalized process value including inherited settings' {
+    function Get-WindowsProxyBypassValue { 'office.test','office.test' }
+    $value = Get-ProcessNoProxyValue -AdditionalNoProxy 'other.test,office.test'
+    $summary = Get-ProcessNoProxyValue -AsSummary -AdditionalNoProxy 'other.test,office.test'
+    Equal $summary.valueUnits $value.Length
+    Equal $summary.withinLimit $true
+    Equal $summary.windowsCount 1
+}

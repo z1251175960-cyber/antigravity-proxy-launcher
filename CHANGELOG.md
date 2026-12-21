@@ -7215,3 +7215,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 159.0.4 - 2026-12-22
 
 - [Regression / no-proxy-budget](docs/RELEASE-159.0.4.md): Count non-BMP characters as UTF-16 pairs in inherited names.
+
+## 159.0.5 - 2026-12-22
+
+- [Regression / no-proxy-budget](docs/RELEASE-159.0.5.md): Report the length of the actual normalized process value including inherited settings.
