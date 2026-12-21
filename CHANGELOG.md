@@ -4863,3 +4863,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 100.0.6 - 2026-12-22
 
 - [Regression / additional-no-proxy](docs/RELEASE-100.0.6.md): Reject credentials, full URLs and control characters before activation.
+
+## 100.0.7 - 2026-12-22
+
+- [Regression / additional-no-proxy](docs/RELEASE-100.0.7.md): Disallow whitespace inside a bypass rule or lists with no usable entries.

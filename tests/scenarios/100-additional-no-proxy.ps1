@@ -42,3 +42,9 @@ Scenario 'Reject credentials, full URLs and control characters before activation
         Reject { ConvertTo-AdditionalNoProxy $value } 'AdditionalNoProxy'
     }
 }
+
+Scenario 'Disallow whitespace inside a bypass rule or lists with no usable entries' {
+    Reject { ConvertTo-AdditionalNoProxy 'private-fixture test' } 'without internal whitespace'
+    Reject { ConvertTo-AdditionalNoProxy ' ;, ' } 'must contain'
+    Equal (ConvertTo-AdditionalNoProxy ' a.test , b.test ') 'a.test,b.test'
+}
