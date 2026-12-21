@@ -49,3 +49,11 @@ Scenario 'Avoid reading arbitrary large files that happen to have a backup name'
     Equal $r.state 'too_large'
     Equal $r.sha256 $null
 }
+
+Scenario 'Keep an exclusive lock from failing the whole metadata report' {
+    $t = Target 'locked'
+    $s = [IO.File]::Create($t+'.bak')
+    try { Equal (Details 'locked').backupDetails[0].state 'unreadable' }
+    finally { $s.Dispose() }
+    Equal (Details 'locked').backupDetails[0].state 'empty'
+}

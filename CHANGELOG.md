@@ -7659,3 +7659,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 170.0.5 - 2026-12-22
 
 - [Regression / backup-details](docs/RELEASE-170.0.5.md): Avoid reading arbitrary large files that happen to have a backup name.
+
+## 170.0.6 - 2026-12-22
+
+- [Regression / backup-details](docs/RELEASE-170.0.6.md): Keep an exclusive lock from failing the whole metadata report.
