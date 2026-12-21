@@ -32,3 +32,9 @@ Scenario 'Do not classify an unrelated substring as an SSL or timeout event' {
     Equal (Get-LauncherErrorCode 'TLS handshake failed.') 'proxy_tls_failed'
     Equal (Get-LauncherErrorCode 'Proxy probe timed out.') 'proxy_timeout'
 }
+
+Scenario 'Prevent server-provided text from changing the failure class of an unknown status' {
+    Equal (Get-LauncherErrorCode 'Remote proxy protocol validation failed [http_connect_rejected]: TLS handshake failed') 'proxy_protocol_invalid'
+    Equal (Get-LauncherErrorCode 'Proxy protocol validation failed [other]: requires credentials') 'proxy_protocol_invalid'
+    Equal (Get-LauncherErrorCode 'Proxy protocol validation failed [http_auth_required]: invalid') 'proxy_auth_required'
+}
