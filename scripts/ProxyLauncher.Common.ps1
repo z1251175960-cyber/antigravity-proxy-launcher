@@ -239,23 +239,31 @@ function New-LauncherResult {
     }
 }
 
+function Test-AntigravityExecutableName {
+    param([string]$Path)
+    if (-not $Path -or $Path.Length -gt 32767 -or $Path -match '[\x00-\x1f\x7f"<>|?*]') { return $false }
+    $normal = $Path.Replace('/','\')
+    if ($normal -notmatch '^(?:[a-z]:\\|\\\\[^\\:]+\\[^\\:]+\\)(?:[^\\:]+\\)*Antigravity\.exe\z') { return $false }
+    foreach ($part in ($normal -split '\\')) {
+        if ($part -and ($part.EndsWith('.') -or $part.EndsWith(' '))) { return $false }
+    }
+    return $true
+}
+
 function Find-AntigravityPath {
     [CmdletBinding()]
     param([string]$ExplicitPath = '')
 
     if ($ExplicitPath) {
-        if ($ExplicitPath -notmatch '^(?:[A-Za-z]:[\\/]|\\\\[^\\]+\\[^\\]+\\)') {
+        if (-not (Test-AntigravityExecutableName $ExplicitPath)) {
             throw 'AppPath must be an absolute path to Antigravity.exe.'
         }
-        if ([IO.Path]::GetFileName($ExplicitPath) -ine 'Antigravity.exe') {
-            throw 'AppPath must point to Antigravity.exe.'
-        }
-        if (-not (Test-Path -LiteralPath $ExplicitPath -PathType Leaf)) {
-            throw "Antigravity.exe not found: $ExplicitPath"
-        }
-        return (Get-Item -LiteralPath $ExplicitPath).FullName
+        try {
+            $file = Get-Item -LiteralPath $ExplicitPath -Force -ErrorAction Stop
+            if ($file -is [IO.FileInfo] -and $file.Name -ieq 'Antigravity.exe') { return $file.FullName }
+        } catch { Write-Verbose 'Explicit executable lookup failed.' }
+        throw 'Antigravity.exe not found at the supplied AppPath.'
     }
-
     $candidates = @(
         (Join-Path $env:LOCALAPPDATA 'Programs\antigravity\Antigravity.exe'),
         (Join-Path $env:LOCALAPPDATA 'Programs\Antigravity\Antigravity.exe'),

@@ -6119,3 +6119,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 131.0.10 - 2026-12-22
 
 - [Regression / diagnostic-errors](docs/RELEASE-131.0.10.md): Preserve a valid endpoint error contract when invoked through a separate Windows shell.
+
+## 132.0.1 - 2026-12-22
+
+- [Fix / executable-path](docs/RELEASE-132.0.1.md): Fix path disclosure and unsafe executable lookup in explicit app selection. Omit private directory names from missing executable errors.
