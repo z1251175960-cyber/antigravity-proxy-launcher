@@ -62,3 +62,8 @@ Scenario 'Explain a bad executable shape without showing the supplied name' {
     Equal $r.errorContext 'app_path'
     Check ($r.hint -match 'Antigravity\.exe')
 }
+
+Scenario 'Differentiate argument conflicts from malformed JSON list input' {
+    Equal (Failed-Plan @{Arguments='private-fixture';ArgumentsJson='[]'}).errorContext 'argument_conflict'
+    Equal (Failed-Plan @{ArgumentsJson='[private-fixture]'}).errorContext 'argument_input'
+}

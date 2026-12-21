@@ -7983,3 +7983,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 178.0.6 - 2026-12-22
 
 - [Regression / plan-errors](docs/RELEASE-178.0.6.md): Explain a bad executable shape without showing the supplied name.
+
+## 178.0.7 - 2026-12-22
+
+- [Regression / plan-errors](docs/RELEASE-178.0.7.md): Differentiate argument conflicts from malformed JSON list input.
