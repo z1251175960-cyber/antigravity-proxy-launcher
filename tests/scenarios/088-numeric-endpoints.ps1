@@ -15,3 +15,7 @@ Scenario 'Reject ambiguous padding in an address component' {
 Scenario 'Check octet bounds before constructing a URI' {
     Equal (Test-CanonicalHostNumber '192.0.2.256') $false
 }
+
+Scenario 'Reject empty octets rather than treating them as zero' {
+    Equal (Test-CanonicalHostNumber '192..2.8') $false
+}
