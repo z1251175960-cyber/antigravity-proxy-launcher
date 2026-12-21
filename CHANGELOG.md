@@ -6071,3 +6071,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 130.0.8 - 2026-12-22
 
 - [Regression / shareable-diagnostic](docs/RELEASE-130.0.8.md): Skip the process inventory entirely when sharing a diagnostic.
+
+## 130.0.9 - 2026-12-22
+
+- [Regression / shareable-diagnostic](docs/RELEASE-130.0.9.md): Keep the machine-readable full report available when sharing is not selected.

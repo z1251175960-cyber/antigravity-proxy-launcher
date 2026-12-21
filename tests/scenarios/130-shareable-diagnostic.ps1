@@ -77,3 +77,10 @@ Scenario 'Skip the process inventory entirely when sharing a diagnostic' {
     Equal $calls.Count 0
     Equal $r.resultType 'diagnose_summary'
 }
+
+Scenario 'Keep the machine-readable full report available when sharing is not selected' {
+    $r = & $cmd -Route Proxy -Proxy invalid -AsJson -SkipProcessCheck | ConvertFrom-Json
+    Equal $r.resultType 'diagnose'
+    Equal $r.endpointHost 'oauth2.googleapis.com'
+    Equal $r.processState 'skipped'
+}
