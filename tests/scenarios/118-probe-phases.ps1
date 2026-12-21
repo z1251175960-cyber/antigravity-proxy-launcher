@@ -36,3 +36,16 @@ Scenario 'Keep status-based refusals at the HTTP phase with no raw response fiel
 Scenario 'Mark a missing reply as an attempted exchange without claiming a status code' {
     Probe-Phase 'http' @{Reply=[byte[]]@()} 'http' 'http_connect' 'http_response_missing'
 }
+
+Scenario 'Separate a refused TCP socket from protocol negotiation failures' {
+    $bound = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
+    try {
+        $bound.Start()
+        $port = $bound.LocalEndpoint.Port
+        $bound.Stop()
+        $r = Test-ProxyProtocol (New-ProxyCandidate "127.0.0.1:$port" test) -TimeoutMilliseconds 4500
+        Equal $r.ProbePhase 'connect'
+        Equal $r.ProbeScope 'tcp_connect'
+        Equal $r.Ok $false
+    } finally { $bound.Stop() }
+}
