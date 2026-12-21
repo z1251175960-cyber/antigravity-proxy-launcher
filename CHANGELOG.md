@@ -4143,3 +4143,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 82.0.6 - 2026-12-22
 
 - [Regression / windows-switches](docs/RELEASE-82.0.6.md): Honor the same option terminator for a JSON argument array.
+
+## 82.0.7 - 2026-12-22
+
+- [Regression / windows-switches](docs/RELEASE-82.0.7.md): Preserve a literal escaped quote before a switch-shaped substring.

@@ -37,3 +37,9 @@ Scenario 'Honor the same option terminator for a JSON argument array' {
     $tokens = @(ConvertFrom-LauncherArgumentsJson '["--proxy-server=kept","--","--proxy-bypass-list=later"]')
     Equal (Inspect-Arguments '' $tokens) "$bypass --proxy-server=kept -- --proxy-bypass-list=later"
 }
+
+Scenario 'Preserve a literal escaped quote before a switch-shaped substring' {
+    $raw = '"a \" --proxy-server=quoted" "--proxy-bypass-list=mine"'
+    Equal (Inspect-Arguments $raw) "$server $raw"
+    Equal @(Split-WindowsArgumentText $raw) @('a " --proxy-server=quoted','--proxy-bypass-list=mine')
+}
