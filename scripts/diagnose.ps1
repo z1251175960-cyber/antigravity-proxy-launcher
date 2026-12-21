@@ -113,12 +113,13 @@ if ($AsJson) {
         endpointHasFragment = [bool]$endpoint.Fragment
         requestTimeoutSeconds = $RequestTimeoutSeconds
         proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
-        selectedProxy = $Proxy
+        selectedProxy = if ($selected) { $Proxy } else { $null }
         selectedProxySource = if ($selected) { $selected.Source } else { $null }
         selectedProxyIdentity = if ($selected) { Get-ProxyCandidateIdentity -Candidate $selected } else { $null }
         selectedProxyTransportScheme = if ($selected) { $selected.Uri.Scheme } else { $null }
         selectedProxyPort = if ($selected) { $selected.Port } else { $null }
         proxyDiscoveryError = $proxyDiscoveryError
+        proxyDiscoveryErrorCode = Get-LauncherErrorCode $proxyDiscoveryError
         endpointResults = $endpointResults
         persistentProxyVariables = $persistent
         processes = $processRows

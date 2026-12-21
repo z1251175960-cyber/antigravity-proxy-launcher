@@ -5847,3 +5847,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 125.0.2 - 2026-12-22
 
 - [Regression / diagnostic-routes](docs/RELEASE-125.0.2.md): Reject an unsupported diagnostic route before selection.
+
+## 125.0.3 - 2026-12-22
+
+- [Change / diagnostic-routes](docs/RELEASE-125.0.3.md): Do not lose proxy selection errors in a skipped route result.

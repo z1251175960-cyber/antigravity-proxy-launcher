@@ -31,3 +31,10 @@ Scenario 'Reject an unsupported diagnostic route before selection' {
     Reject { & $cmd -Route Neither -Proxy invalid -EndpointUrl 'https://127.0.0.1:1/' } 'Route'
     Reject { & $cmd -Route '' -Proxy invalid -EndpointUrl 'https://127.0.0.1:1/' } 'Route'
 }
+
+Scenario 'Do not lose proxy selection errors in a skipped route result' {
+    $r = & $cmd -Route Proxy -Proxy 'bad' -EndpointUrl 'https://localhost:1/' -AsJson | ConvertFrom-Json
+    Equal $r.proxyDiscoveryErrorCode 'proxy_url_invalid'
+    Equal $r.selectedProxy $null
+    Equal $r.endpointResults[1].state 'skipped'
+}
