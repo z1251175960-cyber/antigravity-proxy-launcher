@@ -6399,3 +6399,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 138.0.10 - 2026-12-22
 
 - [Regression / staged-shortcut](docs/RELEASE-138.0.10.md): Leave an existing shortcut unchanged after a preparation error.
+
+## 139.0.1 - 2026-12-22
+
+- [Change / shortcut-archive](docs/RELEASE-139.0.1.md): Offer reversible removal of a verified project shortcut. Archive the actual link bytes instead of permanently removing them.
