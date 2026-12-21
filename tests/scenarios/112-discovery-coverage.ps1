@@ -71,3 +71,16 @@ Scenario 'Preserve coverage and attempted ordinals after JSON conversion' {
     Equal $r.validationReasonCounts.no_listener 1
     Equal $r.skippedByBudget 0
 }
+
+Scenario 'Do not claim complete rejection when a reused candidate was accepted' {
+    $v = Get-ProxyListenerValidation -Candidate $inventory[0]
+    $v.Ok = $true
+    $v.Reason = 'validated'
+    $known = @{}
+    $known[(Get-ProxyCandidateIdentity $inventory[0])] = $v
+    $r = Get-ProxyDiscoveryReport -Candidates $inventory -Observed $known
+    Equal $r.allCandidatesRejected $false
+    Equal $r.allDiscoveredCandidatesRejected $false
+    Equal $r.acceptedCount 1
+    Equal $r.validationReasonCounts.validated 1
+}
