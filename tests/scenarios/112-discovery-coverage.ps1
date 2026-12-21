@@ -48,3 +48,12 @@ Scenario 'Count already observed and newly checked endpoints independently' {
     Equal $r.newValidationCount 2
     Equal ($r.reusedCount + $r.newValidationCount) $r.candidateCount
 }
+
+Scenario 'Attribute omitted endpoints to both the time and count constraints' {
+    function Get-DiscoveryStepTimeout { 0 }
+    $r = Get-ProxyDiscoveryReport -Candidates $inventory -MaxCandidates 2 -DiscoveryBudgetMilliseconds 200
+    Equal $r.stopReason 'budget'
+    Equal $r.skippedByLimit 1
+    Equal $r.skippedByBudget 2
+    Equal ($r.skippedByLimit + $r.skippedByBudget) $r.unattemptedCount
+}

@@ -1407,6 +1407,8 @@ function Get-ProxyDiscoveryReport {
         stopReason = if ($sourceError) { 'source_error' } elseif ($budgetExhausted) { 'budget' } elseif ($candidatesTruncated) { 'candidate_limit' } else { 'complete' }
         reusedCount = $reusedCount
         newValidationCount = $attemptArray.Length - $reusedCount
+        skippedByLimit = $discoveredCandidateCount - $candidates.Count
+        skippedByBudget = $candidates.Count - $attemptArray.Length
         sourceError = $sourceError
         attempts = $attemptArray
     }
