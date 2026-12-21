@@ -49,3 +49,7 @@ Scenario 'Recognize a reachable proxied route when direct testing is disabled' {
 Scenario 'Call both routes failed only when both were actually attempted' {
     Compare-Routes failed failed both_failed
 }
+
+Scenario 'Avoid diagnosing a policy block from a failed direct exchange alone' {
+    Compare-Routes failed reachable direct_failed_proxy_reachable
+}
