@@ -41,3 +41,12 @@ Scenario 'Keep sharing compatible with an offline check while disallowing compac
     Equal $r.resultType 'configuration'
     Reject { & $cmd -Compact -Shareable -NoConfig } 'either'
 }
+
+Scenario 'Project discovery counts rather than copying per-attempt evidence' {
+    $r = & $cmd -NoConfig -SkipAppCheck -Proxy invalid -AsJson | ConvertFrom-Json
+    $r.discoveryReport = [pscustomobject]@{stopReason='budget';discoveredCandidateCount=5;candidateCount=2;acceptedCount=1;unattemptedCount=3;attempts=@('private-fixture')}
+    $summary = Get-ShareableProxyStatus $r
+    Equal $summary.discovery.omitted 3
+    Equal $summary.discovery.stopReason 'budget'
+    Check (($summary | ConvertTo-Json -Depth 5) -notmatch 'private-fixture|attempts":\[')
+}
