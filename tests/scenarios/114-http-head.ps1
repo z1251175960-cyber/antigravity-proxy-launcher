@@ -23,3 +23,10 @@ Scenario 'Distinguish an empty transport reply from partial header bytes' {
     Reject { Head 'HTTP/' } 'Incomplete'
     Reject { Head ($line+'X: private-fixture') } 'Incomplete'
 }
+
+Scenario 'Count complete fields without retaining response values' {
+    $r = Head ($line+"X-Note: private-fixture`r`nX-Test: 1`r`n`r`n")
+    Equal $r.HeaderCount 2
+    Equal $r.StatusCode 200
+    Check (($r | ConvertTo-Json) -notmatch 'private-fixture|X-Note')
+}

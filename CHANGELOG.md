@@ -5407,3 +5407,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 114.0.2 - 2026-12-22
 
 - [Regression / http-head](docs/RELEASE-114.0.2.md): Distinguish an empty transport reply from partial header bytes.
+
+## 114.0.3 - 2026-12-22
+
+- [Regression / http-head](docs/RELEASE-114.0.3.md): Count complete fields without retaining response values.
