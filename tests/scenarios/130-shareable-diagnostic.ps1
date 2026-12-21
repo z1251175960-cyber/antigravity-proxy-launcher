@@ -27,3 +27,10 @@ Scenario 'Retain human-actionable failure codes rather than free-text details' {
     Equal $r.probeScope 'proxy_tls'
     Check (-not $r.PSObject.Properties['proxyDiscoveryError'])
 }
+
+Scenario 'Preserve route order, HTTP evidence and skip reason codes' {
+    $r = Get-ShareableDiagnostic (Summary-Input)
+    Equal @($r.endpointResults.label) @('direct','proxy')
+    Equal $r.endpointResults[0].httpStatus '403'
+    Equal $r.endpointResults[1].code 'proxy_unavailable'
+}
