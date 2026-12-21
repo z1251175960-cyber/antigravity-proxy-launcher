@@ -15,3 +15,7 @@ Scenario 'Reject Unicode line and paragraph separators' {
 Scenario 'Treat a list of separators as an explicit invalid setting' {
     Reject { ConvertTo-ChromiumBypassList ' , ; ;, ' } 'at least one token'
 }
+
+Scenario 'Retain the first spelling and order for case-insensitive duplicates' {
+    Equal (ConvertTo-ChromiumBypassList 'B.test,a.test; b.TEST;A.test') 'B.test;a.test'
+}

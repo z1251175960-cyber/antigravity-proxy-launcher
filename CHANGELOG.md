@@ -4495,3 +4495,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 91.0.4 - 2026-12-22
 
 - [Regression / bypass-input](docs/RELEASE-91.0.4.md): Treat a list of separators as an explicit invalid setting.
+
+## 91.0.5 - 2026-12-22
+
+- [Regression / bypass-input](docs/RELEASE-91.0.5.md): Retain the first spelling and order for case-insensitive duplicates.
