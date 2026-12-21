@@ -25,3 +25,11 @@ Scenario 'Keep a successful empty inventory distinct from access denied' {
     Equal $s.state 'complete'
     Equal $s.rows @()
 }
+
+Scenario 'Retain the child name and ID if the parent query fails' {
+    function Get-CimInstance($Class,$Filter) { if ($Filter -like 'ProcessId=*') { throw 'private-fixture' }; Proc 42 }
+    $r = Get-DiagnosticProcessSnapshot
+    Equal $r.state 'partial'
+    Equal $r.rows[0].parent '?'
+    Equal $r.rows[0].pid 42
+}
