@@ -15,3 +15,9 @@ Scenario 'Use the file rules when neither command line supplies a replacement' {
     Equal $r.noProxySummary.additionalCount 2
     Equal $r.configLoaded $true
 }
+
+Scenario 'Apply a one-shot list instead of appending to the profile list' {
+    $r = Read-Rules @{AdditionalNoProxy='private-fixture.test;Private-Fixture.test'}
+    Equal $r.noProxySummary.additionalCount 1
+    Equal $r.noProxySummary.hasLocalhost $true
+}
