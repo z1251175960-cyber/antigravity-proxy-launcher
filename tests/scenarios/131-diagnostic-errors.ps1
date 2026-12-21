@@ -24,3 +24,8 @@ Scenario 'Report a zero request timeout as a settings problem rather than endpoi
     $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -RequestTimeoutSeconds 0
     Check-InputError $raw $LASTEXITCODE 'request_timeout_invalid'
 }
+
+Scenario 'Enforce the upper request time limit before opening a connection' {
+    $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -RequestTimeoutSeconds 61
+    Check-InputError $raw $LASTEXITCODE 'request_timeout_invalid'
+}
