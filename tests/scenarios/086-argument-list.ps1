@@ -11,3 +11,9 @@ Scenario 'Read settings arguments without flattening their boundaries' {
     Equal $settings.ArgumentList @('--name','a b','','c\d"e')
     Equal $settings.Arguments ''
 }
+
+Scenario 'Distinguish an omitted list from an explicitly empty one' {
+    Equal (Load-ArgFile '{}').ArgumentList $null
+    Equal (Load-ArgFile '{"ArgumentList":[]}').ArgumentList @()
+    Equal (Load-ArgFile '{"ArgumentList":[""]}').ArgumentList @('')
+}

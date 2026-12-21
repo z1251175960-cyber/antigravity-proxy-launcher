@@ -4283,3 +4283,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 86.0.1 - 2026-12-22
 
 - [Change / argument-list](docs/RELEASE-86.0.1.md): Load structured startup arguments from launcher settings. Read settings arguments without flattening their boundaries.
+
+## 86.0.2 - 2026-12-22
+
+- [Regression / argument-list](docs/RELEASE-86.0.2.md): Distinguish an omitted list from an explicitly empty one.
