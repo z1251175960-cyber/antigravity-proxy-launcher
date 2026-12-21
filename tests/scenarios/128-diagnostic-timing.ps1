@@ -26,3 +26,8 @@ Scenario 'Keep client exceptions and credentials out of exported route JSON' {
     Equal $r.label 'proxy'
     Check (($r | ConvertTo-Json) -notmatch 'private-fixture|localhost')
 }
+
+Scenario 'Keep skipped rows untimed rather than reporting instantaneous transfers' {
+    Equal (New-SkippedDiagnosticRoute direct not_requested).elapsedMilliseconds $null
+    Equal (New-SkippedDiagnosticRoute proxy proxy_unavailable).elapsedMilliseconds $null
+}
