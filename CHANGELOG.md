@@ -7999,3 +7999,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 178.0.10 - 2026-12-22
 
 - [Regression / plan-errors](docs/RELEASE-178.0.10.md): Provide recovery instructions for both owner conflicts and malformed proxy addresses.
+
+## 179.0.1 - 2026-12-22
+
+- [Regression / portable-recipes](docs/RELEASE-179.0.1.md): Test documented workflows from a clean portable extraction. Check the bundled example using the offline status entry point.

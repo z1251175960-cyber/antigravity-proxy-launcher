@@ -101,3 +101,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 176 | [scenario-index](RELEASE-176.0.1.md) | Audit release notes against executable scenarios without running test code | [tests](../tests/scenarios/176-scenario-index.ps1) |
 | 177 | [scenario-evidence](RELEASE-177.0.1.md) | Require version-matched test counts from each release-gate host | [tests](../tests/scenarios/177-scenario-evidence.ps1) |
 | 178 | [plan-errors](RELEASE-178.0.1.md) | Catch impossible command sizes during offline checks and give safe next steps | [tests](../tests/scenarios/178-plan-errors.ps1) |
+| 179 | [portable-recipes](RELEASE-179.0.1.md) | Test documented workflows from a clean portable extraction | [tests](../tests/scenarios/179-portable-recipes.ps1) |

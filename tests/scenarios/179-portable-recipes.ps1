@@ -1,0 +1,18 @@
+# Test documented workflows from a clean portable extraction
+
+$zipPath = Join-Path $temp 'portable.zip'
+$bundle = Join-Path $temp 'portable [test]'
+$null = & (Join-Path $root 'scripts\New-LauncherPackage.ps1') -OutputPath $zipPath
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::ExtractToDirectory($zipPath,$bundle)
+$checkTool = Join-Path $bundle 'scripts\Get-AntigravityProxyStatus.ps1'
+$planTool = Join-Path $bundle 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+$example = Join-Path $bundle 'launcher.example.json'
+$guideText = [IO.File]::ReadAllText((Join-Path $bundle 'README.md'))
+
+Scenario 'Check the bundled example using the offline status entry point' {
+    $r = & $checkTool -ConfigOnly -ConfigPath $example -AsJson | ConvertFrom-Json
+    Equal $r.valid $true
+    Equal $r.warningDetails @()
+    Equal $r.version (Get-LauncherVersion $root)
+}
