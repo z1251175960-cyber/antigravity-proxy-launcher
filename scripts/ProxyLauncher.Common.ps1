@@ -435,6 +435,7 @@ function Get-LauncherConfigCheck {
         $result.arguments = Get-LauncherArgumentPlan -Arguments $cfg.Arguments -ArgumentList $cfg.ArgumentList -UseChromiumProxy $cfg.UseChromiumProxy
         if ($result.arguments.serverSwitches -gt 1) { $result.warningCodes += 'multiple_server_switches' }
         if ($result.arguments.bypassSwitches -gt 1) { $result.warningCodes += 'multiple_bypass_switches' }
+        if ($result.arguments.directMode) { $result.warningCodes += 'direct_mode_switch' }
         $result.valid = $true
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message
@@ -1562,10 +1563,12 @@ function Get-LauncherArgumentPlan {
         $tokens = @(Split-WindowsArgumentText $Arguments)
         $mode = 'raw'
     }
+    $directMode = $false
     $server = $bypass = 0
     $end = $false
     foreach ($token in $tokens) {
         if ($token -ceq '--') { $end = $true; break }
+        if ($token -match '^--no-proxy-server(?:=|\z)') { $directMode = $true }
         if ($token -match '^--proxy-server(?:=|\z)') { $server++ }
         if ($token -match '^--proxy-bypass-list(?:=|\z)') { $bypass++ }
     }
@@ -1574,6 +1577,7 @@ function Get-LauncherArgumentPlan {
         count = $tokens.Count
         serverSwitches = $server
         bypassSwitches = $bypass
+        directMode = $directMode
         hasTerminator = $end
         injectServer = [bool]($UseChromiumProxy -and $server -eq 0)
         injectBypass = [bool]($UseChromiumProxy -and $bypass -eq 0)

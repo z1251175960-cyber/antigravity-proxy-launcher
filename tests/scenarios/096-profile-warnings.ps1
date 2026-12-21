@@ -16,3 +16,7 @@ Scenario 'Flag repeated Chromium server assignments only once' {
 Scenario 'Flag competing bypass assignments in raw arguments' {
     Assert-Warnings '{"Arguments":"--proxy-bypass-list=a --proxy-bypass-list=b"}' @('multiple_bypass_switches')
 }
+
+Scenario 'Warn when a direct mode switch can override Chromium settings' {
+    Assert-Warnings '{"ArgumentList":["--no-proxy-server"]}' @('direct_mode_switch')
+}
