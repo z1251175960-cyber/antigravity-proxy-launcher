@@ -4319,3 +4319,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 86.0.10 - 2026-12-22
 
 - [Regression / argument-list](docs/RELEASE-86.0.10.md): Verify configured array arguments through the real Windows child process.
+
+## 87.0.1 - 2026-12-22
+
+- [Change / command-budget](docs/RELEASE-87.0.1.md): Validate the full Windows command line before starting the process. Measure the command line even when there are no arguments.

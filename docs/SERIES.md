@@ -9,3 +9,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 84 | [settings-grammar](RELEASE-84.0.1.md) | Fix ambiguous and host-specific settings documents | [tests](../tests/scenarios/084-settings-grammar.ps1) |
 | 85 | [bounded-files](RELEASE-85.0.1.md) | Fix size checks and decoding on the same opened file | [tests](../tests/scenarios/085-bounded-files.ps1) |
 | 86 | [argument-list](RELEASE-86.0.1.md) | Load structured startup arguments from launcher settings | [tests](../tests/scenarios/086-argument-list.ps1) |
+| 87 | [command-budget](RELEASE-87.0.1.md) | Validate the full Windows command line before starting the process | [tests](../tests/scenarios/087-command-budget.ps1) |

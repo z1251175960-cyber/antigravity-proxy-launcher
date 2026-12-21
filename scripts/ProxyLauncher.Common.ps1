@@ -1445,6 +1445,14 @@ function Split-WindowsArgumentText {
     if ($started) { $token.ToString() }
 }
 
+function Get-LauncherCommandLength {
+    param([string]$AppPath, [string]$Arguments)
+    # ProcessStartInfo wraps FileName in quotes when UseShellExecute is false.
+    $units = $AppPath.Length + 3
+    if ($Arguments.Length) { $units += 1 + $Arguments.Length }
+    return $units
+}
+
 function New-AntigravityStartInfo {
     [CmdletBinding()]
     param(
