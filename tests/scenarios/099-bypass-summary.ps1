@@ -29,3 +29,10 @@ Scenario 'Avoid confusing wildcard subdomains with a universal bypass' {
     Equal $r.hasWildcard $false
     Equal $r.windowsCount 2
 }
+
+Scenario 'Deduplicate Windows and environment tokens only after reporting their own totals' {
+    $r = With-Bypass 'A.test,b.test' 'B.test;C.test;<local>'
+    Equal $r.count 6
+    Equal $r.inheritedCount 2
+    Equal $r.windowsCount 3
+}

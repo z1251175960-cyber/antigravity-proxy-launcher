@@ -4811,3 +4811,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 99.0.3 - 2026-12-22
 
 - [Regression / bypass-summary](docs/RELEASE-99.0.3.md): Avoid confusing wildcard subdomains with a universal bypass.
+
+## 99.0.4 - 2026-12-22
+
+- [Regression / bypass-summary](docs/RELEASE-99.0.4.md): Deduplicate Windows and environment tokens only after reporting their own totals.
