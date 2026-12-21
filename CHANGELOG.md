@@ -4999,3 +4999,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 103.0.10 - 2026-12-22
 
 - [Regression / windows-inventory](docs/RELEASE-103.0.10.md): Do not print a registry exception or turn it into a candidate.
+
+## 104.0.1 - 2026-12-22
+
+- [Change / clash-settings](docs/RELEASE-104.0.1.md): Read unambiguous Clash listener definitions across line-ending formats. Do not select a stale duplicate port when another listener key remains usable.

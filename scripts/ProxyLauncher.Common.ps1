@@ -1000,6 +1000,52 @@ function Get-WindowsProxyCandidates {
     }
 }
 
+function ConvertFrom-ClashListenerSettings {
+    param([AllowEmptyString()] [string]$Text, [string]$FileName = 'config.yaml')
+    # A small scalar reader, not a general YAML implementation. Only one
+    # document and one top-level definition per listener are unambiguous.
+    $lines = $Text -split '\r\n?|\n'
+    $raw = @{}
+    $started = $false
+    foreach ($line in $lines) {
+        if ($line -match '^[ \t]*(?:#|$)') { continue }
+        if ($line -cmatch '^---(?:[ \t]+(?:#.*)?)?$') {
+            if ($started) { return }
+            $started = $true
+            continue
+        }
+        if ($line -cmatch '^\.\.\.(?:[ \t]+(?:#.*)?)?$') { break }
+        $started = $true
+        if ($line -cnotmatch '^(?<key>mixed-port|port|socks-port)[ \t]*:(?<data>.*)$') { continue }
+        $key = $Matches.key
+        if ($raw.ContainsKey($key)) { $raw[$key] = $null; continue }
+        $data = $Matches.data -replace '[ \t]+#.*$',''
+        $raw[$key] = $data.Trim()
+    }
+    foreach ($key in 'mixed-port','port','socks-port') {
+        if (-not $raw[$key]) { continue }
+        $port = ConvertFrom-ClashPortValue -Value $raw[$key]
+        if ($null -eq $port) { continue }
+        $scheme = if ($key -eq 'socks-port') { 'socks5' } else { 'http' }
+        New-ProxyCandidate -Value "${scheme}://127.0.0.1:$port" -Source "Clash runtime: $FileName/$key"
+    }
+}
+
+function Get-ClashProxyCandidates {
+    param([string]$AppData = $env:APPDATA)
+    if (-not $AppData) { return }
+    try { $base = Join-Path $AppData 'io.github.clash-verge-rev.clash-verge-rev' -ErrorAction Stop }
+    catch { return }
+    foreach ($file in 'clash-verge.yaml','config.yaml','verge.yaml') {
+        try {
+            $path = Join-Path $base $file -ErrorAction Stop
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf -ErrorAction Stop)) { continue }
+            $text = Read-BoundedTextFile -Path $path
+        } catch { continue }
+        ConvertFrom-ClashListenerSettings -Text $text -FileName $file
+    }
+}
+
 function Get-ProxyCandidates {
     [CmdletBinding()]
     param()
@@ -1012,31 +1058,7 @@ function Get-ProxyCandidates {
         if ($candidate) { [void]$result.Add($candidate) }
     }
     foreach ($candidate in (Get-WindowsProxyCandidates)) { $result.Add($candidate) }
-    $configPaths = if ($env:APPDATA) { @(
-        (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\clash-verge.yaml'),
-        (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\config.yaml'),
-        (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\verge.yaml')
-    ) }
-
-    foreach ($path in $configPaths) {
-        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { continue }
-        try { $text = Read-BoundedTextFile -Path $path } catch { continue }
-        if ([string]::IsNullOrWhiteSpace($text)) { continue }
-        foreach ($key in 'mixed-port', 'port', 'socks-port') {
-            # Nested server entries also contain "port"; only root-level
-            # Clash listener settings identify a local candidate.
-            $pattern = '(?m)^' + [regex]::Escape($key) + ':[ \t]*("[0-9]{1,5}"|''[0-9]{1,5}''|[0-9]{1,5})[ \t]*(?:#.*)?\r?$'
-            $match = [regex]::Match($text, $pattern)
-            if ($match.Success) {
-                $port = ConvertFrom-ClashPortValue -Value $match.Groups[1].Value
-                if ($null -eq $port) { continue }
-                $scheme = if ($key -eq 'socks-port') { 'socks5' } else { 'http' }
-                $candidate = New-ProxyCandidate -Value "${scheme}://127.0.0.1:$port" -Source "Clash runtime: $([IO.Path]::GetFileName($path))/$key"
-                if ($candidate) { $result.Add($candidate) }
-            }
-        }
-    }
-
+    foreach ($candidate in (Get-ClashProxyCandidates)) { $result.Add($candidate) }
     # A running proxy may expose a port without leaving a readable Clash YAML
     # file (portable builds, v2rayN profiles, and generated runtime configs are
     # common examples).  Add only loopback listeners owned by a recognized
