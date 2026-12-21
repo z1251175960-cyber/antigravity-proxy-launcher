@@ -80,3 +80,13 @@ Scenario 'Withhold supplied fields and timeout values on an invalid schema' {
     Equal $m.suppliedFields @()
     Equal $m.startupTimeoutSeconds $null
 }
+
+Scenario 'Do not leak a previous call into an empty-path result' {
+    $prior = Profile-Info '{"ArgumentList":["x"]}'
+    Equal $prior.argumentCount 1
+    $m = Get-LauncherConfigMetadata
+    Equal $m.argumentCount $null
+    Equal $m.appPathConfigured $null
+    Equal $m.additionalNoProxyCount $null
+    Equal $m.path $null
+}

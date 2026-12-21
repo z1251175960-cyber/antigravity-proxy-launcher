@@ -6955,3 +6955,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 152.0.9 - 2026-12-22
 
 - [Regression / profile-metadata](docs/RELEASE-152.0.9.md): Withhold supplied fields and timeout values on an invalid schema.
+
+## 152.0.10 - 2026-12-22
+
+- [Regression / profile-metadata](docs/RELEASE-152.0.10.md): Do not leak a previous call into an empty-path result.
