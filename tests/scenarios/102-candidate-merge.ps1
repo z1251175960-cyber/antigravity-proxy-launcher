@@ -13,3 +13,12 @@ Scenario 'Merge evidence without rewriting a shared input candidate' {
     Equal $b.Sources @('b')
     Check (-not [object]::ReferenceEquals($a,$r))
 }
+
+Scenario 'Prevent mutable output arrays from feeding back into an inventory snapshot' {
+    $a = Endpoint 'one'
+    $r = Merge-ProxyCandidates @($a)
+    $r.Sources[0] = 'changed'
+    $r.Source = 'new'
+    Equal $a.Source 'one'
+    Equal $a.Sources @('one')
+}

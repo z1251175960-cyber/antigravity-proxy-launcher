@@ -4923,3 +4923,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 102.0.1 - 2026-12-22
 
 - [Fix / candidate-merge](docs/RELEASE-102.0.1.md): Fix candidate metadata leaking across independent discovery calls. Merge evidence without rewriting a shared input candidate.
+
+## 102.0.2 - 2026-12-22
+
+- [Regression / candidate-merge](docs/RELEASE-102.0.2.md): Prevent mutable output arrays from feeding back into an inventory snapshot.
