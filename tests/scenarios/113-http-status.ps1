@@ -63,3 +63,10 @@ Scenario 'Exercise the upper boundary of the CONNECT success class on loopback' 
     Equal $r.Code 'ok'
     Equal $r.StatusCode 299
 }
+
+Scenario 'Never follow redirects or report a 3xx tunnel as connected' {
+    $r = Connect-Status 300
+    Equal $r.Ok $false
+    Equal $r.StatusCode 300
+    Equal $r.Code 'http_connect_rejected'
+}
