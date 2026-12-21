@@ -65,3 +65,12 @@ Scenario 'Allow command-line zero and default values to override profile limits'
     Equal $r.discoveryMaxCandidates 256
     Equal $r.discoveryBudgetMilliseconds 0
 }
+
+Scenario 'Keep launch and status overrides independent between successive invocations' {
+    $null = Discovery-Profile '{"DiscoverySource":"Clash","DiscoveryMaxCandidates":6,"DiscoveryBudgetMilliseconds":900}'
+    $r = & $tool -ConfigPath $p -Proxy invalid -SkipAppCheck -DiscoveryMaxCandidates 11 -AsJson | ConvertFrom-Json
+    Equal $r.discoverySource 'Clash'
+    Equal $r.discoveryMaxCandidates 11
+    Equal $r.discoveryBudgetMilliseconds 900
+    Equal (Read-LauncherConfig $p).DiscoveryMaxCandidates 6
+}

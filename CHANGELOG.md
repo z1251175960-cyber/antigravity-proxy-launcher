@@ -7387,3 +7387,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 163.0.7 - 2026-12-22
 
 - [Regression / profile-discovery](docs/RELEASE-163.0.7.md): Allow command-line zero and default values to override profile limits.
+
+## 163.0.8 - 2026-12-22
+
+- [Regression / profile-discovery](docs/RELEASE-163.0.8.md): Keep launch and status overrides independent between successive invocations.
