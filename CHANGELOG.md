@@ -7159,3 +7159,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 157.0.10 - 2026-12-22
 
 - [Regression / render-command](docs/RELEASE-157.0.10.md): Use the same rendered bytes and quoting in launch preparation and preview.
+
+## 158.0.1 - 2026-12-22
+
+- [Change / offline-plan](docs/RELEASE-158.0.1.md): Preview the launch command without looking up an app or opening a connection. Return a distinct plan without invoking process, registry or network commands.

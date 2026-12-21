@@ -186,6 +186,7 @@ function Get-LauncherErrorCode {
         '^Antigravity startup observation failed' { return 'app_observation_failed' }
         '^Antigravity exited during startup' { return 'app_exited' }
         '^Antigravity did not create a visible window' { return 'app_window_timeout' }
+        '^PlanOnly and ValidateOnly' { return 'mode_conflict' }
         '^RequireOwnerPath' { return 'owner_policy_conflict' }
         '^Discovery budget exhausted' { return 'discovery_budget_exhausted' }
         '^DiscoveryMaxCandidates reached' { return 'discovery_limit_reached' }

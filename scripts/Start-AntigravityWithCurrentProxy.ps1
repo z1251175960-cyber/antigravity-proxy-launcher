@@ -15,6 +15,7 @@ param(
     [string]$ConfigPath = '',
     [switch]$NoConfig,
     [switch]$ValidateOnly,
+    [switch]$PlanOnly,
     [switch]$AsJson,
     [switch]$SkipWindowCheck,
     [switch]$RequireOwnerPath,
@@ -35,7 +36,7 @@ trap {
             resultType = 'error'
             version = $version
             errorCode = Get-LauncherErrorCode -Message $message
-            message = $message
+            message = if ($PlanOnly) { 'Cannot build the offline launch plan.' } else { $message }
         } | ConvertTo-Json -Depth 4
         exit 1
     }
@@ -78,6 +79,54 @@ if ($ProxyTimeoutMilliseconds -lt 100 -or $ProxyTimeoutMilliseconds -gt 10000) {
 $ProxyProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
 $AdditionalNoProxy = ConvertTo-AdditionalNoProxy $AdditionalNoProxy
 $ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList
+
+# An offline plan resolves settings, not machines: no app lookup, listener
+# inventory, bypass registry, connection attempts or process start.
+if ($PlanOnly) {
+    if ($ValidateOnly) { throw 'PlanOnly and ValidateOnly are mutually exclusive.' }
+    if ($AppPath -and -not (Test-AntigravityExecutableName $AppPath)) {
+        throw 'AppPath must be an absolute path to Antigravity.exe.'
+    }
+    $explicit = $Proxy -ine 'Auto'
+    $server = ''
+    $scheme = $null
+    if ($explicit) {
+        if ($RequireOwnerPath -and $AllowRemoteProxy) { throw 'RequireOwnerPath conflicts with protocol-only validation.' }
+        $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
+        $server = ConvertTo-ProxyEndpointDisplay -Uri $uri
+        $scheme = $uri.Scheme
+    }
+    $render = New-LauncherCommandPlan -AppPath $AppPath -ProxyUrl $server -Arguments $Arguments -ArgumentList $argumentList -UseChromiumProxy:$useChromiumProxy -ChromiumBypassList $ChromiumBypassList
+    $hasList = $hasArgumentsJson -or (-not $PSBoundParameters.ContainsKey('Arguments') -and $null -ne $config.ArgumentList)
+    if ($hasList) { $render.options.mode = 'list' }
+    $preview = [pscustomobject]@{
+        resultSchemaVersion = 1
+        resultType = 'launch_plan'
+        version = Get-LauncherVersion
+        planOnly = $true
+        networkChecked = $false
+        appChecked = $false
+        proxySelection = if ($explicit) { 'explicit' } else { 'auto' }
+        proxyTransportScheme = $scheme
+        appPathConfigured = [bool]$AppPath
+        chromiumProxyEnabled = [bool]$useChromiumProxy
+        arguments = $render.options
+        argumentSource = if ($hasArgumentsJson -or $PSBoundParameters.ContainsKey('Arguments')) { 'command_line' }
+            elseif ($hasList -or $Arguments) { 'file' } else { 'defaults' }
+        commandUnits = if ($render.complete) { $render.minimumUnits } else { $null }
+        commandUnitsLowerBound = $render.minimumUnits
+        additionalNoProxyCount = @(ConvertFrom-NoProxyValue @($AdditionalNoProxy)).Count
+        requireOwnerPath = [bool]$RequireOwnerPath
+        startupTimeoutSeconds = $StartupTimeoutSeconds
+        proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
+        skipWindowCheck = [bool]$SkipWindowCheck
+        discoverySource = if (-not $explicit) { $DiscoverySource } else { $null }
+        discoveryMaxCandidates = if (-not $explicit) { $DiscoveryMaxCandidates } else { $null }
+        discoveryBudgetMilliseconds = if (-not $explicit) { $DiscoveryBudgetMilliseconds } else { $null }
+    }
+    if ($AsJson) { $preview | ConvertTo-Json -Depth 5 } else { $preview | Format-List }
+    return
+}
 
 # Validation-only mode is intentionally usable when Antigravity is running or
 # not installed yet. It validates the network path without turning a harmless

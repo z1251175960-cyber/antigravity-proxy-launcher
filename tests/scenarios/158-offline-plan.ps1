@@ -1,0 +1,23 @@
+# Preview the launch command without looking up an app or opening a connection
+
+$runPlan = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+$profileFile = Join-Path $temp 'private-fixture.json'
+[IO.File]::WriteAllText($profileFile,'{"ArgumentList":["private-fixture",""],"AdditionalNoProxy":"private-fixture.test","SkipWindowCheck":true}')
+function Plan([hashtable]$Settings) {
+    if (-not $Settings.ContainsKey('ConfigPath')) { $Settings.NoConfig = $true }
+    $raw = & $runPlan -PlanOnly -AsJson @Settings
+    Check ($raw -notmatch 'private-fixture|127\.0\.0\.1|:54321')
+    $raw | ConvertFrom-Json
+}
+
+Scenario 'Return a distinct plan without invoking process, registry or network commands' {
+    function Get-Process { throw 'unexpected process query' }
+    function Get-ItemProperty { throw 'unexpected registry query' }
+    function Get-NetTCPConnection { throw 'unexpected listener query' }
+    $r = Plan @{}
+    Equal $r.resultType 'launch_plan'
+    Equal $r.networkChecked $false
+    Equal $r.appChecked $false
+    Equal $r.commandUnits $null
+    Check (-not $r.PSObject.Properties['healthy'])
+}
