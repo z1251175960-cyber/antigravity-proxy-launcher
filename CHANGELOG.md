@@ -7087,3 +7087,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 156.0.2 - 2026-12-22
 
 - [Regression / config-exit](docs/RELEASE-156.0.2.md): Return invalid-input exit status without losing the JSON error context.
+
+## 156.0.3 - 2026-12-22
+
+- [Regression / config-exit](docs/RELEASE-156.0.3.md): Allow advisory results when only invalid input should fail a build.

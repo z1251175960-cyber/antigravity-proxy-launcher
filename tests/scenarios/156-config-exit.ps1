@@ -20,3 +20,9 @@ Scenario 'Return invalid-input exit status without losing the JSON error context
     Equal ($json | ConvertFrom-Json).errorContext 'unknown_field'
     Check ($json -notmatch 'private-fixture')
 }
+
+Scenario 'Allow advisory results when only invalid input should fail a build' {
+    $json = & $tool -ConfigOnly -ConfigPath $warn -FailOn Invalid -AsJson
+    Equal $LASTEXITCODE 0
+    Equal ($json | ConvertFrom-Json).warningCodes @('direct_mode_switch')
+}
