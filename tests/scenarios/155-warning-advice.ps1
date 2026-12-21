@@ -28,3 +28,10 @@ Scenario 'Explain why a direct switch can disagree with proxy health' {
     Equal $r.warningDetails[0].code 'direct_mode_switch'
     Check ($r.warningDetails[0].hint.Contains('--no-proxy-server'))
 }
+
+Scenario 'Explain the PAC conflict without returning the PAC URL' {
+    $r = Advice '{"ArgumentList":["--proxy-pac-url=private-fixture"]}'
+    Equal $r.warningDetails.Count 1
+    Equal $r.warningDetails[0].code 'pac_switch'
+    Check ($r.warningDetails[0].hint.Contains('--proxy-pac-url'))
+}
