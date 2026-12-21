@@ -16,3 +16,12 @@ Scenario 'Read hidden configuration metadata by literal path and preserve byte s
     Equal $m.bytes 2
     Check ($m.lastWriteTimeUtc -match 'Z$')
 }
+
+Scenario 'Keep the distinction between absent optional settings and a loaded empty profile' {
+    $m = Get-LauncherConfigMetadata (Join-Path $temp 'missing.json')
+    Equal $m.exists $false
+    Equal $m.loaded $false
+    Equal $m.suppliedFields @()
+    Equal $m.errorCode $null
+    Equal (Profile-Info '{}').loaded $true
+}

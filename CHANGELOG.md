@@ -6923,3 +6923,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 152.0.1 - 2026-12-22
 
 - [Fix / profile-metadata](docs/RELEASE-152.0.1.md): Fix metadata for hidden and vanishing configuration files. Read hidden configuration metadata by literal path and preserve byte size.
+
+## 152.0.2 - 2026-12-22
+
+- [Regression / profile-metadata](docs/RELEASE-152.0.2.md): Keep the distinction between absent optional settings and a loaded empty profile.
