@@ -8067,3 +8067,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 180.0.7 - 2026-12-22
 
 - [Regression / manifest-pin](docs/RELEASE-180.0.7.md): Include the trailing line ending rather than hashing a reserialized object.
+
+## 180.0.8 - 2026-12-22
+
+- [Regression / manifest-pin](docs/RELEASE-180.0.8.md): Treat an added UTF-8 byte order mark as a file change.

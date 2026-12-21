@@ -50,3 +50,10 @@ Scenario 'Include the trailing line ending rather than hashing a reserialized ob
     Reject { & $check $other -Root $dir -ExpectedSha256 $hash } 'Manifest SHA-256 mismatch'
     Equal (& $check $other -Root $dir -ExpectedSha256 (Get-FileHash -LiteralPath $other).Hash).valid $true
 }
+
+Scenario 'Treat an added UTF-8 byte order mark as a file change' {
+    $other = Join-Path $temp 'bom.json'
+    [IO.File]::WriteAllText($other,($text+"`n"),[Text.UTF8Encoding]::new($true))
+    Reject { & $check $other -Root $dir -ExpectedSha256 $hash } 'Manifest SHA-256 mismatch'
+    Equal (& $check $other -Root $dir -ExpectedSha256 (Get-FileHash -LiteralPath $other).Hash).valid $true
+}
