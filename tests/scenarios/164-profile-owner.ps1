@@ -27,3 +27,11 @@ Scenario 'Recognize an unused remote permission without weakening automatic owne
     Equal $r.requireOwnerPath $true
     Equal $r.warningCodes @('remote_permission_unused')
 }
+
+Scenario 'Identify explicit mode conflicts with a stable code, hint and context' {
+    $r = Owner-Profile '{"Proxy":"127.0.0.1:8123","RequireOwnerPath":true,"AllowRemoteProxy":true}'
+    Equal $r.valid $false
+    Equal $r.errorCode 'owner_policy_conflict'
+    Equal $r.errorContext 'owner_policy'
+    Check ($r.hint -match 'AllowRemoteProxy')
+}

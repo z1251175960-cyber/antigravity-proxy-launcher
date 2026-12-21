@@ -7411,3 +7411,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 164.0.3 - 2026-12-22
 
 - [Regression / profile-owner](docs/RELEASE-164.0.3.md): Recognize an unused remote permission without weakening automatic owner checks.
+
+## 164.0.4 - 2026-12-22
+
+- [Regression / profile-owner](docs/RELEASE-164.0.4.md): Identify explicit mode conflicts with a stable code, hint and context.
