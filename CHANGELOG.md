@@ -4415,3 +4415,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 89.0.4 - 2026-12-22
 
 - [Regression / dns-labels](docs/RELEASE-89.0.4.md): Enforce the 63-character per-label boundary.
+
+## 89.0.5 - 2026-12-22
+
+- [Regression / dns-labels](docs/RELEASE-89.0.5.md): Account for the full DNS name including separators.

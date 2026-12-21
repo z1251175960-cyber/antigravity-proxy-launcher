@@ -17,3 +17,9 @@ Scenario 'Enforce the 63-character per-label boundary' {
     Equal (Test-LauncherHostLabels (('x' * 63) + '.test')) $true
     Equal (Test-LauncherHostLabels (('x' * 64) + '.test')) $false
 }
+
+Scenario 'Account for the full DNS name including separators' {
+    $prefix = (('a' * 63) + '.') * 3
+    Equal (Test-LauncherHostLabels ($prefix + ('b' * 61))) $true
+    Equal (Test-LauncherHostLabels ($prefix + ('b' * 62))) $false
+}
