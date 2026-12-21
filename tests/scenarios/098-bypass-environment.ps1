@@ -7,3 +7,7 @@ Scenario 'Do not turn a newline-terminated wildcard into an active bypass' {
 Scenario 'Skip an embedded NUL without dropping adjacent usable tokens' {
     Equal @(ConvertFrom-NoProxyValue -Values ('a;broken'+[char]0+'word;b')) @('a', 'b')
 }
+
+Scenario 'Allow tab padding while excluding tabs inside a hostname' {
+    Equal @(ConvertFrom-NoProxyValue -Values "`tapp.test`t;no`ttest") @('app.test')
+}
