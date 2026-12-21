@@ -186,6 +186,7 @@ function Get-LauncherErrorCode {
         '^Antigravity startup observation failed' { return 'app_observation_failed' }
         '^Antigravity exited during startup' { return 'app_exited' }
         '^Antigravity did not create a visible window' { return 'app_window_timeout' }
+        '^Merged NO_PROXY' { return 'no_proxy_too_long' }
         '^PlanOnly and ValidateOnly' { return 'mode_conflict' }
         '^RequireOwnerPath' { return 'owner_policy_conflict' }
         '^Discovery budget exhausted' { return 'discovery_budget_exhausted' }
@@ -1914,6 +1915,16 @@ function ConvertTo-AdditionalNoProxy {
     return $tokens -join ','
 }
 
+function Get-LauncherNoProxyBudget {
+    param([AllowEmptyCollection()] [string[]]$Tokens)
+    # A launcher policy on one variable, not a limit on the whole Unicode
+    # environment block. Never truncate bypass rules to fit the budget.
+    $limit = 32766
+    $units = [long][Math]::Max(0, $Tokens.Count - 1)
+    foreach ($token in $Tokens) { $units += $token.Length }
+    [pscustomobject]@{ units=$units; limit=$limit; fits=($units -le $limit) }
+}
+
 function Get-ProcessNoProxyValue {
     param([switch]$AsSummary, [string]$AdditionalNoProxy = '')
     $extra = ConvertTo-AdditionalNoProxy $AdditionalNoProxy
@@ -1922,8 +1933,15 @@ function Get-ProcessNoProxyValue {
     $windowsTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @(Get-WindowsProxyBypassValue))
     $values = @('localhost', '127.0.0.1', '::1') + $processTokens + $windowsTokens + @($extra)
     $tokens = @(ConvertTo-DeterministicNoProxyTokens -Values $values)
-    if (-not $AsSummary) { return ($tokens -join ',') }
+    $budget = Get-LauncherNoProxyBudget $tokens
+    if (-not $AsSummary) {
+        if (-not $budget.fits) { throw 'Merged NO_PROXY exceeds the launcher limit of 32766 UTF-16 units.' }
+        return ($tokens -join ',')
+    }
     [pscustomobject]@{
+        valueUnits = $budget.units
+        valueLimit = $budget.limit
+        withinLimit = $budget.fits
         count = $tokens.Count
         inheritedCount = $processTokens.Count
         windowsCount = $windowsTokens.Count

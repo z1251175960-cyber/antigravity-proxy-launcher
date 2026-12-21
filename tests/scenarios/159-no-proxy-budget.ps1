@@ -1,0 +1,10 @@
+# Detect oversized merged NO_PROXY values without truncating bypass rules
+
+function Oversized-WindowsRules { 'private-fixture.' + ('a'*32767) }
+
+Scenario 'Measure a single environment value independently of the overall environment block' {
+    $b = Get-LauncherNoProxyBudget @('localhost','::1')
+    Equal $b.units 13
+    Equal $b.limit 32766
+    Equal $b.fits $true
+}

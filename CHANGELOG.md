@@ -7199,3 +7199,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 158.0.10 - 2026-12-22
 
 - [Regression / offline-plan](docs/RELEASE-158.0.10.md): Reject conflicting preview and validation modes before any runtime checks.
+
+## 159.0.1 - 2026-12-22
+
+- [Change / no-proxy-budget](docs/RELEASE-159.0.1.md): Detect oversized merged NO_PROXY values without truncating bypass rules. Measure a single environment value independently of the overall environment block.

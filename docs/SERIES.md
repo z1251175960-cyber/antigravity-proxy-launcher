@@ -81,3 +81,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 156 | [config-exit](RELEASE-156.0.1.md) | Allow automation to fail on invalid settings, warnings or setting drift | [tests](../tests/scenarios/156-config-exit.ps1) |
 | 157 | [render-command](RELEASE-157.0.1.md) | Fix meaningful whitespace loss and share the process argument renderer | [tests](../tests/scenarios/157-render-command.ps1) |
 | 158 | [offline-plan](RELEASE-158.0.1.md) | Preview the launch command without looking up an app or opening a connection | [tests](../tests/scenarios/158-offline-plan.ps1) |
+| 159 | [no-proxy-budget](RELEASE-159.0.1.md) | Detect oversized merged NO_PROXY values without truncating bypass rules | [tests](../tests/scenarios/159-no-proxy-budget.ps1) |
