@@ -21,3 +21,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 96 | [profile-warnings](RELEASE-96.0.1.md) | Identify conflicting and ineffective profile options | [tests](../tests/scenarios/096-profile-warnings.ps1) |
 | 97 | [configuration-guidance](RELEASE-97.0.1.md) | Explain how to correct invalid profiles | [tests](../tests/scenarios/097-configuration-guidance.ps1) |
 | 98 | [bypass-environment](RELEASE-98.0.1.md) | Fix unsafe control characters in inherited bypass entries | [tests](../tests/scenarios/098-bypass-environment.ps1) |
+| 99 | [bypass-summary](RELEASE-99.0.1.md) | Report broad NO_PROXY settings without listing private domains | [tests](../tests/scenarios/099-bypass-summary.ps1) |

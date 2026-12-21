@@ -1395,9 +1395,22 @@ function ConvertTo-DeterministicNoProxyTokens {
 }
 
 function Get-ProcessNoProxyValue {
+    param([switch]$AsSummary)
     $existing = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
-    $values = @('localhost', '127.0.0.1', '::1', [string]$existing) + @(Get-WindowsProxyBypassValue)
-    return ((ConvertTo-DeterministicNoProxyTokens -Values $values) -join ',')
+    $processTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @([string]$existing))
+    $windowsTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @(Get-WindowsProxyBypassValue))
+    $values = @('localhost', '127.0.0.1', '::1') + $processTokens + $windowsTokens
+    $tokens = @(ConvertTo-DeterministicNoProxyTokens -Values $values)
+    if (-not $AsSummary) { return ($tokens -join ',') }
+    [pscustomobject]@{
+        count = $tokens.Count
+        inheritedCount = $processTokens.Count
+        windowsCount = $windowsTokens.Count
+        hasWildcard = $tokens -ccontains '*'
+        hasLocalhost = $tokens -contains 'localhost'
+        hasLoopbackIpv4 = $tokens -contains '127.0.0.1'
+        hasLoopbackIpv6 = $tokens -contains '::1'
+    }
 }
 
 function ConvertTo-WindowsCommandLineArgument {

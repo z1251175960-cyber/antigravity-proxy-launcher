@@ -1,0 +1,18 @@
+# Report broad NO_PROXY settings without listing private domains
+
+function With-Bypass([string]$Value, [string]$Windows = '', [switch]$Text) {
+    $old = [Environment]::GetEnvironmentVariable('NO_PROXY','Process')
+    function Get-WindowsProxyBypassValue { ConvertFrom-WindowsProxyOverride $Windows }
+    try {
+        $env:NO_PROXY = $Value
+        Get-ProcessNoProxyValue -AsSummary:(-not $Text)
+    } finally { [Environment]::SetEnvironmentVariable('NO_PROXY',$old,'Process') }
+}
+
+Scenario 'Count loopback defaults separately from the two optional sources' {
+    $r = With-Bypass ''
+    Equal $r.count 3
+    Equal $r.inheritedCount 0
+    Equal $r.windowsCount 0
+    Check ($r.hasLocalhost -and $r.hasLoopbackIpv4 -and $r.hasLoopbackIpv6)
+}

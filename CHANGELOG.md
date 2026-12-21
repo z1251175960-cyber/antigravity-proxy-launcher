@@ -4799,3 +4799,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 98.0.10 - 2026-12-22
 
 - [Change / bypass-environment](docs/RELEASE-98.0.10.md): Reject a non-string registry override rather than joining arbitrary values.
+
+## 99.0.1 - 2026-12-22
+
+- [Change / bypass-summary](docs/RELEASE-99.0.1.md): Report broad NO_PROXY settings without listing private domains. Count loopback defaults separately from the two optional sources.

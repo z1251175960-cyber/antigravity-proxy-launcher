@@ -54,9 +54,7 @@ catch {
     $proxyError = $_.Exception.Message
     $ChromiumBypassList = ''
 }
-$processNoProxyValue = Get-ProcessNoProxyValue
-$processNoProxyTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @($processNoProxyValue))
-
+$noProxySummary = Get-ProcessNoProxyValue -AsSummary
 $app = $null
 $appError = $null
 $appCheckSkipped = [bool]$SkipAppCheck
@@ -162,10 +160,11 @@ $status = [pscustomobject]@{
     allowRemoteProxy         = [bool]$AllowRemoteProxy
     useChromiumProxy         = [bool]$config.UseChromiumProxy
     chromiumBypassList       = $ChromiumBypassList
-    noProxyTokenCount        = $processNoProxyTokens.Count
-    noProxyHasLocalhost      = [bool]($processNoProxyTokens -contains 'localhost')
-    noProxyHasLoopbackIpv4   = [bool]($processNoProxyTokens -contains '127.0.0.1')
-    noProxyHasLoopbackIpv6   = [bool]($processNoProxyTokens -contains '::1')
+    noProxySummary           = $noProxySummary
+    noProxyTokenCount        = $noProxySummary.count
+    noProxyHasLocalhost      = $noProxySummary.hasLocalhost
+    noProxyHasLoopbackIpv4   = $noProxySummary.hasLoopbackIpv4
+    noProxyHasLoopbackIpv6   = $noProxySummary.hasLoopbackIpv6
     healthScope              = $healthScope
     healthCriteria           = $healthCriteria
     healthChecks             = $healthChecks
