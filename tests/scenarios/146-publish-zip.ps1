@@ -67,3 +67,12 @@ Scenario 'Apply the aggregate byte budget to source files even when compression 
         Check (-not [IO.File]::Exists($dest))
     }
 }
+
+Scenario 'Remove the temporary file when a verifier raises a terminating error' {
+    With-BuildCopy {
+        param($copy,$cmd,$dest)
+        [IO.File]::WriteAllText((Join-Path $copy 'scripts\Test-LauncherPackage.ps1'),"throw 'fixture verification failure'")
+        Reject { & $cmd -OutputPath $dest } 'fixture verification failure'
+        Equal ([IO.Directory]::GetFiles([IO.Path]::GetDirectoryName($dest))).Length 0
+    }
+}
