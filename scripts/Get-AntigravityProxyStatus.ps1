@@ -12,6 +12,7 @@ param(
     [switch]$AsJson,
     [switch]$Compact,
     [switch]$IncludeDiscoveryReport,
+    [switch]$ConfigOnly,
     [switch]$SkipAppCheck
 )
 
@@ -21,6 +22,18 @@ if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.
 
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $configPathWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
+if ($ConfigOnly) {
+    foreach ($setting in 'Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
+        if ($PSBoundParameters.ContainsKey($setting)) { throw "ConfigOnly checks file settings without -$setting." }
+    }
+    if ($NoConfig -and $configPathWasExplicit) { throw 'ConfigOnly cannot combine NoConfig with ConfigPath.' }
+    $checkPath = if ($NoConfig) { '' } else { $ConfigPath }
+    $check = Get-LauncherConfigCheck -Path $checkPath -Required:$configPathWasExplicit
+    if ($AsJson) { $check | ConvertTo-Json -Depth 6 }
+    elseif ($Compact) { 'valid={0}; source={1}; code={2}; context={3}' -f $check.valid,$check.source,$check.errorCode,$check.errorContext }
+    else { $check | Format-List }
+    return
+}
 $config = $null
 $configError = $null
 try {

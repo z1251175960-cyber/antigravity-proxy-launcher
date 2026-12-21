@@ -4559,3 +4559,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 92.0.10 - 2026-12-22
 
 - [Regression / config-snapshot](docs/RELEASE-92.0.10.md): Fail closed on unreadable optional settings without leaking the path.
+
+## 93.0.1 - 2026-12-22
+
+- [Change / offline-check](docs/RELEASE-93.0.1.md): Inspect a profile without discovery, process queries or network traffic. Add an offline configuration report distinct from runtime health.

@@ -15,3 +15,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 90 | [connect-targets](RELEASE-90.0.1.md) | Apply hostname validation to CONNECT probe destinations | [tests](../tests/scenarios/090-connect-targets.ps1) |
 | 91 | [bypass-input](RELEASE-91.0.1.md) | Fix invisible control characters in Chromium bypass settings | [tests](../tests/scenarios/091-bypass-input.ps1) |
 | 92 | [config-snapshot](RELEASE-92.0.1.md) | Read settings and their origin in one pass | [tests](../tests/scenarios/092-config-snapshot.ps1) |
+| 93 | [offline-check](RELEASE-93.0.1.md) | Inspect a profile without discovery, process queries or network traffic | [tests](../tests/scenarios/093-offline-check.ps1) |

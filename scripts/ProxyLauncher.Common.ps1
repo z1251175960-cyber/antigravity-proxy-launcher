@@ -386,6 +386,44 @@ function Read-LauncherConfig {
     return [pscustomobject]$defaults
 }
 
+function Get-LauncherConfigCheck {
+    [CmdletBinding()]
+    param([string]$Path = '', [switch]$Required)
+
+    # Return only allowlisted information. Even the profile path, candidate
+    # hostname, target, arguments and unknown JSON keys can be sensitive.
+    $result = [ordered]@{
+        resultSchemaVersion = 1
+        resultType = 'configuration'
+        version = Get-LauncherVersion
+        valid = $false
+        source = 'unavailable'
+        suppliedFields = @()
+        proxySelection = $null
+        proxyTransportScheme = $null
+        errorCode = $null
+        errorContext = $null
+    }
+    try {
+        $snapshot = Read-LauncherConfig -Path $Path -Required:$Required -AsSnapshot
+        $cfg = $snapshot.config
+        $result.source = $snapshot.source
+        $result.suppliedFields = $snapshot.suppliedFields
+        if ($cfg.Proxy -ieq 'Auto') {
+            $result.proxySelection = 'auto'
+        } else {
+            $result.proxySelection = 'explicit'
+            $endpoint = ConvertTo-ProxyUri -Proxy $cfg.Proxy -AllowRemote:$cfg.AllowRemoteProxy
+            $result.proxyTransportScheme = $endpoint.Scheme
+        }
+        $result.valid = $true
+    } catch {
+        $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message
+        $result.errorContext = Get-LauncherConfigurationErrorContext -Message $_.Exception.Message
+    }
+    return [pscustomobject]$result
+}
+
 function Get-LauncherConfigMetadata {
     [CmdletBinding()]
     param([string]$Path = '')

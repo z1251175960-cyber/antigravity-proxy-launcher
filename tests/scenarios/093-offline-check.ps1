@@ -1,0 +1,19 @@
+# Inspect a profile without discovery, process queries or network traffic
+
+$tool = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+$file = Join-Path $temp 'private-fixture.json'
+function Inspect-Profile([string]$Text) {
+    [IO.File]::WriteAllText($file,$Text)
+    $raw = & $tool -ConfigPath $file -ConfigOnly -AsJson
+    Check ("$raw" -notmatch 'private-fixture')
+    $raw | ConvertFrom-Json
+}
+
+Scenario 'Add an offline configuration report distinct from runtime health' {
+    $r = & $tool -NoConfig -ConfigOnly -AsJson | ConvertFrom-Json
+    Equal $r.resultType 'configuration'
+    Equal $r.source 'defaults'
+    Equal $r.valid $true
+    Equal $r.proxySelection 'auto'
+    Check (-not $r.PSObject.Properties['healthy'])
+}
