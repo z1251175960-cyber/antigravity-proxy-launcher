@@ -32,3 +32,7 @@ Scenario 'Do not let one PowerShell host impersonate the other in the release ev
     Reject { Read-ScenarioEvidence @($good) $idx 7 } 'Invalid or mismatched'
     Equal (Read-ScenarioEvidence @($good.Replace('5.1.1','7.4.0')) $idx 7).cases 90
 }
+
+Scenario 'Require the parsed series count as well as the total number of tests' {
+    Reject { Read-ScenarioEvidence @($good.Replace('"series":9','"series":1')) $idx 5 } 'Invalid or mismatched'
+}
