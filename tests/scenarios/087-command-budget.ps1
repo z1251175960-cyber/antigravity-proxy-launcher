@@ -14,3 +14,9 @@ Scenario 'Reject too many UTF-16 units even when the argument count is small' {
     $raw = 'private-fixture' + ('a' * $room)
     Reject { New-AntigravityStartInfo @base -Arguments $raw } 'Arguments must fit'
 }
+
+Scenario 'Permit the exact command line budget and reject the next character' {
+    $raw = 'a' * $room
+    Equal (New-AntigravityStartInfo @base -Arguments $raw).Arguments.Length $room
+    Reject { New-AntigravityStartInfo @base -Arguments ($raw + 'a') } 'Arguments must fit'
+}

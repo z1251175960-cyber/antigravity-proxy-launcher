@@ -4327,3 +4327,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 87.0.2 - 2026-12-22
 
 - [Change / command-budget](docs/RELEASE-87.0.2.md): Reject too many UTF-16 units even when the argument count is small.
+
+## 87.0.3 - 2026-12-22
+
+- [Regression / command-budget](docs/RELEASE-87.0.3.md): Permit the exact command line budget and reject the next character.
