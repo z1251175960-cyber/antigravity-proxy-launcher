@@ -36,3 +36,7 @@ Scenario 'Classify a private unoffered method without echoing response data' {
 Scenario 'Mark a short greeting incomplete instead of treating it as an authentication response' {
     Probe-Method @(5) 'incomplete' 'socks5_handshake_rejected'
 }
+
+Scenario 'Accept the offered no-auth method and stop before a SOCKS destination request' {
+    Probe-Method @(5, 0) 'no_auth' 'ok'
+}
