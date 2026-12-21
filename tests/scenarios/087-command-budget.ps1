@@ -44,3 +44,9 @@ Scenario 'Reject embedded NULs before constructing the child environment' {
     Reject { New-AntigravityStartInfo @base -ArgumentList @('private-fixture'+[char]0+'tail') } 'Arguments must not contain NUL'
     Reject { New-AntigravityStartInfo @base -Arguments ("a" + [char]0 + "b") } 'Arguments must not contain NUL'
 }
+
+Scenario 'Classify the overlength rejection as an argument error' {
+    $message = $null
+    try { $null = New-AntigravityStartInfo @base -Arguments ('x' * 32767) } catch { $message = $_.Exception.Message }
+    Equal (Get-LauncherErrorCode $message) 'arguments_invalid'
+}
