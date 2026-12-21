@@ -19,3 +19,9 @@ Scenario 'Prevent accidental use of VERSION or PowerShell source as a report loc
     }
     Equal ([IO.File]::ReadAllText((Join-Path $dir 'VERSION'))) '12.3.4'
 }
+
+Scenario 'Keep both application config paths reserved even before those files exist' {
+    foreach ($leaf in 'LAUNCHER.LOCAL.JSON','launcher.example.json') {
+        Reject { Write-TestReport (Join-Path $dir $leaf) } 'Reserved manifest'
+    }
+}

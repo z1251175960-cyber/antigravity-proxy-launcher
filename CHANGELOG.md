@@ -6807,3 +6807,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 149.0.2 - 2026-12-22
 
 - [Regression / manifest-publish](docs/RELEASE-149.0.2.md): Prevent accidental use of VERSION or PowerShell source as a report location.
+
+## 149.0.3 - 2026-12-22
+
+- [Regression / manifest-publish](docs/RELEASE-149.0.3.md): Keep both application config paths reserved even before those files exist.
