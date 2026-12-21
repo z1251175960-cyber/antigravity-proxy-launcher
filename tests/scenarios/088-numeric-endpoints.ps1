@@ -23,3 +23,7 @@ Scenario 'Reject empty octets rather than treating them as zero' {
 Scenario 'Check the address component count before normalizing' {
     Equal (Test-CanonicalHostNumber '192.0.2.25.1') $false
 }
+
+Scenario 'Preserve addresses containing a boundary octet' {
+    Equal (Test-CanonicalHostNumber '192.0.2.255') $true
+}

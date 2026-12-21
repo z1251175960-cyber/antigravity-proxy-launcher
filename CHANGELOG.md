@@ -4383,3 +4383,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 88.0.6 - 2026-12-22
 
 - [Regression / numeric-endpoints](docs/RELEASE-88.0.6.md): Check the address component count before normalizing.
+
+## 88.0.7 - 2026-12-22
+
+- [Regression / numeric-endpoints](docs/RELEASE-88.0.7.md): Preserve addresses containing a boundary octet.
