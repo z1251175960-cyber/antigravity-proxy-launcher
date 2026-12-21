@@ -14,3 +14,10 @@ Scenario 'Treat no tokens as zero units without a negative separator adjustment'
     Equal $b.units 0
     Equal $b.fits $true
 }
+
+Scenario 'Include exactly one separator between successive entries at the policy boundary' {
+    $b = Get-LauncherNoProxyBudget @(('a'*32764),'b')
+    Equal $b.units 32766
+    Equal $b.fits $true
+    Equal (Get-LauncherNoProxyBudget @(('a'*32764),'bb')).fits $false
+}

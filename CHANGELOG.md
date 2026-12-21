@@ -7207,3 +7207,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 159.0.2 - 2026-12-22
 
 - [Regression / no-proxy-budget](docs/RELEASE-159.0.2.md): Treat no tokens as zero units without a negative separator adjustment.
+
+## 159.0.3 - 2026-12-22
+
+- [Regression / no-proxy-budget](docs/RELEASE-159.0.3.md): Include exactly one separator between successive entries at the policy boundary.
