@@ -33,3 +33,26 @@ function Get-LauncherPayloadFile {
     if ($item.Length -le 0 -or $item.Length -gt 2MB) { throw "Package entry outside size limits: $Name" }
     return $item
 }
+
+function Get-LauncherArchiveIndex {
+    param([AllowEmptyCollection()] [object[]]$Entries)
+    $map = Get-LauncherPackageMap
+    $byName = [Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+    $total = [long]0
+    foreach ($entry in $Entries) {
+        $name = $entry.FullName
+        if ([array]::IndexOf([string[]]@($map.psbase.Keys), $name) -lt 0) { throw 'Unexpected portable ZIP entry name.' }
+        if ($byName.ContainsKey($name)) { throw 'Duplicate portable ZIP entry.' }
+        if ($entry.Length -le 0 -or $entry.Length -gt 2MB) { throw 'Invalid portable ZIP entry size.' }
+        if ($entry.PSObject.Properties['ExternalAttributes']) {
+            $attributes = $entry.ExternalAttributes
+            $kind = ($attributes -shr 16) -band 0xf000
+            if (($kind -notin 0,0x8000) -or ($attributes -band 0x410)) { throw 'Non-regular portable ZIP entry.' }
+        }
+        $total += $entry.Length
+        if ($total -gt 8MB) { throw 'Portable ZIP payload exceeds size limit.' }
+        $byName.Add($name,$entry)
+    }
+    if ($byName.Count -ne $map.Count) { throw 'Incomplete portable ZIP inventory.' }
+    return $byName
+}

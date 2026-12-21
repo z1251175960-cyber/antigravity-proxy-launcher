@@ -6559,3 +6559,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 142.0.10 - 2026-12-22
 
 - [Regression / package-map](docs/RELEASE-142.0.10.md): Keep one caller from leaking local map edits into a later package.
+
+## 143.0.1 - 2026-12-22
+
+- [Change / zip-inventory](docs/RELEASE-143.0.1.md): Validate the portable ZIP directory without extraction. Index the exact runtime entries independently of central directory order.

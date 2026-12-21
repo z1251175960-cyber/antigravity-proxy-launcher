@@ -65,3 +65,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 140 | [startup-observation](RELEASE-140.0.1.md) | Use the launched process handle and a monotonic startup deadline | [tests](../tests/scenarios/140-startup-observation.ps1) |
 | 141 | [shareable-status](RELEASE-141.0.1.md) | Create a minimal status report for support requests | [tests](../tests/scenarios/141-shareable-status.ps1) |
 | 142 | [package-map](RELEASE-142.0.1.md) | Share explicit portable file mappings between packaging and verification | [tests](../tests/scenarios/142-package-map.ps1) |
+| 143 | [zip-inventory](RELEASE-143.0.1.md) | Validate the portable ZIP directory without extraction | [tests](../tests/scenarios/143-zip-inventory.ps1) |
