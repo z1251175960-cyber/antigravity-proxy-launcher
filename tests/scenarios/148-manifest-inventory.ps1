@@ -46,3 +46,11 @@ Scenario 'Filter numbered backup files and legacy test launchers without treatin
     $dir = Sample-Tree @('copy.bak.12','copy.BAK','copy.bak.md','try.test.vbs','try.test.vbs.md')
     Equal @(Paths-In $dir) @('VERSION','copy.bak.md','try.test.vbs.md')
 }
+
+Scenario 'Include zero-byte source files with the correct empty digest' {
+    $dir = Sample-Tree @('empty')
+    [IO.File]::WriteAllBytes((Join-Path $dir 'empty'),[byte[]]::new(0))
+    $r = & $generate -Root $dir | ConvertFrom-Json
+    Equal $r.files[1].bytes 0
+    Equal $r.files[1].sha256 'E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855'
+}
