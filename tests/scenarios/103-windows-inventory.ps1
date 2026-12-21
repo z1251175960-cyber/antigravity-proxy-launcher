@@ -38,3 +38,9 @@ Scenario 'Allow spaces around a protocol assignment without relaxing URL syntax'
     Equal @($r.Port) @(444,88)
     Equal $r[0].Uri.Scheme 'https'
 }
+
+Scenario 'Prefer an explicitly typed endpoint over the Windows protocol label' {
+    $r = From-Settings 'https=http://localhost:1080'
+    Equal $r.Source 'Windows proxy (https)'
+    Equal $r.Uri.Scheme 'http'
+}

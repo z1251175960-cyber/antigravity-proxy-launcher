@@ -4987,3 +4987,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 103.0.7 - 2026-12-22
 
 - [Change / windows-inventory](docs/RELEASE-103.0.7.md): Allow spaces around a protocol assignment without relaxing URL syntax.
+
+## 103.0.8 - 2026-12-22
+
+- [Regression / windows-inventory](docs/RELEASE-103.0.8.md): Prefer an explicitly typed endpoint over the Windows protocol label.
