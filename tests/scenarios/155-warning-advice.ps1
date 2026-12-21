@@ -42,3 +42,10 @@ Scenario 'Clarify the conflict between automatic detection and explicit options'
     Equal $r.warningDetails[0].code 'auto_detect_switch'
     Check ($r.warningDetails[0].hint.Contains('automatic detection'))
 }
+
+Scenario 'Recommend the more restrictive local validation mode' {
+    $r = Advice '{"AllowRemoteProxy":true}'
+    Equal $r.warningDetails.Count 1
+    Equal $r.warningDetails[0].code 'remote_permission_unused'
+    Check ($r.warningDetails[0].hint.Contains('AllowRemoteProxy'))
+}

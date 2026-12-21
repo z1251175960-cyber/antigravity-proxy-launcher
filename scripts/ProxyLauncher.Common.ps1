@@ -532,6 +532,7 @@ function Get-LauncherWarningAdvice {
         'direct_mode_switch' { return 'Remove --no-proxy-server if Chromium should use the selected proxy.' }
         'pac_switch' { return 'Choose either --proxy-pac-url or explicit Chromium proxy options; avoid mixing both.' }
         'auto_detect_switch' { return 'Choose one Chromium proxy policy instead of combining automatic detection with explicit options.' }
+        'remote_permission_unused' { return 'Remove AllowRemoteProxy when using Auto or a loopback proxy to keep listener checks enabled.' }
         default { return 'Review the file settings and command-line arguments together.' }
     }
 }
