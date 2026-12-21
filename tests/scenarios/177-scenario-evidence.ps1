@@ -1,0 +1,13 @@
+# Require version-matched test counts from each release-gate host
+
+. (Join-Path $root 'scripts\ScenarioEvidence.Common.ps1')
+$idx = [pscustomobject]@{version='90.0.10';groups=9;cases=90}
+$good = 'LAUNCHER_SCENARIOS={"version":"90.0.10","hostVersion":"5.1.1","series":9,"passed":90,"assertions":310}'
+
+Scenario 'Read the single evidence record from mixed test output without matching surrounding text' {
+    $r = Read-ScenarioEvidence @('starting',$good,'finished') $idx 5
+    Equal $r.hostVersion '5.1.1'
+    Equal $r.series 9
+    Equal $r.cases 90
+    Equal $r.assertions 310
+}

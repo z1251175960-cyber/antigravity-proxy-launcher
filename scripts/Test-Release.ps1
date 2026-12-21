@@ -59,14 +59,24 @@ if ($RunBothPowerShell) {
     ) | Where-Object { $_ } | Select-Object -Unique
     if ($testHosts.Count -lt 2) { throw 'RunBothPowerShell requires both powershell.exe and pwsh.exe.' }
 }
+. (Join-Path $PSScriptRoot 'ScenarioEvidence.Common.ps1')
+$scenarioIndex = & (Join-Path $PSScriptRoot 'Test-ScenarioIndex.ps1') -Root $root
+if (-not $scenarioIndex.valid -or $scenarioIndex.version -cne $actualVersion) { throw 'Invalid scenario index.' }
+$scenarioEvidence = @()
 $testedHosts = @()
 $maintenanceTestScript = Join-Path $root 'tests\Test-Maintenance.ps1'
 foreach ($testHost in $testHosts) {
     foreach ($scriptPath in $testScript, $maintenanceTestScript) {
-        $output = @(& $testHost -NoLogo -NoProfile -ExecutionPolicy Bypass -File $scriptPath)
+        $testOptions = @()
+        if ($scriptPath -eq $testScript) { $testOptions += '-ReportScenarios' }
+        $output = @(& $testHost -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $scriptPath @testOptions)
         $code = $LASTEXITCODE
         if (-not $AsJson -or $code -ne 0) { $output | ForEach-Object { Write-Host $_ } }
         if ($code -ne 0) { throw "Tests '$scriptPath' failed in '$testHost' with exit code $code." }
+        if ($scriptPath -eq $testScript) {
+            $major = if ([IO.Path]::GetFileName($testHost) -ieq 'powershell.exe') { 5 } else { 7 }
+            $scenarioEvidence += Read-ScenarioEvidence -Lines $output -Index $scenarioIndex -HostMajor $major
+        }
     }
     $testedHosts += $testHost
 }
@@ -113,6 +123,8 @@ if ($RequireCleanTree) { Assert-ReleaseTree }
     version = $actualVersion
     tests = 'passed'
     testHosts = @($testedHosts)
+    scenarioIndex = $scenarioIndex
+    scenarioEvidence = $scenarioEvidence
     manifestFiles = @($manifest.files).Count
     manifestSha256 = $manifestSha256
     contentSha256 = $manifest.contentSha256

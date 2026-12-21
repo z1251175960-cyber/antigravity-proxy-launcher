@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$Live)
+param([switch]$Live, [switch]$ReportScenarios)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -339,6 +339,13 @@ try {
 Assert ($diagnoseExitCode -ne 0 -and ($diagnoseFailure -join "`n") -match 'HTTPS') 'diagnose must reject non-HTTPS endpoints'
 & (Join-Path $PSScriptRoot 'Test-Diagnostics.ps1')
 
-& (Join-Path $PSScriptRoot 'Test-Scenarios.ps1')
+$scenarioScript = Join-Path $PSScriptRoot 'Test-Scenarios.ps1'
+if ($ReportScenarios) {
+    $counts = & $scenarioScript -AsJson | ConvertFrom-Json
+    $data = $counts | Select-Object version,hostVersion,series,passed,assertions
+    Write-Output ('LAUNCHER_SCENARIOS=' + ($data | ConvertTo-Json -Depth 3 -Compress))
+} else {
+    & $scenarioScript
+}
 Write-Host 'All launcher tests passed.' -ForegroundColor Green
 exit 0
