@@ -85,3 +85,13 @@ Scenario 'Preserve the exact profile and executable selections of an archived co
     $line = (New-Object -ComObject WScript.Shell).CreateShortcut($a.shortcutPath).Arguments
     Equal @(Split-WindowsArgumentText $line | Select-Object -Last 4) @('-ConfigPath',$profileName,'-AppPath',$exe)
 }
+
+Scenario 'Select the requested backup suffix rather than guessing which slot is latest' {
+    $path = Join-Path $temp 'next.lnk.bak'
+    [IO.File]::WriteAllText($path,'unrelated')
+    $a = Save-Archive 'next.lnk'
+    Equal $a.archivePath ($path+'.1')
+    $r = Restore 'next.lnk' 1
+    Equal $r.backupPath $a.archivePath
+    Equal ([IO.File]::ReadAllText($path)) 'unrelated'
+}

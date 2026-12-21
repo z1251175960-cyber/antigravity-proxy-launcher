@@ -7711,3 +7711,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 171.0.8 - 2026-12-22
 
 - [Regression / restore-shortcut](docs/RELEASE-171.0.8.md): Preserve the exact profile and executable selections of an archived command.
+
+## 171.0.9 - 2026-12-22
+
+- [Regression / restore-shortcut](docs/RELEASE-171.0.9.md): Select the requested backup suffix rather than guessing which slot is latest.
