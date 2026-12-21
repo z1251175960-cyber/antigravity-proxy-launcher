@@ -4807,3 +4807,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 99.0.2 - 2026-12-22
 
 - [Regression / bypass-summary](docs/RELEASE-99.0.2.md): Detect a literal inherited wildcard as a broad bypass indication.
+
+## 99.0.3 - 2026-12-22
+
+- [Regression / bypass-summary](docs/RELEASE-99.0.3.md): Avoid confusing wildcard subdomains with a universal bypass.

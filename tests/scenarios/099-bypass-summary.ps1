@@ -23,3 +23,9 @@ Scenario 'Detect a literal inherited wildcard as a broad bypass indication' {
     Equal $r.inheritedCount 2
     Equal $r.count 5
 }
+
+Scenario 'Avoid confusing wildcard subdomains with a universal bypass' {
+    $r = With-Bypass '' '*.example.test;*.*'
+    Equal $r.hasWildcard $false
+    Equal $r.windowsCount 2
+}
