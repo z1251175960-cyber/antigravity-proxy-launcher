@@ -58,3 +58,9 @@ Scenario 'Reject conflicting profile selection switches rather than silently ign
     Reject { & $tool -ConfigOnly -ConfigPath $file -NoConfig } 'NoConfig.*ConfigPath'
     Reject { & $tool -ConfigOnly -Compact -AsJson } 'either'
 }
+
+Scenario 'Make runtime-only overrides explicit errors in file inspection mode' {
+    Reject { & $tool -ConfigOnly -AllowRemoteProxy:$false } 'without -AllowRemoteProxy'
+    Reject { & $tool -ConfigOnly -Proxy 'private-fixture' } 'without -Proxy'
+    Reject { & $tool -ConfigOnly -IncludeDiscoveryReport } 'without -IncludeDiscoveryReport'
+}

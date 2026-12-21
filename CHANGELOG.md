@@ -4587,3 +4587,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 93.0.7 - 2026-12-22
 
 - [Regression / offline-check](docs/RELEASE-93.0.7.md): Reject conflicting profile selection switches rather than silently ignoring a path.
+
+## 93.0.8 - 2026-12-22
+
+- [Regression / offline-check](docs/RELEASE-93.0.8.md): Make runtime-only overrides explicit errors in file inspection mode.
