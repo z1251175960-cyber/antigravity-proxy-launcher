@@ -420,6 +420,8 @@ function Get-LauncherConfigurationHint {
         'field_type_or_range' { return 'Check field types: booleans and integer timeouts must not be quoted.' }
         'startup_timeout_range' { return 'Set StartupTimeoutSeconds to 1 through 300 seconds.' }
         'proxy_timeout_range' { return 'Set ProxyTimeoutMilliseconds to 100 through 10000 milliseconds.' }
+        'proxy_value' { return 'Use Auto or a local host with an explicit port, without credentials or a URL path.' }
+        'probe_target' { return 'Use host:port or [IPv6]:port without a scheme, path or credentials.' }
         default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
     }
 }

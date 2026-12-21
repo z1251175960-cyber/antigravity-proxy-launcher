@@ -56,3 +56,9 @@ Scenario 'State the right timeout bounds and units without suggesting network re
     Assert-Guide 'proxy_timeout_range' 'milliseconds'
     Check ((Get-LauncherConfigurationHint 'startup_timeout_range') -ne (Get-LauncherConfigurationHint other))
 }
+
+Scenario 'Distinguish endpoint syntax from a CONNECT target' {
+    [IO.File]::WriteAllText($file,'{"ProxyProbeTarget":"https://private-fixture.test/"}')
+    Assert-Guide 'probe_target' 'host:port'
+    Check ((Get-LauncherConfigurationHint 'proxy_value') -ne (Get-LauncherConfigurationHint other))
+}
