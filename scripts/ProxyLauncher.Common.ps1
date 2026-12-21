@@ -413,6 +413,7 @@ function Get-LauncherConfigCheck {
         valid = $false
         source = 'unavailable'
         suppliedFields = @()
+        arguments = $null
         proxySelection = $null
         proxyTransportScheme = $null
         errorCode = $null
@@ -430,6 +431,7 @@ function Get-LauncherConfigCheck {
             $endpoint = ConvertTo-ProxyUri -Proxy $cfg.Proxy -AllowRemote:$cfg.AllowRemoteProxy
             $result.proxyTransportScheme = $endpoint.Scheme
         }
+        $result.arguments = Get-LauncherArgumentPlan -Arguments $cfg.Arguments -ArgumentList $cfg.ArgumentList -UseChromiumProxy $cfg.UseChromiumProxy
         $result.valid = $true
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message
@@ -1543,6 +1545,38 @@ function Split-WindowsArgumentText {
     if ($started) { $token.ToString() }
 }
 
+function Get-LauncherArgumentPlan {
+    param([AllowEmptyString()] [string]$Arguments = '',
+          [AllowNull()] [AllowEmptyCollection()] [string[]]$ArgumentList,
+          [bool]$UseChromiumProxy = $true)
+    $mode = 'none'
+    $tokens = @()
+    if ($Arguments -and $null -ne $ArgumentList) { throw 'Pass either Arguments or ArgumentList, not both.' }
+    if ($null -ne $ArgumentList) {
+        $tokens = $ArgumentList
+        $mode = 'list'
+    } elseif ($Arguments) {
+        $tokens = @(Split-WindowsArgumentText $Arguments)
+        $mode = 'raw'
+    }
+    $server = $bypass = 0
+    $end = $false
+    foreach ($token in $tokens) {
+        if ($token -ceq '--') { $end = $true; break }
+        if ($token -match '^--proxy-server(?:=|\z)') { $server++ }
+        if ($token -match '^--proxy-bypass-list(?:=|\z)') { $bypass++ }
+    }
+    [pscustomobject]@{
+        mode = $mode
+        count = $tokens.Count
+        serverSwitches = $server
+        bypassSwitches = $bypass
+        hasTerminator = $end
+        injectServer = [bool]($UseChromiumProxy -and $server -eq 0)
+        injectBypass = [bool]($UseChromiumProxy -and $bypass -eq 0)
+    }
+}
+
 function Get-LauncherCommandLength {
     param([string]$AppPath, [string]$Arguments)
     # ProcessStartInfo wraps FileName in quotes when UseShellExecute is false.
@@ -1567,19 +1601,11 @@ function New-AntigravityStartInfo {
         throw 'Pass either Arguments or ArgumentList, not both.'
     }
     if ($Arguments.Length -gt 32767) { throw 'Arguments must fit within the Windows command line limit.' }
-    $hasServer = $false
-    $hasBypass = $false
     if ($ArgumentList.Count) {
+        $plan = Get-LauncherArgumentPlan -ArgumentList $ArgumentList -UseChromiumProxy $UseChromiumProxy
         $Arguments = Join-WindowsCommandLineArguments -ArgumentList $ArgumentList
-    }
-    if ($UseChromiumProxy) {
-        $switchTokens = $ArgumentList
-        if (-not $ArgumentList.Count) { $switchTokens = @(Split-WindowsArgumentText $Arguments) }
-        foreach ($token in $switchTokens) {
-            if ($token -ceq '--') { break }
-            if ($token -match '^--proxy-server(?:=|$)') { $hasServer = $true }
-            if ($token -match '^--proxy-bypass-list(?:=|$)') { $hasBypass = $true }
-        }
+    } else {
+        $plan = Get-LauncherArgumentPlan -Arguments $Arguments -UseChromiumProxy $UseChromiumProxy
     }
     if ($Arguments.IndexOf([char]0) -ge 0) { throw 'Arguments must not contain NUL characters.' }
 
@@ -1590,11 +1616,11 @@ function New-AntigravityStartInfo {
     $psi.WorkingDirectory = Split-Path -Path $AppPath -Parent
     $effectiveArguments = $Arguments.Trim()
     if ($UseChromiumProxy) {
-        if (-not $hasServer) {
+        if ($plan.injectServer) {
             $serverArgument = ConvertTo-WindowsCommandLineArgument -Value "--proxy-server=$ProxyUrl"
             $effectiveArguments = "$serverArgument $effectiveArguments".Trim()
         }
-        if (-not $hasBypass) {
+        if ($plan.injectBypass) {
             $bypassArgument = ConvertTo-WindowsCommandLineArgument -Value "--proxy-bypass-list=$ChromiumBypassList"
             $effectiveArguments = "$bypassArgument $effectiveArguments".Trim()
         }

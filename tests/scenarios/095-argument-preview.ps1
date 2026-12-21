@@ -1,0 +1,17 @@
+# Show which Chromium settings would be injected without printing argv
+
+function Preview([string]$Json) {
+    $file = Join-Path $temp 'preview.json'
+    [IO.File]::WriteAllText($file,$Json)
+    $r = Get-LauncherConfigCheck -Path $file -Required
+    Check ($r.valid -and ($r | ConvertTo-Json -Depth 5) -notmatch 'private-fixture')
+    $r.arguments
+}
+
+Scenario 'Share an argument plan between offline checks and real process construction' {
+    $p = Preview '{}'
+    Equal $p.mode 'none'
+    Equal $p.count 0
+    Equal $p.injectServer $true
+    Equal $p.injectBypass $true
+}
