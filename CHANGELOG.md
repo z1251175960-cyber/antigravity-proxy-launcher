@@ -6879,3 +6879,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 150.0.10 - 2026-12-22
 
 - [Regression / manifest-delta](docs/RELEASE-150.0.10.md): Match an independently calculated schema-2 inventory digest with no CRLF.
+
+## 151.0.1 - 2026-12-22
+
+- [Change / verify-source](docs/RELEASE-151.0.1.md): Verify a complete exported source directory against a release manifest. Verify the full reference without exposing names in machine output.

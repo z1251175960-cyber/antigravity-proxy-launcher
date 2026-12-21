@@ -64,3 +64,9 @@ From the matching **trusted full source** (use the source ZIP attached to the sa
 ```
 
 Use a trusted SHA-256 value, not one calculated from the download itself. Without a pin the command still compares all 12 payload files to your source. It does not run or extract archive entries. This is a format and integrity check, not an authenticity signature or a general-purpose ZIP scanner.
+
+### Verify source contents
+
+In a trusted matching checkout run `.\scripts\Test-ReleaseManifest.ps1 -Root .\unpacked-source -ManifestPath .\release-manifest.json -AsJson`. A valid report has `valid: true`. Use `-RequireMatch` to fail a build on drift, and `-IncludePaths` only if the relative filenames can safely be disclosed. Use a trusted reference outside the tree, or its reserved name `release-manifest.json`. The report covers the file inventory and VERSION, not signatures, the root folder name or the optional timestamp.
+
+Excluded from the inventory: Git metadata, output directories, reparse points, launcher.local.json, release-manifest.json, .env and .env.* files, shortcuts, .bak and numbered .bak backups, and .test.vbs files. Other hidden files are inventoried. Use a fresh export, not a working folder containing private files.

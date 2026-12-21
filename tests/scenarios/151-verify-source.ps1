@@ -1,0 +1,26 @@
+# Verify a complete exported source directory against a release manifest
+
+$verify = Join-Path $root 'scripts\Test-ReleaseManifest.ps1'
+$generate = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
+function With-Report([scriptblock]$RunSample, [switch]$Timestamp) {
+    $parent = Join-Path $temp ([guid]::NewGuid().ToString('N'))
+    $dir = Join-Path $parent 'source'
+    $null = [IO.Directory]::CreateDirectory($dir)
+    [IO.File]::WriteAllText((Join-Path $dir 'VERSION'),'1.2.3')
+    [IO.File]::WriteAllText((Join-Path $dir 'private-fixture.txt'),'ABC')
+    $manifest = Join-Path $parent 'manifest.json'
+    $text = & $generate -Root $dir -OutputPath $manifest -IncludeGeneratedAtUtc:$Timestamp
+    & $RunSample $dir $manifest $text
+}
+
+Scenario 'Verify the full reference without exposing names in machine output' {
+    With-Report {
+        param($d,$m,$text)
+        $raw = & $verify -ManifestPath $m -Root $d -AsJson -RequireMatch
+        Check ($raw -notmatch 'private-fixture')
+        $r = $raw | ConvertFrom-Json
+        Equal $r.valid $true
+        Equal $r.contentSha256 ($text | ConvertFrom-Json).contentSha256
+        Equal $r.fileCount 2
+    }
+}
