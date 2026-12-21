@@ -26,3 +26,10 @@ Scenario 'Match only canonical numeric slots within the actual allocator range' 
     $p = New-Inventory 'slots.lnk' @('.bak.0','.bak.01','.bak.1000','.bak.1001','.bak.-1')
     Equal @(Get-ShortcutBackupFiles $p) @(($p+'.bak.1000'))
 }
+
+Scenario 'Do not list a directory that happens to occupy a backup name' {
+    $p = Join-Path $temp 'directory.lnk'
+    $null = [IO.Directory]::CreateDirectory($p+'.bak')
+    Equal @(Get-ShortcutBackupFiles $p) @()
+    Equal (Get-UniqueBackupPath $p) ($p+'.bak.1')
+}
