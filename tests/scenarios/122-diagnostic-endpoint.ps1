@@ -9,3 +9,8 @@ Scenario 'Disallow shortened numeric authorities before URI normalization' {
     Reject { ConvertTo-DiagnosticEndpoint 'https://127.1/' } 'HTTPS'
     Reject { ConvertTo-DiagnosticEndpoint 'https://127.00.0.1/path' } 'HTTPS'
 }
+
+Scenario 'Reject an IPv6 zone suffix that would be lost in the diagnostic authority' {
+    Reject { ConvertTo-DiagnosticEndpoint 'https://[::1%25private-fixture]/' } 'HTTPS'
+    Reject { ConvertTo-DiagnosticEndpoint 'https://[::1%3]:9000/' } 'HTTPS'
+}

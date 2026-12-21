@@ -5727,3 +5727,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 122.0.2 - 2026-12-22
 
 - [Regression / diagnostic-endpoint](docs/RELEASE-122.0.2.md): Disallow shortened numeric authorities before URI normalization.
+
+## 122.0.3 - 2026-12-22
+
+- [Regression / diagnostic-endpoint](docs/RELEASE-122.0.3.md): Reject an IPv6 zone suffix that would be lost in the diagnostic authority.
