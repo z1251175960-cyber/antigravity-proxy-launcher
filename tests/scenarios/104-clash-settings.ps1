@@ -30,3 +30,7 @@ Scenario 'Skip numeric-looking strings with an attached fragment' {
 Scenario 'Ignore nested endpoints, mapping-like comments and unrelated port keys' {
     Equal @(Ports "# port: 1`nproxies:`n  - name: local`n    port: 443`nredir-port: 99`nmixed-port: 88") @(88)
 }
+
+Scenario 'Refuse a second YAML document rather than mixing listener settings' {
+    Equal @(Ports "---`nport: 7777`n--- # next`nsocks-port: 9999") @()
+}

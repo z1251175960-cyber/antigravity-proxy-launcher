@@ -5023,3 +5023,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 104.0.6 - 2026-12-22
 
 - [Regression / clash-settings](docs/RELEASE-104.0.6.md): Ignore nested endpoints, mapping-like comments and unrelated port keys.
+
+## 104.0.7 - 2026-12-22
+
+- [Regression / clash-settings](docs/RELEASE-104.0.7.md): Refuse a second YAML document rather than mixing listener settings.
