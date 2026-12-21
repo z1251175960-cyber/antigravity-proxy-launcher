@@ -95,3 +95,16 @@ Scenario 'Select the requested backup suffix rather than guessing which slot is 
     Equal $r.backupPath $a.archivePath
     Equal ([IO.File]::ReadAllText($path)) 'unrelated'
 }
+
+Scenario 'Do not carry custom link descriptions from the backup into a fresh launcher link' {
+    $path = Join-Path $temp 'custom.lnk'
+    $null = & $install -ShortcutDirectory $temp -ShortcutName custom.lnk -AppPath $exe -AsJson
+    $shell = New-Object -ComObject WScript.Shell
+    $link = $shell.CreateShortcut($path)
+    $link.Description = 'private-fixture'
+    $link.Save()
+    $null = & $archive -ShortcutDirectory $temp -ShortcutName custom.lnk -Archive -AsJson
+    $r = Restore 'custom.lnk' 0
+    Equal $r.verified $true
+    Check ($shell.CreateShortcut($path).Description -ne 'private-fixture')
+}
