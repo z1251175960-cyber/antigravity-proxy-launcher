@@ -418,6 +418,8 @@ function Get-LauncherConfigurationHint {
         'schema_version' { return 'Use a compatible launcher or migrate the profile to SchemaVersion 1.' }
         'argument_conflict' { return 'Set ArgumentList to an array of strings or use Arguments, not both.' }
         'field_type_or_range' { return 'Check field types: booleans and integer timeouts must not be quoted.' }
+        'startup_timeout_range' { return 'Set StartupTimeoutSeconds to 1 through 300 seconds.' }
+        'proxy_timeout_range' { return 'Set ProxyTimeoutMilliseconds to 100 through 10000 milliseconds.' }
         default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
     }
 }

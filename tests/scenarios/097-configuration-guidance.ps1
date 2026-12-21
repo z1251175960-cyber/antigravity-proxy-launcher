@@ -50,3 +50,9 @@ Scenario 'Guide callers toward a single argv representation' {
     Assert-Guide 'argument_conflict' 'ArgumentList'
     Check ((Get-LauncherConfigurationHint 'field_type_or_range') -ne (Get-LauncherConfigurationHint other))
 }
+
+Scenario 'State the right timeout bounds and units without suggesting network retries' {
+    [IO.File]::WriteAllText($file,'{"ProxyTimeoutMilliseconds":10}')
+    Assert-Guide 'proxy_timeout_range' 'milliseconds'
+    Check ((Get-LauncherConfigurationHint 'startup_timeout_range') -ne (Get-LauncherConfigurationHint other))
+}
