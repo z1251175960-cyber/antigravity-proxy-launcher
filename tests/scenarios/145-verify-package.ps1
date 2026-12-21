@@ -66,3 +66,13 @@ Scenario 'Release the input handle after rejecting a corrupt directory' {
     $s = [IO.File]::Open($f, 'Open', 'ReadWrite', 'None')
     try { Check $s.CanWrite } finally { $s.Dispose() }
 }
+
+Scenario 'Reject a genuine ZIP containing an unexpected file even with a matching container pin' {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $extra = Join-Path $temp 'extra.zip'
+    [IO.File]::Copy($p,$extra)
+    $zip = [IO.Compression.ZipFile]::Open($extra, 'Update')
+    try { $null = $zip.CreateEntry('private-fixture') } finally { $zip.Dispose() }
+    Reject { & $verify $extra -ExpectedSha256 (Get-FileHash -LiteralPath $extra).Hash } 'Unexpected portable'
+    Check (-not [IO.File]::Exists((Join-Path $temp 'private-fixture')))
+}

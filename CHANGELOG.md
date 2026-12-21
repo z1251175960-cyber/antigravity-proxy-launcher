@@ -6671,3 +6671,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 145.0.8 - 2026-12-22
 
 - [Regression / verify-package](docs/RELEASE-145.0.8.md): Release the input handle after rejecting a corrupt directory.
+
+## 145.0.9 - 2026-12-22
+
+- [Regression / verify-package](docs/RELEASE-145.0.9.md): Reject a genuine ZIP containing an unexpected file even with a matching container pin.
