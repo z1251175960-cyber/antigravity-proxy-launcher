@@ -5,7 +5,15 @@
 - Repository: `https://github.com/gdSHAY/antigravity-proxy-launcher.git`
 - Branch: `main`
 - 已读取提交：`2e91fe4af33b40e42eb12eec076d91963779f20b`
-- 最近复核：2026-12-21。`git fetch upstream --prune` 与 `git ls-remote upstream HEAD refs/heads/main` 一致；没有待合入的新提交。
+- 最近复核：2026-12-22。`git fetch upstream --prune` 与 `git ls-remote upstream HEAD refs/heads/main` 一致；没有待合入的新提交。
+
+## v82–v181 系列复核
+
+本轮基线是 `v81.1.2`（`03a7dabcd1e826186cc6728e479a273329006ba0`）。[系列索引](SERIES.md) 记录每组的实际变动；发布说明里的 Regression 表示新增回归验证，不等于一项新功能。上游的固定端口 VBS、`install.ps1` 和 `uninstall.ps1` 保持不变。主线改动集中在进程参数、配置预览、发现与握手、诊断、快捷方式和发布验证。
+
+全量测试曾发现历史字段 `allCandidatesRejected` 一度改成了全量语义。在 `v112.0.1` 恢复其“已尝试候选”语义，用 `allDiscoveredCandidatesRejected` 单独表达全量结论，未移动已有标签。
+
+逐增量在 Windows PowerShell 5.1、PowerShell 7 上测试当前系列；批量推送前对累计场景复测。批量标签不等于每个标签各自有 Actions 运行。发布前请区分本地标签、远端附注对象、对应提交和正式 Release。`Get-RepositoryHealth.ps1` 只读取本地跟踪引用，不能替代 fetch 和远端核对。
 
 ## v81.1.0–v81.1.2 运行代码复核
 

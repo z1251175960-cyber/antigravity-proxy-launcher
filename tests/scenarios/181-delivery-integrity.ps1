@@ -35,3 +35,13 @@ Scenario 'Normalize the order of ZIP member metadata without reordering the inpu
     Equal (Get-PortableContentDigest $files) $original
     Equal $files[0].path 'scripts/uninstall-auto.ps1'
 }
+
+Scenario 'Do not count source-only test scripts or historical release notes as runtime files' {
+    $files = @(Inventory -Source)
+    $original = Get-PortableContentDigest $files -FromSource
+    foreach ($other in 'tests/Test-Launcher.ps1','docs/RELEASE-82.0.1.md','CHANGELOG.md') {
+        $files += [pscustomobject]@{path=$other;bytes=1;sha256=('f'*64)}
+    }
+    Equal (Get-PortableContentDigest $files -FromSource) $original
+    Reject { Get-PortableContentDigest $files } 'inventory count'
+}
