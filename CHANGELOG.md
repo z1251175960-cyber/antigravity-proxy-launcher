@@ -5723,3 +5723,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 122.0.1 - 2026-12-22
 
 - [Fix / diagnostic-endpoint](docs/RELEASE-122.0.1.md): Fix ambiguous diagnostic endpoint authorities before URI normalization. Require an explicit port to contain digits rather than accepting an empty colon.
+
+## 122.0.2 - 2026-12-22
+
+- [Regression / diagnostic-endpoint](docs/RELEASE-122.0.2.md): Disallow shortened numeric authorities before URI normalization.
