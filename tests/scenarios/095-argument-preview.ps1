@@ -58,3 +58,9 @@ Scenario 'Explain disabled automatic injection even when the caller supplies opt
     Equal $p.injectServer $false
     Equal $p.serverSwitches 1
 }
+
+Scenario 'Require the exact end of a switch name rather than matching before a final newline' {
+    $p = Preview '{"ArgumentList":["--proxy-server\n","--proxy-bypass-list-extended"]}'
+    Equal $p.serverSwitches 0
+    Equal $p.bypassSwitches 0
+}
