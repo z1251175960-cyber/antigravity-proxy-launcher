@@ -65,3 +65,11 @@ Scenario 'Only calculate optional backup digests when explicitly requested' {
     Equal $r.backupCount 1
     Check (-not $r.PSObject.Properties['backupDetails'])
 }
+
+Scenario 'Retain stable numeric order across gaps, including the unnumbered original' {
+    $t = Target 'order'
+    foreach ($tail in '.bak.11','.bak.2','.bak','.bak.3') { [IO.File]::WriteAllText(($t+$tail),'data') }
+    $r = Details 'order'
+    Equal @($r.backupDetails | ForEach-Object { $_.index }) @(0,2,3,11)
+    Equal $r.backupCount 4
+}
