@@ -47,3 +47,12 @@ Scenario 'Do not conflate an empty argument list with a missing one in the offli
     Equal $r.commandUnits $null
     Check ($r.commandUnitsLowerBound -gt 0)
 }
+
+Scenario 'Return the same configured size from both profile and launch previews' {
+    $argsFile = @{ArgumentList=@('','two words','private-fixture');AppPath='D:\private-fixture\Antigravity.exe';Proxy='127.0.0.1:3219'}
+    $r = Check-Rendered $argsFile
+    $preview = & $tool -PlanOnly -ConfigPath (Join-Path $temp 'private-fixture.json') -AsJson | ConvertFrom-Json
+    Equal $r.commandUnits $preview.commandUnits
+    Equal $r.commandUnitsLowerBound $preview.commandUnitsLowerBound
+    Equal $r.arguments.count 3
+}

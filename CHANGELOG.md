@@ -7975,3 +7975,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 178.0.4 - 2026-12-22
 
 - [Regression / plan-errors](docs/RELEASE-178.0.4.md): Do not conflate an empty argument list with a missing one in the offline renderer.
+
+## 178.0.5 - 2026-12-22
+
+- [Regression / plan-errors](docs/RELEASE-178.0.5.md): Return the same configured size from both profile and launch previews.
