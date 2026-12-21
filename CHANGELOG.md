@@ -4907,3 +4907,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 101.0.7 - 2026-12-22
 
 - [Regression / bypass-overrides](docs/RELEASE-101.0.7.md): Reject invalid launcher additions before even checking an explicit executable.
+
+## 101.0.8 - 2026-12-22
+
+- [Change / bypass-overrides](docs/RELEASE-101.0.8.md): Show an effective count in validate-only mode against an actual loopback proxy.

@@ -95,6 +95,7 @@ $proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
 $proxyValidation = $resolution.Validation
 $validationOutput = New-LauncherResult -Version (Get-LauncherVersion) -ProxyUrl $proxyUrl -ProxySource $candidate.Source -ProxySources $candidate.Sources -ProxyPort $candidate.Port -ProxyTransportScheme $candidate.Uri.Scheme -ProxyIdentity (Get-ProxyCandidateIdentity -Candidate $candidate) -ProxySourceCount @($candidate.Sources).Count -ProxyValidation $proxyValidation -ValidateOnly:$ValidateOnly -ChromiumProxyEnabled:$useChromiumProxy -ProxyProbeTarget $ProxyProbeTarget -AppPath $AppPath
 $validationOutput.proxyValidationMode = $resolution.ValidationMode
+$validationOutput | Add-Member -NotePropertyName additionalNoProxyCount -NotePropertyValue @(ConvertFrom-NoProxyValue @($AdditionalNoProxy)).Count
 if (-not $AsJson) {
     Write-Output "PROXY_URL=$proxyUrl"
     Write-Output "PROXY_SOURCE=$($candidate.Source); PORT=$($candidate.Port)"

@@ -51,3 +51,15 @@ Scenario 'Reject invalid launcher additions before even checking an explicit exe
     Equal $r.errorCode 'configuration_invalid'
     Check ($r.message -match 'AdditionalNoProxy')
 }
+
+Scenario 'Show an effective count in validate-only mode against an actual loopback proxy' {
+    $server = Start-LoopbackFixture
+    try {
+        $raw = & $launch -ConfigPath $profileFile -Proxy $server.Candidate.Uri.AbsoluteUri -AllowRemoteProxy -AdditionalNoProxy 'private-fixture.test' -ValidateOnly -AsJson
+        $r = $raw | ConvertFrom-Json
+        Equal $r.additionalNoProxyCount 1
+        Equal $r.proxyValidation.Ok $true
+        Equal $server.Requests.Count 1
+        Check ("$raw" -notmatch 'private-fixture')
+    } finally { Stop-LoopbackFixture $server }
+}
