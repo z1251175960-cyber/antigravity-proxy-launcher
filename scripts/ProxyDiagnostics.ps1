@@ -149,27 +149,50 @@ function Get-DiagnosticProcessSnapshot {
     return $result
 }
 
+function New-DiagnosticCurlArguments {
+    [CmdletBinding()]
+    param([string]$ProxyUrl = '', [ValidateRange(1,60)] [int]$TimeoutSeconds = 8,
+          [ValidateSet('Post','Head')] [string]$Method = 'Post')
+
+    # -q must be first. Build argv explicitly so an empty proxy or noproxy
+    # stays an empty argument on both Windows PowerShell and PowerShell 7.
+    $arguments = @('-q','--silent','--globoff','--proto','=https','--output','NUL',
+        '--write-out','%{http_code}','--max-time',"$TimeoutSeconds")
+    if ($Method -eq 'Head') { $arguments += '--head' }
+    else { $arguments += @('--request','POST','--data','x=1') }
+    if ($ProxyUrl) {
+        $proxyUri = ConvertTo-ProxyUri $ProxyUrl -AllowRemote
+        $arguments += @('--noproxy','','--proxy',(ConvertTo-ProxyEndpointDisplay $proxyUri))
+    } else {
+        $arguments += @('--noproxy','*','--proxy','')
+    }
+    $arguments += @('--config','-')
+    return $arguments
+}
+
+function ConvertTo-CurlRequestBytes {
+    param([Uri]$Endpoint)
+    if (-not $Endpoint -or -not $Endpoint.IsAbsoluteUri) { throw 'EndpointUrl must be an absolute HTTPS URL.' }
+    $checked = ConvertTo-DiagnosticEndpoint $Endpoint.OriginalString
+    $requestUrl = $checked.GetComponents([UriComponents]::HttpRequestUrl, [UriFormat]::UriEscaped)
+    $config = 'url = "' + $requestUrl.Replace('\','\\').Replace('"','\"') + '"' + "`n"
+    return ,([Text.Encoding]::UTF8.GetBytes($config))
+}
+
 function Invoke-DiagnosticEndpoint {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)] [Uri]$Endpoint,
         [string]$ProxyUrl = '',
-        [ValidateRange(1,60)] [int]$TimeoutSeconds = 8
+        [ValidateRange(1,60)] [int]$TimeoutSeconds = 8,
+        [ValidateSet('Post','Head')] [string]$Method = 'Post'
     )
 
     $curl = Join-Path $env:WINDIR 'System32\curl.exe'
     if (-not (Test-Path -LiteralPath $curl -PathType Leaf)) { throw 'The Windows curl.exe client was not found.' }
     $label = if ($ProxyUrl) { 'proxy' } else { 'direct' }
-    # -q must be the first switch. The explicit empty argument to --noproxy
-    # cannot be passed reliably via the Windows PowerShell native binder.
-    $arguments = @('-q','--silent','--globoff','--proto','=https','--output','NUL',
-        '--write-out','%{http_code}','--max-time',"$TimeoutSeconds",'--request','POST','--data','x=1')
-    if ($ProxyUrl) {
-        $arguments += @('--noproxy','','--proxy',$ProxyUrl)
-    } else {
-        $arguments += @('--noproxy','*','--proxy','')
-    }
-    $arguments += @('--config','-')
+    $arguments = @(New-DiagnosticCurlArguments -ProxyUrl $ProxyUrl -TimeoutSeconds $TimeoutSeconds -Method $Method)
+    $bytes = ConvertTo-CurlRequestBytes -Endpoint $Endpoint
     $info = [Diagnostics.ProcessStartInfo]::new()
     $info.FileName = $curl
     $info.UseShellExecute = $false
@@ -180,11 +203,7 @@ function Invoke-DiagnosticEndpoint {
     $info.Arguments = Join-WindowsCommandLineArguments -ArgumentList $arguments
     foreach ($key in 'HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','NO_PROXY') { $info.EnvironmentVariables.Remove($key) }
 
-    # Pass the escaped URL via stdin, not the curl command line. The fragment
-    # has no place in an HTTP request. Never publish response bodies or stderr.
-    $requestUrl = $Endpoint.GetComponents([UriComponents]::HttpRequestUrl, [UriFormat]::UriEscaped)
-    $config = 'url = "' + $requestUrl.Replace('\','\\').Replace('"','\"') + '"' + "`n"
-    $bytes = [Text.Encoding]::UTF8.GetBytes($config)
+    # The URL is supplied via stdin. Do not publish the command, stderr or body.
     # On .NET Framework the redirected StreamWriter inherits the console
     # input preamble and writes it before we can access BaseStream. curl
     # rejects that BOM as an unknown option. Only switch the UTF-8 encoder

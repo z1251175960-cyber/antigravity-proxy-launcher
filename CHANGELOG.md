@@ -5919,3 +5919,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 126.0.10 - 2026-12-22
 
 - [Change / process-snapshot](docs/RELEASE-126.0.10.md): Expose an opt-out switch and process collection state in diagnostic JSON.
+
+## 127.0.1 - 2026-12-22
+
+- [Change / diagnostic-request](docs/RELEASE-127.0.1.md): Offer HEAD diagnostics alongside synthetic POST and verify curl request construction. Use the dedicated curl HEAD switch with no synthetic request body.

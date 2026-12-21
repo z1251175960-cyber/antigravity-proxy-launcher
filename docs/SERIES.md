@@ -49,3 +49,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 124 | [route-verdict](RELEASE-124.0.1.md) | Fix skipped diagnostic routes being counted as failed network requests | [tests](../tests/scenarios/124-route-verdict.ps1) |
 | 125 | [diagnostic-routes](RELEASE-125.0.1.md) | Let users test only a direct or only a proxied endpoint route | [tests](../tests/scenarios/125-diagnostic-routes.ps1) |
 | 126 | [process-snapshot](RELEASE-126.0.1.md) | Fix CIM process lookup failures hiding network diagnostics | [tests](../tests/scenarios/126-process-snapshot.ps1) |
+| 127 | [diagnostic-request](RELEASE-127.0.1.md) | Offer HEAD diagnostics alongside synthetic POST and verify curl request construction | [tests](../tests/scenarios/127-diagnostic-request.ps1) |

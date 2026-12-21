@@ -18,6 +18,7 @@ param(
     [switch]$AsJson,
     [switch]$SkipProcessCheck,
     [string]$EndpointUrl = 'https://oauth2.googleapis.com/token',
+    [ValidateSet('Post','Head')] [string]$Method = 'Post',
     [int]$RequestTimeoutSeconds = 8,
     [int]$ProxyTimeoutMilliseconds = 1500
 )
@@ -50,16 +51,16 @@ try {
 
 $authority = Get-DiagnosticAuthority $endpoint
 $displayUrl = $authority.url
-if (-not $AsJson) { Write-Host "== POST to $displayUrl (path and query omitted)" }
+if (-not $AsJson) { Write-Host "== $($Method.ToUpperInvariant()) to $displayUrl (path and query omitted)" }
 $directResult = if ($Route -eq 'Proxy') {
     New-SkippedDiagnosticRoute direct not_requested
 } else {
-    Invoke-DiagnosticEndpoint -Endpoint $endpoint -TimeoutSeconds $RequestTimeoutSeconds
+    Invoke-DiagnosticEndpoint -Method $Method -Endpoint $endpoint -TimeoutSeconds $RequestTimeoutSeconds
 }
 $proxyResult = if ($Route -eq 'Direct') {
     New-SkippedDiagnosticRoute proxy not_requested
 } elseif ($Proxy) {
-    Invoke-DiagnosticEndpoint -Endpoint $endpoint -ProxyUrl $Proxy -TimeoutSeconds $RequestTimeoutSeconds
+    Invoke-DiagnosticEndpoint -Method $Method -Endpoint $endpoint -ProxyUrl $Proxy -TimeoutSeconds $RequestTimeoutSeconds
 } else {
     New-SkippedDiagnosticRoute proxy proxy_unavailable
 }
@@ -105,6 +106,7 @@ if ($AsJson) {
         endpointPathLength = $endpoint.AbsolutePath.Length
         endpointHasQuery = [bool]$endpoint.Query
         endpointHasFragment = [bool]$endpoint.Fragment
+        requestMethod = $Method.ToUpperInvariant()
         requestTimeoutSeconds = $RequestTimeoutSeconds
         proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
         selectedProxy = if ($selected) { $Proxy } else { $null }
