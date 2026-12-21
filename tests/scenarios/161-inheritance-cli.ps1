@@ -46,3 +46,11 @@ Scenario 'Report the resulting rule counts during runtime status inspection' {
     Equal $r.noProxySummary.windowsCount 0
     Equal $r.noProxySummary.inheritedCount 0
 }
+
+Scenario 'Share only the inheritance policy and fit indicator without revealing bypass values' {
+    $json = & $statusTool -NoConfig -NoProxySource None -AdditionalNoProxy 'private-fixture.test' -SkipAppCheck -Proxy 'invalid' -Shareable
+    Check ($json -notmatch 'private-fixture')
+    $r = $json | ConvertFrom-Json
+    Equal $r.noProxySource 'None'
+    Equal $r.noProxyWithinLimit $true
+}

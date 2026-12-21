@@ -7303,3 +7303,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 161.0.6 - 2026-12-22
 
 - [Regression / inheritance-cli](docs/RELEASE-161.0.6.md): Report the resulting rule counts during runtime status inspection.
+
+## 161.0.7 - 2026-12-22
+
+- [Regression / inheritance-cli](docs/RELEASE-161.0.7.md): Share only the inheritance policy and fit indicator without revealing bypass values.
