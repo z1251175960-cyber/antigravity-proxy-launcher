@@ -20,3 +20,10 @@ Scenario 'Require a JSON boolean for the ownership policy' {
         Equal $r.errorCode 'configuration_invalid'
     }
 }
+
+Scenario 'Recognize an unused remote permission without weakening automatic owner checks' {
+    $r = Owner-Profile '{"RequireOwnerPath":true,"AllowRemoteProxy":true}'
+    Equal $r.valid $true
+    Equal $r.requireOwnerPath $true
+    Equal $r.warningCodes @('remote_permission_unused')
+}
