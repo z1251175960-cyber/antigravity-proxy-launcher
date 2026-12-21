@@ -6347,3 +6347,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 137.0.7 - 2026-12-22
 
 - [Regression / shortcut-identity](docs/RELEASE-137.0.7.md): Treat an unreadable shortcut object as unowned.
+
+## 137.0.8 - 2026-12-22
+
+- [Regression / shortcut-identity](docs/RELEASE-137.0.8.md): Do not authorize an identical launcher filename from a different checkout.

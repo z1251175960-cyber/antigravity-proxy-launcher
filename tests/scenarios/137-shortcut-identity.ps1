@@ -52,3 +52,10 @@ Scenario 'Treat an unreadable shortcut object as unowned' {
     Equal $d.reason 'unreadable'
     Equal $d.owned $false
 }
+
+Scenario 'Do not authorize an identical launcher filename from a different checkout' {
+    $other = Join-Path $temp 'private-fixture\Start-AntigravityWithCurrentProxy.ps1'
+    $d = Inspect-Link (Get-AutoShortcutArguments $other)
+    Equal $d.reason 'different_arguments'
+    Equal $d.owned $false
+}
