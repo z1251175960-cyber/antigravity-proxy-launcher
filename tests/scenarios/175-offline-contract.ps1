@@ -13,3 +13,11 @@ Scenario 'Validate all three real offline documents against their distinct expec
     Equal (Test-OfflineContractValue (Offline-Compare) 'configuration_comparison' $v) $true
     Equal (Test-OfflineContractValue (Offline-Plan) 'launch_plan' $v) $true
 }
+
+Scenario 'Reject missing or coerced schema metadata even when other fields agree' {
+    $r = Offline-Config
+    $r.resultSchemaVersion = '1'
+    Equal (Test-OfflineContractValue $r 'configuration' $v) $false
+    $r.PSObject.Properties.Remove('resultSchemaVersion')
+    Equal (Test-OfflineContractValue $r 'configuration' $v) $false
+}

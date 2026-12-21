@@ -7843,3 +7843,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 175.0.1 - 2026-12-22
 
 - [Change / offline-contract](docs/RELEASE-175.0.1.md): Check offline JSON shapes and values across PowerShell engines. Validate all three real offline documents against their distinct expected types.
+
+## 175.0.2 - 2026-12-22
+
+- [Regression / offline-contract](docs/RELEASE-175.0.2.md): Reject missing or coerced schema metadata even when other fields agree.
