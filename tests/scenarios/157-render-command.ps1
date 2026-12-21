@@ -38,3 +38,10 @@ Scenario 'Distinguish a partial preview from a fully determined command length' 
     Equal (New-LauncherCommandPlan -AppPath $base.AppPath).complete $true
     Equal (New-LauncherCommandPlan -ProxyUrl $base.ProxyUrl).complete $false
 }
+
+Scenario 'An explicit Chromium server switch can make the tail independent of discovery' {
+    $p = New-LauncherCommandPlan -AppPath $base.AppPath -UseChromiumProxy -Arguments '--proxy-server=x'
+    Equal $p.complete $true
+    Equal $p.options.injectServer $false
+    Equal $p.minimumUnits (Get-LauncherCommandLength $base.AppPath $p.tail)
+}
