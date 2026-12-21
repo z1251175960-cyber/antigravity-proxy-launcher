@@ -45,3 +45,14 @@ Scenario 'Expose a same-length edit only in explicitly requested detail output' 
         Reject { & $verify $m -Root $d -RequireMatch } 'does not match'
     }
 }
+
+Scenario 'Return both sides of a renamed file without opening reference paths' {
+    With-Report {
+        param($d,$m)
+        [IO.File]::Move((Join-Path $d 'private-fixture.txt'),(Join-Path $d 'other.txt'))
+        $r = & $verify $m -Root $d -IncludePaths -AsJson | ConvertFrom-Json
+        Equal $r.differences.added @('other.txt')
+        Equal $r.differences.removed @('private-fixture.txt')
+        Equal $r.differences.changedCount 0
+    }
+}

@@ -6891,3 +6891,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 151.0.3 - 2026-12-22
 
 - [Regression / verify-source](docs/RELEASE-151.0.3.md): Expose a same-length edit only in explicitly requested detail output.
+
+## 151.0.4 - 2026-12-22
+
+- [Regression / verify-source](docs/RELEASE-151.0.4.md): Return both sides of a renamed file without opening reference paths.
