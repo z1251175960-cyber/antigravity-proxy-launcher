@@ -11,3 +11,11 @@ Scenario 'Reject a plain source folder rather than returning an empty clean repo
     [IO.File]::WriteAllText((Join-Path $dir 'VERSION'),'1.2.3')
     Reject { Inspect-Tree $dir } 'Git checkout root'
 }
+
+Scenario 'Reject a nested folder with a VERSION file and a Git ancestor' {
+    $dir = New-HealthFixture $temp
+    $sub = Join-Path $dir 'sub'
+    $null = [IO.Directory]::CreateDirectory($sub)
+    [IO.File]::WriteAllText((Join-Path $sub 'VERSION'),'1.0.0')
+    Reject { Inspect-Tree $sub } 'Git checkout root'
+}

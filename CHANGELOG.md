@@ -7803,3 +7803,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 174.0.1 - 2026-12-22
 
 - [Change / checkout-health](docs/RELEASE-174.0.1.md): Make checkout health distinguish local refs, root validity and origin state. Reject a plain source folder rather than returning an empty clean repository.
+
+## 174.0.2 - 2026-12-22
+
+- [Regression / checkout-health](docs/RELEASE-174.0.2.md): Reject a nested folder with a VERSION file and a Git ancestor.
