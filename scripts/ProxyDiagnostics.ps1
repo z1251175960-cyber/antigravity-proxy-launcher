@@ -50,6 +50,9 @@ function Get-DiagnosticCurlCode {
         23 { return 'client_write_error' }
         26 { return 'client_read_error' }
         28 { return 'request_timeout' }
+        35 { return 'tls_handshake_failed' }
+        60 { return 'certificate_verification_failed' }
+        77 { return 'ca_file_error' }
         default { return 'curl_failure' }
     }
 }

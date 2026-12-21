@@ -45,3 +45,9 @@ Scenario 'Differentiate curl timing out from the parent process watchdog' {
     Check-Curl 28 'request_timeout'
     Check-Curl $null 'client_timeout'
 }
+
+Scenario 'Separate TLS negotiation failures from certificate verification failures' {
+    Check-Curl 35 'tls_handshake_failed'
+    Check-Curl 60 'certificate_verification_failed'
+    Check-Curl 77 'ca_file_error'
+}
