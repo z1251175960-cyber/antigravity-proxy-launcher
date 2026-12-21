@@ -3,3 +3,7 @@
 Scenario 'Prioritize application lookup over timeout words in a path' {
     Equal (Get-LauncherErrorCode 'Antigravity.exe not found: C:\timeout\Antigravity.exe') 'app_not_found'
 }
+
+Scenario 'Distinguish an invalid executable path from an absent installation' {
+    Equal (Get-LauncherErrorCode 'AppPath must point to Antigravity.exe.') 'app_path_invalid'
+}

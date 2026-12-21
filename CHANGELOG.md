@@ -5683,3 +5683,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 121.0.1 - 2026-12-22
 
 - [Fix / error-precedence](docs/RELEASE-121.0.1.md): Fix launcher issues being classified as unrelated proxy failures. Prioritize application lookup over timeout words in a path.
+
+## 121.0.2 - 2026-12-22
+
+- [Change / error-precedence](docs/RELEASE-121.0.2.md): Distinguish an invalid executable path from an absent installation.

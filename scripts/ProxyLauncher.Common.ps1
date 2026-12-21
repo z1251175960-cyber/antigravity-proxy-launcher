@@ -126,6 +126,7 @@ function Get-LauncherErrorCode {
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
     switch -Regex ($Message) {
         '^Antigravity\.exe not found' { return 'app_not_found' }
+        '^AppPath must' { return 'app_path_invalid' }
         '^RequireOwnerPath' { return 'owner_policy_conflict' }
         '^Discovery budget exhausted' { return 'discovery_budget_exhausted' }
         '^DiscoveryMaxCandidates reached' { return 'discovery_limit_reached' }
