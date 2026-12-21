@@ -49,6 +49,7 @@ function Get-DiagnosticCurlCode {
         18 { return 'partial_transfer' }
         23 { return 'client_write_error' }
         26 { return 'client_read_error' }
+        28 { return 'request_timeout' }
         default { return 'curl_failure' }
     }
 }

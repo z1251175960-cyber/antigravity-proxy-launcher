@@ -40,3 +40,8 @@ Scenario 'Use transport completion rather than a partial HTTP response as succes
     Check-Curl 23 'client_write_error'
     Check-Curl 26 'client_read_error'
 }
+
+Scenario 'Differentiate curl timing out from the parent process watchdog' {
+    Check-Curl 28 'request_timeout'
+    Check-Curl $null 'client_timeout'
+}
