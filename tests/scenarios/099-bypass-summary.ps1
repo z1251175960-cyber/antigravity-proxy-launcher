@@ -57,3 +57,9 @@ Scenario 'Read the registry once per summary even when values are repeated' {
     Equal $calls.Count 1
     Equal $r.windowsCount 1
 }
+
+Scenario 'Count only valid inherited entries after filtering control characters' {
+    $r = With-Bypass "*,`nfoo,valid.test; ;bar`r"
+    Equal $r.inheritedCount 2
+    Equal $r.hasWildcard $true
+}

@@ -4827,3 +4827,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 99.0.7 - 2026-12-22
 
 - [Regression / bypass-summary](docs/RELEASE-99.0.7.md): Read the registry once per summary even when values are repeated.
+
+## 99.0.8 - 2026-12-22
+
+- [Regression / bypass-summary](docs/RELEASE-99.0.8.md): Count only valid inherited entries after filtering control characters.
