@@ -53,3 +53,8 @@ Scenario 'Ignore explicit default presence for the comparison gate' {
     Equal $LASTEXITCODE 0
     Equal ($json | ConvertFrom-Json).onlySuppliedInComparison @('Proxy')
 }
+
+Scenario 'Do not use a configuration-only gate for runtime probes' {
+    Reject { & $tool -FailOn Invalid } 'requires -ConfigOnly'
+    Reject { & $tool -ConfigOnly -NoConfig -FailOn Change } 'requires -CompareConfigPath'
+}
