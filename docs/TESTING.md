@@ -16,7 +16,7 @@ Focused tests under `tests/` can also run separately:
 - `Test-LauncherArguments.ps1` and `Test-InputValidation.ps1` exercise real child startup, JSON shape and precedence, invalid configuration and redacted errors.
 - `Test-Discovery.ps1` verifies listener ownership using both Windows APIs, plus controlled IPv4, IPv6, Windows registry and Clash settings.
 - `Test-Protocols.ps1` and `Test-Resolution.ps1` check actual request bytes, partial replies, deadlines, rejection evidence and handshake counts. A denied raw IPv6 loopback control is reported separately as a skip; application assertions are not swallowed.
-- `Test-Diagnostics.ps1` counts direct requests and proxy CONNECT requests with `NO_PROXY=*`. The plaintext targets deliberately do not complete TLS; no certificate validation is disabled.
+- `Test-Diagnostics.ps1` counts direct requests and proxy CONNECT requests with `NO_PROXY=*`. The test repeats both routes under a UTF-8 console encoding with a BOM to catch Windows PowerShell stdin differences. The plaintext targets deliberately do not complete TLS; no certificate validation is disabled.
 - `Test-Shortcuts.ps1`, `Test-ReleaseManifest.ps1`, `Test-LauncherPackage.ps1` and `Test-WorkflowPolicy.ps1` cover Windows shortcut round-trips, exact UTF-8 bytes, an unpacked Windows package and negative workflow cases.
 
 ## Optional live proxy check

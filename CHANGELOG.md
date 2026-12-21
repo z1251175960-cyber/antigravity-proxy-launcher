@@ -4107,3 +4107,9 @@ All notable changes to this project are documented here.
 - Added a portable 12-file Windows ZIP, isolated child-process and loopback tests, byte-stable release manifests and tag-aware CI verification.
 
 See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
+
+## 81.1.1 - 2026-12-21
+
+- Fixed curl configuration parsing under Windows PowerShell 5.1 when a redirected stdin writer inherits a UTF-8 BOM. The caller's encoding is restored immediately after creating the child process.
+- Added a forced-BOM regression and explicit route counts for both PowerShell hosts. The route assertions are unchanged.
+- Supersedes the unreleased `v81.1.0` tag. Includes the [runtime and portable package improvements](docs/RELEASE-81.1.1.md).
