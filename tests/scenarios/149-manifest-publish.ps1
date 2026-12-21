@@ -56,3 +56,10 @@ Scenario 'Do not rewrite even the timestamp of an identical deterministic report
     Equal (Write-TestReport $report) $first
     Equal ([IO.File]::GetLastWriteTimeUtc($report)) $stamp
 }
+
+Scenario 'Exclude an in-tree literal destination on both first generation and replay' {
+    $report = Join-Path $dir 'reports\my [1].JSON'
+    $first = Write-TestReport $report
+    Equal (Write-TestReport $report) $first
+    Equal ($first | ConvertFrom-Json).fileCount 1
+}
