@@ -27,3 +27,10 @@ Scenario 'Read and validate the copyable JSON example directly from the guide' {
     Equal $r.discoveryMaxCandidates 12
     Equal $r.additionalNoProxyCount 1
 }
+
+Scenario 'Run the portable plan without any local file or installed application' {
+    $r = & $planTool -PlanOnly -AsJson | ConvertFrom-Json
+    Equal $r.networkChecked $false
+    Equal $r.configSource 'defaults'
+    Equal $r.appChecked $false
+}
