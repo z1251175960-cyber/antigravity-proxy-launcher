@@ -4843,3 +4843,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 100.0.1 - 2026-12-22
 
 - [Change / additional-no-proxy](docs/RELEASE-100.0.1.md): Add profile-specific bypass rules to the child environment. Apply extra profile rules without replacing loopback or inherited Windows rules.
+
+## 100.0.2 - 2026-12-22
+
+- [Regression / additional-no-proxy](docs/RELEASE-100.0.2.md): Keep default and legacy files opt-in for additional bypass rules.

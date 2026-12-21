@@ -14,3 +14,9 @@ Scenario 'Apply extra profile rules without replacing loopback or inherited Wind
     foreach ($token in 'docs.test','assets.test','localhost','127.0.0.1','::1','windows.example.test') { Check ($tokens -contains $token) }
     Equal $s.EnvironmentVariables['no_proxy'] $s.EnvironmentVariables['NO_PROXY']
 }
+
+Scenario 'Keep default and legacy files opt-in for additional bypass rules' {
+    Equal (Read-LauncherConfig -Path '').AdditionalNoProxy ''
+    Equal (Profile-With '{}').AdditionalNoProxy ''
+    Equal (Profile-With '{"AdditionalNoProxy":""}').AdditionalNoProxy ''
+}
