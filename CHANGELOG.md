@@ -5839,3 +5839,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 124.0.10 - 2026-12-22
 
 - [Regression / route-verdict](docs/RELEASE-124.0.10.md): Report both routes reachable even when the server returns HTTP errors.
+
+## 125.0.1 - 2026-12-22
+
+- [Change / diagnostic-routes](docs/RELEASE-125.0.1.md): Let users test only a direct or only a proxied endpoint route. Add an explicit no-direct diagnostic route even when proxy selection fails.

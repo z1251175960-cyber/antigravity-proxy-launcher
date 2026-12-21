@@ -13,6 +13,7 @@
 [CmdletBinding()]
 param(
     [string]$Proxy = 'Auto',
+    [ValidateSet('Both','Proxy','Direct')] [string]$Route = 'Both',
     [switch]$AllowRemoteProxy,
     [switch]$AsJson,
     [string]$EndpointUrl = 'https://oauth2.googleapis.com/token',
@@ -33,6 +34,8 @@ $ProxyTimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds
 
 $selected = $null
 $proxyDiscoveryError = $null
+if ($Route -eq 'Direct') { $Proxy = $null }
+else {
 try {
     $selected = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds
     $Proxy = ConvertTo-ProxyEndpointDisplay -Uri $selected.Uri
@@ -42,12 +45,19 @@ try {
     if (-not $AsJson) { Write-Warning "No verified proxy available: $proxyDiscoveryError" }
     $Proxy = $null
 }
+}
 
 $authority = Get-DiagnosticAuthority $endpoint
 $displayUrl = $authority.url
 if (-not $AsJson) { Write-Host "== POST to $displayUrl (path and query omitted)" }
-$directResult = Invoke-DiagnosticEndpoint -Endpoint $endpoint -TimeoutSeconds $RequestTimeoutSeconds
-$proxyResult = if ($Proxy) {
+$directResult = if ($Route -eq 'Proxy') {
+    New-SkippedDiagnosticRoute direct not_requested
+} else {
+    Invoke-DiagnosticEndpoint -Endpoint $endpoint -TimeoutSeconds $RequestTimeoutSeconds
+}
+$proxyResult = if ($Route -eq 'Direct') {
+    New-SkippedDiagnosticRoute proxy not_requested
+} elseif ($Proxy) {
     Invoke-DiagnosticEndpoint -Endpoint $endpoint -ProxyUrl $Proxy -TimeoutSeconds $RequestTimeoutSeconds
 } else {
     New-SkippedDiagnosticRoute proxy proxy_unavailable
@@ -59,8 +69,8 @@ if (-not $AsJson) {
     foreach ($result in $endpointResults) {
         if ($result.ok) {
             Write-Host ("  {0,-8} OK   HTTP {1} (server reachable)" -f $result.label, $result.httpStatus) -ForegroundColor Green
-        } elseif ($result.label -eq 'proxy' -and -not $Proxy) {
-            Write-Host '  proxy    SKIP no verified proxy URL' -ForegroundColor Yellow
+        } elseif (-not $result.attempted) {
+            Write-Host ("  {0,-8} SKIP {1}" -f $result.label, $result.detail) -ForegroundColor Yellow
         } else {
             Write-Host ("  {0,-8} FAIL HTTP {1} (curl exit {2})" -f $result.label, $result.httpStatus, $result.curlExitCode) -ForegroundColor Red
         }
@@ -86,13 +96,15 @@ $persistent = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY') | ForEach-Object {
 }
 
 $routeVerdict = Get-DiagnosticVerdict $directResult $proxyResult
-$verdict = if (-not $proxyResult.attempted -and -not $direct) { 'direct_failed_proxy_skipped' } elseif (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } elseif ($direct) { 'direct_works' } else { 'direct_and_proxy_failed' }
+$verdict = if ($Route -ne 'Both') { $routeVerdict } elseif (-not $proxyResult.attempted -and -not $direct) { 'direct_failed_proxy_skipped' } elseif (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } elseif ($direct) { 'direct_works' } else { 'direct_and_proxy_failed' }
 if ($AsJson) {
     [pscustomobject]@{
         resultSchemaVersion = 1
         resultType = 'diagnose'
         url = $displayUrl
-        proxyAttempted = [bool]$Proxy
+        route = $Route.ToLowerInvariant()
+        directAttempted = $directResult.attempted
+        proxyAttempted = $proxyResult.attempted
         endpointScheme = $endpoint.Scheme
         endpointHost = $authority.hostName
         endpointPort = $endpoint.Port
@@ -123,7 +135,11 @@ if ($processRows) { $processRows | ForEach-Object { Write-Host ("  {0,-28} pid {
 else { Write-Host "  (not running)" }
 
 Write-Host "`n== Verdict"
-if ($verdict -eq 'direct_blocked_proxy_works') {
+if ($routeVerdict -eq 'no_route_attempted') {
+    Write-Host '  No endpoint requests were attempted. Check the selected route and proxy settings.' -ForegroundColor Yellow
+} elseif ($Route -ne 'Both') {
+    Write-Host "  $routeVerdict (only the requested route was checked)."
+} elseif ($verdict -eq 'direct_blocked_proxy_works') {
     Write-Host "  The direct request failed, but the proxied request reached the endpoint." -ForegroundColor Yellow
     Write-Host "  -> Try the process-only launcher after quitting Antigravity." -ForegroundColor Yellow
 } elseif ($verdict -eq 'direct_works') {

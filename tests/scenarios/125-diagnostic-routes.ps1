@@ -1,0 +1,28 @@
+# Let users test only a direct or only a proxied endpoint route
+
+$cmd = Join-Path $root 'scripts\diagnose.ps1'
+function Get-CimInstance { @() }
+function Measure-Routes([string]$Mode,[switch]$Bad,[switch]$Default) {
+    $f = Start-LoopbackFixture
+    $t = $null
+    try {
+        $t = Start-LoopbackFixture -Scheme https
+        $o = @{EndpointUrl=($t.Candidate.Uri.AbsoluteUri+'private-fixture');Proxy=$f.Candidate.Uri.AbsoluteUri;AllowRemoteProxy=$true;AsJson=$true;RequestTimeoutSeconds=3}
+        if (-not $Default) { $o.Route = $Mode }
+        if ($Bad) { $o.Proxy = 'not-valid' }
+        $raw = & $cmd @o
+        Check ("$raw" -notmatch 'private-fixture')
+        [pscustomobject]@{Data=($raw | ConvertFrom-Json);Direct=$t.Requests.Count;Proxy=$f.Requests.Count}
+    } finally {
+        if ($t) { Stop-LoopbackFixture $t }
+        Stop-LoopbackFixture $f
+    }
+}
+
+Scenario 'Add an explicit no-direct diagnostic route even when proxy selection fails' {
+    $r = & $cmd -Route Proxy -Proxy invalid -EndpointUrl 'https://127.0.0.1:1/' -AsJson | ConvertFrom-Json
+    Equal $r.routeVerdict 'no_route_attempted'
+    Equal $r.proxyAttempted $false
+    Equal $r.directAttempted $false
+    Equal @($r.endpointResults.code) @('not_requested','proxy_unavailable')
+}
