@@ -4407,3 +4407,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 89.0.2 - 2026-12-22
 
 - [Regression / dns-labels](docs/RELEASE-89.0.2.md): Reject consecutive dots between labels.
+
+## 89.0.3 - 2026-12-22
+
+- [Regression / dns-labels](docs/RELEASE-89.0.3.md): Disallow edge hyphens on the first or a later label.
