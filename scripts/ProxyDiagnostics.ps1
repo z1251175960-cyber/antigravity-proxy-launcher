@@ -1,0 +1,76 @@
+# Loaded by diagnose.ps1 after ProxyLauncher.Common.ps1.
+function ConvertTo-DiagnosticEndpoint {
+    param([string]$Value)
+
+    $endpoint = $null
+    if ($Value -notmatch '^https://' -or $Value -match '[\x00-\x20\x7f"\\]|^https://[^/?#]*@' -or
+        -not [Uri]::TryCreate($Value, [UriKind]::Absolute, [ref]$endpoint) -or
+        $endpoint.Scheme -ne 'https' -or -not $endpoint.Host -or $endpoint.Port -lt 1 -or $endpoint.UserInfo) {
+        throw 'EndpointUrl must be an absolute HTTPS URL without credentials or control characters.'
+    }
+    return $endpoint
+}
+
+function New-DiagnosticEndpointResult {
+    param([string]$Label, [string]$Status, [Nullable[int]]$ExitCode)
+
+    $code = $Status.Trim()
+    if ($code -notmatch '^(?:[1-5][0-9]{2}|000)$') { $code = '' }
+    [pscustomobject]@{
+        label = $Label
+        ok = [bool]($ExitCode -eq 0 -and $code -and $code -ne '000')
+        httpStatus = $code
+        curlExitCode = $ExitCode
+    }
+}
+
+function Invoke-DiagnosticEndpoint {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [Uri]$Endpoint,
+        [string]$ProxyUrl = '',
+        [ValidateRange(1,60)] [int]$TimeoutSeconds = 8
+    )
+
+    $curl = Join-Path $env:WINDIR 'System32\curl.exe'
+    if (-not (Test-Path -LiteralPath $curl -PathType Leaf)) { throw 'The Windows curl.exe client was not found.' }
+    $label = if ($ProxyUrl) { 'proxy' } else { 'direct' }
+    # -q must be the first switch. The explicit empty argument to --noproxy
+    # cannot be passed reliably via the Windows PowerShell native binder.
+    $arguments = @('-q','--silent','--globoff','--proto','=https','--output','NUL',
+        '--write-out','%{http_code}','--max-time',"$TimeoutSeconds",'--request','POST','--data','x=1')
+    if ($ProxyUrl) {
+        $arguments += @('--noproxy','','--proxy',$ProxyUrl)
+    } else {
+        $arguments += @('--noproxy','*','--proxy','')
+    }
+    $arguments += @('--config','-')
+    $info = [Diagnostics.ProcessStartInfo]::new()
+    $info.FileName = $curl
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $true
+    $info.RedirectStandardInput = $true
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    $info.Arguments = Join-WindowsCommandLineArguments -ArgumentList $arguments
+    foreach ($key in 'HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','NO_PROXY') { $info.EnvironmentVariables.Remove($key) }
+
+    # Pass the escaped URL via stdin, not the curl command line. The fragment
+    # has no place in an HTTP request. Never publish response bodies or stderr.
+    $requestUrl = $Endpoint.GetComponents([UriComponents]::HttpRequestUrl, [UriFormat]::UriEscaped)
+    $config = 'url = "' + $requestUrl.Replace('\','\\').Replace('"','\"') + '"' + "`n"
+    $bytes = [Text.Encoding]::UTF8.GetBytes($config)
+    $process = [Diagnostics.Process]::Start($info)
+    try {
+        $stdout = $process.StandardOutput.ReadToEndAsync()
+        $stderr = $process.StandardError.ReadToEndAsync()
+        $process.StandardInput.BaseStream.Write($bytes, 0, $bytes.Length)
+        $process.StandardInput.Close()
+        if (-not $process.WaitForExit(($TimeoutSeconds + 3) * 1000)) {
+            try { $process.Kill() } catch [InvalidOperationException] {}
+            return New-DiagnosticEndpointResult -Label $label -Status '' -ExitCode $null
+        }
+        $null = $stderr.GetAwaiter().GetResult()
+        return New-DiagnosticEndpointResult -Label $label -Status $stdout.GetAwaiter().GetResult() -ExitCode $process.ExitCode
+    } finally { $process.Dispose() }
+}

@@ -3,10 +3,9 @@
   Diagnose whether Antigravity's backend can reach Google OAuth directly / via proxy.
 
 .DESCRIPTION
-  Reproduces the exact request that fails in the error dialog:
-    Post "https://oauth2.googleapis.com/token": dial tcp ...:443: connectex ...
-  It tries the endpoint twice - direct and through the proxy - and also reports
-  whether the Antigravity processes are running and how they were launched.
+  Sends a synthetic POST without credentials. An HTTP error still proves
+  endpoint reachability if curl completed; this is not an OAuth login test.
+  Paths, queries, fragments, response bodies and credentials are not printed.
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\diagnose.ps1 -Proxy http://127.0.0.1:7890
@@ -24,10 +23,9 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
 
-try { $endpoint = [Uri]$EndpointUrl } catch { throw "EndpointUrl is not a valid absolute URL: $EndpointUrl" }
-if (-not $endpoint.IsAbsoluteUri -or $endpoint.Scheme -ne 'https' -or [string]::IsNullOrWhiteSpace($endpoint.Host)) {
-    throw 'EndpointUrl must be an absolute HTTPS URL.'
-}
+. (Join-Path $PSScriptRoot 'ProxyDiagnostics.ps1')
+
+$endpoint = ConvertTo-DiagnosticEndpoint $EndpointUrl
 if ($RequestTimeoutSeconds -lt 1 -or $RequestTimeoutSeconds -gt 60) {
     throw 'RequestTimeoutSeconds must be between 1 and 60.'
 }
@@ -45,45 +43,36 @@ try {
     $Proxy = $null
 }
 
-$url = $endpoint.AbsoluteUri
-$curl = Join-Path $env:WINDIR "System32\curl.exe"
-if (-not (Test-Path $curl)) { throw "curl.exe not found (ships with Windows 10 1803+)." }
-
-# curl ignores the Windows system proxy, exactly like Go's net/http in language_server.exe.
-# "direct" forces no proxy at all; "proxy" forces the given proxy.
-function Test-Endpoint([string]$label, [string[]]$extra) {
-    $code = & $curl -s -o NUL -w "%{http_code}" --max-time $RequestTimeoutSeconds -X POST -d "x=1" @extra $url 2>$null
-    $exitCode = $LASTEXITCODE
-    $ok = [bool]($code -and $code -ne "000")
-    $script:endpointResults += [pscustomobject]@{ label = $label; ok = $ok; httpStatus = [string]$code; curlExitCode = $exitCode }
-    if ($AsJson) { return $ok }
-    if ($code -and $code -ne "000") {
-        # 400 invalid_request == the server answered, the network path works
-        Write-Host ("  {0,-8} OK   HTTP {1} (server reachable)" -f $label, $code) -ForegroundColor Green
-        return $true
-    }
-    Write-Host ("  {0,-8} FAIL timeout / connection refused (curl exit {1})" -f $label, $LASTEXITCODE) -ForegroundColor Red
-    return $false
-}
-
-$script:endpointResults = @()
-if (-not $AsJson) { Write-Host "== POST $url" }
-$direct  = Test-Endpoint "direct" @("--noproxy", "*")
-if ($Proxy) {
-    $proxied = Test-Endpoint "proxy"  @("-x", $Proxy)
+$displayUrl = $endpoint.GetLeftPart([UriPartial]::Authority)
+if (-not $AsJson) { Write-Host "== POST to $displayUrl (path and query omitted)" }
+$directResult = Invoke-DiagnosticEndpoint -Endpoint $endpoint -TimeoutSeconds $RequestTimeoutSeconds
+$proxyResult = if ($Proxy) {
+    Invoke-DiagnosticEndpoint -Endpoint $endpoint -ProxyUrl $Proxy -TimeoutSeconds $RequestTimeoutSeconds
 } else {
-    $proxied = $false
-    $script:endpointResults += [pscustomobject]@{ label = 'proxy'; ok = $false; httpStatus = ''; curlExitCode = $null; detail = 'no verified proxy URL' }
-    if (-not $AsJson) { Write-Host "  proxy    FAIL no verified proxy URL" -ForegroundColor Red }
+    [pscustomobject]@{ label = 'proxy'; ok = $false; httpStatus = ''; curlExitCode = $null; detail = 'no verified proxy URL' }
+}
+$endpointResults = @($directResult, $proxyResult)
+$direct = $directResult.ok
+$proxied = $proxyResult.ok
+if (-not $AsJson) {
+    foreach ($result in $endpointResults) {
+        if ($result.ok) {
+            Write-Host ("  {0,-8} OK   HTTP {1} (server reachable)" -f $result.label, $result.httpStatus) -ForegroundColor Green
+        } elseif ($result.label -eq 'proxy' -and -not $Proxy) {
+            Write-Host '  proxy    SKIP no verified proxy URL' -ForegroundColor Yellow
+        } else {
+            Write-Host ("  {0,-8} FAIL HTTP {1} (curl exit {2})" -f $result.label, $result.httpStatus, $result.curlExitCode) -ForegroundColor Red
+        }
+    }
 }
 
 $procs = Get-CimInstance Win32_Process -Filter "Name='Antigravity.exe' OR Name LIKE 'language_server%'" -ErrorAction SilentlyContinue
 $processRows = @()
 if ($procs) {
-    $processRows = @($procs | ForEach-Object {
+    $processRows = @($procs | Select-Object -First 12 | ForEach-Object {
         $parent = Get-CimInstance Win32_Process -Filter "ProcessId=$($_.ParentProcessId)" -ErrorAction SilentlyContinue
         [pscustomobject]@{ name = $_.Name; pid = $_.ProcessId; parent = if ($parent) { $parent.Name } else { '?' } }
-    } | Select-Object -First 12)
+    })
 }
 
 $persistent = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY') | ForEach-Object {
@@ -100,7 +89,8 @@ if ($AsJson) {
     [pscustomobject]@{
         resultSchemaVersion = 1
         resultType = 'diagnose'
-        url = $url
+        url = $displayUrl
+        proxyAttempted = [bool]$Proxy
         endpointScheme = $endpoint.Scheme
         endpointHost = $endpoint.DnsSafeHost
         endpointPort = $endpoint.Port
@@ -115,7 +105,7 @@ if ($AsJson) {
         selectedProxyTransportScheme = if ($selected) { $selected.Uri.Scheme } else { $null }
         selectedProxyPort = if ($selected) { $selected.Port } else { $null }
         proxyDiscoveryError = $proxyDiscoveryError
-        endpointResults = $script:endpointResults
+        endpointResults = $endpointResults
         persistentProxyVariables = $persistent
         processes = $processRows
         verdict = $verdict
@@ -131,11 +121,11 @@ else { Write-Host "  (not running)" }
 
 Write-Host "`n== Verdict"
 if ($verdict -eq 'direct_blocked_proxy_works') {
-    Write-Host "  Direct connection is blocked but the proxy works." -ForegroundColor Yellow
-    Write-Host "  -> This is exactly the case the launcher fixes. Run install.ps1, quit Antigravity, relaunch from the new shortcut." -ForegroundColor Yellow
+    Write-Host "  The direct request failed, but the proxied request reached the endpoint." -ForegroundColor Yellow
+    Write-Host "  -> Try the process-only launcher after quitting Antigravity." -ForegroundColor Yellow
 } elseif ($verdict -eq 'direct_works') {
-    Write-Host "  Direct connection works - the sign-in error is probably not a network block." -ForegroundColor Green
+    Write-Host "  The direct request reached the endpoint. This does not verify sign-in." -ForegroundColor Green
 } else {
-    Write-Host "  Proxy also failed. Check that your proxy client is running and -Proxy has the right port." -ForegroundColor Red
+    Write-Host "  No route succeeded. Check your proxy client and the configured endpoint." -ForegroundColor Red
 }
 

@@ -397,9 +397,7 @@ try {
     $ErrorActionPreference = $savedErrorActionPreference
 }
 Assert ($diagnoseExitCode -ne 0 -and ($diagnoseFailure -join "`n") -match 'HTTPS') 'diagnose must reject non-HTTPS endpoints'
-$diagnoseJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $diagnoseScript -Proxy 'http://127.0.0.1:1' -EndpointUrl 'https://example.invalid/token' -ProxyTimeoutMilliseconds 100 -RequestTimeoutSeconds 1 -AsJson | ConvertFrom-Json
-Assert ($diagnoseJson.resultSchemaVersion -eq 1 -and $diagnoseJson.resultType -eq 'diagnose' -and $diagnoseJson.proxyTimeoutMilliseconds -eq 100) 'diagnose should report the explicit proxy timeout'
-Assert ($diagnoseJson.endpointScheme -eq 'https' -and $diagnoseJson.endpointHost -eq 'example.invalid' -and $diagnoseJson.endpointPort -eq 443 -and $diagnoseJson.endpointPathLength -gt 0 -and -not $diagnoseJson.endpointHasQuery -and -not $diagnoseJson.endpointHasFragment) 'diagnose endpoint metadata'
+& (Join-Path $PSScriptRoot 'Test-Diagnostics.ps1')
 
 Write-Host 'All launcher tests passed.' -ForegroundColor Green
 exit 0
