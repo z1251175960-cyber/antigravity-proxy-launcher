@@ -7763,3 +7763,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 173.0.1 - 2026-12-22
 
 - [Fix / remote-privacy](docs/RELEASE-173.0.1.md): Fix repository health reports that could print credentials from Git URLs. Keep simple GitHub HTTPS names recognizable to maintainers.
+
+## 173.0.2 - 2026-12-22
+
+- [Regression / remote-privacy](docs/RELEASE-173.0.2.md): Preserve both common non-secret Git SSH spellings.

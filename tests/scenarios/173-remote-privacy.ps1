@@ -13,3 +13,9 @@ Scenario 'Keep simple GitHub HTTPS names recognizable to maintainers' {
     Equal (Mask $url) $url
     Equal (Mask 'https://github.com/Org/Repo') 'https://github.com/Org/Repo'
 }
+
+Scenario 'Preserve both common non-secret Git SSH spellings' {
+    foreach ($url in 'git@github.com:org/repo.git','ssh://git@github.com/org/repo.git') {
+        Equal (Mask $url) $url
+    }
+}
