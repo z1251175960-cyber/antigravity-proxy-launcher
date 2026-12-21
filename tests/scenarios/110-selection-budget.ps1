@@ -72,3 +72,10 @@ Scenario 'Retain the explicit proxy timeout when automatic discovery is not requ
     Equal $s.Costs @(450)
     Equal $s.Result.Candidate.Port 12001
 }
+
+Scenario 'Start a separate discovery budget after validating an explicit endpoint' {
+    $s = Timed-Selection @(300,0) -Direct -Success 12001 -Report
+    Equal $s.Costs @(450,300)
+    Equal $s.Report.attempts[0].reusedValidation $true
+    Equal $s.Report.budgetExhausted $true
+}
