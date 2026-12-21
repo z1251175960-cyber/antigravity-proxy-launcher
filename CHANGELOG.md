@@ -6027,3 +6027,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 129.0.7 - 2026-12-22
 
 - [Regression / diagnostic-selection](docs/RELEASE-129.0.7.md): Keep the default handshake independent of a custom endpoint.
+
+## 129.0.8 - 2026-12-22
+
+- [Regression / diagnostic-selection](docs/RELEASE-129.0.8.md): Verify the endpoint opt-in on the actual first and second CONNECT messages.

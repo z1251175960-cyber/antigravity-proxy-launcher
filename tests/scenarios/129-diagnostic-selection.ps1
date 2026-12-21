@@ -52,3 +52,10 @@ Scenario 'Keep the default handshake independent of a custom endpoint' {
     Check ($r.Wire[0].StartsWith('CONNECT www.googleapis.com:443 '))
     Equal $r.Json.proxyProbe.scope 'http_connect'
 }
+
+Scenario 'Verify the endpoint opt-in on the actual first and second CONNECT messages' {
+    $r = Compare-Connect @{UseEndpointAsProbe=$true}
+    Equal $r.Wire.Count 2
+    foreach ($line in $r.Wire) { Check ($line.StartsWith('CONNECT example.test:9443 ') -and $line -notmatch 'private-fixture') }
+    Equal $r.Json.probeTarget 'example.test:9443'
+}
