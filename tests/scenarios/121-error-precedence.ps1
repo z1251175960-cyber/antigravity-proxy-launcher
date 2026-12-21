@@ -43,3 +43,13 @@ Scenario 'Handle the raw argument conflict consistently with the CLI conflict' {
     Equal (Get-LauncherErrorCode 'Pass either Arguments or ArgumentList, not both.') 'arguments_invalid'
     Equal (Get-LauncherErrorCode 'Pass either -Arguments or -ArgumentsJson, not both.') 'arguments_invalid'
 }
+
+Scenario 'Return application error codes in status without conflating skipped checks' {
+    $cmd = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+    $r = & $cmd -NoConfig -AppPath 'relative.exe' -Proxy invalid -AsJson | ConvertFrom-Json
+    Equal $r.appErrorCode 'app_path_invalid'
+    Equal $r.proxyErrorCode 'proxy_url_invalid'
+    $skip = & $cmd -NoConfig -SkipAppCheck -AppPath 'relative.exe' -Proxy invalid -AsJson | ConvertFrom-Json
+    Equal $skip.appErrorCode $null
+    Equal $skip.appCheckSkipped $true
+}

@@ -155,6 +155,7 @@ $status = [pscustomobject]@{
     appPath                  = $app
     appFound                 = [bool]$app
     appError                 = $appError
+    appErrorCode             = Get-LauncherErrorCode $appError
     appCheckSkipped          = $appCheckSkipped
     proxyUrl                 = if ($candidate) { ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri } else { $null }
     proxyIdentity            = if ($candidate) { Get-ProxyCandidateIdentity -Candidate $candidate } else { $null }

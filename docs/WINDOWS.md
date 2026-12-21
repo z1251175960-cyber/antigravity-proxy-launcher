@@ -68,3 +68,7 @@ Select `-DiscoverySource Environment`, `Windows`, `Clash` or `Listeners` to limi
 Use `-RequireOwnerPath` to reject a listener if its process path cannot be read or its executable name does not match. This does not verify a digital signature. For an explicit proxy, do not combine this with `-AllowRemoteProxy`, which requests protocol-only validation.
 
 For `-IncludeDiscoveryReport`, `allCandidatesRejected` refers only to attempts. Use `allDiscoveredCandidatesRejected` and `inventoryComplete` before drawing conclusions about the whole inventory. `stopReason` distinguishes a source error, count cap, time budget or completion.
+
+## Interpreting protocol evidence
+
+Status `proxyProbe.scope` distinguishes TCP setup, proxy TLS, an HTTP CONNECT response, and a SOCKS5 greeting. Only a successful HTTP CONNECT verifies the proxy's acknowledgement of that tunnel request. A SOCKS greeting checks no-auth method selection only. Neither proves OAuth, account, model or app availability. Inspect `appErrorCode` separately from `configErrorCode` and `proxyErrorCode`.
