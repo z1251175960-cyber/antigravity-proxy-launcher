@@ -34,3 +34,9 @@ Scenario 'Reject control characters before any provider call' {
     function Get-Item { throw 'private-fixture' }
     foreach ($c in 0,9,10,13,127) { Reject { Find-AntigravityPath ('D:\private-fixture'+[char]$c+'\Antigravity.exe') } 'absolute path' }
 }
+
+Scenario 'Reject command tails, alternate filenames and alternate data streams' {
+    foreach ($x in 'Antigravity.exe.old','Antigravity.exe -x','Antigravity.cmd','Antigravity.exe:stream') {
+        Equal (Test-AntigravityExecutableName "C:\App\$x") $false
+    }
+}
