@@ -4575,3 +4575,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 93.0.4 - 2026-12-22
 
 - [Regression / offline-check](docs/RELEASE-93.0.4.md): Enforce the file remote policy without doing a DNS lookup.
+
+## 93.0.5 - 2026-12-22
+
+- [Regression / offline-check](docs/RELEASE-93.0.5.md): Check explicit remote permission without displaying the address or target.

@@ -40,3 +40,9 @@ Scenario 'Enforce the file remote policy without doing a DNS lookup' {
     Equal $r.errorContext 'proxy_value'
     Equal $r.errorCode 'proxy_url_invalid'
 }
+
+Scenario 'Check explicit remote permission without displaying the address or target' {
+    $r = Inspect-Profile '{"Proxy":"https://private-fixture.invalid:443","AllowRemoteProxy":true,"ProxyProbeTarget":"private-fixture.test:443"}'
+    Equal $r.valid $true
+    Equal $r.proxyTransportScheme 'https'
+}
