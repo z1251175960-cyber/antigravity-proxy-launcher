@@ -10,3 +10,9 @@ Scenario 'Resolve a literal non-desktop directory and bracketed shortcut name' {
     Equal (Get-DesktopShortcutPath @choice) ([IO.Path]::Combine($folder,$leafName))
     Check (-not [IO.File]::Exists((Get-DesktopShortcutPath @choice)))
 }
+
+Scenario 'Reject superscript DOS device aliases and composite extensions' {
+    foreach ($d in 0xb9,0xb2,0xb3) {
+        foreach ($p in 'COM','LPT') { Reject { Get-DesktopShortcutPath ($p+[char]$d+'.auto.lnk') $folder } 'ShortcutName' }
+    }
+}
