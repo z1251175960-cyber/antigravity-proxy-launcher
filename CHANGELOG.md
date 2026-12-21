@@ -4239,3 +4239,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 84.0.10 - 2026-12-22
 
 - [Change / settings-grammar](docs/RELEASE-84.0.10.md): Expose duplicate settings as an actionable context before discovery.
+
+## 85.0.1 - 2026-12-22
+
+- [Fix / bounded-files](docs/RELEASE-85.0.1.md): Fix size checks and decoding on the same opened file. Accept exactly the byte limit without a wildcard path expansion.

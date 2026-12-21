@@ -7,3 +7,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 82 | [windows-switches](RELEASE-82.0.1.md) | Fix proxy switch detection in raw Windows argument strings | [tests](../tests/scenarios/082-windows-switches.ps1) |
 | 83 | [json-arguments](RELEASE-83.0.1.md) | Fix host-dependent JSON argument parsing | [tests](../tests/scenarios/083-json-arguments.ps1) |
 | 84 | [settings-grammar](RELEASE-84.0.1.md) | Fix ambiguous and host-specific settings documents | [tests](../tests/scenarios/084-settings-grammar.ps1) |
+| 85 | [bounded-files](RELEASE-85.0.1.md) | Fix size checks and decoding on the same opened file | [tests](../tests/scenarios/085-bounded-files.ps1) |

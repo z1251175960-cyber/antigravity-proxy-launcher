@@ -14,6 +14,18 @@ function Test-IsLocalProxyHost {
     return $false
 }
 
+function ConvertFrom-LauncherFileBytes {
+    param([byte[]]$Data)
+    $encoding = [Text.UTF8Encoding]::new($false, $true)
+    $skip = 0
+    $length = $Data.Length
+    if ($length -ge 3 -and $Data[0] -eq 239 -and $Data[1] -eq 187 -and $Data[2] -eq 191) {
+        $skip = 3
+    }
+    try { return $encoding.GetString($Data, $skip, $length - $skip) }
+    catch { throw 'Text file contains invalid Unicode.' }
+}
+
 function Read-BoundedTextFile {
     [CmdletBinding()]
     param(
@@ -23,21 +35,35 @@ function Read-BoundedTextFile {
         [ValidateRange(0, 1000)] [int]$RetryDelayMilliseconds = 50
     )
 
+    try {
+        $item = Get-Item -LiteralPath $Path -ErrorAction Stop
+        if ($item -isnot [IO.FileInfo]) { throw 'not a file' }
+    } catch { throw 'Text file: cannot read input.' }
+    $limitError = "Text file exceeds the $MaxBytes-byte safety limit."
     for ($attempt = 0; $attempt -le $RetryCount; $attempt++) {
+        $stream = $null
         try {
-            $item = Get-Item -LiteralPath $Path -ErrorAction Stop
-            if ($item.Length -gt $MaxBytes) {
-                throw "Text file exceeds the $MaxBytes-byte safety limit: $Path"
+            $stream = [IO.File]::Open($item.FullName, 'Open', 'Read', 'Read')
+            if ($stream.Length -gt $MaxBytes) { throw $limitError }
+            $bytes = [byte[]]::new([int]$stream.Length)
+            $offset = 0
+            while ($offset -lt $bytes.Length) {
+                $read = $stream.Read($bytes, $offset, $bytes.Length - $offset)
+                if (-not $read) { throw 'File changed during read.' }
+                $offset += $read
             }
-            return Get-Content -LiteralPath $Path -Raw -Encoding UTF8 -ErrorAction Stop
+            if ($stream.ReadByte() -ne -1) { throw 'File changed during read.' }
+            break
         } catch {
-            if ($_.Exception.Message -like 'Text file exceeds the *-byte safety limit:*') { throw }
-            if ($attempt -ge $RetryCount) { throw }
-            Start-Sleep -Milliseconds $RetryDelayMilliseconds
+            if ($_.Exception.Message -ceq $limitError) { throw }
+            if ($attempt -ge $RetryCount) { throw 'Text file: cannot read input.' }
+        } finally {
+            if ($stream) { $stream.Dispose() }
         }
+        Start-Sleep -Milliseconds $RetryDelayMilliseconds
     }
+    return ConvertFrom-LauncherFileBytes -Data $bytes
 }
-
 function Get-LauncherVersion {
     [CmdletBinding()]
     param([string]$Root = (Split-Path $PSScriptRoot -Parent))
