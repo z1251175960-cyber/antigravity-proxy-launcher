@@ -103,3 +103,15 @@ Scenario 'Reject malformed and unsupported reports with a bounded generic error'
         }
     }
 }
+
+Scenario 'Require a VERSION inventory row even for a recomputed reference digest' {
+    With-Report {
+        param($d,$m,$text)
+        . (Join-Path $root 'scripts\ReleaseManifest.Common.ps1')
+        $r = $text | ConvertFrom-Json
+        $r.files[0].path = 'OTHER'
+        $r.contentSha256 = Get-ManifestContentDigest $r.files
+        [IO.File]::WriteAllText($m,($r | ConvertTo-Json -Depth 4))
+        Reject { & $verify $m -Root $d } 'schema-2'
+    }
+}
