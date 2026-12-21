@@ -4835,3 +4835,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 99.0.9 - 2026-12-22
 
 - [Regression / bypass-summary](docs/RELEASE-99.0.9.md): Check the existing status fields against the new source summary.
+
+## 99.0.10 - 2026-12-22
+
+- [Regression / bypass-summary](docs/RELEASE-99.0.10.md): Preserve the parent environment across the summary and text paths.

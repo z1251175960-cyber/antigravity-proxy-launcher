@@ -74,3 +74,10 @@ Scenario 'Check the existing status fields against the new source summary' {
     Equal $r.noProxySummary.hasWildcard $true
     Check ("$json" -notmatch 'private-fixture')
 }
+
+Scenario 'Preserve the parent environment across the summary and text paths' {
+    $prior = [Environment]::GetEnvironmentVariable('NO_PROXY','Process')
+    $null = Get-ProcessNoProxyValue -AsSummary
+    $null = Get-ProcessNoProxyValue
+    Equal ([Environment]::GetEnvironmentVariable('NO_PROXY','Process')) $prior
+}
