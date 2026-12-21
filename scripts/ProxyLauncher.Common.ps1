@@ -457,6 +457,20 @@ function ConvertTo-ProxyConnectHost {
     return $hostText
 }
 
+function Wait-ProxyTask {
+    param(
+        [Threading.Tasks.Task]$Task,
+        [Diagnostics.Stopwatch]$Clock,
+        [int]$TimeoutMilliseconds
+    )
+
+    # Connect, TLS, writes and all fragments share a single monotonic budget.
+    $remaining = $TimeoutMilliseconds - $Clock.ElapsedMilliseconds
+    if ($remaining -le 0 -or -not $Task.Wait([int]$remaining)) {
+        throw [TimeoutException]::new('Proxy probe timed out.')
+    }
+}
+
 function Test-ProxyProtocol {
     [CmdletBinding()]
     param(
@@ -467,106 +481,146 @@ function Test-ProxyProtocol {
 
     $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
     $ConnectTarget = ConvertTo-ProxyProbeTarget -Target $ConnectTarget
-    $client = [System.Net.Sockets.TcpClient]::new()
+    $scheme = $Candidate.Uri.Scheme
+    $result = [pscustomobject]@{
+        Ok = $false; Protocol = $scheme; TransportScheme = $scheme
+        StatusCode = $null; Code = 'probe_exception'; Detail = 'Proxy exchange failed.'
+    }
+    $connectHost = ConvertTo-ProxyConnectHost -Uri $Candidate.Uri
+    $address = $null
+    $client = if ([Net.IPAddress]::TryParse($connectHost, [ref]$address)) {
+        [Net.Sockets.TcpClient]::new($address.AddressFamily)
+    } else { [Net.Sockets.TcpClient]::new() }
+    $tlsStream = $null
+    $phase = 'connect'
+    $budget = @{ Clock = [Diagnostics.Stopwatch]::StartNew(); TimeoutMilliseconds = $TimeoutMilliseconds }
     try {
-        $connectHost = ConvertTo-ProxyConnectHost -Uri $Candidate.Uri
-        $pending = $client.ConnectAsync($connectHost, $Candidate.Port)
-        if (-not $pending.Wait($TimeoutMilliseconds) -or -not $client.Connected) {
-            return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = 'tcp_connect_failed'; Detail = 'TCP connect failed' }
-        }
+        Wait-ProxyTask -Task $client.ConnectAsync($connectHost, $Candidate.Port) @budget
         $stream = $client.GetStream()
-        $stream.ReadTimeout = $TimeoutMilliseconds
-        $stream.WriteTimeout = $TimeoutMilliseconds
-
-        # An HTTPS proxy is a TLS-wrapped HTTP CONNECT endpoint.  Do not send
-        # plaintext CONNECT bytes to an https:// candidate: that can produce a
-        # misleading HTTP-looking response from a non-TLS service and would
-        # incorrectly mark the candidate as usable.
-        if ($Candidate.Uri.Scheme -eq 'https') {
-            $tlsStream = New-Object System.Net.Security.SslStream($stream, $false)
-            $tlsStream.AuthenticateAsClient((ConvertTo-ProxyTlsServerName -Uri $Candidate.Uri))
-            $tlsStream.ReadTimeout = $TimeoutMilliseconds
-            $tlsStream.WriteTimeout = $TimeoutMilliseconds
+        if ($scheme -eq 'https') {
+            $phase = 'tls'
+            $tlsStream = [Net.Security.SslStream]::new($stream, $false)
+            $serverName = ConvertTo-ProxyTlsServerName -Uri $Candidate.Uri
+            Wait-ProxyTask -Task $tlsStream.AuthenticateAsClientAsync($serverName) @budget
             $stream = $tlsStream
         }
 
-        if ($Candidate.Uri.Scheme -in @('socks5', 'socks5h')) {
+        if ($scheme -in @('socks5', 'socks5h')) {
+            $phase = 'socks5'
+            $result.Protocol = 'socks5'
             $hello = [byte[]](5, 1, 0)
-            $stream.Write($hello, 0, $hello.Length)
-            $reply = Read-ProxyExactBytes -Stream $stream -Count 2
-            $read = $reply.Length
-            if ($read -eq 2 -and $reply[0] -eq 5 -and $reply[1] -eq 0) {
-                return [pscustomobject]@{ Ok = $true; Protocol = 'socks5'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = 'ok'; Detail = 'SOCKS5 no-auth handshake succeeded' }
+            Wait-ProxyTask -Task $stream.WriteAsync($hello, 0, $hello.Length) @budget
+            $reply = Read-ProxyExactBytes -Stream $stream -Count 2 @budget
+            if ($reply[0] -eq 5 -and $reply[1] -eq 0) {
+                $result.Ok = $true
+                $result.Code = 'ok'
+                $result.Detail = 'SOCKS5 no-auth handshake succeeded.'
+            } elseif ($reply[0] -eq 5 -and $reply[1] -eq 2) {
+                $result.Code = 'socks5_auth_required'
+                $result.Detail = 'SOCKS5 requires credentials.'
+            } else {
+                $result.Code = 'socks5_handshake_rejected'
+                $result.Detail = 'SOCKS5 handshake rejected.'
             }
-            if ($read -eq 2 -and $reply[0] -eq 5 -and $reply[1] -eq 2) {
-                return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = 'socks5_auth_required'; Detail = 'SOCKS5 requires credentials' }
-            }
-            return [pscustomobject]@{ Ok = $false; Protocol = 'socks5'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = 'socks5_handshake_rejected'; Detail = 'SOCKS5 handshake rejected' }
+            return $result
         }
 
+        $phase = 'http'
+        $result.Protocol = 'http'
         $request = "CONNECT $ConnectTarget HTTP/1.1`r`nHost: $ConnectTarget`r`nProxy-Connection: Keep-Alive`r`n`r`n"
         $bytes = [Text.Encoding]::ASCII.GetBytes($request)
-        $stream.Write($bytes, 0, $bytes.Length)
-        $line = Read-ProxyStatusLine -Stream $stream -MaxBytes 4096
-        $httpStatusCode = $null
-        if ($line -match '^HTTP/\d\.\d\s+(?<status>\d{3})\b') { $httpStatusCode = [int]$Matches.status }
-        if ($httpStatusCode -eq 200) {
-            return [pscustomobject]@{ Ok = $true; Protocol = 'http'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $httpStatusCode; Code = 'ok'; Detail = $line }
+        Wait-ProxyTask -Task $stream.WriteAsync($bytes, 0, $bytes.Length) @budget
+        $line = Read-ProxyStatusLine -Stream $stream -MaxBytes 4096 @budget
+        # Only the numeric status is evidence. Reason phrases are untrusted
+        # and may contain credentials, newlines or other sensitive content.
+        if ($line -cmatch '^HTTP/1\.[01][ \t]+(?<status>[1-5][0-9]{2})(?:[ \t]+[^\r\n]*)?\z') {
+            $result.StatusCode = [int]$Matches.status
         }
-        if ($httpStatusCode -eq 407) {
-            return [pscustomobject]@{ Ok = $false; Protocol = 'http'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $httpStatusCode; Code = 'http_auth_required'; Detail = 'HTTP proxy requires credentials (407)' }
+        if ($result.StatusCode -eq 200) {
+            $result.Ok = $true
+            $result.Code = 'ok'
+            $result.Detail = 'HTTP CONNECT succeeded (200).'
+        } elseif ($result.StatusCode -eq 407) {
+            $result.Code = 'http_auth_required'
+            $result.Detail = 'HTTP proxy requires credentials (407).'
+        } elseif (-not $line) {
+            $result.Code = 'http_response_missing'
+            $result.Detail = 'HTTP CONNECT response missing.'
+        } else {
+            $result.Code = 'http_connect_rejected'
+            $result.Detail = if ($result.StatusCode) { "HTTP CONNECT rejected ($($result.StatusCode))." } else { 'Invalid HTTP CONNECT response.' }
         }
-        return [pscustomobject]@{ Ok = $false; Protocol = 'http'; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $httpStatusCode; Code = if ($line) { 'http_connect_rejected' } else { 'http_response_missing' }; Detail = if ($line) { $line } else { 'HTTP CONNECT response missing' } }
     } catch {
-        $detail = $_.Exception.Message
-        $code = 'probe_exception'
-        if ($Candidate.Uri.Scheme -eq 'https' -and $detail -match '(?i)ssl|tls|certificate|handshake|authentication|frame|corrupt|unexpected eof|transport stream') {
-            $code = 'tls_handshake_failed'
-        } elseif ($detail -match '(?i)timed out|timeout') {
-            $code = 'probe_timeout'
+        # Do not infer transport state from localized exception messages.
+        $cause = $_.Exception.GetBaseException()
+        if ($cause -is [TimeoutException] -or
+            ($cause -is [Net.Sockets.SocketException] -and $cause.SocketErrorCode -eq 'TimedOut')) {
+            $result.Code = 'probe_timeout'
+            $result.Detail = 'Proxy probe timed out.'
+        } elseif ($phase -eq 'connect') {
+            $result.Code = 'tcp_connect_failed'
+            $result.Detail = 'TCP connect failed.'
+        } elseif ($phase -eq 'tls') {
+            $result.Code = 'tls_handshake_failed'
+            $result.Detail = 'TLS handshake failed.'
+        } elseif ($phase -eq 'socks5' -and $cause -is [IO.EndOfStreamException]) {
+            $result.Code = 'socks5_handshake_rejected'
+            $result.Detail = 'SOCKS5 handshake was incomplete.'
+        } elseif ($phase -eq 'http' -and $cause -is [IO.InvalidDataException]) {
+            $result.Code = 'http_response_incomplete'
+            $result.Detail = 'HTTP status line exceeded the size limit or was incomplete.'
         }
-        return [pscustomobject]@{ Ok = $false; Protocol = $Candidate.Uri.Scheme; TransportScheme = $Candidate.Uri.Scheme; StatusCode = $null; Code = $code; Detail = $detail }
     } finally {
         $client.Dispose()
+        if ($tlsStream) { $tlsStream.Dispose() }
     }
+    return $result
 }
 
 function Read-ProxyExactBytes {
     [CmdletBinding()]
     param(
-        [Parameter(Mandatory)] [System.IO.Stream]$Stream,
-        [Parameter(Mandatory)] [ValidateRange(1, 65536)] [int]$Count
+        [Parameter(Mandatory)] [IO.Stream]$Stream,
+        [Parameter(Mandatory)] [ValidateRange(1, 65536)] [int]$Count,
+        [Diagnostics.Stopwatch]$Clock = [Diagnostics.Stopwatch]::StartNew(),
+        [int]$TimeoutMilliseconds = 1500
     )
 
-    $buffer = New-Object byte[] $Count
+    $buffer = [byte[]]::new($Count)
     $offset = 0
     while ($offset -lt $Count) {
-        $read = $Stream.Read($buffer, $offset, $Count - $offset)
-        if ($read -le 0) { throw "Proxy stream ended after $offset of $Count bytes." }
-        $offset += $read
+        $task = $Stream.ReadAsync($buffer, $offset, $Count - $offset)
+        Wait-ProxyTask -Task $task -Clock $Clock -TimeoutMilliseconds $TimeoutMilliseconds
+        if ($task.Result -le 0) { throw [IO.EndOfStreamException]::new('Proxy stream ended early.') }
+        $offset += $task.Result
     }
-    return $buffer
+    return ,$buffer
 }
 
 function Read-ProxyStatusLine {
     [CmdletBinding()]
     param(
-        [Parameter(Mandatory)] [System.IO.Stream]$Stream,
-        [ValidateRange(16, 65536)] [int]$MaxBytes = 4096
+        [Parameter(Mandatory)] [IO.Stream]$Stream,
+        [ValidateRange(16, 65536)] [int]$MaxBytes = 4096,
+        [Diagnostics.Stopwatch]$Clock = [Diagnostics.Stopwatch]::StartNew(),
+        [int]$TimeoutMilliseconds = 1500
     )
 
-    $bytes = [System.Collections.Generic.List[byte]]::new()
-    while ($bytes.Count -lt $MaxBytes) {
-        $one = New-Object byte[] 1
-        $read = $Stream.Read($one, 0, 1)
-        if ($read -le 0) { break }
-        [void]$bytes.Add($one[0])
-        if ($bytes.Count -ge 2 -and $bytes[$bytes.Count - 2] -eq 13 -and $bytes[$bytes.Count - 1] -eq 10) {
-            return [Text.Encoding]::ASCII.GetString($bytes.ToArray(), 0, $bytes.Count - 2)
-        }
+    # This is a disposable probe, not a connection handed to the application.
+    # Read in bounded chunks, accepting only a complete CRLF-terminated line.
+    $buffer = [byte[]]::new($MaxBytes)
+    $offset = 0
+    while ($offset -lt $MaxBytes) {
+        $task = $Stream.ReadAsync($buffer, $offset, $MaxBytes - $offset)
+        Wait-ProxyTask -Task $task -Clock $Clock -TimeoutMilliseconds $TimeoutMilliseconds
+        if ($task.Result -le 0) { break }
+        $offset += $task.Result
+        $text = [Text.Encoding]::ASCII.GetString($buffer, 0, $offset)
+        $end = $text.IndexOf("`r`n", [StringComparison]::Ordinal)
+        if ($end -ge 0) { return $text.Substring(0, $end) }
     }
-    if ($bytes.Count -eq 0) { return '' }
-    throw "Proxy response status line exceeded $MaxBytes bytes or was incomplete."
+    if ($offset -eq 0) { return '' }
+    throw [IO.InvalidDataException]::new('Incomplete proxy status line.')
 }
 
 function ConvertFrom-NetstatListenerLine {
