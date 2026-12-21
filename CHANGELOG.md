@@ -7027,3 +7027,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 154.0.7 - 2026-12-22
 
 - [Regression / compare-cli](docs/RELEASE-154.0.7.md): Keep an explicit missing baseline distinct from built-in defaults.
+
+## 154.0.8 - 2026-12-22
+
+- [Regression / compare-cli](docs/RELEASE-154.0.8.md): Do not turn an explicitly empty comparison path into a one-file check.

@@ -52,3 +52,10 @@ Scenario 'Keep an explicit missing baseline distinct from built-in defaults' {
     Equal $r.source 'unavailable'
     Equal $r.changedFields @()
 }
+
+Scenario 'Do not turn an explicitly empty comparison path into a one-file check' {
+    $r = & $tool -ConfigOnly -NoConfig -CompareConfigPath '' -AsJson | ConvertFrom-Json
+    Equal $r.valid $false
+    Equal $r.errorSide 'comparison'
+    Equal $r.resultType 'configuration_comparison'
+}
