@@ -19,3 +19,8 @@ Scenario 'Publish a package with a positive verification flag and accurate file 
     Equal $r.bytes (Get-Item -LiteralPath (Join-Path $temp 'first\windows.zip')).Length
     Equal $r.name 'windows.zip'
 }
+
+Scenario 'Return exactly the same digest as an independent post-publication read' {
+    $r = Build-Here 'hash\payload.zip'
+    Equal $r.sha256 (Get-FileHash -LiteralPath (Join-Path $temp 'hash\payload.zip')).Hash.ToLowerInvariant()
+}

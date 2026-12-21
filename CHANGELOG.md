@@ -6683,3 +6683,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 146.0.1 - 2026-12-22
 
 - [Change / publish-zip](docs/RELEASE-146.0.1.md): Stage and verify a portable build before revealing its final name. Publish a package with a positive verification flag and accurate file metadata.
+
+## 146.0.2 - 2026-12-22
+
+- [Regression / publish-zip](docs/RELEASE-146.0.2.md): Return exactly the same digest as an independent post-publication read.
