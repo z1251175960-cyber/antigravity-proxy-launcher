@@ -13,3 +13,10 @@ Scenario 'Use the dedicated curl HEAD switch with no synthetic request body' {
     Check ($t -ccontains '--head' -and $t -notcontains '--data' -and $t -notcontains '--request')
     Equal $t[0] '-q'
 }
+
+Scenario 'Keep the synthetic POST payload stable and free of user data' {
+    $t = @(Curl-Tokens)
+    Equal $t[([array]::IndexOf($t,'--request')+1)] 'POST'
+    Equal $t[([array]::IndexOf($t,'--data')+1)] 'x=1'
+    Check ($t -notcontains '--head')
+}
