@@ -1366,10 +1366,16 @@ function Get-ProxyDiscoveryReport {
             validation = $validation
         })
     }
+    $reasonCounts = [ordered]@{}
     $acceptedCount = $reusedCount = 0
     foreach ($attempt in $attempts) {
         if ($attempt.accepted) { $acceptedCount++ }
         if ($attempt.reusedValidation) { $reusedCount++ }
+        $reason = [string]$attempt.validationReason
+        if ($reason) {
+            if (-not $reasonCounts.Contains($reason)) { $reasonCounts[$reason] = 0 }
+            $reasonCounts[$reason]++
+        }
     }
     $protocolCodeCounts = @{}
     foreach ($attempt in $attempts) {
@@ -1409,6 +1415,7 @@ function Get-ProxyDiscoveryReport {
         newValidationCount = $attemptArray.Length - $reusedCount
         skippedByLimit = $discoveredCandidateCount - $candidates.Count
         skippedByBudget = $candidates.Count - $attemptArray.Length
+        validationReasonCounts = [pscustomobject]$reasonCounts
         sourceError = $sourceError
         attempts = $attemptArray
     }

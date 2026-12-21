@@ -57,3 +57,9 @@ Scenario 'Attribute omitted endpoints to both the time and count constraints' {
     Equal $r.skippedByBudget 2
     Equal ($r.skippedByLimit + $r.skippedByBudget) $r.unattemptedCount
 }
+
+Scenario 'Summarize listener rejection reasons not covered by protocol status counts' {
+    $r = Get-ProxyDiscoveryReport -Candidates $inventory
+    Equal $r.validationReasonCounts.no_listener 3
+    Equal @($r.protocolCodeCounts.PSObject.Properties).Count 0
+}

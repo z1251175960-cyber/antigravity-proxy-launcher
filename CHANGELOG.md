@@ -5347,3 +5347,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 112.0.7 - 2026-12-22
 
 - [Change / discovery-coverage](docs/RELEASE-112.0.7.md): Attribute omitted endpoints to both the time and count constraints.
+
+## 112.0.8 - 2026-12-22
+
+- [Change / discovery-coverage](docs/RELEASE-112.0.8.md): Summarize listener rejection reasons not covered by protocol status counts.
