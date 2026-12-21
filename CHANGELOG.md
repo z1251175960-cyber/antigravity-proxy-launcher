@@ -6359,3 +6359,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 137.0.10 - 2026-12-22
 
 - [Regression / shortcut-identity](docs/RELEASE-137.0.10.md): Read back a pinned shortcut without printing the application path.
+
+## 138.0.1 - 2026-12-22
+
+- [Change / staged-shortcut](docs/RELEASE-138.0.1.md): Verify a staged Windows shortcut before publishing it. Publish a new verified link with no leftover staging file.

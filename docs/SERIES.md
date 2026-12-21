@@ -60,3 +60,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 135 | [backup-inventory](RELEASE-135.0.1.md) | Fix shortcut backup lists including unrelated files and missing previews | [tests](../tests/scenarios/135-backup-inventory.ps1) |
 | 136 | [install-preview](RELEASE-136.0.1.md) | Return verified creation and no-write preview results as JSON | [tests](../tests/scenarios/136-install-preview.ps1) |
 | 137 | [shortcut-identity](RELEASE-137.0.1.md) | Explain shortcut ownership without exposing command lines | [tests](../tests/scenarios/137-shortcut-identity.ps1) |
+| 138 | [staged-shortcut](RELEASE-138.0.1.md) | Verify a staged Windows shortcut before publishing it | [tests](../tests/scenarios/138-staged-shortcut.ps1) |

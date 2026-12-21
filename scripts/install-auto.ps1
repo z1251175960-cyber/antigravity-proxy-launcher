@@ -45,20 +45,40 @@ if ($WhatIfPreference -and $AsJson) {
     if ($exists) { $result.backupPath = Get-UniqueBackupPath -TargetPath $shortcut }
 } elseif ($PSCmdlet.ShouldProcess($shortcut, 'Create dynamic-proxy Antigravity shortcut')) {
     $wsh = New-Object -ComObject WScript.Shell
-    if (Test-Path -LiteralPath $shortcut) {
-        if (-not $exists) { throw 'Shortcut destination changed during installation.' }
-        $backupPath = Get-UniqueBackupPath -TargetPath $shortcut
-        [IO.File]::Copy($shortcut, $backupPath, $false)
-        $result.backupPath = $backupPath
-        if (-not $AsJson) { Write-Host "[i] Existing shortcut backed up to: $backupPath" }
+    $directory = [IO.Path]::GetDirectoryName($shortcut)
+    $stage = [IO.Path]::Combine($directory, ('.launcher-' + [guid]::NewGuid().ToString('N') + '.lnk'))
+    if (Test-Path -LiteralPath $stage) { throw 'Temporary shortcut name is occupied.' }
+    try {
+        # Build a fresh link so replacement never inherits the old link's
+        # working directory, hotkey, launch flags or arguments.
+        $s = $wsh.CreateShortcut($stage)
+        $s.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+        $s.Arguments = Get-AutoShortcutArguments -Launcher $launcher -AppPath $shortcutApp
+        $s.WorkingDirectory = Split-Path -Path $launcher -Parent
+        if ($resolvedAppPath) { $s.IconLocation = "$resolvedAppPath,0" }
+        $s.Description = 'Antigravity with a verified per-process local proxy'
+        $s.Save()
+        if (-not (Test-AutoShortcutOwnership ($wsh.CreateShortcut($stage)) $launcher)) {
+            throw 'Staged shortcut verification failed.'
+        }
+        if ($exists) {
+            $previous = Get-Item -LiteralPath $shortcut -Force -ErrorAction Stop
+            if ($previous -isnot [IO.FileInfo] -or ($previous.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'Refusing to replace a non-regular shortcut.'
+            }
+            $backupPath = Get-UniqueBackupPath -TargetPath $shortcut
+            [IO.File]::Copy($shortcut, $backupPath, $false)
+            $result.backupPath = $backupPath
+            if (-not $AsJson) { Write-Host "[i] Existing shortcut backed up to: $backupPath" }
+            # Replace in the same directory. Do not fall back to deleting
+            # an existing file if the filesystem cannot perform this step.
+            [IO.File]::Replace($stage, $shortcut, [NullString]::Value)
+        } else {
+            [IO.File]::Move($stage, $shortcut)
+        }
+    } finally {
+        if ([IO.File]::Exists($stage)) { [IO.File]::Delete($stage) }
     }
-    $s = $wsh.CreateShortcut($shortcut)
-    $s.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
-    $s.Arguments = Get-AutoShortcutArguments -Launcher $launcher -AppPath $shortcutApp
-    $s.WorkingDirectory = Split-Path -Path $launcher -Parent
-    if ($resolvedAppPath) { $s.IconLocation = "$resolvedAppPath,0" }
-    $s.Description = 'Antigravity with a verified per-process local proxy'
-    $s.Save()
     $result.verified = Test-AutoShortcutOwnership -Shortcut ($wsh.CreateShortcut($shortcut)) -Launcher $launcher
     if (-not $result.verified) { throw 'Shortcut verification failed after saving.' }
     $result.action = if ($exists) { 'replaced' } else { 'created' }
