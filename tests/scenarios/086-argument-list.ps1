@@ -34,3 +34,8 @@ Scenario 'Reject non-string and nested list entries rather than stringifying the
         Reject { Load-ArgFile ('{"ArgumentList":'+$bad+'}') } 'malformed JSON'
     }
 }
+
+Scenario 'Reject embedded NULs before Windows receives a truncated value' {
+    Reject { Load-ArgFile '{"ArgumentList":["private-fixture\u0000tail"]}' } 'ArgumentList.*NUL'
+    Equal (Load-ArgFile '{"ArgumentList":["\\u0000"]}').ArgumentList @('\u0000')
+}
