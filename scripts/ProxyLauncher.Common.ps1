@@ -152,8 +152,8 @@ function Get-LauncherErrorCode {
         'ChromiumBypassList' { return 'bypass_list_invalid' }
         '^(Proxy|Startup)?Timeout(Milliseconds|Seconds) must' { return 'timeout_invalid' }
         'http_auth_required|socks5_auth_required|requires credentials' { return 'proxy_auth_required' }
-        'tls_handshake_failed|TLS handshake|SSL|certificate' { return 'proxy_tls_failed' }
-        'probe_timeout|timed out|timeout' { return 'proxy_timeout' }
+        '^(tls_handshake_failed|TLS handshake|SSL\b|certificate\b)' { return 'proxy_tls_failed' }
+        '^(probe_timeout|Proxy probe timed out|timed out|timeout\b)' { return 'proxy_timeout' }
         'tcp_connect_failed|TCP connect failed' { return 'proxy_tcp_connect_failed' }
         '^(Remote )?Proxy protocol validation failed' { return 'proxy_protocol_invalid' }
         default { return 'launcher_error' }

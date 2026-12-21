@@ -25,3 +25,10 @@ Scenario 'Interpret known protocol codes before free-text failure detail' {
     Equal (Get-LauncherErrorCode 'Remote proxy protocol validation failed [probe_timeout]: TLS handshake') 'proxy_timeout'
     Equal (Get-LauncherErrorCode 'Proxy protocol validation failed [tls_handshake_failed]: requires credentials') 'proxy_tls_failed'
 }
+
+Scenario 'Do not classify an unrelated substring as an SSL or timeout event' {
+    Equal (Get-LauncherErrorCode 'A classless value is unsupported.') 'launcher_error'
+    Equal (Get-LauncherErrorCode 'A path named timeout-cache was missing.') 'launcher_error'
+    Equal (Get-LauncherErrorCode 'TLS handshake failed.') 'proxy_tls_failed'
+    Equal (Get-LauncherErrorCode 'Proxy probe timed out.') 'proxy_timeout'
+}
