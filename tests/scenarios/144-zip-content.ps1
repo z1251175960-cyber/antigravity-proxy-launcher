@@ -67,3 +67,12 @@ Scenario 'Read one full-size member without PowerShell byte enumeration' {
         Equal $b.Length 2097152
     }
 }
+
+Scenario 'Match all portable names and compare the mapped readme digest with the guide' {
+    With-MemberIndex {
+        param($index)
+        $report = @(Compare-LauncherMembers $root $index)
+        Equal $report.path @((Get-LauncherPackageMap).psbase.Keys)
+        Equal $report[1].sha256 (Get-FileHash -LiteralPath (Join-Path $root 'docs\WINDOWS.md')).Hash.ToLowerInvariant()
+    }
+}

@@ -6627,3 +6627,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 144.0.7 - 2026-12-22
 
 - [Regression / zip-content](docs/RELEASE-144.0.7.md): Read one full-size member without PowerShell byte enumeration.
+
+## 144.0.8 - 2026-12-22
+
+- [Regression / zip-content](docs/RELEASE-144.0.8.md): Match all portable names and compare the mapped readme digest with the guide.
