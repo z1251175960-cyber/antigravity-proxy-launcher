@@ -58,3 +58,8 @@ Scenario 'Skip occupied backup slots in a replacement preview' {
     Equal $r.backupPath ($p+'.bak.2')
     Equal $r.existedBefore $true
 }
+
+Scenario 'Reject a directory collision even with replacement explicitly selected' {
+    $null = [IO.Directory]::CreateDirectory((Join-Path $temp 'folder.lnk'))
+    Reject { Preview folder.lnk @{ReplaceExisting=$true} } 'directory'
+}
