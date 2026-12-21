@@ -5399,3 +5399,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 113.0.10 - 2026-12-22
 
 - [Regression / http-status](docs/RELEASE-113.0.10.md): Never follow redirects or report a 3xx tunnel as connected.
+
+## 114.0.1 - 2026-12-22
+
+- [Fix / http-head](docs/RELEASE-114.0.1.md): Fix truncated CONNECT replies being accepted after only a status line. Treat EOF after a success line as incomplete rather than a tunnel.

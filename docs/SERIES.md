@@ -36,3 +36,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 111 | [owner-path-policy](RELEASE-111.0.1.md) | Offer stricter local selection that requires matching process paths | [tests](../tests/scenarios/111-owner-path-policy.ps1) |
 | 112 | [discovery-coverage](RELEASE-112.0.1.md) | Fix the compatibility of bounded rejection totals and expose inventory coverage | [tests](../tests/scenarios/112-discovery-coverage.ps1) |
 | 113 | [http-status](RELEASE-113.0.1.md) | Fix HTTP CONNECT response classification and status-line parsing | [tests](../tests/scenarios/113-http-status.ps1) |
+| 114 | [http-head](RELEASE-114.0.1.md) | Fix truncated CONNECT replies being accepted after only a status line | [tests](../tests/scenarios/114-http-head.ps1) |

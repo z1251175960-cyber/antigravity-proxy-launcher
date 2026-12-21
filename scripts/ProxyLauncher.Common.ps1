@@ -779,8 +779,8 @@ function Test-ProxyProtocol {
         $request = "CONNECT $ConnectTarget HTTP/1.1`r`nHost: $ConnectTarget`r`nProxy-Connection: Keep-Alive`r`n`r`n"
         $bytes = [Text.Encoding]::ASCII.GetBytes($request)
         Wait-ProxyTask -Task $stream.WriteAsync($bytes, 0, $bytes.Length) @budget
-        $line = Read-ProxyStatusLine -Stream $stream -MaxBytes 4096 @budget
-        $result.StatusCode = ConvertFrom-ProxyStatusLine $line
+        $head = Read-ProxyHttpResponse -Stream $stream @budget
+        if ($head) { $result.StatusCode = $head.StatusCode }
         # RFC 9110 section 9.3.6: any 2xx CONNECT response establishes a tunnel.
         if ($result.StatusCode -ge 200 -and $result.StatusCode -lt 300) {
             $result.Ok = $true
@@ -789,7 +789,7 @@ function Test-ProxyProtocol {
         } elseif ($result.StatusCode -eq 407) {
             $result.Code = 'http_auth_required'
             $result.Detail = 'HTTP proxy requires credentials (407).'
-        } elseif (-not $line) {
+        } elseif (-not $head) {
             $result.Code = 'http_response_missing'
             $result.Detail = 'HTTP CONNECT response missing.'
         } else {
@@ -814,7 +814,7 @@ function Test-ProxyProtocol {
             $result.Detail = 'SOCKS5 handshake was incomplete.'
         } elseif ($phase -eq 'http' -and $cause -is [IO.InvalidDataException]) {
             $result.Code = 'http_response_incomplete'
-            $result.Detail = 'HTTP status line exceeded the size limit or was incomplete.'
+            $result.Detail = 'HTTP response head exceeded a size limit or was incomplete.'
         }
     } finally {
         $client.Dispose()
@@ -843,30 +843,54 @@ function Read-ProxyExactBytes {
     return ,$buffer
 }
 
-function Read-ProxyStatusLine {
+function Read-ProxyHttpResponse {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)] [IO.Stream]$Stream,
-        [ValidateRange(16, 65536)] [int]$MaxBytes = 4096,
+        [ValidateRange(16,65536)] [int]$MaxBytes = 32768,
+        [ValidateRange(12,8192)] [int]$MaxStatusBytes = 4096,
         [Diagnostics.Stopwatch]$Clock = [Diagnostics.Stopwatch]::StartNew(),
         [int]$TimeoutMilliseconds = 1500
     )
 
-    # This is a disposable probe, not a connection handed to the application.
-    # Read in bounded chunks, accepting only a complete CRLF-terminated line.
+    # A disposable CONNECT probe must receive the final blank line before
+    # accepting a tunnel. Search only new bytes, including a split CR/LF.
     $buffer = [byte[]]::new($MaxBytes)
-    $offset = 0
-    while ($offset -lt $MaxBytes) {
-        $task = $Stream.ReadAsync($buffer, $offset, $MaxBytes - $offset)
+    $used = $cursor = $lineStart = $fields = 0
+    $expectStatus = $true
+    $status = $null
+    $incomplete = 'Incomplete or oversized HTTP response head.'
+    while ($used -lt $MaxBytes) {
+        $task = $Stream.ReadAsync($buffer, $used, [Math]::Min(4096, $MaxBytes - $used))
         Wait-ProxyTask -Task $task -Clock $Clock -TimeoutMilliseconds $TimeoutMilliseconds
         if ($task.Result -le 0) { break }
-        $offset += $task.Result
-        $text = [Text.Encoding]::ASCII.GetString($buffer, 0, $offset)
-        $end = $text.IndexOf("`r`n", [StringComparison]::Ordinal)
-        if ($end -ge 0) { return $text.Substring(0, $end) }
+        $used += $task.Result
+        while ($cursor -lt $used) {
+            $end = [Array]::IndexOf($buffer, [byte]10, $cursor, ($used - $cursor))
+            if ($end -lt 0) {
+                $cursor = $used
+                if ($expectStatus -and $used - $lineStart -ge $MaxStatusBytes) {
+                    throw [IO.InvalidDataException]::new($incomplete)
+                }
+                break
+            }
+            if ($end -le $lineStart -or $buffer[$end-1] -ne 13) { throw [IO.InvalidDataException]::new($incomplete) }
+            $length = $end - $lineStart - 1
+            if ($expectStatus) {
+                if ($length + 2 -gt $MaxStatusBytes) { throw [IO.InvalidDataException]::new($incomplete) }
+                $line = [Text.Encoding]::ASCII.GetString($buffer, $lineStart, $length)
+                $status = ConvertFrom-ProxyStatusLine $line
+                $expectStatus = $false
+            } elseif (-not $length) {
+                return [pscustomobject]@{ StatusCode=$status; HeaderCount=$fields; HeadBytes=($end+1) }
+            } else {
+                $fields++
+            }
+            $cursor = $lineStart = $end + 1
+        }
     }
-    if ($offset -eq 0) { return '' }
-    throw [IO.InvalidDataException]::new('Incomplete proxy status line.')
+    if ($used -eq 0) { return $null }
+    throw [IO.InvalidDataException]::new($incomplete)
 }
 
 function ConvertFrom-NetstatListenerLine {
