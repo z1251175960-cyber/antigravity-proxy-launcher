@@ -43,3 +43,11 @@ Scenario 'Count zero attempts when no provider supplied a candidate' {
     Equal $s.Report.attempts @()
     Equal $s.Result.CandidateLimitReached $false
 }
+
+Scenario 'Preserve the total discovered count when selection stops at the cap' {
+    $s = Select-TestProxy -Total 6 -Limit 2 -Report
+    Equal $s.Report.discoveredCandidateCount 6
+    Equal $s.Report.candidateCount 2
+    Equal $s.Report.candidatesTruncated $true
+    Equal $s.Ports @(14001,14002)
+}

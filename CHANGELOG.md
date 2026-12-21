@@ -5175,3 +5175,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 108.0.4 - 2026-12-22
 
 - [Regression / selection-cap](docs/RELEASE-108.0.4.md): Count zero attempts when no provider supplied a candidate.
+
+## 108.0.5 - 2026-12-22
+
+- [Regression / selection-cap](docs/RELEASE-108.0.5.md): Preserve the total discovered count when selection stops at the cap.
