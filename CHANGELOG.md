@@ -7439,3 +7439,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 164.0.10 - 2026-12-22
 
 - [Regression / profile-owner](docs/RELEASE-164.0.10.md): Classify an ownership policy change separately from a proxy URL change.
+
+## 165.0.1 - 2026-12-22
+
+- [Fix / status-origin](docs/RELEASE-165.0.1.md): Fix profile origin reporting when files change during validation. Take the resolved source path from the same snapshot as loaded settings.

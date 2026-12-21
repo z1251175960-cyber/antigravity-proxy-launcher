@@ -449,7 +449,7 @@ function Read-LauncherConfig {
     if ($null -eq $item) {
         if ($Required) { throw 'Launcher configuration not found.' }
         if ($AsSnapshot) {
-            return [pscustomobject]@{ config = [pscustomobject]$defaults; source = 'defaults'; suppliedFields = @() }
+            return [pscustomobject]@{ config = [pscustomobject]$defaults; source = 'defaults'; sourcePath = $null; suppliedFields = @() }
         }
         return [pscustomobject]$defaults
     }
@@ -525,7 +525,7 @@ function Read-LauncherConfig {
     }
     if ($AsSnapshot) {
         $names = @($defaults.psbase.Keys | Where-Object { $inputConfig.Contains($_) })
-        return [pscustomobject]@{ config = [pscustomobject]$defaults; source = 'file'; suppliedFields = $names }
+        return [pscustomobject]@{ config = [pscustomobject]$defaults; source = 'file'; sourcePath = $item.FullName; suppliedFields = $names }
     }
     return [pscustomobject]$defaults
 }

@@ -73,10 +73,21 @@ if ($ConfigOnly) {
     }
     return
 }
-$config = $null
 $configError = $null
+$configSource = 'unavailable'
+$configFields = @()
+$configOverrides = @()
+$resolvedConfigPath = $null
 try {
-    $config = if ($NoConfig) { Read-LauncherConfig -Path '' } else { Read-LauncherConfig -Path $ConfigPath -Required:$configPathWasExplicit }
+    $snapshot = if ($NoConfig) { Read-LauncherConfig -Path '' -AsSnapshot }
+        else { Read-LauncherConfig -Path $ConfigPath -Required:$configPathWasExplicit -AsSnapshot }
+    $config = $snapshot.config
+    $configSource = if ($NoConfig) { 'disabled' } else { $snapshot.source }
+    $resolvedConfigPath = $snapshot.sourcePath
+    $configFields = $snapshot.suppliedFields
+    foreach ($key in $configFields) {
+        if ($PSBoundParameters.ContainsKey($key)) { $configOverrides += $key }
+    }
 } catch {
     $configError = $_.Exception.Message
     $config = Read-LauncherConfig -Path ''
@@ -156,10 +167,7 @@ if (-not $configError -and -not $proxyError) {
 }
 
 $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
-$resolvedConfigPath = $null
-if (-not $NoConfig -and $ConfigPath -and (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
-    try { $resolvedConfigPath = (Resolve-Path -LiteralPath $ConfigPath -ErrorAction Stop).Path } catch { $resolvedConfigPath = $null }
-}
+
 $healthScope = if ($SkipAppCheck) { 'proxy_only' } else { 'app_and_proxy' }
 $healthCriteria = @(
     if ($configError -or $resolvedConfigPath) { 'configuration' }
@@ -182,7 +190,10 @@ $status = [pscustomobject]@{
     configPath               = if ($NoConfig) { $null } else { $ConfigPath }
     configPathResolved       = $resolvedConfigPath
     configSchemaVersion      = $config.SchemaVersion
-    configLoaded             = [bool](-not $configError -and $resolvedConfigPath)
+    configSource             = $configSource
+    configSuppliedFields     = $configFields
+    configOverriddenFields   = $configOverrides
+    configLoaded             = ($configSource -eq 'file')
     configError              = $configError
     configErrorCode           = Get-LauncherErrorCode -Message $configError
     configErrorContext       = Get-LauncherConfigurationErrorContext -Message $configError
