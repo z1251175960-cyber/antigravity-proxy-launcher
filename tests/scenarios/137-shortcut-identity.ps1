@@ -59,3 +59,9 @@ Scenario 'Do not authorize an identical launcher filename from a different check
     Equal $d.reason 'different_arguments'
     Equal $d.owned $false
 }
+
+Scenario 'Report an absent link separately from an unreadable one' {
+    $o = & (Join-Path $root 'scripts\Get-ShortcutMetadata.ps1') -ShortcutDirectory $temp -ShortcutName none.lnk -AsJson | ConvertFrom-Json
+    Equal $o.ownershipReason 'missing'
+    Equal $o.appPathPinned $false
+}

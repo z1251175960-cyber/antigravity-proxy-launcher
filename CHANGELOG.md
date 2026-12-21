@@ -6351,3 +6351,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 137.0.8 - 2026-12-22
 
 - [Regression / shortcut-identity](docs/RELEASE-137.0.8.md): Do not authorize an identical launcher filename from a different checkout.
+
+## 137.0.9 - 2026-12-22
+
+- [Regression / shortcut-identity](docs/RELEASE-137.0.9.md): Report an absent link separately from an unreadable one.
