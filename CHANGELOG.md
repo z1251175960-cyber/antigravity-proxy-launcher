@@ -6483,3 +6483,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 141.0.1 - 2026-12-22
 
 - [Change / shareable-status](docs/RELEASE-141.0.1.md): Create a minimal status report for support requests. Provide a minimal status document with independent app and proxy error codes.
+
+## 141.0.2 - 2026-12-22
+
+- [Regression / shareable-status](docs/RELEASE-141.0.2.md): Hide a missing configuration filename while retaining its context.

@@ -14,3 +14,10 @@ Scenario 'Provide a minimal status document with independent app and proxy error
     Equal $r.proxyErrorCode 'proxy_url_invalid'
     Equal $r.healthy $false
 }
+
+Scenario 'Hide a missing configuration filename while retaining its context' {
+    $r = Summary-Status @{ConfigPath=(Join-Path $temp 'private-fixture.json');SkipAppCheck=$true}
+    Equal $r.configurationValid $false
+    Equal $r.configErrorContext 'missing_configuration'
+    Equal $r.proxyErrorCode $null
+}
