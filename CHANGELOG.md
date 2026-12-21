@@ -5607,3 +5607,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 119.0.2 - 2026-12-22
 
 - [Regression / probe-reporting](docs/RELEASE-119.0.2.md): Report the SOCKS method decision on a rejected protocol-only endpoint.
+
+## 119.0.3 - 2026-12-22
+
+- [Regression / probe-reporting](docs/RELEASE-119.0.3.md): Keep a failed HTTPS negotiation distinguishable from a rejected CONNECT request.

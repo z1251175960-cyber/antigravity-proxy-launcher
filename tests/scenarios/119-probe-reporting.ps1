@@ -26,3 +26,11 @@ Scenario 'Report the SOCKS method decision on a rejected protocol-only endpoint'
     Equal $r.proxyProtocolCode 'socks5_auth_required'
     Equal $r.proxyProbe.socksMethod 'auth_required'
 }
+
+Scenario 'Keep a failed HTTPS negotiation distinguishable from a rejected CONNECT request' {
+    $r = Check-Status 'https' @{}
+    Equal $r.proxyProbe.scope 'proxy_tls'
+    Equal $r.proxyProbe.phase 'tls'
+    Equal $r.proxyProtocolCode 'tls_handshake_failed'
+    Equal $r.proxyUrl $null
+}
