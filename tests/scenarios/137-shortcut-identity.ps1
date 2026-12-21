@@ -65,3 +65,16 @@ Scenario 'Report an absent link separately from an unreadable one' {
     Equal $o.ownershipReason 'missing'
     Equal $o.appPathPinned $false
 }
+
+Scenario 'Read back a pinned shortcut without printing the application path' {
+    $path = Join-Path $temp 'pinned.lnk'
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut($path)
+    $link.TargetPath = $target
+    $link.Arguments = Get-AutoShortcutArguments $launcherPath 'C:\private-fixture folder\Antigravity.exe'
+    $link.Save()
+    $raw = & (Join-Path $root 'scripts\Get-ShortcutMetadata.ps1') -ShortcutDirectory $temp -ShortcutName pinned.lnk -AsJson
+    $r = $raw | ConvertFrom-Json
+    Check ($r.ownedByProject -and $r.appPathPinned)
+    Equal $r.ownershipReason 'launcher_match'
+    Check ("$raw" -notmatch 'private-fixture')
+}
