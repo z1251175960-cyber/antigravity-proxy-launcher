@@ -4399,3 +4399,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 88.0.10 - 2026-12-22
 
 - [Regression / numeric-endpoints](docs/RELEASE-88.0.10.md): Apply canonical spelling even for explicitly configured remote endpoints.
+
+## 89.0.1 - 2026-12-22
+
+- [Change / dns-labels](docs/RELEASE-89.0.1.md): Validate proxy DNS labels before constructing a URI. Require a label before the root dot.

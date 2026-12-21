@@ -434,6 +434,17 @@ function Get-LauncherConfigMetadata {
     return [pscustomobject]$result
 }
 
+function Test-LauncherHostLabels {
+    param([string]$Name)
+
+    if ($Name.EndsWith('.')) { $Name = $Name.Substring(0, $Name.Length - 1) }
+    if (-not $Name.Length -or $Name.Length -gt 253 -or $Name -cmatch '[^a-zA-Z0-9.-]') { return $false }
+    foreach ($label in $Name.Split('.')) {
+        if (-not $label.Length -or $label.Length -gt 63 -or $label.StartsWith('-') -or $label.EndsWith('-')) { return $false }
+    }
+    return $true
+}
+
 function Test-CanonicalHostNumber {
     param([string]$Name)
 
@@ -469,6 +480,9 @@ function ConvertTo-ProxyUri {
         throw 'Proxy URL must include an explicit host and port without a path, query or fragment.'
     }
     $rawHost = $Matches.rawHost
+    if (-not $rawHost.StartsWith('[') -and -not (Test-LauncherHostLabels $rawHost)) {
+        throw 'Proxy URL must contain a valid ASCII hostname or IP address.'
+    }
     if (-not (Test-CanonicalHostNumber $rawHost)) {
         throw 'Proxy URL must use four decimal octets for IPv4 without leading zeroes.'
     }
