@@ -57,3 +57,9 @@ Scenario 'Catch a single warning serialized as a scalar instead of a JSON array'
     $r.warningCodes = $r.warningCodes[0]
     Equal (Test-OfflineContractValue $r 'launch_plan' $v) $false
 }
+
+Scenario 'Reject a plan warning whose detail belongs to another warning' {
+    $r = Offline-Plan
+    $r.warningDetails[0].code = 'other'
+    Equal (Test-OfflineContractValue $r 'launch_plan' $v) $false
+}
