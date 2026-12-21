@@ -73,3 +73,10 @@ Scenario 'Preserve mixed-case raw options and show the matching injection decisi
     Equal $s.Arguments $raw
     Check (-not ($p.injectServer -or $p.injectBypass))
 }
+
+Scenario 'Block ambiguous previews and withhold partial plans for invalid files' {
+    Reject { Get-LauncherArgumentPlan -Arguments 'private-fixture' -ArgumentList @('x') } 'Pass either'
+    $path = Join-Path $temp 'bad.json'
+    [IO.File]::WriteAllText($path,'{"ArgumentList":42}')
+    Equal (Get-LauncherConfigCheck -Path $path).arguments $null
+}

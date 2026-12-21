@@ -4675,3 +4675,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 95.0.9 - 2026-12-22
 
 - [Regression / argument-preview](docs/RELEASE-95.0.9.md): Preserve mixed-case raw options and show the matching injection decision.
+
+## 95.0.10 - 2026-12-22
+
+- [Regression / argument-preview](docs/RELEASE-95.0.10.md): Block ambiguous previews and withhold partial plans for invalid files.
