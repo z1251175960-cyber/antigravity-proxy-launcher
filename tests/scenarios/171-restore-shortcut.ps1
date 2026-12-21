@@ -23,3 +23,13 @@ Scenario 'Recreate a recognized shortcut command without consuming its source ba
     Equal (Get-FileHash -LiteralPath $a.archivePath).Hash $hash
     Check ([IO.File]::Exists($r.shortcutPath))
 }
+
+Scenario 'Preview a restore without creating a link or asserting ownership' {
+    $a = Save-Archive 'preview.lnk'
+    $r = Restore 'preview.lnk' 0 @{WhatIf=$true}
+    Equal $r.action 'would_restore'
+    Equal $r.verified $false
+    Equal $r.appChecked $false
+    Check (-not [IO.File]::Exists($a.shortcutPath))
+    Check ([IO.File]::Exists($a.archivePath))
+}

@@ -7683,3 +7683,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 171.0.1 - 2026-12-22
 
 - [Change / restore-shortcut](docs/RELEASE-171.0.1.md): Restore a recognized shortcut command from an archived slot. Recreate a recognized shortcut command without consuming its source backup.
+
+## 171.0.2 - 2026-12-22
+
+- [Regression / restore-shortcut](docs/RELEASE-171.0.2.md): Preview a restore without creating a link or asserting ownership.
