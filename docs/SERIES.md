@@ -67,3 +67,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 142 | [package-map](RELEASE-142.0.1.md) | Share explicit portable file mappings between packaging and verification | [tests](../tests/scenarios/142-package-map.ps1) |
 | 143 | [zip-inventory](RELEASE-143.0.1.md) | Validate the portable ZIP directory without extraction | [tests](../tests/scenarios/143-zip-inventory.ps1) |
 | 144 | [zip-content](RELEASE-144.0.1.md) | Check bounded decompression against the source payload | [tests](../tests/scenarios/144-zip-content.ps1) |
+| 145 | [verify-package](RELEASE-145.0.1.md) | Verify a Windows ZIP against a trusted source copy | [tests](../tests/scenarios/145-verify-package.ps1) |

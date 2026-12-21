@@ -54,3 +54,13 @@ $version = (Get-Content .\VERSION -Raw).Trim()
 ```
 
 The builder writes a new ZIP from a fixed 12-file list, never an existing file. It omits local settings, the fixed-port VBS installer, developer utilities, tests and historical release notes. The ZIP checksum refers to the distributed archive, not the full source inventory. Its payload is verified byte for byte against the source, then the extracted launcher and status scripts run with a loopback fixture.
+
+### Check a portable download
+
+From the matching **trusted full source** (use the source ZIP attached to the same release to match line endings), run:
+
+```powershell
+.\scripts\Test-LauncherPackage.ps1 -Path .\windows.zip -ExpectedSha256 $trustedHash -AsJson
+```
+
+Use a trusted SHA-256 value, not one calculated from the download itself. Without a pin the command still compares all 12 payload files to your source. It does not run or extract archive entries. This is a format and integrity check, not an authenticity signature or a general-purpose ZIP scanner.

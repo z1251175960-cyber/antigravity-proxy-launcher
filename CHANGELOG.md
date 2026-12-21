@@ -6639,3 +6639,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 144.0.10 - 2026-12-22
 
 - [Regression / zip-content](docs/RELEASE-144.0.10.md): Detect a same-length substitution rather than trusting a length check.
+
+## 145.0.1 - 2026-12-22
+
+- [Change / verify-package](docs/RELEASE-145.0.1.md): Verify a Windows ZIP against a trusted source copy. Verify a complete package without requiring a caller-provided digest.
