@@ -32,6 +32,10 @@ foreach ($target in @('[127.0.0.1]:443','..:443','[::1%2]:443','test..invalid:44
     try { $null = ConvertTo-ProxyProbeTarget $target } catch { $message = $_.Exception.Message }
     Assert ((Get-LauncherErrorCode $message) -eq 'probe_target_invalid') 'invalid raw probe target'
 }
+$badBypass = & $status -NoConfig -SkipAppCheck -ChromiumBypassList 'private-marker;"' -AsJson
+Assert (($badBypass | ConvertFrom-Json).proxyErrorCode -eq 'bypass_list_invalid' -and "$badBypass" -notmatch 'private-marker') 'invalid bypass list is a structured, redacted failure'
+$emptyProxy = & $status -NoConfig -SkipAppCheck -Proxy '' -AsJson | ConvertFrom-Json
+Assert ($emptyProxy.proxyErrorCode -eq 'proxy_url_invalid' -and -not $emptyProxy.healthy) 'explicit empty proxy must not trigger Auto'
 $badTarget = & $status -NoConfig -SkipAppCheck -ProxyProbeTarget 'https://example.test/private-marker' -AsJson
 $row = $badTarget | ConvertFrom-Json
 Assert (-not $row.healthy -and $row.proxyErrorCode -eq 'probe_target_invalid' -and "$badTarget" -notmatch 'private-marker') 'rejected target must not be echoed'

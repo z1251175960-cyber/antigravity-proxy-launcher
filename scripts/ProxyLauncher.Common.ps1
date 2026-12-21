@@ -52,7 +52,7 @@ function Get-LauncherVersion {
 
 function ConvertTo-ChromiumBypassList {
     [CmdletBinding()]
-    param([Parameter(Mandatory)] [string]$Value)
+    param([Parameter(Mandatory)] [AllowEmptyString()] [string]$Value)
 
     if ([string]::IsNullOrWhiteSpace($Value) -or $Value -match '["\x00\r\n]') {
         throw 'ChromiumBypassList must be non-empty and must not contain quotes, NUL or newlines.'
@@ -349,7 +349,7 @@ function ConvertTo-ProxyUri {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
-        [string]$Proxy,
+        [AllowEmptyString()] [string]$Proxy,
 
         [switch]$AllowRemote
     )
@@ -385,7 +385,7 @@ function ConvertTo-ProxyUri {
 
 function ConvertTo-ProxyProbeTarget {
     [CmdletBinding()]
-    param([Parameter(Mandatory)] [string]$Target)
+    param([Parameter(Mandatory)] [AllowEmptyString()] [string]$Target)
 
     $value = $Target.Trim()
     if ($Target -match '[\x00-\x1f\x7f]' -or $value -notmatch '^(?<host>\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+):(?<port>[0-9]{1,5})$') {

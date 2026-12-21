@@ -35,7 +35,12 @@ if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTim
 if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $config.ProxyProbeTarget }
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
 if (-not $PSBoundParameters.ContainsKey('AllowRemoteProxy')) { $AllowRemoteProxy = $config.AllowRemoteProxy }
-$ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList
+$proxyError = $null
+try { $ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList }
+catch {
+    $proxyError = $_.Exception.Message
+    $ChromiumBypassList = ''
+}
 $processNoProxyValue = Get-ProcessNoProxyValue
 $processNoProxyTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @($processNoProxyValue))
 
@@ -47,7 +52,6 @@ if (-not $SkipAppCheck) {
 }
 
 $candidate = $null
-$proxyError = $null
 $validation = $null
 $validationMode = $null
 $validationReason = $null
@@ -58,7 +62,7 @@ $discoveryReport = $null
 $probeTargetInput = $null
 $normalizedProbeTarget = $null
 # A supplied bad configuration must never silently trigger Auto discovery.
-if (-not $configError) {
+if (-not $configError -and -not $proxyError) {
     try {
         $normalizedProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
         $probeTargetInput = $ProxyProbeTarget
