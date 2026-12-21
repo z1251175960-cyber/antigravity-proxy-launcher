@@ -6075,3 +6075,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 130.0.9 - 2026-12-22
 
 - [Regression / shareable-diagnostic](docs/RELEASE-130.0.9.md): Keep the machine-readable full report available when sharing is not selected.
+
+## 130.0.10 - 2026-12-22
+
+- [Regression / shareable-diagnostic](docs/RELEASE-130.0.10.md): Verify a real failed TLS request remains useful without disclosing the local endpoint.

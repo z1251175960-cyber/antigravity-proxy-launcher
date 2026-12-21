@@ -84,3 +84,14 @@ Scenario 'Keep the machine-readable full report available when sharing is not se
     Equal $r.endpointHost 'oauth2.googleapis.com'
     Equal $r.processState 'skipped'
 }
+
+Scenario 'Verify a real failed TLS request remains useful without disclosing the local endpoint' {
+    $t = Start-LoopbackFixture -Scheme https
+    try {
+        $raw = & $cmd -Shareable -Route Direct -EndpointUrl $t.Candidate.Uri.AbsoluteUri
+        $r = $raw | ConvertFrom-Json
+        Equal $r.routeVerdict 'direct_only_failed'
+        Equal $r.endpointResults[0].attempted $true
+        Check ("$raw" -notmatch '127\.0\.0\.1|endpointPort|selectedProxy')
+    } finally { Stop-LoopbackFixture $t }
+}
