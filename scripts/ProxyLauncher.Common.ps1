@@ -151,6 +151,7 @@ function Get-LauncherConfigurationErrorContext {
         '^Launcher configuration must be a file' { return 'not_a_file' }
         '^Launcher configuration must be a JSON object' { return 'expected_object' }
         '^Invalid launcher configuration: malformed JSON' { return 'invalid_json' }
+        '^Invalid launcher configuration: invalid Unicode' { return 'invalid_encoding' }
         '^Launcher configuration not found' { return 'missing_configuration' }
         '^Invalid launcher configuration: duplicate field' { return 'duplicate_field' }
         '(?i)unknown launcher configuration field' { return 'unknown_field' }
@@ -330,7 +331,10 @@ function Read-LauncherConfig {
     }
     if ($item -isnot [IO.FileInfo]) { throw 'Launcher configuration must be a file.' }
     try { $raw = Read-BoundedTextFile -Path $Path }
-    catch { throw 'Invalid launcher configuration: cannot read file within the size limit.' }
+    catch {
+        if ($_.Exception.Message -match 'invalid Unicode') { throw 'Invalid launcher configuration: invalid Unicode.' }
+        throw 'Invalid launcher configuration: cannot read file within the size limit.'
+    }
     if ([string]::IsNullOrWhiteSpace($raw)) { throw 'Launcher configuration is empty.' }
     if (-not $raw.TrimStart().StartsWith('{')) { throw 'Launcher configuration must be a JSON object.' }
     $inputConfig = ConvertFrom-LauncherSettingsJson $raw

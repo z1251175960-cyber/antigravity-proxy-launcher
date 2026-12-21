@@ -4611,3 +4611,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 94.0.3 - 2026-12-22
 
 - [Change / config-issues](docs/RELEASE-94.0.3.md): Separate incomplete JSON from filesystem errors.
+
+## 94.0.4 - 2026-12-22
+
+- [Change / config-issues](docs/RELEASE-94.0.4.md): Detect a damaged Unicode input before JSON tokenization.

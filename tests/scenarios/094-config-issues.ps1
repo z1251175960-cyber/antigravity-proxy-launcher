@@ -23,3 +23,8 @@ Scenario 'Separate incomplete JSON from filesystem errors' {
     [IO.File]::WriteAllText($path,'{"AppPath":"private-fixture"')
     Assert-ConfigIssue 'invalid_json'
 }
+
+Scenario 'Detect a damaged Unicode input before JSON tokenization' {
+    [IO.File]::WriteAllBytes($path,[byte[]]@(0xff,0xfe,0x7b))
+    Assert-ConfigIssue 'invalid_encoding'
+}
