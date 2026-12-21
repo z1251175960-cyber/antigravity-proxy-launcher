@@ -71,3 +71,10 @@ Scenario 'Do not hide an invalid profile by overriding the same field on the com
     Equal $r.configErrorContext 'no_proxy_source'
     Equal $r.selectionAttempts 0
 }
+
+Scenario 'Distinguish explicit inheritance changes in an offline comparison' {
+    $null = Select-Rules '{"NoProxySource":"Windows"}'
+    $r = Compare-LauncherConfigProfiles -ComparePath $file
+    Equal $r.changedFields @('NoProxySource')
+    Equal $r.onlySuppliedInComparison @('NoProxySource')
+}
