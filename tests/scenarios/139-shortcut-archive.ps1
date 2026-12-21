@@ -71,3 +71,11 @@ Scenario 'Reject a directory named like a shortcut before asking the shell to op
     Reject { Archive-Link folder.lnk } 'regular'
     Check ([IO.Directory]::Exists($folder))
 }
+
+Scenario 'Make repeated archival removal idempotent and retain the first backup' {
+    $p = Own-Link repeat.lnk
+    $null = Archive-Link repeat.lnk
+    $next = Archive-Link repeat.lnk
+    Equal $next.action 'none'
+    Equal $next.backups @(($p+'.bak'))
+}
