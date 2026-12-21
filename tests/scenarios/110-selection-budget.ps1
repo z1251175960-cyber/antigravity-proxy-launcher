@@ -1,0 +1,36 @@
+# Share a scheduling deadline between Auto selection and its optional report
+
+function Timed-Selection([int[]]$Steps,[int]$Success=0,[int]$Max=3,[switch]$Report,[switch]$Direct) {
+    $queue = [Collections.Generic.Queue[int]]::new()
+    foreach ($s in $Steps) { $queue.Enqueue($s) }
+    $costs = [Collections.Generic.List[int]]::new()
+    $clocks = [Collections.Generic.List[object]]::new()
+    function Get-DiscoveryStepTimeout($Clock,$Budget,$PerProbe) {
+        $clocks.Add($Clock)
+        if ($Budget -ne 600 -or $PerProbe -ne 450) { throw 'Wrong limits.' }
+        $queue.Dequeue()
+    }
+    function Get-ProxyCandidates {
+        foreach ($i in 1..3) { New-ProxyCandidate ('localhost:'+(12000+$i)) fixture }
+    }
+    function Get-ProxyListenerValidation($Candidate,$TimeoutMilliseconds) {
+        $costs.Add($TimeoutMilliseconds)
+        $ok = $Candidate.Port -eq $Success
+        [pscustomobject]@{
+            Ok=$ok; Protocol='http'; TransportScheme='http'; ProtocolCode='ok'
+            ProtocolStatusCode=200; Reason='fixture'; Detail='fixture'
+            OwnerProcessId=10; OwnerProcessName='mihomo'; OwnerPathVerified=$true; ListenerCount=1
+        }
+    }
+    $proxyArg = if ($Direct) { 'localhost:12001' } else { 'Auto' }
+    $r = Resolve-LocalProxy -Proxy $proxyArg -DiscoveryBudgetMilliseconds 600 -TimeoutMilliseconds 450 -DiscoveryMaxCandidates $Max -IncludeDiscoveryReport:$Report -AsResult
+    [pscustomobject]@{Result=$r; Costs=$costs.ToArray(); Clocks=$clocks.ToArray(); Report=$r.DiscoveryReport}
+}
+
+Scenario 'Do not start a candidate after inventory consumes the entire scheduling allowance' {
+    $s = Timed-Selection @(0)
+    Equal $s.Costs @()
+    Equal $s.Result.BudgetExhausted $true
+    Equal $s.Result.SelectionAttempts 0
+    Equal (Get-LauncherErrorCode $s.Result.Error) 'discovery_budget_exhausted'
+}

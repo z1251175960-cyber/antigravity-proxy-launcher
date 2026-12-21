@@ -125,6 +125,7 @@ function Get-LauncherErrorCode {
 
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
     switch -Regex ($Message) {
+        '^Discovery budget exhausted' { return 'discovery_budget_exhausted' }
         '^DiscoveryMaxCandidates reached' { return 'discovery_limit_reached' }
         '^No verified local proxy listener found' { return 'proxy_not_found' }
         '^Proxy listener is not reachable|^Proxy listener validation failed' { return 'proxy_listener_invalid' }
@@ -1402,6 +1403,7 @@ function Resolve-LocalProxy {
         [switch]$AsResult,
         [switch]$IncludeDiscoveryReport,
         [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
+        [ValidateScript({ $_ -eq 0 -or ($_ -ge 100 -and $_ -le 120000) })] [int]$DiscoveryBudgetMilliseconds = 0,
         [ValidateRange(1, 1024)] [int]$DiscoveryMaxCandidates = 256
     )
 
@@ -1417,8 +1419,10 @@ function Resolve-LocalProxy {
         DiscoveryReport = $null
         SelectionAttempts = 0
         CandidateLimitReached = $false
+        BudgetExhausted = $false
     }
     $observed = @{}
+    $discoveryClock = $null
     $explicit = $Proxy -ne 'Auto'
     if ($explicit) {
         $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
@@ -1444,14 +1448,17 @@ function Resolve-LocalProxy {
         $result.Validation = $validation
         if ($validation.Ok) { $result.Candidate = $candidate }
     } else {
+        $discoveryClock = [Diagnostics.Stopwatch]::StartNew()
         $candidates = @(Get-ProxyCandidates -DiscoverySource $DiscoverySource)
         foreach ($candidate in $candidates) {
             if ($result.SelectionAttempts -ge $DiscoveryMaxCandidates) {
                 $result.CandidateLimitReached = $true
                 break
             }
+            $step = Get-DiscoveryStepTimeout $discoveryClock $DiscoveryBudgetMilliseconds $TimeoutMilliseconds
+            if (-not $step) { $result.BudgetExhausted = $true; break }
             $result.SelectionAttempts++
-            $validation = Get-ProxyListenerValidation -Candidate $candidate @probe
+            $validation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $step -ConnectTarget $probe.ConnectTarget
             $observed[(Get-ProxyCandidateIdentity $candidate)] = $validation
             if ($validation.Ok) {
                 $result.Candidate = $candidate
@@ -1459,7 +1466,9 @@ function Resolve-LocalProxy {
                 break
             }
         }
-        if ($result.CandidateLimitReached) {
+        if ($result.BudgetExhausted) {
+            $result.Error = 'Discovery budget exhausted. Select a source or increase DiscoveryBudgetMilliseconds.'
+        } elseif ($result.CandidateLimitReached) {
             $result.Error = 'DiscoveryMaxCandidates reached before a verified proxy was found. Select a source or increase the candidate limit.'
         } elseif (-not $result.Candidate) {
             $result.Error = 'No verified local proxy listener found. Start Clash/v2rayN/Mihomo and retry, or pass -Proxy explicitly.'
@@ -1469,7 +1478,7 @@ function Resolve-LocalProxy {
     if ($IncludeDiscoveryReport) {
         # Only reuse observations from this call with the same budget/target.
         # Protocol-only checks must never stand in for local owner checks.
-        $reportOptions = @{ DiscoverySource = $DiscoverySource; Observed = $observed; MaxCandidates = $DiscoveryMaxCandidates }
+        $reportOptions = @{ DiscoveryClock = $discoveryClock; DiscoveryBudgetMilliseconds = $DiscoveryBudgetMilliseconds; DiscoverySource = $DiscoverySource; Observed = $observed; MaxCandidates = $DiscoveryMaxCandidates }
         if (-not $explicit) { $reportOptions.Candidates = $candidates }
         try { $result.DiscoveryReport = Get-ProxyDiscoveryReport @probe @reportOptions }
         catch { $result.DiscoveryReport = [pscustomobject]@{ error = 'Proxy discovery report failed.'; attempts = @() } }

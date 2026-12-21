@@ -5239,3 +5239,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 109.0.10 - 2026-12-22
 
 - [Regression / report-budget](docs/RELEASE-109.0.10.md): Reject unsupported scheduling intervals without starting discovery.
+
+## 110.0.1 - 2026-12-22
+
+- [Change / selection-budget](docs/RELEASE-110.0.1.md): Share a scheduling deadline between Auto selection and its optional report. Do not start a candidate after inventory consumes the entire scheduling allowance.
