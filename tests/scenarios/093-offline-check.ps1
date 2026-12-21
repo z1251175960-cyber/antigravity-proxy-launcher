@@ -46,3 +46,10 @@ Scenario 'Check explicit remote permission without displaying the address or tar
     Equal $r.valid $true
     Equal $r.proxyTransportScheme 'https'
 }
+
+Scenario 'Do not emit unrecognized property names or values on parser errors' {
+    $r = Inspect-Profile '{"private-fixture":"private-fixture"}'
+    Equal $r.valid $false
+    Equal $r.errorContext 'unknown_field'
+    Equal $r.suppliedFields @()
+}
