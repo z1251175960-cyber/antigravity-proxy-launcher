@@ -32,3 +32,7 @@ Scenario 'Keep the existing authentication-required code without attempting logi
 Scenario 'Classify a private unoffered method without echoing response data' {
     Probe-Method @(5, 128) 'method_not_offered' 'socks5_handshake_rejected'
 }
+
+Scenario 'Mark a short greeting incomplete instead of treating it as an authentication response' {
+    Probe-Method @(5) 'incomplete' 'socks5_handshake_rejected'
+}

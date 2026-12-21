@@ -5539,3 +5539,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 117.0.5 - 2026-12-22
 
 - [Regression / socks-method](docs/RELEASE-117.0.5.md): Classify a private unoffered method without echoing response data.
+
+## 117.0.6 - 2026-12-22
+
+- [Regression / socks-method](docs/RELEASE-117.0.6.md): Mark a short greeting incomplete instead of treating it as an authentication response.
