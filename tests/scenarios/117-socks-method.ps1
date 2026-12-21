@@ -20,3 +20,7 @@ Scenario 'Separate no acceptable method from a generic SOCKS refusal' {
 Scenario 'Check the reply version before interpreting a method byte' {
     Probe-Method @(4, 2) 'wrong_version' 'socks5_handshake_rejected'
 }
+
+Scenario 'Distinguish an unoffered GSSAPI method from a password requirement' {
+    Probe-Method @(5, 1) 'gssapi_not_offered' 'socks5_handshake_rejected'
+}
