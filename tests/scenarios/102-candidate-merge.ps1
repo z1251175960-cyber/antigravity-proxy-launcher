@@ -64,3 +64,11 @@ Scenario 'Do not reorder interleaved candidate evidence by port or source name' 
     Equal $r[0].Source 'z'
     Equal $r[0].Sources @('z','b')
 }
+
+Scenario 'Preserve caller metadata on the first occurrence without aliasing its label array' {
+    $a = Endpoint one
+    $a | Add-Member NoteProperty observed 42
+    $r = Merge-ProxyCandidates @($a,(Endpoint two))
+    Equal $r.observed 42
+    Check (-not [object]::ReferenceEquals($a.Sources,$r.Sources))
+}

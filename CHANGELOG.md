@@ -4951,3 +4951,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 102.0.8 - 2026-12-22
 
 - [Regression / candidate-merge](docs/RELEASE-102.0.8.md): Do not reorder interleaved candidate evidence by port or source name.
+
+## 102.0.9 - 2026-12-22
+
+- [Regression / candidate-merge](docs/RELEASE-102.0.9.md): Preserve caller metadata on the first occurrence without aliasing its label array.
