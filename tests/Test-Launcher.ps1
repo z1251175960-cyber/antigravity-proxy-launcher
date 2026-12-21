@@ -263,15 +263,7 @@ Assert ($noProxyTokens.Count -eq 4 -and $noProxyTokens[0] -eq 'EXAMPLE.test') 'N
 $orderedNoProxyA = @(ConvertTo-DeterministicNoProxyTokens -Values @('EXAMPLE.test,localhost', '127.0.0.1;example.test'))
 $orderedNoProxyB = @(ConvertTo-DeterministicNoProxyTokens -Values @('example.test;127.0.0.1', 'localhost,EXAMPLE.test'))
 Assert (($orderedNoProxyA -join ',') -ceq ($orderedNoProxyB -join ',') -and $orderedNoProxyA.Count -eq 3) 'NO_PROXY normalization must be deterministic'
-$installScript = Join-Path $root 'scripts\install-auto.ps1'
-$installPreview = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $installScript -WhatIf 2>&1
-Assert ($LASTEXITCODE -eq 0 -and ($installPreview -join "`n") -match 'What if') 'shortcut WhatIf must not require Antigravity'
-$shortcutMetadataScript = Join-Path $root 'scripts\Get-ShortcutMetadata.ps1'
-$shortcutMetadata = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $shortcutMetadataScript -AsJson | ConvertFrom-Json
-Assert ($null -ne $shortcutMetadata.exists -and $shortcutMetadata.shortcutPath) 'shortcut metadata report'
-$uninstallScript = Join-Path $root 'scripts\uninstall-auto.ps1'
-$uninstallPreview = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $uninstallScript -WhatIf -AsJson | ConvertFrom-Json
-Assert ($uninstallPreview.action -in @('none', 'would_remove') -and $uninstallPreview.shortcutPath) 'structured shortcut removal preview'
+& (Join-Path $PSScriptRoot 'Test-Shortcuts.ps1')
 $workflowScript = Join-Path $root 'scripts\Test-Workflow.ps1'
 $workflowCheck = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $workflowScript | ConvertFrom-Json
 Assert ($workflowCheck.valid -and $workflowCheck.dynamicShellExpression -eq $false) 'static workflow check'

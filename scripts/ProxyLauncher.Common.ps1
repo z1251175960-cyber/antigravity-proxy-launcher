@@ -174,7 +174,7 @@ function Find-AntigravityPath {
     param([string]$ExplicitPath = '')
 
     if ($ExplicitPath) {
-        if (-not [IO.Path]::IsPathRooted($ExplicitPath)) {
+        if ($ExplicitPath -notmatch '^(?:[A-Za-z]:[\\/]|\\\\[^\\]+\\[^\\]+\\)') {
             throw 'AppPath must be an absolute path to Antigravity.exe.'
         }
         if ([IO.Path]::GetFileName($ExplicitPath) -ine 'Antigravity.exe') {
@@ -1220,10 +1220,43 @@ function Get-DesktopShortcutPath {
 
     if ([string]::IsNullOrWhiteSpace($ShortcutName) -or [IO.Path]::IsPathRooted($ShortcutName) -or
         $ShortcutName -match '[\\/]' -or $ShortcutName -notmatch '(?i)\.lnk$' -or
-        $ShortcutName -match '[<>:"|?*]') {
+        $ShortcutName -match '[<>:"|?*\x00-\x1f]' -or
+        $ShortcutName -match '^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)' -or
+        [string]::IsNullOrWhiteSpace([IO.Path]::GetFileNameWithoutExtension($ShortcutName))) {
         throw 'ShortcutName must be a relative .lnk filename without path separators or invalid Windows filename characters.'
     }
     return Join-Path ([Environment]::GetFolderPath('Desktop')) $ShortcutName
+}
+
+function Get-AutoShortcutArguments {
+    param(
+        [Parameter(Mandatory)] [string]$Launcher,
+        [string]$AppPath = ''
+    )
+
+    $tokens = @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $Launcher, '-Proxy', 'Auto')
+    if ($AppPath) { $tokens += @('-AppPath', $AppPath) }
+    return Join-WindowsCommandLineArguments -ArgumentList $tokens
+}
+
+function Test-AutoShortcutOwnership {
+    param(
+        [Parameter(Mandatory)] $Shortcut,
+        [Parameter(Mandatory)] [string]$Launcher
+    )
+
+    # A filename substring in another command is not proof of ownership.
+    $target = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $comparison = [StringComparison]::OrdinalIgnoreCase
+    if (-not $target.Equals([string]$Shortcut.TargetPath, $comparison)) { return $false }
+    $expected = Get-AutoShortcutArguments -Launcher $Launcher
+    $actual = [string]$Shortcut.Arguments
+    if ($actual.Equals($expected, $comparison)) { return $true } # original shortcut
+    $prefix = $expected + ' -AppPath '
+    if (-not $actual.StartsWith($prefix, $comparison)) { return $false }
+    $path = $actual.Substring($prefix.Length).Trim('"')
+    if ($path -notmatch '^(?:[a-z]:\\|\\\\[^\\]+\\[^\\]+\\)(?:[^\\:"<>|?*\x00-\x1f]+\\)*Antigravity\.exe\z') { return $false }
+    return $actual.Equals((Get-AutoShortcutArguments -Launcher $Launcher -AppPath $path), $comparison)
 }
 
 function ConvertFrom-LauncherArgumentsJson {

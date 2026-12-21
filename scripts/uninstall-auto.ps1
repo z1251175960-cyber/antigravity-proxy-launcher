@@ -22,7 +22,8 @@ if (-not (Test-Path -LiteralPath $shortcut)) {
 
 $wsh = New-Object -ComObject WScript.Shell
 $existing = $wsh.CreateShortcut($shortcut)
-if ($existing.Arguments -notlike '*Start-AntigravityWithCurrentProxy.ps1*') {
+$launcher = Join-Path $PSScriptRoot 'Start-AntigravityWithCurrentProxy.ps1'
+if (-not (Test-AutoShortcutOwnership -Shortcut $existing -Launcher $launcher)) {
     throw "Refusing to remove a shortcut not created by this project: $shortcut"
 }
 $result.ownedByProject = $true

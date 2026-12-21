@@ -19,6 +19,7 @@ if ($result.exists) {
     $item = $wsh.CreateShortcut($shortcut)
     $result.targetPath = $item.TargetPath
     $result.argumentsPresent = [bool]$item.Arguments
-    $result.ownedByProject = $item.Arguments -like '*Start-AntigravityWithCurrentProxy.ps1*'
+    $launcher = Join-Path $PSScriptRoot 'Start-AntigravityWithCurrentProxy.ps1'
+    $result.ownedByProject = Test-AutoShortcutOwnership -Shortcut $item -Launcher $launcher
 }
 if ($AsJson) { $result | ConvertTo-Json -Depth 3 } else { [pscustomobject]$result | Format-List }
