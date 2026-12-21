@@ -81,3 +81,13 @@ Scenario 'Ignore noncanonical numbered backups and preserve wildcard-like names 
     Equal $r.backupCount 1
     Equal $r.backupDetails[0].index 1
 }
+
+Scenario 'Provide a fresh content hash after an equal-length file replacement' {
+    $t = Target 'changed'
+    [IO.File]::WriteAllText(($t+'.bak'),'AAAA')
+    $old = (Details 'changed').backupDetails[0]
+    [IO.File]::WriteAllText(($t+'.bak'),'BBBB')
+    $new = (Details 'changed').backupDetails[0]
+    Equal $old.bytes $new.bytes
+    Check ($old.sha256 -cne $new.sha256)
+}
