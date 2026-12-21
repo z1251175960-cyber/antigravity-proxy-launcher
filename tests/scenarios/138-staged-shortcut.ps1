@@ -49,3 +49,11 @@ Scenario 'Protect the original backup when replacing a second time' {
     Equal $second.backupPath ($p+'.bak.1')
     Equal (Get-FileHash -LiteralPath $first.backupPath).Hash $hash
 }
+
+Scenario 'Keep an unknown prior file recoverable even if it was not a readable shortcut' {
+    $p = Join-Path $temp 'legacy.lnk'
+    [IO.File]::WriteAllText($p,'previous fixture')
+    $r = Install-Fresh legacy.lnk -Replace
+    Equal ([IO.File]::ReadAllText($r.backupPath)) 'previous fixture'
+    Equal $r.verified $true
+}
