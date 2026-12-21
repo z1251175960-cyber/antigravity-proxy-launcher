@@ -21,3 +21,9 @@ Scenario 'Hide a missing configuration filename while retaining its context' {
     Equal $r.configErrorContext 'missing_configuration'
     Equal $r.proxyErrorCode $null
 }
+
+Scenario 'Do not include explicit remote hostnames or bypass tokens in rejected status' {
+    $r = Summary-Status @{NoConfig=$true;Proxy='private-fixture.invalid:8080';AdditionalNoProxy='private-fixture.test';ChromiumBypassList='private-fixture';SkipAppCheck=$true}
+    Equal $r.proxyErrorCode 'proxy_url_invalid'
+    Check (-not $r.PSObject.Properties['chromiumBypassList'])
+}
