@@ -20,3 +20,8 @@ Scenario 'Ignore invalid system IDs before issuing process queries' {
     function Get-Process { throw 'should not run' }
     foreach ($id in 0,-1) { Equal (Get-ProxyOwnerEvidence $id).Reason 'process_not_found' }
 }
+
+Scenario 'Distinguish a process that disappeared from an ambiguous result set' {
+    Equal (Evidence @()).Reason 'process_not_found'
+    Equal (Evidence @((Record),(Record))).Reason 'process_ambiguous'
+}
