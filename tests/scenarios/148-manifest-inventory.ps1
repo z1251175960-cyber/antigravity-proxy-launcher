@@ -54,3 +54,12 @@ Scenario 'Include zero-byte source files with the correct empty digest' {
     Equal $r.files[1].bytes 0
     Equal $r.files[1].sha256 'E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855'
 }
+
+Scenario 'Read literal binary content without newline or text conversion' {
+    $dir = Sample-Tree @('binary[01]')
+    $path = Join-Path $dir 'binary[01]'
+    [IO.File]::WriteAllBytes($path,[byte[]]@(0,255,13,10,1))
+    $r = & $generate -Root $dir | ConvertFrom-Json
+    Equal $r.files[1].bytes 5
+    Equal $r.files[1].sha256 (Get-FileHash -LiteralPath $path).Hash
+}
