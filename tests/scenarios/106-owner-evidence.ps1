@@ -25,3 +25,11 @@ Scenario 'Distinguish a process that disappeared from an ambiguous result set' {
     Equal (Evidence @()).Reason 'process_not_found'
     Equal (Evidence @((Record),(Record))).Reason 'process_ambiguous'
 }
+
+Scenario 'Refuse a process record belonging to a different PID' {
+    $x = Record
+    $x.Id = 31
+    $e = Evidence $x
+    Equal $e.Reason 'process_id_mismatch'
+    Equal $e.Recognized $false
+}

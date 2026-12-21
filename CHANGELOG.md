@@ -5091,3 +5091,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 106.0.3 - 2026-12-22
 
 - [Regression / owner-evidence](docs/RELEASE-106.0.3.md): Distinguish a process that disappeared from an ambiguous result set.
+
+## 106.0.4 - 2026-12-22
+
+- [Regression / owner-evidence](docs/RELEASE-106.0.4.md): Refuse a process record belonging to a different PID.
