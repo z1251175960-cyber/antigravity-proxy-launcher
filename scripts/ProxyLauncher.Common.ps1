@@ -233,6 +233,7 @@ function Get-LauncherConfigurationErrorContext {
         '(?i)ProxyProbeTarget' { return 'probe_target' }
         '(?i)ChromiumBypassList' { return 'bypass_list' }
         '(?i)Proxy URL|proxy scheme|proxy credentials|field Proxy\b|^Only a local proxy' { return 'proxy_value' }
+        '^Configuration field NoProxySource' { return 'no_proxy_source' }
         '^Configuration field AdditionalNoProxy' { return 'additional_no_proxy' }
         '(?i)Configuration field' { return 'field_type_or_range' }
         '(?i)empty' { return 'empty_configuration' }
@@ -401,6 +402,16 @@ function ConvertFrom-LauncherSettingsJson {
     return $fields
 }
 
+function ConvertTo-LauncherChoice {
+    param([string]$Field, $Value, [string[]]$Choices)
+    if ($Value -is [string]) {
+        foreach ($choice in $Choices) {
+            if ([StringComparer]::OrdinalIgnoreCase.Equals($choice,$Value)) { return $choice }
+        }
+    }
+    throw "Configuration field $Field must be one of: $($Choices -join ', ')."
+}
+
 function Read-LauncherConfig {
     [CmdletBinding()]
     param([string]$Path, [switch]$Required, [switch]$AsSnapshot)
@@ -412,6 +423,7 @@ function Read-LauncherConfig {
         Arguments            = ''
         ArgumentList         = $null
         AdditionalNoProxy    = ''
+        NoProxySource        = 'All'
         StartupTimeoutSeconds = 20
         ProxyTimeoutMilliseconds = 1500
         ProxyProbeTarget     = 'www.googleapis.com:443'
@@ -475,6 +487,7 @@ function Read-LauncherConfig {
     }
     if ($defaults.AdditionalNoProxy -isnot [string]) { throw 'Configuration field AdditionalNoProxy must be a string.' }
     $defaults.AdditionalNoProxy = ConvertTo-AdditionalNoProxy $defaults.AdditionalNoProxy
+    $defaults.NoProxySource = ConvertTo-LauncherChoice 'NoProxySource' $defaults.NoProxySource @('All','Process','Windows','None')
     if ($defaults.ChromiumBypassList -isnot [string]) { throw 'Configuration field ChromiumBypassList must be a string.' }
     $defaults.ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $defaults.ChromiumBypassList
     foreach ($name in 'StartupTimeoutSeconds', 'ProxyTimeoutMilliseconds') {
@@ -522,6 +535,7 @@ function Get-LauncherConfigurationHint {
         'proxy_timeout_range' { return 'Set ProxyTimeoutMilliseconds to 100 through 10000 milliseconds.' }
         'proxy_value' { return 'Use Auto or a local host with an explicit port, without credentials or a URL path.' }
         'probe_target' { return 'Use host:port or [IPv6]:port without a scheme, path or credentials.' }
+        'no_proxy_source' { return 'Choose All, Process, Windows or None for NoProxySource.' }
         'additional_no_proxy' { return 'Use a string with comma-separated host rules and no URL, credentials or control characters.' }
         'bypass_list' { return 'Supply at least one bypass rule; separate rules with commas or semicolons and omit control characters.' }
         default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
@@ -559,6 +573,7 @@ function Get-LauncherConfigCheck {
         suppliedFields = @()
         warningCodes = @()
         warningDetails = @()
+        noProxySource = $null
         additionalNoProxyCount = $null
         arguments = $null
         hint = $null
@@ -572,6 +587,7 @@ function Get-LauncherConfigCheck {
         $cfg = $snapshot.config
         $result.source = $snapshot.source
         $result.suppliedFields = $snapshot.suppliedFields
+        $result.noProxySource = $cfg.NoProxySource
         if ($cfg.Proxy -ieq 'Auto') {
             $result.proxySelection = 'auto'
         } else {
