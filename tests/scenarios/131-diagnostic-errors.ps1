@@ -34,3 +34,8 @@ Scenario 'Classify an under-budget preflight as a proxy timeout input error' {
     $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -ProxyTimeoutMilliseconds 99
     Check-InputError $raw $LASTEXITCODE 'timeout_invalid'
 }
+
+Scenario 'Classify an excessive probe timeout without calling discovery' {
+    $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -ProxyTimeoutMilliseconds 10001
+    Check-InputError $raw $LASTEXITCODE 'timeout_invalid'
+}
