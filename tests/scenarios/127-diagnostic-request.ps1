@@ -49,3 +49,9 @@ Scenario 'Omit fragments while preserving query encoding in the private stdin pa
     Equal $b[0] ([byte]117)
     Equal ([Text.Encoding]::UTF8.GetString($b)) ('url = "https://example.test/path?text=a%20b"'+[char]10)
 }
+
+Scenario 'Recheck callers that supply a Uri object directly to the request builder' {
+    Reject { ConvertTo-CurlRequestBytes ([uri]'http://example.test/private-fixture') } 'HTTPS'
+    Reject { ConvertTo-CurlRequestBytes ([uri]'https://private-fixture@example.test') } 'HTTPS'
+    Reject { New-DiagnosticCurlArguments -ProxyUrl 'http://private-fixture@localhost:80' } 'credentials'
+}

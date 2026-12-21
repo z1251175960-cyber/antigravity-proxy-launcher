@@ -5943,3 +5943,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 127.0.6 - 2026-12-22
 
 - [Regression / diagnostic-request](docs/RELEASE-127.0.6.md): Omit fragments while preserving query encoding in the private stdin payload.
+
+## 127.0.7 - 2026-12-22
+
+- [Regression / diagnostic-request](docs/RELEASE-127.0.7.md): Recheck callers that supply a Uri object directly to the request builder.
