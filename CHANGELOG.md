@@ -4739,3 +4739,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 97.0.5 - 2026-12-22
 
 - [Change / configuration-guidance](docs/RELEASE-97.0.5.md): Explain the difference between unknown keys and duplicate keys.
+
+## 97.0.6 - 2026-12-22
+
+- [Change / configuration-guidance](docs/RELEASE-97.0.6.md): Identify the supported schema without copying a submitted value.

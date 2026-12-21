@@ -414,6 +414,8 @@ function Get-LauncherConfigurationHint {
         'invalid_json' { return 'Use double quotes, no comments or trailing commas, and string arrays only for ArgumentList.' }
         'unknown_field' { return 'Compare property names with launcher.example.json; ArgumentList is also supported.' }
         'duplicate_field' { return 'Remove duplicate properties, including names differing only by case.' }
+        'schema_type' { return 'Use an integer for SchemaVersion, not a quoted string.' }
+        'schema_version' { return 'Use a compatible launcher or migrate the profile to SchemaVersion 1.' }
         default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
     }
 }

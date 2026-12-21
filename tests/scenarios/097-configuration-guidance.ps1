@@ -38,3 +38,9 @@ Scenario 'Explain the difference between unknown keys and duplicate keys' {
     Assert-Guide 'duplicate_field' 'duplicate'
     Check ((Get-LauncherConfigurationHint 'unknown_field') -ne (Get-LauncherConfigurationHint other))
 }
+
+Scenario 'Identify the supported schema without copying a submitted value' {
+    [IO.File]::WriteAllText($file,'{"SchemaVersion":33}')
+    Assert-Guide 'schema_version' 'SchemaVersion 1'
+    Check ((Get-LauncherConfigurationHint 'schema_type') -ne (Get-LauncherConfigurationHint other))
+}
