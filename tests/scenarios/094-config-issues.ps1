@@ -55,3 +55,8 @@ Scenario 'Distinguish a proxy probe range error from a network timeout' {
     [IO.File]::WriteAllText($path,'{"ProxyTimeoutMilliseconds":99}')
     Assert-ConfigIssue 'proxy_timeout_range'
 }
+
+Scenario 'Differentiate an invalid schema type from a newer schema revision' {
+    [IO.File]::WriteAllText($path,'{"SchemaVersion":"private-fixture"}')
+    Assert-ConfigIssue 'schema_type'
+}
