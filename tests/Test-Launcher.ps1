@@ -148,13 +148,15 @@ Assert ($safeShortcut -eq (Join-Path ([Environment]::GetFolderPath('Desktop')) '
 $shortcutNameRejected = $false
 try { Get-DesktopShortcutPath -ShortcutName '..\outside.lnk' | Out-Null } catch { $shortcutNameRejected = $true }
 Assert $shortcutNameRejected 'shortcut path traversal must be rejected'
+& (Join-Path $PSScriptRoot 'Test-Discovery.ps1')
 $netstatFixture = ConvertFrom-NetstatListenerLine -Line '  TCP    127.0.0.1:7897      0.0.0.0:0      LISTENING       1234'
 Assert ($netstatFixture.LocalAddress -eq '127.0.0.1' -and $netstatFixture.LocalPort -eq 7897 -and $netstatFixture.OwningProcess -eq 1234) 'netstat listener fallback parsing'
 $netstatV6Fixture = ConvertFrom-NetstatListenerLine -Line '  TCPv6  [::1]:7898        [::]:0         LISTENING       2345'
 Assert ($netstatV6Fixture.LocalAddress -eq '::1' -and $netstatV6Fixture.LocalPort -eq 7898 -and $netstatV6Fixture.OwningProcess -eq 2345) 'netstat IPv6 listener fallback parsing'
 $netstatInvalid = ConvertFrom-NetstatListenerLine -Line '  UDP    127.0.0.1:7897      *:*'
 Assert ($null -eq $netstatInvalid) 'netstat parser must reject non-TCP rows'
-$netstatLocalized = ConvertFrom-NetstatListenerLine -Line '  TCP    127.0.0.1:7899      0.0.0.0:0      正在侦听       12'
+$localizedState = -join [char[]](0x6b63,0x5728,0x4fa6,0x542c)
+$netstatLocalized = ConvertFrom-NetstatListenerLine -Line "  TCP    127.0.0.1:7899      0.0.0.0:0      $localizedState       12"
 Assert ($netstatLocalized.LocalPort -eq 7899 -and $netstatLocalized.OwningProcess -eq 12) 'localized netstat LISTEN row'
 $netstatWildcardV6 = ConvertFrom-NetstatListenerLine -Line '  TCPv6  [::]:443        [::]:0         LISTENING       7'
 Assert ($netstatWildcardV6.LocalAddress -eq '::' -and $netstatWildcardV6.LocalPort -eq 443) 'wildcard IPv6 netstat row'
@@ -259,7 +261,7 @@ $noProxyTokens = @(ConvertFrom-NoProxyValue -Values @('EXAMPLE.test,example.test
 Assert ($noProxyTokens.Count -eq 4 -and $noProxyTokens[0] -eq 'EXAMPLE.test') 'NO_PROXY separator normalization'
 $orderedNoProxyA = @(ConvertTo-DeterministicNoProxyTokens -Values @('EXAMPLE.test,localhost', '127.0.0.1;example.test'))
 $orderedNoProxyB = @(ConvertTo-DeterministicNoProxyTokens -Values @('example.test;127.0.0.1', 'localhost,EXAMPLE.test'))
-Assert (($orderedNoProxyA -join ',') -eq ($orderedNoProxyB -join ',') -and $orderedNoProxyA.Count -eq 3) 'NO_PROXY normalization must be deterministic'
+Assert (($orderedNoProxyA -join ',') -ceq ($orderedNoProxyB -join ',') -and $orderedNoProxyA.Count -eq 3) 'NO_PROXY normalization must be deterministic'
 $installScript = Join-Path $root 'scripts\install-auto.ps1'
 $installPreview = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $installScript -WhatIf 2>&1
 Assert ($LASTEXITCODE -eq 0 -and ($installPreview -join "`n") -match 'What if') 'shortcut WhatIf must not require Antigravity'

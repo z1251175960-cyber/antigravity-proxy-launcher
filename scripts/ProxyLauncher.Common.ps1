@@ -625,19 +625,20 @@ function Read-ProxyStatusLine {
 
 function ConvertFrom-NetstatListenerLine {
     [CmdletBinding()]
-    param([Parameter(Mandatory)] [string]$Line)
+    param([Parameter(Mandatory)] [AllowEmptyString()] [string]$Line)
 
-    if ($Line -notmatch '^\s*TCP(?:v6)?\s+(?<local>\S+)\s+\S+\s+(?:LISTENING|LISTEN|正在侦听|侦听)\s+(?<pid>\d+)\s*$') { return $null }
-    $local = $Matches.local
-    $separator = $local.LastIndexOf(':')
-    if ($separator -lt 1) { return $null }
-    $address = $local.Substring(0, $separator).Trim('[', ']')
-    $port = 0
-    if (-not [int]::TryParse($local.Substring($separator + 1), [ref]$port) -or $port -lt 1 -or $port -gt 65535) { return $null }
+    # Use Unicode escapes so a BOM-less script works under legacy code pages.
+    if ($Line -notmatch '^\s*TCP(?:v6)?\s+(?:\[(?<ip>[0-9a-f:.]+)\]|(?<ip>[0-9.]+)):(?<port>[0-9]{1,5})\s+\S+\s+(?:LISTENING|LISTEN|(?:\u6b63\u5728)?\u4fa6\u542c)\s+(?<pid>[0-9]+)\s*$') { return $null }
+    $ownerId = 0
+    $ip = $null
+    $port = [int]$Matches.port
+    if ($port -lt 1 -or $port -gt 65535 -or
+        -not [int]::TryParse($Matches.pid, [ref]$ownerId) -or $ownerId -lt 1 -or
+        -not [Net.IPAddress]::TryParse($Matches.ip, [ref]$ip)) { return $null }
     [pscustomobject]@{
-        LocalAddress = $address
+        LocalAddress = $ip.ToString()
         LocalPort = $port
-        OwningProcess = [int]$Matches.pid
+        OwningProcess = $ownerId
     }
 }
 
@@ -654,41 +655,46 @@ function ConvertFrom-ClashPortValue {
     return $null
 }
 
+function ConvertTo-LocalListenerAddress {
+    param([string]$Address)
+    $ip = $null
+    if (-not [Net.IPAddress]::TryParse($Address, [ref]$ip)) { return $null }
+    if ($ip.IsIPv4MappedToIPv6) { $ip = $ip.MapToIPv4() }
+    if ([Net.IPAddress]::IsLoopback($ip) -or $ip.Equals([Net.IPAddress]::Any) -or $ip.Equals([Net.IPAddress]::IPv6Any)) {
+        return $ip.ToString()
+    }
+    return $null
+}
+
 function Get-LocalTcpListeners {
     [CmdletBinding()]
     param([int]$LocalPort = 0)
 
     try {
-        $rows = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
-            Where-Object {
-                $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1', '::ffff:127.0.0.1') -and
-                ($LocalPort -eq 0 -or $_.LocalPort -eq $LocalPort)
-            } |
-            ForEach-Object {
-                [pscustomobject]@{
-                    LocalAddress = [string]$_.LocalAddress
-                    LocalPort = [int]$_.LocalPort
-                    OwningProcess = [int]$_.OwningProcess
-                }
-            })
-        return $rows
+        $rows = @(Get-NetTCPConnection -State Listen -ErrorAction Stop)
     } catch {
-        Write-Verbose "Get-NetTCPConnection unavailable: $($_.Exception.Message)"
+        Write-Verbose 'Get-NetTCPConnection unavailable; trying netstat.'
+        $netstat = Get-Command netstat.exe -ErrorAction SilentlyContinue
+        if (-not $netstat) { throw 'Neither Get-NetTCPConnection nor netstat.exe is available.' }
+        # -p tcp can omit TCPv6 rows. Parse only TCP listening rows below.
+        $lines = @(& $netstat.Source -ano 2>$null)
+        if ($LASTEXITCODE -ne 0) { throw 'netstat.exe failed to enumerate TCP listeners.' }
+        $rows = foreach ($line in $lines) {
+            $row = ConvertFrom-NetstatListenerLine -Line ([string]$line)
+            if ($row) { $row }
+        }
     }
-
-    $netstat = Get-Command netstat.exe -ErrorAction SilentlyContinue
-    if (-not $netstat) { throw 'Neither Get-NetTCPConnection nor netstat.exe is available.' }
-    $fallback = @(& $netstat.Source -ano -p tcp 2>$null | ForEach-Object {
-        ConvertFrom-NetstatListenerLine -Line ([string]$_)
-    } | Where-Object {
-        $_ -and $_.LocalAddress -in @('127.0.0.1', '0.0.0.0', '::', '::1', '::ffff:127.0.0.1') -and
-        ($LocalPort -eq 0 -or $_.LocalPort -eq $LocalPort)
-    })
-    # An empty listener set is a valid observation (for example immediately
-    # after a proxy exits).  Keep hard failures for a missing netstat command,
-    # but let callers distinguish "no listener" from "API unavailable".
-    if (-not $fallback) { return @() }
-    return $fallback
+    foreach ($row in $rows) {
+        if ($LocalPort -ne 0 -and $row.LocalPort -ne $LocalPort) { continue }
+        $address = ConvertTo-LocalListenerAddress $row.LocalAddress
+        if ($address) {
+            [pscustomobject]@{
+                LocalAddress = $address
+                LocalPort = [int]$row.LocalPort
+                OwningProcess = [int]$row.OwningProcess
+            }
+        }
+    }
 }
 
 function Get-ProxyOwnerEvidence {
@@ -702,15 +708,15 @@ function Get-ProxyOwnerEvidence {
     $path = $null
     try { $path = $process.Path } catch { Write-Verbose "Cannot read executable path for PID ${ProcessId}: $($_.Exception.Message)" }
     $nameMatched = $process.ProcessName -match $script:ProxyProcessNamePattern
-    $pathMatched = if ($path) { [IO.Path]::GetFileNameWithoutExtension($path) -ieq $process.ProcessName } else { $true }
+    $pathMatched = $path -and [IO.Path]::GetFileNameWithoutExtension($path) -ieq $process.ProcessName
     [pscustomobject]@{
         ProcessId = $ProcessId
         ProcessName = $process.ProcessName
         ExecutablePath = $path
         NameMatched = [bool]$nameMatched
         PathMatched = [bool]$pathMatched
-        Recognized = [bool]($nameMatched -and $pathMatched)
-        Reason = if (-not $nameMatched) { 'process_name_not_allowed' } elseif (-not $pathMatched) { 'executable_name_mismatch' } elseif (-not $path) { 'name_allowed_path_unavailable' } else { 'name_and_path_match' }
+        Recognized = [bool]($nameMatched -and (-not $path -or $pathMatched))
+        Reason = if (-not $nameMatched) { 'process_name_not_allowed' } elseif (-not $path) { 'name_allowed_path_unavailable' } elseif (-not $pathMatched) { 'executable_name_mismatch' } else { 'name_and_path_match' }
     }
 }
 
@@ -719,14 +725,14 @@ function ConvertFrom-WindowsProxyServerEntry {
     param([AllowEmptyString()] [string]$Value = '')
 
     $clean = $Value.Trim()
-    if (-not $clean -or $clean -match '[\r\n]') { return $null }
+    if (-not $clean -or $Value -match '[\x00-\x1f\x7f]') { return $null }
     $kind = 'http'
     $proxyValue = $clean
     if ($clean -match '^(?<kind>https?|socks(?:5h?)?)=(?<value>.+)$') {
         $kind = $Matches.kind.ToLowerInvariant()
         $proxyValue = $Matches.value.Trim()
     }
-    if (-not $proxyValue -or $proxyValue -match '[\r\n]') { return $null }
+    if (-not $proxyValue -or $proxyValue.Contains('=')) { return $null }
     if ($proxyValue -notmatch '^[a-z][a-z0-9+.-]*://') {
         $scheme = if ($kind -match '^socks') { 'socks5' } else { $kind }
         $proxyValue = "${scheme}://$proxyValue"
@@ -747,40 +753,43 @@ function Get-ProxyCandidates {
     }
     $settings = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
     $proxyEnabled = $true
-    if ($settings -and $settings.PSObject.Properties.Name -contains 'ProxyEnable') {
+    if ($settings -and $settings.PSObject.Properties['ProxyEnable']) {
         $proxyEnabled = [bool]$settings.ProxyEnable
     }
-    if ($settings -and $proxyEnabled) {
+    if ($settings -and $proxyEnabled -and $settings.PSObject.Properties['ProxyServer']) {
         $raw = [string]$settings.ProxyServer
         if (-not [string]::IsNullOrWhiteSpace($raw)) {
             foreach ($part in ($raw -split ';')) {
                 $entry = ConvertFrom-WindowsProxyServerEntry -Value $part
                 if ($entry) {
                     $candidate = New-ProxyCandidate -Value $entry.Proxy -Source "Windows proxy ($($entry.Kind))"
-                    if ($candidate) { $result += $candidate }
+                    if ($candidate) { $result.Add($candidate) }
                 }
             }
         }
     }
 
-    $configPaths = @(
+    $configPaths = if ($env:APPDATA) { @(
         (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\clash-verge.yaml'),
         (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\config.yaml'),
         (Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev\verge.yaml')
-    ) | Select-Object -Unique
+    ) }
 
     foreach ($path in $configPaths) {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { continue }
         try { $text = Read-BoundedTextFile -Path $path } catch { continue }
+        if ([string]::IsNullOrWhiteSpace($text)) { continue }
         foreach ($key in 'mixed-port', 'port', 'socks-port') {
-            $pattern = '(?m)^\s*' + [regex]::Escape($key) + ':\s*("[0-9]{1,5}"|''[0-9]{1,5}''|[0-9]{1,5})\s*(?:#.*)?$'
+            # Nested server entries also contain "port"; only root-level
+            # Clash listener settings identify a local candidate.
+            $pattern = '(?m)^' + [regex]::Escape($key) + ':[ \t]*("[0-9]{1,5}"|''[0-9]{1,5}''|[0-9]{1,5})[ \t]*(?:#.*)?\r?$'
             $match = [regex]::Match($text, $pattern)
             if ($match.Success) {
                 $port = ConvertFrom-ClashPortValue -Value $match.Groups[1].Value
                 if ($null -eq $port) { continue }
                 $scheme = if ($key -eq 'socks-port') { 'socks5' } else { 'http' }
                 $candidate = New-ProxyCandidate -Value "${scheme}://127.0.0.1:$port" -Source "Clash runtime: $([IO.Path]::GetFileName($path))/$key"
-                if ($candidate) { $result += $candidate }
+                if ($candidate) { $result.Add($candidate) }
             }
         }
     }
@@ -791,20 +800,25 @@ function Get-ProxyCandidates {
     # proxy process; Resolve-LocalProxy still performs the active protocol
     # handshake before accepting one.
     try {
-        $runtimeListeners = @(Get-LocalTcpListeners)
+        $runtimeListeners = @(Get-LocalTcpListeners | Sort-Object LocalPort, LocalAddress, OwningProcess)
         foreach ($listener in $runtimeListeners) {
             $ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $listener.OwningProcess
             if (-not $ownerEvidence.Recognized) { continue }
+            $address = ConvertTo-LocalListenerAddress $listener.LocalAddress
+            if (-not $address) { continue }
+            if ($address -eq '0.0.0.0') { $address = '127.0.0.1' }
+            if ($address -eq '::') { $address = '::1' }
+            if ($address.Contains(':')) { $address = "[$address]" }
             foreach ($scheme in 'http', 'socks5') {
-                $candidate = New-ProxyCandidate -Value "${scheme}://127.0.0.1:$($listener.LocalPort)" -Source "Active listener: $($ownerEvidence.ProcessName)/$($listener.LocalPort)"
-                if ($candidate) { $result += $candidate }
+                $candidate = New-ProxyCandidate -Value "${scheme}://$($address):$($listener.LocalPort)" -Source "Active listener: $($ownerEvidence.ProcessName)/$($listener.LocalPort)"
+                if ($candidate) { $result.Add($candidate) }
             }
         }
     } catch {
         Write-Verbose "Active proxy listener discovery unavailable: $($_.Exception.Message)"
     }
 
-    return Merge-ProxyCandidates -Candidates @($result)
+    return Merge-ProxyCandidates -Candidates $result.ToArray()
 }
 
 function Get-ProxyCandidateIdentity {
@@ -860,6 +874,7 @@ function Get-ProxyListenerValidation {
         OwnerProcessId = $null
         OwnerExecutablePath = $null
         OwnerPathVerified = $false
+        OwnerReason = $null
         ListenerCount = 0
         ListenerAddresses = @()
         Port = $Candidate.Port
@@ -869,57 +884,54 @@ function Get-ProxyListenerValidation {
         $base.Detail = 'Local listener validation only accepts loopback hosts.'
         return [pscustomobject]$base
     }
-    $listeners = @()
+    $destination = ConvertTo-LocalListenerAddress (ConvertTo-ProxyConnectHost -Uri $Candidate.Uri)
+    $wildcard = if ($destination -eq '::1') { '::' } else { '0.0.0.0' }
     try {
-        $listeners = @(Get-LocalTcpListeners -LocalPort $Candidate.Port)
+        $rows = @(Get-LocalTcpListeners -LocalPort $Candidate.Port)
     } catch {
         $base.Reason = 'listener_api_unavailable'
-        $base.Detail = $_.Exception.Message
+        $base.Detail = 'TCP listener enumeration failed.'
         return [pscustomobject]$base
     }
 
+    # A service on ::1 is not evidence for a service on 127.0.0.1. Prefer
+    # exact binds over a wildcard of the same address family.
+    $listeners = @($rows | Where-Object { (ConvertTo-LocalListenerAddress $_.LocalAddress) -eq $destination })
+    if (-not $listeners) {
+        $listeners = @($rows | Where-Object { $_.LocalAddress -eq $wildcard })
+    }
     if (-not $listeners) {
         $base.Reason = 'no_listener'
-        $base.Detail = 'No loopback listener was found on the candidate port.'
+        $base.Detail = 'No listener was found for the candidate address and port.'
         return [pscustomobject]$base
     }
     $base.ListenerCount = @($listeners).Count
     $base.ListenerAddresses = @($listeners | ForEach-Object { $_.LocalAddress } | Select-Object -Unique)
-    $recognizedOwner = $false
-    $lastProtocol = $null
-    foreach ($listener in $listeners) {
-        $ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $listener.OwningProcess
-        if (-not $AllowUnknownOwner -and -not $ownerEvidence.Recognized) {
-            continue
-        }
-        $recognizedOwner = $true
-        $base.OwnerProcessName = $ownerEvidence.ProcessName
-        $base.OwnerProcessId = [int]$listener.OwningProcess
-        $base.OwnerExecutablePath = $ownerEvidence.ExecutablePath
-        $base.OwnerPathVerified = [bool]$ownerEvidence.PathMatched
-        $protocol = Test-ProxyProtocol -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget
-        if ($protocol.Ok) {
-            $base.Ok = $true
-            $base.Reason = 'validated'
-            $base.Detail = $protocol.Detail
-            $base.Protocol = $protocol.Protocol
-            $base.TransportScheme = $protocol.TransportScheme
-            $base.ProtocolCode = $protocol.Code
-            $base.ProtocolStatusCode = $protocol.StatusCode
-            return [pscustomobject]$base
-        }
-        $lastProtocol = $protocol
-        Write-Verbose "Proxy candidate $($Candidate.Uri) failed protocol validation: $($protocol.Detail)"
+    $owners = @($listeners | ForEach-Object { $_.OwningProcess } | Select-Object -Unique)
+    if ($owners.Count -ne 1) {
+        $base.Reason = 'ambiguous_owner'
+        $base.Detail = 'Multiple processes own the matching listener.'
+        return [pscustomobject]$base
     }
-    if (-not $recognizedOwner) {
+    $ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $owners[0]
+    $base.OwnerReason = $ownerEvidence.Reason
+    if (-not $AllowUnknownOwner -and -not $ownerEvidence.Recognized) {
         $base.Reason = 'unrecognized_owner'
-        $base.Detail = 'No listener on the port belongs to a recognized proxy process.'
-    } else {
-        $base.Reason = 'protocol_rejected'
-        $base.ProtocolCode = if ($lastProtocol) { $lastProtocol.Code } else { $null }
-        $base.ProtocolStatusCode = if ($lastProtocol) { $lastProtocol.StatusCode } else { $null }
-        $base.Detail = if ($lastProtocol) { $lastProtocol.Detail } else { 'Proxy protocol validation failed.' }
+        $base.Detail = 'The matching listener does not belong to a recognized proxy process.'
+        return [pscustomobject]$base
     }
+    $base.OwnerProcessName = $ownerEvidence.ProcessName
+    $base.OwnerProcessId = [int]$owners[0]
+    $base.OwnerExecutablePath = $ownerEvidence.ExecutablePath
+    $base.OwnerPathVerified = [bool]$ownerEvidence.PathMatched
+    $protocol = Test-ProxyProtocol -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget
+    $base.Ok = [bool]$protocol.Ok
+    $base.Reason = if ($protocol.Ok) { 'validated' } else { 'protocol_rejected' }
+    $base.Detail = $protocol.Detail
+    $base.Protocol = $protocol.Protocol
+    $base.TransportScheme = $protocol.TransportScheme
+    $base.ProtocolCode = $protocol.Code
+    $base.ProtocolStatusCode = $protocol.StatusCode
     return [pscustomobject]$base
 }
 
@@ -1067,7 +1079,7 @@ function ConvertFrom-WindowsProxyOverride {
 function Get-WindowsProxyBypassValue {
     $settings = Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
     if (-not $settings) { return @() }
-    $override = if ($settings.PSObject.Properties.Name -contains 'ProxyOverride') {
+    $override = if ($settings.PSObject.Properties['ProxyOverride']) {
         [string]$settings.ProxyOverride
     } else {
         ''
@@ -1091,12 +1103,13 @@ function ConvertTo-DeterministicNoProxyTokens {
     [CmdletBinding()]
     param([AllowEmptyCollection()] [string[]]$Values = @())
 
-    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
-    $tokens = New-Object 'System.Collections.Generic.List[string]'
+    $tokens = [Collections.Generic.SortedDictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
     foreach ($value in (ConvertFrom-NoProxyValue -Values $Values)) {
-        if ($seen.Add($value)) { [void]$tokens.Add($value) }
+        if (-not $tokens.ContainsKey($value) -or [StringComparer]::Ordinal.Compare($value, $tokens[$value]) -lt 0) {
+            $tokens[$value] = $value
+        }
     }
-    return @($tokens | Sort-Object @{ Expression = { $_.ToLowerInvariant() } }, @{ Expression = { $_ } })
+    return $tokens.Values
 }
 
 function Get-ProcessNoProxyValue {
