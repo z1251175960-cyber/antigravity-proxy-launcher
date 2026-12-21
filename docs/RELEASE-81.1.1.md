@@ -4,7 +4,7 @@ This release updates the actual Windows launcher, not just the historical mainte
 
 ## For users
 
-Download `antigravity-proxy-launcher-v81.1.1-windows.zip` from the [fork release](https://github.com/z1251175960-cyber/antigravity-proxy-launcher/releases/tag/v81.1.1). Extract it to a stable directory. The [Windows guide](WINDOWS.md) is packaged as `README.md`. Before launching, run:
+Both Windows test jobs passed, but the [tagged release check](https://github.com/z1251175960-cyber/antigravity-proxy-launcher/actions/runs/50758796839) saw a flattened tag in the runner. This tag is retained for audit and was not published as a GitHub Release. Use [v81.1.2](RELEASE-81.1.2.md) instead. To check a local proxy without launching the application:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Get-AntigravityProxyStatus.ps1 -NoConfig -SkipAppCheck -AsJson

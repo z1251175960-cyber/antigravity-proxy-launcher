@@ -18,6 +18,7 @@ Focused tests under `tests/` can also run separately:
 - `Test-Protocols.ps1` and `Test-Resolution.ps1` check actual request bytes, partial replies, deadlines, rejection evidence and handshake counts. A denied raw IPv6 loopback control is reported separately as a skip; application assertions are not swallowed.
 - `Test-Diagnostics.ps1` counts direct requests and proxy CONNECT requests with `NO_PROXY=*`. The test repeats both routes under a UTF-8 console encoding with a BOM to catch Windows PowerShell stdin differences. The plaintext targets deliberately do not complete TLS; no certificate validation is disabled.
 - `Test-Shortcuts.ps1`, `Test-ReleaseManifest.ps1`, `Test-LauncherPackage.ps1` and `Test-WorkflowPolicy.ps1` cover Windows shortcut round-trips, exact UTF-8 bytes, an unpacked Windows package and negative workflow cases.
+- `Test-ReleaseTags.ps1` creates a private temporary Git repository without a remote. It tests a valid annotated tag, missing and stale tags, a flattened tag, an incorrect subject and an alias with a mismatched internal tag name. Run without Git directory or index overrides.
 
 ## Optional live proxy check
 
@@ -37,7 +38,7 @@ $destination = Join-Path $env:TEMP "launcher-$version-manifest.json"
 .\scripts\Test-Release.ps1 -ExpectedVersion $version -RunBothPowerShell -RequireCleanTree -ManifestPath $destination -AsJson
 ```
 
-For a tagged checkout also pass `-VerifyTag -TagName "v$version"`. The tag must be annotated, point at HEAD and have subject `Release vX.Y.Z`. The gate checks Git diffs and cleanliness, workflow policy, the two regression suites, cross-host JSON shape and key values, documentation, and manifest bytes. The Windows workflow verifies the actual tag on tag pushes.
+For a tagged checkout also pass `-VerifyTag -TagName "v$version"`. The tag must be annotated, point at HEAD and have subject `Release vX.Y.Z`. The gate checks Git diffs and cleanliness, workflow policy, the two regression suites, cross-host JSON shape and key values, documentation, and manifest bytes. The Windows workflow verifies HEAD against the event SHA and verifies the actual tag on tag pushes. It requires the internal tag name to equal the release ref and the direct target to be HEAD. `verifiedTagObject` identifies the annotation; `verifiedCommit` identifies its target. Compare those two values with the first and second lines of `git ls-remote origin "refs/tags/v$version" "refs/tags/v$version^{}"` respectively. Do not replace an annotated ref with a commit if checkout fails.
 
 `New-ReleaseManifest.ps1` inventories raw checkout bytes. Its schema-2 `contentSha256` covers the ordered file list; `manifestSha256` in the gate covers the whole serialized file, including the checkout folder name. The default output is compact UTF-8 without BOM, with one LF. `-IncludeGeneratedAtUtc` is for non-deterministic exports only. Use an output path outside the checkout. Different line-ending settings or edits to checkout bytes can change the content digest even at the same commit.
 

@@ -4,7 +4,7 @@ This release updates the actual Windows launcher, not just the historical mainte
 
 ## For users
 
-This tag is retained for audit only. Windows PowerShell 5.1 failed the curl route assertion in [CI](https://github.com/z1251175960-cyber/antigravity-proxy-launcher/actions/runs/50757315091). It was not published as a GitHub Release. Use [v81.1.1](RELEASE-81.1.1.md) instead. Before launching, run:
+This tag is retained for audit only. Windows PowerShell 5.1 failed the curl route assertion in [CI](https://github.com/z1251175960-cyber/antigravity-proxy-launcher/actions/runs/50757315091). It was not published as a GitHub Release. Use [v81.1.2](RELEASE-81.1.2.md) instead. Before launching, run:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Get-AntigravityProxyStatus.ps1 -NoConfig -SkipAppCheck -AsJson
