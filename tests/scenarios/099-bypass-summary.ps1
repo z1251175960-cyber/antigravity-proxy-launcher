@@ -16,3 +16,10 @@ Scenario 'Count loopback defaults separately from the two optional sources' {
     Equal $r.windowsCount 0
     Check ($r.hasLocalhost -and $r.hasLoopbackIpv4 -and $r.hasLoopbackIpv6)
 }
+
+Scenario 'Detect a literal inherited wildcard as a broad bypass indication' {
+    $r = With-Bypass 'example.test,*,*'
+    Equal $r.hasWildcard $true
+    Equal $r.inheritedCount 2
+    Equal $r.count 5
+}

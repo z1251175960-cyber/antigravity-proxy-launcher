@@ -4803,3 +4803,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 99.0.1 - 2026-12-22
 
 - [Change / bypass-summary](docs/RELEASE-99.0.1.md): Report broad NO_PROXY settings without listing private domains. Count loopback defaults separately from the two optional sources.
+
+## 99.0.2 - 2026-12-22
+
+- [Regression / bypass-summary](docs/RELEASE-99.0.2.md): Detect a literal inherited wildcard as a broad bypass indication.
