@@ -40,3 +40,11 @@ Scenario 'Require the original case and canonical entry separator' {
         Reject { Get-LauncherArchiveIndex $items } 'Unexpected'
     }
 }
+
+Scenario 'Exclude directory entries as well as non-relative ZIP paths' {
+    foreach ($name in @('scripts/', '/LICENSE', 'D:/VERSION', '../README.md')) {
+        $items = @(Entries)
+        $items[0].FullName = $name
+        Reject { Get-LauncherArchiveIndex $items } 'Unexpected'
+    }
+}
