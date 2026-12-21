@@ -40,3 +40,10 @@ Scenario 'Never contact even a direct route when a selected profile is malformed
     Equal $r.errorContext 'unknown_field'
     Check (-not $r.PSObject.Properties['endpointResults'])
 }
+
+Scenario 'Require explicitly selected files rather than falling back to automatic discovery' {
+    $f = Join-Path $temp 'private-fixture-missing.json'
+    $raw = & $tool -ConfigPath $f -Shareable -EndpointUrl 'https://127.0.0.1:1/'
+    Check ($raw -notmatch 'private-fixture')
+    Equal ($raw | ConvertFrom-Json).errorContext 'missing_configuration'
+}
