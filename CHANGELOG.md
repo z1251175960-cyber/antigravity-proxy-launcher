@@ -5131,3 +5131,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 107.0.3 - 2026-12-22
 
 - [Regression / source-selection](docs/RELEASE-107.0.3.md): Select only supported Clash settings and skip listener enumeration.
+
+## 107.0.4 - 2026-12-22
+
+- [Regression / source-selection](docs/RELEASE-107.0.4.md): Permit active listener discovery independently of saved settings.

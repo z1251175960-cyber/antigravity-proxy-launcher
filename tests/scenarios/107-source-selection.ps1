@@ -28,3 +28,10 @@ Scenario 'Select only supported Clash settings and skip listener enumeration' {
     Equal @($found.Port) @(7333)
     Equal $seen.ToArray() @('Clash')
 }
+
+Scenario 'Permit active listener discovery independently of saved settings' {
+    $seen.Clear()
+    $found = @(Get-ProxyCandidates -DiscoverySource Listeners)
+    Equal @($found.Port) @(7444)
+    Equal $seen.ToArray() @('Listeners')
+}
