@@ -28,3 +28,8 @@ Scenario 'Detect a damaged Unicode input before JSON tokenization' {
     [IO.File]::WriteAllBytes($path,[byte[]]@(0xff,0xfe,0x7b))
     Assert-ConfigIssue 'invalid_encoding'
 }
+
+Scenario 'Call out the one MiB file size ceiling separately' {
+    [IO.File]::WriteAllBytes($path,[byte[]]::new(1048577))
+    Assert-ConfigIssue 'size_limit'
+}

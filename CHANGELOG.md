@@ -4615,3 +4615,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 94.0.4 - 2026-12-22
 
 - [Change / config-issues](docs/RELEASE-94.0.4.md): Detect a damaged Unicode input before JSON tokenization.
+
+## 94.0.5 - 2026-12-22
+
+- [Change / config-issues](docs/RELEASE-94.0.5.md): Call out the one MiB file size ceiling separately.
