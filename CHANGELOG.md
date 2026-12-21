@@ -5203,3 +5203,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 109.0.1 - 2026-12-22
 
 - [Change / report-budget](docs/RELEASE-109.0.1.md): Limit the time spent scheduling discovery report probes. Cap each report step by both the remaining time and the per-probe timeout.
+
+## 109.0.2 - 2026-12-22
+
+- [Regression / report-budget](docs/RELEASE-109.0.2.md): Leave a zero total budget disabled even after a long enumeration.

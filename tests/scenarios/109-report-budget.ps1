@@ -31,3 +31,8 @@ Scenario 'Cap each report step by both the remaining time and the per-probe time
     Equal (Window 320) 180
     Equal (Window 498) 0
 }
+
+Scenario 'Leave a zero total budget disabled even after a long enumeration' {
+    Equal (Window 9999999 0 1500) 1500
+    Equal (Window 9999999 60000 1000) 0
+}
