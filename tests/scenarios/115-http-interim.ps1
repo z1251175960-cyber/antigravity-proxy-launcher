@@ -27,3 +27,9 @@ Scenario 'Allow different informational codes without assuming a successful fina
     Equal $r.StatusCode 407
     Equal $r.InformationalCount 2
 }
+
+Scenario 'Never treat a switching-protocols reply as an interim tunnel success' {
+    $r = Parse-Heads ("HTTP/1.1 101 Switching Protocols`r`n`r`n"+$ok)
+    Equal $r.StatusCode 101
+    Equal $r.InformationalCount 0
+}
