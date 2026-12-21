@@ -5863,3 +5863,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 125.0.6 - 2026-12-22
 
 - [Regression / diagnostic-routes](docs/RELEASE-125.0.6.md): Prove the direct-only path makes no handshake or proxy request.
+
+## 125.0.7 - 2026-12-22
+
+- [Regression / diagnostic-routes](docs/RELEASE-125.0.7.md): Prove a proxy-only exchange never contacts the endpoint directly.

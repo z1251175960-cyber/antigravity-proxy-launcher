@@ -59,3 +59,12 @@ Scenario 'Prove the direct-only path makes no handshake or proxy request' {
     Equal $s.Data.proxyDiscoveryError $null
     Equal $s.Data.endpointResults[1].code 'not_requested'
 }
+
+Scenario 'Prove a proxy-only exchange never contacts the endpoint directly' {
+    $s = Measure-Routes Proxy
+    Equal $s.Direct 0
+    Equal $s.Proxy 2
+    Equal $s.Data.directAttempted $false
+    Equal $s.Data.proxyAttempted $true
+    Equal $s.Data.routeVerdict 'proxy_only_failed'
+}
