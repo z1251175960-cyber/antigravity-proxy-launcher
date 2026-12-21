@@ -8095,3 +8095,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 181.0.4 - 2026-12-22
 
 - [Regression / delivery-integrity](docs/RELEASE-181.0.4.md): Do not count source-only test scripts or historical release notes as runtime files.
+
+## 181.0.5 - 2026-12-22
+
+- [Regression / delivery-integrity](docs/RELEASE-181.0.5.md): Include raw byte lengths even when a supplied digest remains constant.

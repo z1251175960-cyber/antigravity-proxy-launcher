@@ -45,3 +45,10 @@ Scenario 'Do not count source-only test scripts or historical release notes as r
     Equal (Get-PortableContentDigest $files -FromSource) $original
     Reject { Get-PortableContentDigest $files } 'inventory count'
 }
+
+Scenario 'Include raw byte lengths even when a supplied digest remains constant' {
+    $items = @(Inventory)
+    $original = Get-PortableContentDigest $items
+    $items[5].bytes++
+    Check ((Get-PortableContentDigest $items) -cne $original)
+}
