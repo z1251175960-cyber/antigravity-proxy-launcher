@@ -7,6 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+. (Join-Path $PSScriptRoot 'ReleaseManifest.Common.ps1')
 if (-not $Root) { $Root = Split-Path $PSScriptRoot -Parent }
 try { $source = Get-Item -LiteralPath $Root -Force -ErrorAction Stop }
 catch { throw 'Cannot open manifest root.' }
@@ -69,11 +70,7 @@ $manifest = [pscustomobject]@{
     contentSha256 = $null
     files = @($files.Values)
 }
-$canonical = (($manifest.files | ForEach-Object { '{0}|{1}|{2}' -f $_.path, $_.bytes, $_.sha256 }) -join "`n") + "`n"
-$digest = [Security.Cryptography.SHA256]::Create()
-try {
-    $manifest.contentSha256 = ([BitConverter]::ToString($digest.ComputeHash([Text.Encoding]::UTF8.GetBytes($canonical))).Replace('-', '').ToLowerInvariant())
-} finally { $digest.Dispose() }
+$manifest.contentSha256 = Get-ManifestContentDigest $manifest.files
 # PS 5.1 always escapes HTML characters. Match it explicitly on PowerShell 7,
 # and write compact UTF-8 without a BOM with exactly one LF on either host.
 $jsonOptions = @{}

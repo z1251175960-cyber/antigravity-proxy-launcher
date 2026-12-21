@@ -72,3 +72,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 147 | [manifest-root](RELEASE-147.0.1.md) | Validate the manifest root and share the bounded version reader | [tests](../tests/scenarios/147-manifest-root.ps1) |
 | 148 | [manifest-inventory](RELEASE-148.0.1.md) | Cover hidden source files and bind hashes to the measured stream | [tests](../tests/scenarios/148-manifest-inventory.ps1) |
 | 149 | [manifest-publish](RELEASE-149.0.1.md) | Prevent a manifest output from overwriting unrelated data | [tests](../tests/scenarios/149-manifest-publish.ps1) |
+| 150 | [manifest-delta](RELEASE-150.0.1.md) | Compare inventories without opening any filenames from a reference | [tests](../tests/scenarios/150-manifest-delta.ps1) |
