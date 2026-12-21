@@ -33,3 +33,11 @@ Scenario 'Render the normalized list as one child argument including embedded sp
     $s = New-AntigravityStartInfo -AppPath 'C:\Demo\Antigravity.exe' -ProxyUrl 'http://localhost:80' -ChromiumBypassList 'localhost;two words' -UseChromiumProxy
     Equal (@(Split-WindowsArgumentText $s.Arguments)[0]) '--proxy-bypass-list=localhost;two words'
 }
+
+Scenario 'Surface invalid settings as a bypass-specific configuration context' {
+    $file = Join-Path $temp 'bypass.json'
+    [IO.File]::WriteAllText($file,'{"ChromiumBypassList":"left\u0085right"}')
+    $m = Get-LauncherConfigMetadata $file
+    Equal $m.errorContext 'bypass_list'
+    Equal $m.errorCode 'bypass_list_invalid'
+}
