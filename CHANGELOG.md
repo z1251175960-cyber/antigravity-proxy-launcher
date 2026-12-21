@@ -7923,3 +7923,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 177.0.1 - 2026-12-22
 
 - [Change / scenario-evidence](docs/RELEASE-177.0.1.md): Require version-matched test counts from each release-gate host. Read the single evidence record from mixed test output without matching surrounding text.
+
+## 177.0.2 - 2026-12-22
+
+- [Regression / scenario-evidence](docs/RELEASE-177.0.2.md): Do not treat a successful human-readable message as a scenario count.
