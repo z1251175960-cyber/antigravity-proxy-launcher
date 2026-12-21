@@ -31,3 +31,12 @@ Scenario 'Calculate configured command size even if the application and port do 
     Equal $r.discoverySource $null
     Equal $r.argumentSource 'command_line'
 }
+
+Scenario 'Keep auto discovery limits visible without guessing the eventual proxy length' {
+    $r = Plan @{AppPath='D:\Antigravity.exe';DiscoverySource='Environment';DiscoveryMaxCandidates=7;DiscoveryBudgetMilliseconds=1100}
+    Equal $r.commandUnits $null
+    Check ($r.commandUnitsLowerBound -gt 0)
+    Equal $r.discoveryMaxCandidates 7
+    Equal $r.discoveryBudgetMilliseconds 1100
+    Equal $r.discoverySource 'Environment'
+}
