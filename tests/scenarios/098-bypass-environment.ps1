@@ -19,3 +19,7 @@ Scenario 'Filter Unicode line separators before Trim can discard them' {
 Scenario 'Ignore an empty input set and strings with separators only' {
     Equal @(ConvertFrom-NoProxyValue -Values @($null,'',' ;, ;')) @()
 }
+
+Scenario 'Preserve scoped hosts, network masks and IPv6 without parsing them as URLs' {
+    Equal @(ConvertFrom-NoProxyValue -Values @('a.test:8080','192.0.2.0/24;[::1]:443;::1')) @('a.test:8080', '192.0.2.0/24', '[::1]:443', '::1')
+}
