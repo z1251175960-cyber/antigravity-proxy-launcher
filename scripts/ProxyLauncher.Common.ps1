@@ -1259,40 +1259,59 @@ function Test-AutoShortcutOwnership {
     return $actual.Equals((Get-AutoShortcutArguments -Launcher $Launcher -AppPath $path), $comparison)
 }
 
+# A deliberately small, anchored lexer for the launcher's JSON subset. A
+# token must start at the current offset. In particular neither comments nor
+# PowerShell's single-quote extension can silently change meaning across hosts.
+$script:LauncherJsonToken = [regex]::new(
+    '\G[ \t\r\n]*(?<token>"(?>(?:[^"\\\x00-\x1f]+|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*)"|-?(?:0|[1-9][0-9]*)|true|false|null|[{}\[\]:,])[ \t\r\n]*',
+    [Text.RegularExpressions.RegexOptions]::CultureInvariant, [TimeSpan]::FromSeconds(2))
+
+function Read-LauncherJsonToken {
+    param([string]$Text, [ref]$Offset)
+
+    $match = $script:LauncherJsonToken.Match($Text, $Offset.Value)
+    if (-not $match.Success) { throw 'Invalid JSON token.' }
+    $Offset.Value += $match.Length
+    return $match.Groups['token'].Value
+}
+
+function ConvertFrom-LauncherJsonString {
+    param([string]$Token)
+
+    if (-not $Token.StartsWith('"')) { throw 'Expected a JSON string.' }
+    # The lexer has already restricted the escape alphabet to JSON escapes.
+    $value = [regex]::Unescape($Token.Substring(1, $Token.Length - 2))
+    $null = [Text.UTF8Encoding]::new($false, $true).GetByteCount($value)
+    return $value
+}
+
 function ConvertFrom-LauncherArgumentsJson {
     [CmdletBinding()]
     param([AllowEmptyString()] [string]$Json = '')
 
     $invalid = 'ArgumentsJson must be a JSON array of strings.'
     if ([string]::IsNullOrWhiteSpace($Json)) { throw $invalid }
-    # Windows PowerShell preserves top-level arrays. PowerShell 7 enumerates
-    # them and may coerce ISO dates, so use its built-in JSON DOM for argv.
     $values = [Collections.Generic.List[string]]::new()
-    if ($PSVersionTable.PSEdition -eq 'Core') {
-        try { $document = [System.Text.Json.JsonDocument]::Parse($Json) }
-        catch { throw $invalid }
-        try {
-            if ($document.RootElement.ValueKind -ne 'Array') { throw $invalid }
-            foreach ($element in $document.RootElement.EnumerateArray()) {
-                if ($element.ValueKind -ne 'String') { throw $invalid }
-                $values.Add($element.GetString())
+    $offset = 0
+    try {
+        if ((Read-LauncherJsonToken $Json ([ref]$offset)) -ne '[') { throw $invalid }
+        $token = Read-LauncherJsonToken $Json ([ref]$offset)
+        if ($token -ne ']') {
+            while ($true) {
+                $values.Add((ConvertFrom-LauncherJsonString $token))
+                $next = Read-LauncherJsonToken $Json ([ref]$offset)
+                if ($next -eq ']') { break }
+                if ($next -ne ',') { throw $invalid }
+                $token = Read-LauncherJsonToken $Json ([ref]$offset)
             }
-        } finally { $document.Dispose() }
-    } else {
-        try { $parsed = ConvertFrom-Json -InputObject $Json -ErrorAction Stop }
-        catch { throw $invalid }
-        if ($parsed -isnot [array]) { throw $invalid }
-        foreach ($item in $parsed) {
-            if ($item -isnot [string]) { throw $invalid }
-            $values.Add($item)
         }
-    }
+        if ($offset -ne $Json.Length) { throw $invalid }
+    } catch { throw $invalid }
     foreach ($value in $values) {
         if ($value.IndexOf([char]0) -ge 0) { throw 'ArgumentsJson must not contain NUL characters.' }
     }
     return $values.ToArray()
 }
-
 function Split-WindowsArgumentText {
     [CmdletBinding()]
     param([AllowEmptyString()] [string]$Text = '')

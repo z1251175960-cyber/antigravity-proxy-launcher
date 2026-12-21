@@ -1,0 +1,9 @@
+# Fix host-dependent JSON argument parsing
+
+function Reject-Arguments([string]$Text) {
+    Reject { ConvertFrom-LauncherArgumentsJson -Json $Text } '^ArgumentsJson'
+}
+
+Scenario 'Reject single-quoted strings on Windows PowerShell' {
+    Reject-Arguments "['private-fixture']"
+}

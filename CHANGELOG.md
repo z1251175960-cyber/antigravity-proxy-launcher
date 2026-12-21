@@ -4159,3 +4159,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 82.0.10 - 2026-12-22
 
 - [Regression / windows-switches](docs/RELEASE-82.0.10.md): Do not suppress injection for similarly named switches or embedded equals signs.
+
+## 83.0.1 - 2026-12-22
+
+- [Fix / json-arguments](docs/RELEASE-83.0.1.md): Fix host-dependent JSON argument parsing. Reject single-quoted strings on Windows PowerShell.

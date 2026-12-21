@@ -5,3 +5,4 @@ Each series is a focused change set with ten independently versioned increments.
 | Series | Area | Focus | Cases |
 | ---: | --- | --- | --- |
 | 82 | [windows-switches](RELEASE-82.0.1.md) | Fix proxy switch detection in raw Windows argument strings | [tests](../tests/scenarios/082-windows-switches.ps1) |
+| 83 | [json-arguments](RELEASE-83.0.1.md) | Fix host-dependent JSON argument parsing | [tests](../tests/scenarios/083-json-arguments.ps1) |
