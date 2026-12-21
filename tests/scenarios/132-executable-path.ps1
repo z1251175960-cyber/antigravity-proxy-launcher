@@ -19,3 +19,9 @@ Scenario 'Permit canonical Windows paths using either slash style' {
     Equal (Test-AntigravityExecutableName 'D:/Program Files/IDE/Antigravity.exe') $true
     Equal (Test-AntigravityExecutableName 'D:\Apps\ANTIGRAVITY.EXE') $true
 }
+
+Scenario 'Validate UNC structure without contacting a share' {
+    Equal (Test-AntigravityExecutableName '\\server\share\Apps\Antigravity.exe') $true
+    Equal (Test-AntigravityExecutableName '\\server\Antigravity.exe') $false
+    Equal (Test-AntigravityExecutableName '\\.\share\Antigravity.exe') $false
+}
