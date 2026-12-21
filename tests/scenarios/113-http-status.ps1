@@ -32,3 +32,10 @@ Scenario 'Exclude non-HTTP protocols and unsupported major versions' {
     Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.2 200 OK') $null
     Equal (ConvertFrom-ProxyStatusLine 'http/1.1 200 OK') $null
 }
+
+Scenario 'Require exactly three ASCII status digits' {
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1 0200') $null
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1 20') $null
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1 2e2') $null
+    Equal (ConvertFrom-ProxyStatusLine ('HTTP/1.1 20'+[char]0xff10)) $null
+}

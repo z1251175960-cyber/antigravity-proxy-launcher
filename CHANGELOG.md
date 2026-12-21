@@ -5375,3 +5375,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 113.0.4 - 2026-12-22
 
 - [Regression / http-status](docs/RELEASE-113.0.4.md): Exclude non-HTTP protocols and unsupported major versions.
+
+## 113.0.5 - 2026-12-22
+
+- [Regression / http-status](docs/RELEASE-113.0.5.md): Require exactly three ASCII status digits.
