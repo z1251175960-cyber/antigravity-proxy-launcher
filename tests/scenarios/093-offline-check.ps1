@@ -53,3 +53,8 @@ Scenario 'Do not emit unrecognized property names or values on parser errors' {
     Equal $r.errorContext 'unknown_field'
     Equal $r.suppliedFields @()
 }
+
+Scenario 'Reject conflicting profile selection switches rather than silently ignoring a path' {
+    Reject { & $tool -ConfigOnly -ConfigPath $file -NoConfig } 'NoConfig.*ConfigPath'
+    Reject { & $tool -ConfigOnly -Compact -AsJson } 'either'
+}
