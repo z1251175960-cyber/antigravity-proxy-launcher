@@ -48,3 +48,9 @@ Scenario 'Reject missing, empty and irregular backup slots before staging anythi
     $null = [IO.Directory]::CreateDirectory((Join-Path $temp 'dir.lnk.bak'))
     Reject { Restore 'dir.lnk' 0 } 'restore backup: not_regular'
 }
+
+Scenario 'Prevent replacement switches and path overrides during recovery' {
+    foreach ($opts in @(@{AppPath=$exe},@{ConfigPath='private-fixture'},@{ReplaceExisting=$true})) {
+        Reject { Restore 'override.lnk' 0 $opts } 'cannot be combined'
+    }
+}
