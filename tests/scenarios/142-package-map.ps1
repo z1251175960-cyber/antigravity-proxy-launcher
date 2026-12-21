@@ -13,3 +13,10 @@ Scenario 'Resolve the quick-start guide as the portable readme' {
     $f = Get-LauncherPayloadFile $root README.md
     Equal $f.FullName (Join-Path $root 'docs\WINDOWS.md')
 }
+
+Scenario 'Verify all mapped runtime sources exist and fit the package size policy' {
+    foreach ($entry in (Get-LauncherPackageMap).psbase.Keys) {
+        $f = Get-LauncherPayloadFile $root $entry
+        Check ($f -is [IO.FileInfo] -and $f.Length -gt 0 -and $f.Length -le 2MB)
+    }
+}
