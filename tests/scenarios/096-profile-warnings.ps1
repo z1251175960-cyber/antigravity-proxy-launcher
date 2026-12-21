@@ -40,3 +40,7 @@ Scenario 'Call out inactive file bypass rules when Chromium injection is disable
 Scenario 'Report when an argv bypass replaces the file setting' {
     Assert-Warnings '{"ChromiumBypassList":"private-fixture","ArgumentList":["--proxy-bypass-list=localhost"]}' @('file_bypass_overridden')
 }
+
+Scenario 'Keep a stable list order for independent policy warnings' {
+    Assert-Warnings '{"Proxy":"http://localhost:8080","AllowRemoteProxy":true,"Arguments":"--proxy-pac-url=x --NO-PROXY-SERVER --proxy-auto-detect"}' @('direct_mode_switch', 'pac_switch', 'auto_detect_switch', 'remote_permission_unused')
+}

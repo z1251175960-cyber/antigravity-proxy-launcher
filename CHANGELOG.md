@@ -4711,3 +4711,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 96.0.8 - 2026-12-22
 
 - [Change / profile-warnings](docs/RELEASE-96.0.8.md): Report when an argv bypass replaces the file setting.
+
+## 96.0.9 - 2026-12-22
+
+- [Regression / profile-warnings](docs/RELEASE-96.0.9.md): Keep a stable list order for independent policy warnings.
