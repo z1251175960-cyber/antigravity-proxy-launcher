@@ -7479,3 +7479,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 165.0.10 - 2026-12-22
 
 - [Regression / status-origin](docs/RELEASE-165.0.10.md): Report a missing required file separately and never synthesize a loaded profile.
+
+## 166.0.1 - 2026-12-22
+
+- [Change / plan-warnings](docs/RELEASE-166.0.1.md): Explain the effective launch settings after command-line overrides. Keep file-only and resolved warnings aligned when no override is supplied.

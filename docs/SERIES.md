@@ -88,3 +88,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 163 | [profile-discovery](RELEASE-163.0.1.md) | Persist discovery scope, scheduling budget and candidate cap | [tests](../tests/scenarios/163-profile-discovery.ps1) |
 | 164 | [profile-owner](RELEASE-164.0.1.md) | Apply the same owner-path requirement in profiles and runtime checks | [tests](../tests/scenarios/164-profile-owner.ps1) |
 | 165 | [status-origin](RELEASE-165.0.1.md) | Fix profile origin reporting when files change during validation | [tests](../tests/scenarios/165-status-origin.ps1) |
+| 166 | [plan-warnings](RELEASE-166.0.1.md) | Explain the effective launch settings after command-line overrides | [tests](../tests/scenarios/166-plan-warnings.ps1) |

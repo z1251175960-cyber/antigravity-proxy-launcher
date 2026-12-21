@@ -563,6 +563,20 @@ function Get-LauncherConfigurationHint {
     }
 }
 
+function Get-LauncherRoutingWarnings {
+    param($Options, [bool]$LocalOrAuto, [bool]$AllowRemote, [bool]$Chromium,
+        [bool]$HasFileBypass, [string[]]$ExtraRules)
+    if ($Options.serverSwitches -gt 1) { 'multiple_server_switches' }
+    if ($Options.bypassSwitches -gt 1) { 'multiple_bypass_switches' }
+    if ($Options.directMode) { 'direct_mode_switch' }
+    if ($Options.hasPac) { 'pac_switch' }
+    if ($Options.autoDetect) { 'auto_detect_switch' }
+    if ($AllowRemote -and $LocalOrAuto) { 'remote_permission_unused' }
+    if (-not $Chromium -and $HasFileBypass) { 'inactive_bypass_list' }
+    if ($Chromium -and $Options.bypassSwitches -gt 0 -and $HasFileBypass) { 'file_bypass_overridden' }
+    if ($ExtraRules -contains '*') { 'additional_bypass_all' }
+}
+
 function Get-LauncherWarningAdvice {
     param([string]$Code)
     switch ($Code) {
@@ -633,17 +647,11 @@ function Get-LauncherConfigCheck {
             $result.proxyTransportScheme = $endpoint.Scheme
         }
         $result.arguments = Get-LauncherArgumentPlan -Arguments $cfg.Arguments -ArgumentList $cfg.ArgumentList -UseChromiumProxy $cfg.UseChromiumProxy
-        if ($result.arguments.serverSwitches -gt 1) { $result.warningCodes += 'multiple_server_switches' }
-        if ($result.arguments.bypassSwitches -gt 1) { $result.warningCodes += 'multiple_bypass_switches' }
-        if ($result.arguments.directMode) { $result.warningCodes += 'direct_mode_switch' }
-        if ($result.arguments.hasPac) { $result.warningCodes += 'pac_switch' }
-        if ($result.arguments.autoDetect) { $result.warningCodes += 'auto_detect_switch' }
-        if ($cfg.AllowRemoteProxy -and ($result.proxySelection -eq 'auto' -or (Test-IsLocalProxyHost $endpoint.Host))) { $result.warningCodes += 'remote_permission_unused' }
-        if ((-not $cfg.UseChromiumProxy) -and $snapshot.suppliedFields -contains 'ChromiumBypassList') { $result.warningCodes += 'inactive_bypass_list' }
-        if ($cfg.UseChromiumProxy -and $result.arguments.bypassSwitches -gt 0 -and $snapshot.suppliedFields -contains 'ChromiumBypassList') { $result.warningCodes += 'file_bypass_overridden' }
         $additional = @(ConvertFrom-NoProxyValue @($cfg.AdditionalNoProxy))
         $result.additionalNoProxyCount = $additional.Count
-        if ($additional -contains '*') { $result.warningCodes += 'additional_bypass_all' }
+        $local = ($result.proxySelection -eq 'auto' -or (Test-IsLocalProxyHost $endpoint.Host))
+        $hasBypass = $snapshot.suppliedFields -contains 'ChromiumBypassList'
+        $result.warningCodes = @(Get-LauncherRoutingWarnings $result.arguments $local $cfg.AllowRemoteProxy $cfg.UseChromiumProxy $hasBypass $additional)
         $result.warningDetails = @(foreach ($code in $result.warningCodes) {
             [pscustomobject]@{ code=$code; hint=Get-LauncherWarningAdvice $code }
         })

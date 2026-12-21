@@ -46,7 +46,9 @@ trap {
 
 $configWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $configWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
-$config = if ($NoConfig) { Read-LauncherConfig -Path '' } else { Read-LauncherConfig -Path $ConfigPath -Required:$configWasExplicit }
+$snapshot = if ($NoConfig) { Read-LauncherConfig -Path '' -AsSnapshot }
+    else { Read-LauncherConfig -Path $ConfigPath -Required:$configWasExplicit -AsSnapshot }
+$config = $snapshot.config
 if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
 if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
 $hasArgumentsJson = $PSBoundParameters.ContainsKey('ArgumentsJson')
@@ -107,7 +109,16 @@ if ($PlanOnly) {
     $render = New-LauncherCommandPlan -AppPath $AppPath -ProxyUrl $server -Arguments $Arguments -ArgumentList $argumentList -UseChromiumProxy:$useChromiumProxy -ChromiumBypassList $ChromiumBypassList
     $hasList = $hasArgumentsJson -or (-not $PSBoundParameters.ContainsKey('Arguments') -and $null -ne $config.ArgumentList)
     if ($hasList) { $render.options.mode = 'list' }
+    $extraRules = @(ConvertFrom-NoProxyValue @($AdditionalNoProxy))
+    $local = (-not $explicit -or (Test-IsLocalProxyHost $uri.Host))
+    $hasBypass = -not $PSBoundParameters.ContainsKey('ChromiumBypassList') -and $snapshot.suppliedFields -contains 'ChromiumBypassList'
+    $warnings = @(Get-LauncherRoutingWarnings $render.options $local $AllowRemoteProxy $useChromiumProxy $hasBypass $extraRules)
     $preview = [pscustomobject]@{
+        warningCodes = $warnings
+        warningDetails = @(foreach ($code in $warnings) {
+            [pscustomobject]@{ code=$code; hint=Get-LauncherWarningAdvice $code }
+        })
+        configSource = if ($NoConfig) { 'disabled' } else { $snapshot.source }
         resultSchemaVersion = 1
         resultType = 'launch_plan'
         version = Get-LauncherVersion
@@ -124,7 +135,7 @@ if ($PlanOnly) {
         commandUnits = if ($render.complete) { $render.minimumUnits } else { $null }
         commandUnitsLowerBound = $render.minimumUnits
         noProxySource = $NoProxySource
-        additionalNoProxyCount = @(ConvertFrom-NoProxyValue @($AdditionalNoProxy)).Count
+        additionalNoProxyCount = $extraRules.Count
         requireOwnerPath = [bool]$RequireOwnerPath
         startupTimeoutSeconds = $StartupTimeoutSeconds
         proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
