@@ -314,6 +314,7 @@ function Read-LauncherConfig {
         AppPath              = ''
         Arguments            = ''
         ArgumentList         = $null
+        AdditionalNoProxy    = ''
         StartupTimeoutSeconds = 20
         ProxyTimeoutMilliseconds = 1500
         ProxyProbeTarget     = 'www.googleapis.com:443'
@@ -375,6 +376,8 @@ function Read-LauncherConfig {
             if ($arg.IndexOf([char]0) -ge 0) { throw 'Configuration field ArgumentList must not contain NUL.' }
         }
     }
+    if ($defaults.AdditionalNoProxy -isnot [string]) { throw 'Configuration field AdditionalNoProxy must be a string.' }
+    $defaults.AdditionalNoProxy = ConvertTo-AdditionalNoProxy $defaults.AdditionalNoProxy
     if ($defaults.ChromiumBypassList -isnot [string]) { throw 'Configuration field ChromiumBypassList must be a string.' }
     $defaults.ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $defaults.ChromiumBypassList
     foreach ($name in 'StartupTimeoutSeconds', 'ProxyTimeoutMilliseconds') {
@@ -1394,12 +1397,26 @@ function ConvertTo-DeterministicNoProxyTokens {
     return $tokens.Values
 }
 
+function ConvertTo-AdditionalNoProxy {
+    param([AllowEmptyString()] [string]$Value = '')
+    if (-not $Value) { return '' }
+    if ($Value.Length -gt 8192 -or $Value -match '[\x00-\x1f\x7f-\x9f\u2028\u2029"@\\]|://') {
+        throw 'Configuration field AdditionalNoProxy must be a host list up to 8192 characters without credentials or control characters.'
+    }
+    $tokens = @(ConvertTo-DeterministicNoProxyTokens -Values @($Value))
+    if (-not $tokens.Count -or @($tokens -match '\s').Count) {
+        throw 'Configuration field AdditionalNoProxy must contain bypass tokens without internal whitespace.'
+    }
+    return $tokens -join ','
+}
+
 function Get-ProcessNoProxyValue {
-    param([switch]$AsSummary)
+    param([switch]$AsSummary, [string]$AdditionalNoProxy = '')
+    $extra = ConvertTo-AdditionalNoProxy $AdditionalNoProxy
     $existing = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
     $processTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @([string]$existing))
     $windowsTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @(Get-WindowsProxyBypassValue))
-    $values = @('localhost', '127.0.0.1', '::1') + $processTokens + $windowsTokens
+    $values = @('localhost', '127.0.0.1', '::1') + $processTokens + $windowsTokens + @($extra)
     $tokens = @(ConvertTo-DeterministicNoProxyTokens -Values $values)
     if (-not $AsSummary) { return ($tokens -join ',') }
     [pscustomobject]@{
@@ -1658,7 +1675,8 @@ function New-AntigravityStartInfo {
         [string]$Arguments = '',
         [AllowEmptyCollection()] [string[]]$ArgumentList = @(),
         [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
-        [switch]$UseChromiumProxy
+        [switch]$UseChromiumProxy,
+        [string]$AdditionalNoProxy = ''
     )
 
     if ($null -eq $ArgumentList) { $ArgumentList = @() }
@@ -1699,7 +1717,7 @@ function New-AntigravityStartInfo {
     foreach ($name in 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy') {
         $psi.EnvironmentVariables[$name] = $ProxyUrl
     }
-    $noProxy = Get-ProcessNoProxyValue
+    $noProxy = Get-ProcessNoProxyValue -AdditionalNoProxy $AdditionalNoProxy
     $psi.EnvironmentVariables['NO_PROXY'] = $noProxy
     $psi.EnvironmentVariables['no_proxy'] = $noProxy
     return $psi
@@ -1713,9 +1731,10 @@ function Start-AntigravityWithProxy {
         [string]$Arguments = '',
         [AllowEmptyCollection()] [string[]]$ArgumentList = @(),
         [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
-        [switch]$UseChromiumProxy
+        [switch]$UseChromiumProxy,
+        [string]$AdditionalNoProxy = ''
     )
 
-    $psi = New-AntigravityStartInfo -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -ArgumentList $ArgumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$UseChromiumProxy
+    $psi = New-AntigravityStartInfo -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -ArgumentList $ArgumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$UseChromiumProxy -AdditionalNoProxy $AdditionalNoProxy
     return [System.Diagnostics.Process]::Start($psi)
 }

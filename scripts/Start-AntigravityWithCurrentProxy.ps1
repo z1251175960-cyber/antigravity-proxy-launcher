@@ -102,7 +102,7 @@ if ($ValidateOnly) {
     return
 }
 
-$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$useChromiumProxy
+$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$useChromiumProxy -AdditionalNoProxy $config.AdditionalNoProxy
 try {
     $startedId = $started.Id
     $deadline = [DateTime]::UtcNow.AddSeconds($StartupTimeoutSeconds)

@@ -4839,3 +4839,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 99.0.10 - 2026-12-22
 
 - [Regression / bypass-summary](docs/RELEASE-99.0.10.md): Preserve the parent environment across the summary and text paths.
+
+## 100.0.1 - 2026-12-22
+
+- [Change / additional-no-proxy](docs/RELEASE-100.0.1.md): Add profile-specific bypass rules to the child environment. Apply extra profile rules without replacing loopback or inherited Windows rules.

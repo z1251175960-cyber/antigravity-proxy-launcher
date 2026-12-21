@@ -54,7 +54,7 @@ catch {
     $proxyError = $_.Exception.Message
     $ChromiumBypassList = ''
 }
-$noProxySummary = Get-ProcessNoProxyValue -AsSummary
+$noProxySummary = Get-ProcessNoProxyValue -AsSummary -AdditionalNoProxy $config.AdditionalNoProxy
 $app = $null
 $appError = $null
 $appCheckSkipped = [bool]$SkipAppCheck

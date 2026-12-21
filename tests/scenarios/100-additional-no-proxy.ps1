@@ -1,0 +1,16 @@
+# Add profile-specific bypass rules to the child environment
+
+function Profile-With([string]$Text) {
+    $path = Join-Path $temp 'addition.json'
+    [IO.File]::WriteAllText($path,$Text)
+    Read-LauncherConfig -Path $path -Required
+}
+function Get-WindowsProxyBypassValue { 'windows.example.test' }
+
+Scenario 'Apply extra profile rules without replacing loopback or inherited Windows rules' {
+    $c = Profile-With '{"AdditionalNoProxy":"docs.test,assets.test"}'
+    $s = New-AntigravityStartInfo -AppPath 'C:\Fixture\Antigravity.exe' -ProxyUrl 'http://localhost:8888' -AdditionalNoProxy $c.AdditionalNoProxy
+    $tokens = $s.EnvironmentVariables['NO_PROXY'] -split ','
+    foreach ($token in 'docs.test','assets.test','localhost','127.0.0.1','::1','windows.example.test') { Check ($tokens -contains $token) }
+    Equal $s.EnvironmentVariables['no_proxy'] $s.EnvironmentVariables['NO_PROXY']
+}
