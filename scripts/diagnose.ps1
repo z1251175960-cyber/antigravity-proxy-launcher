@@ -15,6 +15,12 @@ param(
     [string]$Proxy = 'Auto',
     [ValidateSet('Both','Proxy','Direct')] [string]$Route = 'Both',
     [switch]$AllowRemoteProxy,
+    [switch]$RequireOwnerPath,
+    [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
+    [ValidateRange(1,1024)] [int]$DiscoveryMaxCandidates = 256,
+    [ValidateScript({ $_ -eq 0 -or ($_ -ge 100 -and $_ -le 120000) })] [int]$DiscoveryBudgetMilliseconds = 0,
+    [switch]$UseEndpointAsProbe,
+    [string]$ProxyProbeTarget = 'www.googleapis.com:443',
     [switch]$AsJson,
     [switch]$SkipProcessCheck,
     [string]$EndpointUrl = 'https://oauth2.googleapis.com/token',
@@ -36,19 +42,40 @@ $ProxyTimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds
 
 $selected = $null
 $proxyDiscoveryError = $null
+$probeTarget = $null
+$probeSummary = $null
+$selectionAttempts = 0
 if ($Route -eq 'Direct') { $Proxy = $null }
 else {
-try {
-    $selected = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds
-    $Proxy = ConvertTo-ProxyEndpointDisplay -Uri $selected.Uri
-    if (-not $AsJson) { Write-Host "== Selected proxy $Proxy ($($selected.Source))" }
-} catch {
-    $proxyDiscoveryError = $_.Exception.Message
-    if (-not $AsJson) { Write-Warning "No verified proxy available: $proxyDiscoveryError" }
-    $Proxy = $null
+    try {
+        if ($UseEndpointAsProbe -and $PSBoundParameters.ContainsKey('ProxyProbeTarget')) {
+            throw 'ProxyProbeTarget cannot be combined with UseEndpointAsProbe.'
+        }
+        if ($UseEndpointAsProbe) { $ProxyProbeTarget = Get-DiagnosticProbeTarget $endpoint }
+        $probeTarget = ConvertTo-ProxyProbeTarget $ProxyProbeTarget
+        $selectionOptions = @{
+            Proxy = $Proxy
+            AllowRemoteProxy = $AllowRemoteProxy
+            RequireOwnerPath = $RequireOwnerPath
+            DiscoverySource = $DiscoverySource
+            DiscoveryMaxCandidates = $DiscoveryMaxCandidates
+            DiscoveryBudgetMilliseconds = $DiscoveryBudgetMilliseconds
+            ConnectTarget = $probeTarget
+            TimeoutMilliseconds = $ProxyTimeoutMilliseconds
+        }
+        $resolution = Resolve-LocalProxy @selectionOptions -AsResult
+        $selectionAttempts = $resolution.SelectionAttempts
+        $probeSummary = Get-ProxyProbeSummary $resolution.Validation
+        if ($resolution.Error) { throw $resolution.Error }
+        $selected = $resolution.Candidate
+        $Proxy = ConvertTo-ProxyEndpointDisplay -Uri $selected.Uri
+        if (-not $AsJson) { Write-Host "== Selected proxy $Proxy ($($selected.Source))" }
+    } catch {
+        $proxyDiscoveryError = $_.Exception.Message
+        if (-not $AsJson) { Write-Warning "No verified proxy available: $proxyDiscoveryError" }
+        $Proxy = $null
+    }
 }
-}
-
 $authority = Get-DiagnosticAuthority $endpoint
 $displayUrl = $authority.url
 if (-not $AsJson) { Write-Host "== $($Method.ToUpperInvariant()) to $displayUrl (path and query omitted)" }
@@ -109,6 +136,9 @@ if ($AsJson) {
         requestMethod = $Method.ToUpperInvariant()
         requestTimeoutSeconds = $RequestTimeoutSeconds
         proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
+        probeTarget = $probeTarget
+        proxyProbe = $probeSummary
+        selectionAttempts = $selectionAttempts
         selectedProxy = if ($selected) { $Proxy } else { $null }
         selectedProxySource = if ($selected) { $selected.Source } else { $null }
         selectedProxyIdentity = if ($selected) { Get-ProxyCandidateIdentity -Candidate $selected } else { $null }

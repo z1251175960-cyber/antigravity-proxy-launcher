@@ -60,6 +60,13 @@ function Get-DiagnosticCurlCode {
     }
 }
 
+function Get-DiagnosticProbeTarget {
+    param([Uri]$Endpoint)
+    $name = (Get-DiagnosticAuthority $Endpoint).hostName
+    if ($name.Contains(':')) { $name = "[$name]" }
+    ConvertTo-ProxyProbeTarget ($name+':'+$Endpoint.Port)
+}
+
 function New-DiagnosticEndpointResult {
     param([string]$Label, [string]$Status, [Nullable[int]]$ExitCode)
 
