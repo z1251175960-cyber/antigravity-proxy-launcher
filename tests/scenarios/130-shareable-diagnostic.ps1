@@ -42,3 +42,12 @@ Scenario 'Do not share newly added nested fields or mutable source rows' {
     Equal $old.endpointResults[0].state 'reachable'
     Check (-not $r.endpointResults[0].PSObject.Properties['newProperty'])
 }
+
+Scenario 'Keep a null probe scope when the endpoint was never selected' {
+    $old = Summary-Input
+    $old.proxyProbe = $null
+    $old.selectedProxyTransportScheme = $null
+    $r = Get-ShareableDiagnostic $old
+    Equal $r.probeScope $null
+    Equal $r.transport $null
+}
