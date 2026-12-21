@@ -4431,3 +4431,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 89.0.8 - 2026-12-22
 
 - [Regression / dns-labels](docs/RELEASE-89.0.8.md): Accept an internationalized name in ASCII form.
+
+## 89.0.9 - 2026-12-22
+
+- [Regression / dns-labels](docs/RELEASE-89.0.9.md): Allow a single enterprise DNS label with an internal hyphen.

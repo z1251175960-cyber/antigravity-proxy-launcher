@@ -36,3 +36,7 @@ Scenario 'Accept an internationalized name in ASCII form' {
     Equal (Test-LauncherHostLabels 'xn--bcher-kva.test') $true
     Equal (Test-LauncherHostLabels ('b' + [char]0xfc + 'cher.test')) $false
 }
+
+Scenario 'Allow a single enterprise DNS label with an internal hyphen' {
+    Equal (Test-LauncherHostLabels 'gateway-02') $true
+}
