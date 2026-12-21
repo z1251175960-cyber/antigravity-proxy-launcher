@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Proxy = 'Auto',
+    [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
     [string]$AppPath = '',
     [string]$ConfigPath = '',
     [int]$ProxyTimeoutMilliseconds = 1500,
@@ -24,7 +25,7 @@ if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $configPathWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
 if ($ConfigOnly) {
-    foreach ($setting in 'AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
+    foreach ($setting in 'DiscoverySource','AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
         if ($PSBoundParameters.ContainsKey($setting)) { throw "ConfigOnly checks file settings without -$setting." }
     }
     if ($NoConfig -and $configPathWasExplicit) { throw 'ConfigOnly cannot combine NoConfig with ConfigPath.' }
@@ -85,7 +86,7 @@ if (-not $configError -and -not $proxyError) {
         $normalizedProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
         $probeTargetInput = $ProxyProbeTarget
         $ProxyProbeTarget = $normalizedProbeTarget
-        $resolution = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult -IncludeDiscoveryReport:$IncludeDiscoveryReport -DiscoveryMaxCandidates $DiscoveryMaxCandidates
+        $resolution = Resolve-LocalProxy -DiscoverySource $DiscoverySource -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult -IncludeDiscoveryReport:$IncludeDiscoveryReport -DiscoveryMaxCandidates $DiscoveryMaxCandidates
         $candidate = $resolution.Candidate
         $validation = $resolution.Validation
         $validationMode = $resolution.ValidationMode
@@ -136,6 +137,7 @@ $status = [pscustomobject]@{
     configErrorCode           = Get-LauncherErrorCode -Message $configError
     configErrorContext       = Get-LauncherConfigurationErrorContext -Message $configError
     proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
+    discoverySource = $DiscoverySource
     discoveryMaxCandidates = $DiscoveryMaxCandidates
     proxyProbeTarget         = $normalizedProbeTarget
     proxyProbeTargetInput    = $probeTargetInput

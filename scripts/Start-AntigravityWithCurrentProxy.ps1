@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Proxy = 'Auto',
+    [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
     [string]$AppPath = '',
     [string]$Arguments = '',
     [string]$ArgumentsJson = '',
@@ -88,7 +89,7 @@ if ($ValidateOnly) {
     }
 }
 
-$resolution = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult
+$resolution = Resolve-LocalProxy -DiscoverySource $DiscoverySource -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult
 if ($resolution.Error) { throw $resolution.Error }
 $candidate = $resolution.Candidate
 $proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri

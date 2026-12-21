@@ -82,3 +82,13 @@ Scenario 'Share the requested source with automatic resolution and its discovery
     Equal $r.DiscoveryReport.attempts[0].port 7222
     Equal $seen.ToArray() @('Windows')
 }
+
+Scenario 'Expose the same source switch on the start and status commands' {
+    $seen.Clear()
+    $s = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+    $a = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+    $r = & $s -NoConfig -Proxy 'invalid' -DiscoverySource Clash -SkipAppCheck -AsJson | ConvertFrom-Json
+    Equal $r.discoverySource 'Clash'
+    Reject { & $s -NoConfig -ConfigOnly -DiscoverySource Windows } 'without -DiscoverySource'
+    foreach ($cmd in $s,$a) { Reject { & $cmd -DiscoverySource None } 'DiscoverySource' }
+}
