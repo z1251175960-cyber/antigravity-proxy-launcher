@@ -38,3 +38,9 @@ Scenario 'Normalize field spelling and order independently of input property ord
     Equal $s.suppliedFields @('SchemaVersion','Proxy','Arguments')
     Equal $s.config.Arguments 'a b'
 }
+
+Scenario 'Do not lose an intentionally empty argument array in a snapshot' {
+    $s = Snapshot '{"ArgumentList":[]}'
+    Equal $s.config.ArgumentList @()
+    Equal $s.suppliedFields @('ArgumentList')
+}
