@@ -50,3 +50,11 @@ Scenario 'Project discovery counts rather than copying per-attempt evidence' {
     Equal $summary.discovery.stopReason 'budget'
     Check (($summary | ConvertTo-Json -Depth 5) -notmatch 'private-fixture|attempts":\[')
 }
+
+Scenario 'Handle a failed discovery report without copying its exception text' {
+    $r = & $cmd -NoConfig -SkipAppCheck -Proxy invalid -AsJson | ConvertFrom-Json
+    $r.discoveryReport = [pscustomobject]@{error='private-fixture';attempts=@()}
+    $s = Get-ShareableProxyStatus $r
+    Equal $s.discovery $null
+    Check (($s|ConvertTo-Json) -notmatch 'private-fixture')
+}
