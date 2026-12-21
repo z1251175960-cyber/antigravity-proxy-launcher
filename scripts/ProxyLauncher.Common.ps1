@@ -856,7 +856,7 @@ function Read-ProxyHttpResponse {
     # A disposable CONNECT probe must receive the final blank line before
     # accepting a tunnel. Search only new bytes, including a split CR/LF.
     $buffer = [byte[]]::new($MaxBytes)
-    $used = $cursor = $lineStart = $fields = 0
+    $used = $cursor = $lineStart = $fields = $info = 0
     $expectStatus = $true
     $status = $null
     $incomplete = 'Incomplete or oversized HTTP response head.'
@@ -882,7 +882,14 @@ function Read-ProxyHttpResponse {
                 $status = ConvertFrom-ProxyStatusLine $line
                 $expectStatus = $false
             } elseif (-not $length) {
-                return [pscustomobject]@{ StatusCode=$status; HeaderCount=$fields; HeadBytes=($end+1) }
+                if ($status -ge 100 -and $status -lt 200 -and $status -ne 101) {
+                    $info++
+                    if ($info -gt 8) { throw [IO.InvalidDataException]::new('Too many informational responses.') }
+                    $fields = 0
+                    $expectStatus = $true
+                } else {
+                    return [pscustomobject]@{ StatusCode=$status; HeaderCount=$fields; HeadBytes=($end+1); InformationalCount=$info }
+                }
             } else {
                 $fields++
             }

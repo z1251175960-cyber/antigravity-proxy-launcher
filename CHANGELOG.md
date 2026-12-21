@@ -5439,3 +5439,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 114.0.10 - 2026-12-22
 
 - [Regression / http-head](docs/RELEASE-114.0.10.md): Complete a fragmented header exchange with one real loopback request.
+
+## 115.0.1 - 2026-12-22
+
+- [Change / http-interim](docs/RELEASE-115.0.1.md): Process provisional HTTP responses before a final CONNECT reply. Read a coalesced interim and final reply without losing buffered bytes.

@@ -37,3 +37,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 112 | [discovery-coverage](RELEASE-112.0.1.md) | Fix the compatibility of bounded rejection totals and expose inventory coverage | [tests](../tests/scenarios/112-discovery-coverage.ps1) |
 | 113 | [http-status](RELEASE-113.0.1.md) | Fix HTTP CONNECT response classification and status-line parsing | [tests](../tests/scenarios/113-http-status.ps1) |
 | 114 | [http-head](RELEASE-114.0.1.md) | Fix truncated CONNECT replies being accepted after only a status line | [tests](../tests/scenarios/114-http-head.ps1) |
+| 115 | [http-interim](RELEASE-115.0.1.md) | Process provisional HTTP responses before a final CONNECT reply | [tests](../tests/scenarios/115-http-interim.ps1) |
