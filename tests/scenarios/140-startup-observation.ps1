@@ -41,3 +41,11 @@ Scenario 'Never treat an early exit as success even when a window check was skip
 Scenario 'Prioritize an observed exit over a stale window handle' {
     Reject { Wait-AntigravityStartup (Fake-Process 1 1) } 'exited during startup'
 }
+
+Scenario 'Wait for a later window observation without busy polling' {
+    $delays = [Collections.Generic.List[int]]::new()
+    function Start-Sleep([int]$Milliseconds) { $delays.Add($Milliseconds) }
+    $r = Wait-AntigravityStartup (Fake-Process 3)
+    Equal $r.observations 3
+    Equal $delays.ToArray() @(250,250)
+}
