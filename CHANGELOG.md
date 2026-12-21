@@ -6303,3 +6303,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 136.0.6 - 2026-12-22
 
 - [Regression / install-preview](docs/RELEASE-136.0.6.md): Show a literal backup destination without creating it in preview.
+
+## 136.0.7 - 2026-12-22
+
+- [Regression / install-preview](docs/RELEASE-136.0.7.md): Skip occupied backup slots in a replacement preview.

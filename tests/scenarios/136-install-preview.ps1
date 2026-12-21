@@ -50,3 +50,11 @@ Scenario 'Show a literal backup destination without creating it in preview' {
     Equal $r.backupPath ($p+'.bak')
     Check (-not [IO.File]::Exists($r.backupPath))
 }
+
+Scenario 'Skip occupied backup slots in a replacement preview' {
+    $p = Join-Path $temp 'occupied.lnk'
+    foreach ($s in '','.bak','.bak.1') { [IO.File]::WriteAllText(($p+$s),'existing') }
+    $r = Preview occupied.lnk @{ReplaceExisting=$true}
+    Equal $r.backupPath ($p+'.bak.2')
+    Equal $r.existedBefore $true
+}
