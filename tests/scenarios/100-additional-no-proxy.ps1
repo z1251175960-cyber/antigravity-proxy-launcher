@@ -48,3 +48,8 @@ Scenario 'Disallow whitespace inside a bypass rule or lists with no usable entri
     Reject { ConvertTo-AdditionalNoProxy ' ;, ' } 'must contain'
     Equal (ConvertTo-AdditionalNoProxy ' a.test , b.test ') 'a.test,b.test'
 }
+
+Scenario 'Limit the profile contribution before parsing large lists' {
+    Reject { ConvertTo-AdditionalNoProxy ('a,' * 4097) } '8192'
+    Equal (ConvertTo-AdditionalNoProxy ('a,' * 4096)) 'a'
+}
