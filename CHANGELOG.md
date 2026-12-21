@@ -5815,3 +5815,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 124.0.4 - 2026-12-22
 
 - [Regression / route-verdict](docs/RELEASE-124.0.4.md): Keep an all-skipped comparison distinct from two failed transfers.
+
+## 124.0.5 - 2026-12-22
+
+- [Regression / route-verdict](docs/RELEASE-124.0.5.md): Handle a failed proxied transfer without assuming a direct request.

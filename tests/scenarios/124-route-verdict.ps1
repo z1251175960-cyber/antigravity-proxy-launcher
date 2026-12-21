@@ -37,3 +37,7 @@ Scenario 'Recognize direct reachability even when a proxy was not attempted' {
 Scenario 'Keep an all-skipped comparison distinct from two failed transfers' {
     Compare-Routes skipped skipped no_route_attempted
 }
+
+Scenario 'Handle a failed proxied transfer without assuming a direct request' {
+    Compare-Routes skipped failed proxy_only_failed
+}
