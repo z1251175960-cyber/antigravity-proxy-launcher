@@ -64,3 +64,10 @@ Scenario 'Allow an explicit restore into a free path and recheck ownership' {
     Check ($meta.ownedByProject -and $meta.appPathPinned)
     Equal $meta.backupCount 0
 }
+
+Scenario 'Reject a directory named like a shortcut before asking the shell to open it' {
+    $folder = Join-Path $temp 'folder.lnk'
+    $null = [IO.Directory]::CreateDirectory($folder)
+    Reject { Archive-Link folder.lnk } 'regular'
+    Check ([IO.Directory]::Exists($folder))
+}
