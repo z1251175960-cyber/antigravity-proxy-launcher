@@ -7,3 +7,7 @@ Scenario 'Reject a tab instead of accepting an invisible token boundary' {
 Scenario 'Reject an embedded terminal escape and the delete control' {
     foreach ($c in 27,127) { Reject { ConvertTo-ChromiumBypassList ('private-fixture' + [char]$c) } 'ChromiumBypassList' }
 }
+
+Scenario 'Reject Unicode line and paragraph separators' {
+    foreach ($c in 0x2028,0x2029) { Reject { ConvertTo-ChromiumBypassList ('a' + [char]$c + 'b') } 'ChromiumBypassList' }
+}

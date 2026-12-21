@@ -92,7 +92,7 @@ function ConvertTo-ChromiumBypassList {
     [CmdletBinding()]
     param([Parameter(Mandatory)] [AllowEmptyString()] [string]$Value)
 
-    if ([string]::IsNullOrWhiteSpace($Value) -or $Value -match '["\x00-\x1f\x7f]') {
+    if ([string]::IsNullOrWhiteSpace($Value) -or $Value -match '["\x00-\x1f\x7f-\x9f\u2028\u2029]') {
         throw 'ChromiumBypassList must be non-empty and must not contain quotes, control characters or line separators.'
     }
     $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
