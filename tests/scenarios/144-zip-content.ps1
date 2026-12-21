@@ -51,3 +51,10 @@ Scenario 'Stop reading immediately after the first surplus byte' {
         Equal $s.Position 3
     }
 }
+
+Scenario 'Check the member digest against a fixed independent byte vector' {
+    With-Member @(97,98,99) {
+        param($s)
+        Equal (Get-LauncherMemberHash $s 3) 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+    }
+}

@@ -6619,3 +6619,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 144.0.5 - 2026-12-22
 
 - [Regression / zip-content](docs/RELEASE-144.0.5.md): Stop reading immediately after the first surplus byte.
+
+## 144.0.6 - 2026-12-22
+
+- [Regression / zip-content](docs/RELEASE-144.0.6.md): Check the member digest against a fixed independent byte vector.
