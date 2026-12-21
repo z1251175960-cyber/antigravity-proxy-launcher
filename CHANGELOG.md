@@ -7619,3 +7619,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 169.0.5 - 2026-12-22
 
 - [Regression / install-profile](docs/RELEASE-169.0.5.md): Reject an explicit absent profile even for a dry run.
+
+## 169.0.6 - 2026-12-22
+
+- [Regression / install-profile](docs/RELEASE-169.0.6.md): Reject an invalid profile even if an explicit app path would otherwise be usable.

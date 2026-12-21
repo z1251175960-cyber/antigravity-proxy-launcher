@@ -56,3 +56,10 @@ Scenario 'Reject an explicit absent profile even for a dry run' {
     Reject { & $install -ShortcutDirectory $temp -ShortcutName 'absent.lnk' -ConfigPath $missing -WhatIf -AsJson } 'configuration not found'
     Check (-not [IO.File]::Exists((Join-Path $temp 'absent.lnk')))
 }
+
+Scenario 'Reject an invalid profile even if an explicit app path would otherwise be usable' {
+    $bad = Join-Path $temp 'invalid.json'
+    [IO.File]::WriteAllText($bad,'{"private-fixture":true}')
+    Reject { & $install -ShortcutDirectory $temp -ShortcutName 'invalid.lnk' -AppPath $exe -ConfigPath $bad } 'Unknown launcher'
+    Check (-not [IO.File]::Exists((Join-Path $temp 'invalid.lnk')))
+}
