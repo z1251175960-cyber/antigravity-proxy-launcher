@@ -750,6 +750,7 @@ function Get-ConnectDisposition {
         504 { return 'response_timeout' }
         429 { return 'rate_limited' }
         502 { return 'bad_gateway' }
+        503 { return 'unavailable' }
         407 { return 'authentication_required' }
         default { return 'rejected' }
     }

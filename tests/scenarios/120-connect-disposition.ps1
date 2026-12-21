@@ -51,3 +51,7 @@ Scenario 'Recognize rate limiting without adding hidden retries' {
 Scenario 'Report a bad gateway separately from a TCP socket failure' {
     Check-ConnectPolicy 502 'bad_gateway'
 }
+
+Scenario 'Surface temporary service unavailability without assuming a retry time' {
+    Check-ConnectPolicy 503 'unavailable'
+}

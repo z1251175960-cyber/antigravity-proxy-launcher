@@ -5671,3 +5671,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 120.0.8 - 2026-12-22
 
 - [Change / connect-disposition](docs/RELEASE-120.0.8.md): Report a bad gateway separately from a TCP socket failure.
+
+## 120.0.9 - 2026-12-22
+
+- [Change / connect-disposition](docs/RELEASE-120.0.9.md): Surface temporary service unavailability without assuming a retry time.
