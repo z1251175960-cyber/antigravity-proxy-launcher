@@ -85,3 +85,11 @@ Scenario 'Reject a declared count that disagrees with the inventory' {
         Reject { & $verify $m -Root $d } 'schema-2'
     }
 }
+
+Scenario 'Do not trust a changed file row paired with a stale content digest' {
+    With-Report {
+        param($d,$m,$text)
+        [IO.File]::WriteAllText($m,$text.Replace('"bytes":3','"bytes":1'))
+        Reject { & $verify $m -Root $d } 'schema-2'
+    }
+}
