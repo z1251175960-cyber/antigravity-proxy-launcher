@@ -400,6 +400,16 @@ function Read-LauncherConfig {
     return [pscustomobject]$defaults
 }
 
+function Get-LauncherConfigurationHint {
+    param([AllowEmptyString()] [string]$Context)
+    if (-not $Context) { return $null }
+    switch ($Context) {
+        'missing_configuration' { return 'Select an existing profile or use -NoConfig for built-in defaults.' }
+        'not_a_file' { return 'Point -ConfigPath at a JSON file rather than a directory.' }
+        default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
+    }
+}
+
 function Get-LauncherConfigCheck {
     [CmdletBinding()]
     param([string]$Path = '', [switch]$Required)
@@ -415,6 +425,7 @@ function Get-LauncherConfigCheck {
         suppliedFields = @()
         warningCodes = @()
         arguments = $null
+        hint = $null
         proxySelection = $null
         proxyTransportScheme = $null
         errorCode = $null
@@ -445,6 +456,7 @@ function Get-LauncherConfigCheck {
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message
         $result.errorContext = Get-LauncherConfigurationErrorContext -Message $_.Exception.Message
+        $result.hint = Get-LauncherConfigurationHint $result.errorContext
     }
     return [pscustomobject]$result
 }

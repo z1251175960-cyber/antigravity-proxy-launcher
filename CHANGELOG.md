@@ -4719,3 +4719,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 96.0.10 - 2026-12-22
 
 - [Regression / profile-warnings](docs/RELEASE-96.0.10.md): Treat lookalikes and text after the option terminator as data.
+
+## 97.0.1 - 2026-12-22
+
+- [Change / configuration-guidance](docs/RELEASE-97.0.1.md): Explain how to correct invalid profiles. Recommend a real file rather than a folder or missing path.

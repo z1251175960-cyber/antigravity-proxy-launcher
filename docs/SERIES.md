@@ -19,3 +19,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 94 | [config-issues](RELEASE-94.0.1.md) | Classify file, parsing and field problems in offline status | [tests](../tests/scenarios/094-config-issues.ps1) |
 | 95 | [argument-preview](RELEASE-95.0.1.md) | Show which Chromium settings would be injected without printing argv | [tests](../tests/scenarios/095-argument-preview.ps1) |
 | 96 | [profile-warnings](RELEASE-96.0.1.md) | Identify conflicting and ineffective profile options | [tests](../tests/scenarios/096-profile-warnings.ps1) |
+| 97 | [configuration-guidance](RELEASE-97.0.1.md) | Explain how to correct invalid profiles | [tests](../tests/scenarios/097-configuration-guidance.ps1) |
