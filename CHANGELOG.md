@@ -7563,3 +7563,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 168.0.1 - 2026-12-22
 
 - [Change / profile-shortcut](docs/RELEASE-168.0.1.md): Encode an explicit profile in a canonical shortcut command. Let a profile choose its own proxy instead of silently forcing automatic discovery.
+
+## 168.0.2 - 2026-12-22
+
+- [Regression / profile-shortcut](docs/RELEASE-168.0.2.md): Recognize a canonical profile without touching its file or exposing the path.

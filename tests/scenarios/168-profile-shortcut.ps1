@@ -18,3 +18,10 @@ Scenario 'Let a profile choose its own proxy instead of silently forcing automat
     Equal $tokens[7] $profilePath
     Check ($tokens -notcontains '-Proxy')
 }
+
+Scenario 'Recognize a canonical profile without touching its file or exposing the path' {
+    $r = Owner (Get-AutoShortcutArguments $launcher -ConfigPath $profilePath)
+    Equal $r.configPathPinned $true
+    Equal $r.appPathPinned $false
+    Equal $r.owned $true
+}
