@@ -870,6 +870,7 @@ function ConvertFrom-NetstatListenerLine {
     $port = [int]$Matches.port
     if ($port -lt 1 -or $port -gt 65535 -or
         -not [int]::TryParse($Matches.pid, [ref]$ownerId) -or $ownerId -lt 1 -or
+        -not (Test-CanonicalHostNumber $Matches.ip) -or
         -not [Net.IPAddress]::TryParse($Matches.ip, [ref]$ip)) { return $null }
     [pscustomobject]@{
         LocalAddress = $ip.ToString()
