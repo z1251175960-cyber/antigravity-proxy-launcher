@@ -7955,3 +7955,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 177.0.9 - 2026-12-22
 
 - [Regression / scenario-evidence](docs/RELEASE-177.0.9.md): Require at least one assertion per reported case.
+
+## 177.0.10 - 2026-12-22
+
+- [Regression / scenario-evidence](docs/RELEASE-177.0.10.md): Do not coerce numeric text or accept missing counters as valid evidence.

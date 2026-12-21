@@ -44,3 +44,8 @@ Scenario 'Reject a partial pass count even with many recorded assertions' {
 Scenario 'Require at least one assertion per reported case' {
     Reject { Read-ScenarioEvidence @($good.Replace('310','89')) $idx 5 } 'Invalid or mismatched'
 }
+
+Scenario 'Do not coerce numeric text or accept missing counters as valid evidence' {
+    Reject { Read-ScenarioEvidence @($good.Replace('310','"310"')) $idx 5 } 'Invalid or mismatched'
+    Reject { Read-ScenarioEvidence @($good.Replace(',"assertions":310','')) $idx 5 } 'Invalid or mismatched'
+}
