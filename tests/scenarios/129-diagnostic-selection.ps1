@@ -59,3 +59,10 @@ Scenario 'Verify the endpoint opt-in on the actual first and second CONNECT mess
     foreach ($line in $r.Wire) { Check ($line.StartsWith('CONNECT example.test:9443 ') -and $line -notmatch 'private-fixture') }
     Equal $r.Json.probeTarget 'example.test:9443'
 }
+
+Scenario 'Preserve independently chosen preflight and request destinations' {
+    $r = Compare-Connect @{ProxyProbeTarget='CHECK.test:8443';DiscoverySource='Windows'}
+    Check ($r.Wire[0].StartsWith('CONNECT check.test:8443 '))
+    Check ($r.Wire[1].StartsWith('CONNECT example.test:9443 '))
+    Equal $r.Json.selectionAttempts 0
+}
