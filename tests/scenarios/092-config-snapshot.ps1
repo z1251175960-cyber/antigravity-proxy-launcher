@@ -26,3 +26,9 @@ Scenario 'Distinguish an empty profile from a missing file without reading regis
     Equal $s.suppliedFields @()
     Equal $s.config.SkipWindowCheck $false
 }
+
+Scenario 'Recognize an explicitly specified false that matches the default' {
+    $s = Snapshot '{"AllowRemoteProxy":false}'
+    Equal $s.suppliedFields @('AllowRemoteProxy')
+    Equal $s.config.AllowRemoteProxy $false
+}
