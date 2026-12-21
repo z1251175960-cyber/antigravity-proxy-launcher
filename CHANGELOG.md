@@ -5051,3 +5051,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 105.0.3 - 2026-12-22
 
 - [Regression / listener-input](docs/RELEASE-105.0.3.md): Filter each requested port only after parsing it as an integer.
+
+## 105.0.4 - 2026-12-22
+
+- [Regression / listener-input](docs/RELEASE-105.0.4.md): Normalize IPv4-mapped loopback and wildcard addresses consistently.

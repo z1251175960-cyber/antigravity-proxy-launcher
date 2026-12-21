@@ -22,3 +22,9 @@ Scenario 'Filter each requested port only after parsing it as an integer' {
     Equal $r.Count 1
     Equal $r[0].LocalPort 65535
 }
+
+Scenario 'Normalize IPv4-mapped loopback and wildcard addresses consistently' {
+    Equal (ConvertTo-LocalListenerRow (Row '::ffff:127.0.0.1')).LocalAddress '127.0.0.1'
+    Equal (ConvertTo-LocalListenerRow (Row '::ffff:0.0.0.0')).LocalAddress '0.0.0.0'
+    Equal @(ConvertTo-LocalListenerRow (Row '::ffff:192.0.2.1')) @()
+}
