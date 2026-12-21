@@ -32,3 +32,7 @@ Scenario 'Identify a rejected SOCKS selection as a completed greeting exchange' 
 Scenario 'Keep status-based refusals at the HTTP phase with no raw response fields' {
     Probe-Phase 'http' @{Reply=[Text.Encoding]::ASCII.GetBytes("HTTP/1.1 403 private-fixture`r`n`r`n")} 'http' 'http_connect' 'http_connect_rejected'
 }
+
+Scenario 'Mark a missing reply as an attempted exchange without claiming a status code' {
+    Probe-Phase 'http' @{Reply=[byte[]]@()} 'http' 'http_connect' 'http_response_missing'
+}
