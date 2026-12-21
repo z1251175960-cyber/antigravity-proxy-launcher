@@ -7815,3 +7815,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 174.0.4 - 2026-12-22
 
 - [Regression / checkout-health](docs/RELEASE-174.0.4.md): Treat a missing origin tracking reference as unknown rather than a mismatch.
+
+## 174.0.5 - 2026-12-22
+
+- [Regression / checkout-health](docs/RELEASE-174.0.5.md): Require real tracking refs instead of branches named after remotes.

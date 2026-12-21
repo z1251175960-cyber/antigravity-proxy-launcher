@@ -34,3 +34,12 @@ Scenario 'Treat a missing origin tracking reference as unknown rather than a mis
     Equal $r.remoteStateScope 'local_tracking_refs'
     Equal $r.upstreamRelation 'unavailable'
 }
+
+Scenario 'Require real tracking refs instead of branches named after remotes' {
+    $dir = New-HealthFixture $temp
+    Git-In $dir branch origin/main
+    Git-In $dir branch upstream/main
+    $r = Inspect-Tree $dir
+    Equal $r.originAvailable $false
+    Equal $r.upstreamAvailable $false
+}
