@@ -6935,3 +6935,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 152.0.4 - 2026-12-22
 
 - [Regression / profile-metadata](docs/RELEASE-152.0.4.md): Prove observed files are still required when the reader runs.
+
+## 152.0.5 - 2026-12-22
+
+- [Regression / profile-metadata](docs/RELEASE-152.0.5.md): List only supplied fields in canonical rather than JSON property order.

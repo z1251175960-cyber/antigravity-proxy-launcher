@@ -46,3 +46,9 @@ Scenario 'Prove observed files are still required when the reader runs' {
     Equal $m.loaded $false
     Equal $m.errorContext 'missing_configuration'
 }
+
+Scenario 'List only supplied fields in canonical rather than JSON property order' {
+    $r = Profile-Info '{"UseChromiumProxy":false,"pROxy":"Auto","schemaversion":1}'
+    Equal $r.suppliedFields @('SchemaVersion','Proxy','UseChromiumProxy')
+    Equal $r.useChromiumProxy $false
+}
