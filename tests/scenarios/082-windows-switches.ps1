@@ -1,0 +1,14 @@
+# Fix proxy switch detection in raw Windows argument strings
+
+function Get-ProcessNoProxyValue { 'localhost,127.0.0.1,::1' }
+function Inspect-Arguments([string]$Text, [string[]]$Tokens = @()) {
+    $info = New-AntigravityStartInfo -AppPath 'C:\Fixture\Antigravity.exe' -ProxyUrl 'http://127.0.0.1:13890' -UseChromiumProxy -Arguments $Text -ArgumentList $Tokens
+    $info.Arguments
+}
+$server = '--proxy-server=http://127.0.0.1:13890'
+$bypass = '--proxy-bypass-list=localhost;127.0.0.1;::1'
+
+Scenario 'Keep the proxy when a quoted description mentions a server switch' {
+    $raw = '"note --proxy-server=inside"'
+    Equal (Inspect-Arguments $raw) "$bypass $server $raw"
+}

@@ -20,6 +20,10 @@ Focused tests under `tests/` can also run separately:
 - `Test-Shortcuts.ps1`, `Test-ReleaseManifest.ps1`, `Test-LauncherPackage.ps1` and `Test-WorkflowPolicy.ps1` cover Windows shortcut round-trips, exact UTF-8 bytes, an unpacked Windows package and negative workflow cases.
 - `Test-ReleaseTags.ps1` creates a private temporary Git repository without a remote. It tests a valid annotated tag, missing and stale tags, a flattened tag, an incorrect subject and an alias with a mismatched internal tag name. Run without Git directory or index overrides.
 
+## Targeted Windows scenarios
+
+The [release index](SERIES.md) links features to executable cases. Run all of them with `.\tests\Test-Scenarios.ps1`, or choose `-Series 82 -CaseNumber 1` to reproduce just one change. `-AsJson` returns the exact case IDs, assertion count and PowerShell version. Empty selections and cases that execute no assertions are failures. The normal launcher suite runs these tests as well.
+
 ## Optional live proxy check
 
 ```powershell

@@ -4119,3 +4119,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 - Fixed tagged Windows builds: the old checkout action replaced the runner's annotated tag with its target commit. Pin checkout v7.0.1, keep full history and do not persist checkout credentials.
 - Require the release tag's internal name as well as its title, type, direct target and version. Report the verified tag object separately from the commit. Exercise missing, stale, flattened, wrong-title and aliased refs in a disposable repository.
 - Includes the launcher and curl fixes from the unreleased `v81.1.0` and `v81.1.1` tags. See [release notes](docs/RELEASE-81.1.2.md).
+
+## 82.0.1 - 2026-12-22
+
+- [Fix / windows-switches](docs/RELEASE-82.0.1.md): Fix proxy switch detection in raw Windows argument strings. Keep the proxy when a quoted description mentions a server switch.

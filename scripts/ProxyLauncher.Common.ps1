@@ -1293,6 +1293,42 @@ function ConvertFrom-LauncherArgumentsJson {
     return $values.ToArray()
 }
 
+function Split-WindowsArgumentText {
+    [CmdletBinding()]
+    param([AllowEmptyString()] [string]$Text = '')
+
+    # This is the argument tail, not argv[0]. Only spaces and tabs outside
+    # quotes split tokens. A run of slashes is special only before a quote.
+    $token = [Text.StringBuilder]::new()
+    $quoted = $false
+    $started = $false
+    $slashes = 0
+    for ($i = 0; $i -lt $Text.Length; $i++) {
+        $c = $Text[$i]
+        if ($c -eq '\') { $slashes++; $started = $true; continue }
+        if ($c -eq '"') {
+            $started = $true
+            if ($slashes -gt 1) { [void]$token.Append([char]'\', ($slashes -shr 1)) }
+            if ($slashes % 2) { [void]$token.Append('"') }
+            elseif ($quoted -and $i + 1 -lt $Text.Length -and $Text[$i + 1] -eq '"') {
+                [void]$token.Append('"')
+                $i++
+            } else { $quoted = -not $quoted }
+            $slashes = 0
+            continue
+        }
+        if ($slashes) { [void]$token.Append([char]'\', $slashes); $slashes = 0 }
+        if (-not $quoted -and ($c -eq ' ' -or $c -eq [char]9)) {
+            if ($started) { $token.ToString(); [void]$token.Clear(); $started = $false }
+        } else {
+            $started = $true
+            [void]$token.Append($c)
+        }
+    }
+    if ($slashes) { [void]$token.Append([char]'\', $slashes) }
+    if ($started) { $token.ToString() }
+}
+
 function New-AntigravityStartInfo {
     [CmdletBinding()]
     param(
@@ -1308,14 +1344,18 @@ function New-AntigravityStartInfo {
     if ($Arguments -and $ArgumentList.Count) {
         throw 'Pass either Arguments or ArgumentList, not both.'
     }
+    $hasServer = $false
+    $hasBypass = $false
     if ($ArgumentList.Count) {
-        # Match switches as tokens, not text inside a quoted data argument.
-        $hasServer = $ArgumentList -match '^--proxy-server(?:=|$)'
-        $hasBypass = $ArgumentList -match '^--proxy-bypass-list(?:=|$)'
         $Arguments = Join-WindowsCommandLineArguments -ArgumentList $ArgumentList
-    } else {
-        $hasServer = $Arguments -match '(^|\s)"?--proxy-server(?:=|\s|$)'
-        $hasBypass = $Arguments -match '(^|\s)"?--proxy-bypass-list(?:=|\s|$)'
+    }
+    if ($UseChromiumProxy) {
+        $switchTokens = $ArgumentList
+        if (-not $ArgumentList.Count) { $switchTokens = @(Split-WindowsArgumentText $Arguments) }
+        foreach ($token in $switchTokens) {
+            if ($token -match '^--proxy-server(?:=|$)') { $hasServer = $true }
+            if ($token -match '^--proxy-bypass-list(?:=|$)') { $hasBypass = $true }
+        }
     }
     if ($Arguments.IndexOf([char]0) -ge 0) { throw 'Arguments must not contain NUL characters.' }
 

@@ -339,5 +339,6 @@ try {
 Assert ($diagnoseExitCode -ne 0 -and ($diagnoseFailure -join "`n") -match 'HTTPS') 'diagnose must reject non-HTTPS endpoints'
 & (Join-Path $PSScriptRoot 'Test-Diagnostics.ps1')
 
+& (Join-Path $PSScriptRoot 'Test-Scenarios.ps1')
 Write-Host 'All launcher tests passed.' -ForegroundColor Green
 exit 0

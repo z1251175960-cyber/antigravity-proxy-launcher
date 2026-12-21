@@ -1,0 +1,7 @@
+# Windows launcher release index
+
+Each series is a focused change set with ten independently versioned increments. A scenario-only patch extends executable coverage, not the runtime feature count. The list grows with the tagged tree. See [testing](TESTING.md) for the complete suite and [the changelog](../CHANGELOG.md) for individual changes. Run a group with `.\tests\Test-Scenarios.ps1 -Series 82`, or add `-CaseNumber 1` for a single example.
+
+| Series | Area | Focus | Cases |
+| ---: | --- | --- | --- |
+| 82 | [windows-switches](RELEASE-82.0.1.md) | Fix proxy switch detection in raw Windows argument strings | [tests](../tests/scenarios/082-windows-switches.ps1) |
