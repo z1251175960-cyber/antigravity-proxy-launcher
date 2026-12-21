@@ -33,3 +33,12 @@ Scenario 'Treat a case-only rename as removal followed by addition' {
     Equal $d.added @('readme')
     Equal $d.changed @()
 }
+
+Scenario 'Report both a size change and a same-size digest change just once' {
+    $a = @((Row 'a'),(Row 'b'),(Row 'c'))
+    $b = @((Row 'a' 2),(Row 'b' 1 ('F'*64)),(Row 'c'))
+    $d = Compare-ManifestInventory $a $b -IncludePaths
+    Equal $d.changed @('a','b')
+    Equal $d.changedCount 2
+    Equal $d.addedCount 0
+}
