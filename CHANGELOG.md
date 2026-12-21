@@ -8031,3 +8031,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 179.0.8 - 2026-12-22
 
 - [Regression / portable-recipes](docs/RELEASE-179.0.8.md): Use the packaged backup inspector on a folder with no existing link.
+
+## 179.0.9 - 2026-12-22
+
+- [Regression / portable-recipes](docs/RELEASE-179.0.9.md): Stop packaged diagnostics on an invalid selected profile before any network request.

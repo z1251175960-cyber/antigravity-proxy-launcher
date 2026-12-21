@@ -69,3 +69,10 @@ Scenario 'Use the packaged backup inspector on a folder with no existing link' {
     Equal $r.exists $false
     Equal $r.backupDetails @()
 }
+
+Scenario 'Stop packaged diagnostics on an invalid selected profile before any network request' {
+    $diagnostics = Join-Path $bundle 'scripts\diagnose.ps1'
+    $r = & $diagnostics -ConfigPath (Join-Path $temp 'missing.json') -EndpointUrl 'https://127.0.0.1:1/' -Shareable | ConvertFrom-Json
+    Equal $r.errorContext 'missing_configuration'
+    Equal $r.operation 'diagnose'
+}
