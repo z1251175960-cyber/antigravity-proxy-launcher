@@ -38,3 +38,9 @@ Scenario 'Require complete bracketed IPv6 destinations' {
     Reject { ConvertTo-ProxyProbeTarget '[2001:db8:::]:80' } '^ProxyProbeTarget'
     Reject { ConvertTo-ProxyProbeTarget '[fe80::1%4]:80' } '^ProxyProbeTarget'
 }
+
+Scenario 'Reject path and query components in a host and port pair' {
+    Reject { ConvertTo-ProxyProbeTarget 'a.test:80/path' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget 'a.test:80#fragment' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget 'a.test:80?key' } '^ProxyProbeTarget'
+}
