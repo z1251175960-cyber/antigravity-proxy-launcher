@@ -531,6 +531,7 @@ function Get-LauncherWarningAdvice {
         'multiple_bypass_switches' { return 'Combine the bypass rules into one --proxy-bypass-list option.' }
         'direct_mode_switch' { return 'Remove --no-proxy-server if Chromium should use the selected proxy.' }
         'pac_switch' { return 'Choose either --proxy-pac-url or explicit Chromium proxy options; avoid mixing both.' }
+        'auto_detect_switch' { return 'Choose one Chromium proxy policy instead of combining automatic detection with explicit options.' }
         default { return 'Review the file settings and command-line arguments together.' }
     }
 }

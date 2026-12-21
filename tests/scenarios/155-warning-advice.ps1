@@ -35,3 +35,10 @@ Scenario 'Explain the PAC conflict without returning the PAC URL' {
     Equal $r.warningDetails[0].code 'pac_switch'
     Check ($r.warningDetails[0].hint.Contains('--proxy-pac-url'))
 }
+
+Scenario 'Clarify the conflict between automatic detection and explicit options' {
+    $r = Advice '{"ArgumentList":["--proxy-auto-detect"]}'
+    Equal $r.warningDetails.Count 1
+    Equal $r.warningDetails[0].code 'auto_detect_switch'
+    Check ($r.warningDetails[0].hint.Contains('automatic detection'))
+}
