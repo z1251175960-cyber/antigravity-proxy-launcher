@@ -6471,3 +6471,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 140.0.8 - 2026-12-22
 
 - [Change / startup-observation](docs/RELEASE-140.0.8.md): Categorize inaccessible process properties without displaying native errors.
+
+## 140.0.9 - 2026-12-22
+
+- [Regression / startup-observation](docs/RELEASE-140.0.9.md): Validate the observation interval before any process operation.

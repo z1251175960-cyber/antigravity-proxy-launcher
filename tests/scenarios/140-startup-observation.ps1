@@ -63,3 +63,9 @@ Scenario 'Categorize inaccessible process properties without displaying native e
     Reject { Wait-AntigravityStartup $p } 'startup observation failed'
     Equal (Get-LauncherErrorCode 'Antigravity startup observation failed.') 'app_observation_failed'
 }
+
+Scenario 'Validate the observation interval before any process operation' {
+    $p = Fake-Process
+    foreach ($limit in 0,301) { Reject { Wait-AntigravityStartup $p $limit } 'TimeoutSeconds' }
+    Equal $p.Seen 0
+}
