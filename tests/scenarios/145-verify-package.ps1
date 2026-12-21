@@ -49,3 +49,12 @@ Scenario 'Require a ZIP file rather than a directory or a renamed file' {
     [IO.File]::Copy($p, $other)
     Reject { & $verify $other } 'regular .zip'
 }
+
+Scenario 'Reject zero-length and oversized package files prior to decoding' {
+    $f = Join-Path $temp 'limits.zip'
+    foreach ($n in 0,10485761) {
+        $s = [IO.File]::Create($f)
+        try { $s.SetLength($n) } finally { $s.Dispose() }
+        Reject { & $verify $f } 'outside size limits'
+    }
+}
