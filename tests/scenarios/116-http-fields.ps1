@@ -20,3 +20,8 @@ Scenario 'Accept empty field values in a complete head' {
     Equal (Test-ProxyHttpField 'X-Empty:') $true
     Equal (Read-Field 'X-Empty:').HeaderCount 1
 }
+
+Scenario 'Handle horizontal tabs and colons inside a field value' {
+    Equal (Test-ProxyHttpField "Link:`t<https://example.test:443/>") $true
+    Equal (Read-Field "Link:`t<https://example.test:443/>").HeaderCount 1
+}
