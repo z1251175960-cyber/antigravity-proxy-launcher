@@ -29,3 +29,7 @@ Scenario 'Recognize redirect responses without making a second request' {
     Equal (Get-ConnectDisposition 399) 'redirect_not_followed'
     Equal (Get-ConnectDisposition 400) 'rejected'
 }
+
+Scenario 'Differentiate a policy refusal from missing proxy authentication' {
+    Check-ConnectPolicy 403 'forbidden'
+}

@@ -743,6 +743,7 @@ function Get-ConnectDisposition {
     if ($Status -ge 300 -and $Status -lt 400) { return 'redirect_not_followed' }
     switch ($Status) {
         101 { return 'unexpected_upgrade' }
+        403 { return 'forbidden' }
         407 { return 'authentication_required' }
         default { return 'rejected' }
     }
