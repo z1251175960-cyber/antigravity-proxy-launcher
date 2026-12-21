@@ -25,3 +25,7 @@ Scenario 'Represent a missing verified proxy as skipped rather than failed' {
     Equal $row.ok $false
     Equal $row.code 'proxy_unavailable'
 }
+
+Scenario 'Do not blame an unavailable proxy for a failed direct request' {
+    Compare-Routes failed skipped direct_only_failed
+}

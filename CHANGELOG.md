@@ -5803,3 +5803,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 124.0.1 - 2026-12-22
 
 - [Fix / route-verdict](docs/RELEASE-124.0.1.md): Fix skipped diagnostic routes being counted as failed network requests. Represent a missing verified proxy as skipped rather than failed.
+
+## 124.0.2 - 2026-12-22
+
+- [Regression / route-verdict](docs/RELEASE-124.0.2.md): Do not blame an unavailable proxy for a failed direct request.
