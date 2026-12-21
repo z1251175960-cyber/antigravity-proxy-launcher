@@ -169,6 +169,7 @@ $status = [pscustomobject]@{
     proxyListenerCount       = if ($listenerValidation) { $listenerValidation.ListenerCount } else { 0 }
     proxyProtocol            = if ($validation -and $protocolCode) { $validation.Protocol } else { $null }
     proxyTransportScheme     = if ($validation) { $validation.TransportScheme } else { $null }
+    proxyProbe               = Get-ProxyProbeSummary $validation
     proxyProtocolCode        = $protocolCode
     proxyProtocolStatusCode  = $protocolStatus
     proxyProtocolOk          = $healthChecks.proxyProtocol

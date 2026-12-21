@@ -1274,6 +1274,23 @@ function Merge-ProxyCandidates {
     }
 }
 
+function Get-ProxyProbeSummary {
+    param($Validation)
+    if ($null -eq $Validation) { return $null }
+    if ($Validation.PSObject.Properties['ProbeSummary']) { return $Validation.ProbeSummary }
+    if (-not $Validation.PSObject.Properties['ProbeScope']) { return $null }
+    [pscustomobject]@{
+        scope = $Validation.ProbeScope
+        phase = $Validation.ProbePhase
+        elapsedMilliseconds = $Validation.ProbeElapsedMilliseconds
+        timeoutMilliseconds = $Validation.ProbeTimeoutMilliseconds
+        socksMethod = $Validation.SocksMethodResult
+        interimResponses = $Validation.InformationalCount
+        httpHeaderCount = $Validation.HttpHeaderCount
+        httpHeadBytes = $Validation.HttpHeadBytes
+    }
+}
+
 function Get-ProxyListenerValidation {
     [CmdletBinding()]
     param(
@@ -1292,6 +1309,7 @@ function Get-ProxyListenerValidation {
         TransportScheme = $Candidate.Uri.Scheme
         ProtocolCode = $null
         ProtocolStatusCode = $null
+        ProbeSummary = $null
         Detail = ''
         Reason = ''
         OwnerProcessName = $null
@@ -1354,6 +1372,7 @@ function Get-ProxyListenerValidation {
     $base.OwnerExecutablePath = $ownerEvidence.ExecutablePath
     $base.OwnerPathVerified = [bool]$ownerEvidence.PathMatched
     $protocol = Test-ProxyProtocol -Candidate $Candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget
+    $base.ProbeSummary = Get-ProxyProbeSummary $protocol
     $base.Ok = [bool]$protocol.Ok
     $base.Reason = if ($protocol.Ok) { 'validated' } else { 'protocol_rejected' }
     $base.Detail = $protocol.Detail
