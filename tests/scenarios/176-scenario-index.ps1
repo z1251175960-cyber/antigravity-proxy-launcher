@@ -36,3 +36,9 @@ Scenario 'Require a supported three-part version for the scenario layout' {
         Reject { & $check -Root $d } 'scenario release version'
     }
 }
+
+Scenario 'Refuse two files claiming the same numeric group' {
+    $d = Index-Tree
+    [IO.File]::WriteAllText((Join-Path $d 'tests\scenarios\082-second.ps1'),'x')
+    Reject { & $check -Root $d } 'duplicate scenario series'
+}

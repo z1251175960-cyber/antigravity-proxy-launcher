@@ -7887,3 +7887,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 176.0.2 - 2026-12-22
 
 - [Regression / scenario-index](docs/RELEASE-176.0.2.md): Require a supported three-part version for the scenario layout.
+
+## 176.0.3 - 2026-12-22
+
+- [Regression / scenario-index](docs/RELEASE-176.0.3.md): Refuse two files claiming the same numeric group.
