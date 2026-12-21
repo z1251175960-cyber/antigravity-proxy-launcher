@@ -55,3 +55,9 @@ Scenario 'Reject excessive argument counts without allocating a rendered command
     function Get-LauncherArgumentPlan { throw 'unexpected preview' }
     Reject { New-LauncherCommandPlan @base -ArgumentList (@('')*16385) } 'Arguments must fit'
 }
+
+Scenario 'Keep literal bracket characters in the process working directory' {
+    $psi = New-AntigravityStartInfo @base
+    Equal $psi.WorkingDirectory 'C:\Program Files\[tools]'
+    Equal $psi.Arguments ''
+}
