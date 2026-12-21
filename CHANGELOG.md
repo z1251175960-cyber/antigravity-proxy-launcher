@@ -7783,3 +7783,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 173.0.6 - 2026-12-22
 
 - [Regression / remote-privacy](docs/RELEASE-173.0.6.md): Anchor the GitHub authority rather than accepting suffix and prefix lookalikes.
+
+## 173.0.7 - 2026-12-22
+
+- [Regression / remote-privacy](docs/RELEASE-173.0.7.md): Avoid printing unexpected path segments and percent-encoded text.

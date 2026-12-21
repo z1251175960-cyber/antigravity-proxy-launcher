@@ -41,3 +41,8 @@ Scenario 'Anchor the GitHub authority rather than accepting suffix and prefix lo
     Equal (Mask 'https://github.com.private-fixture.test/org/repo') '[configured]'
     Equal (Mask 'https://private-fixture.github.com/org/repo') '[configured]'
 }
+
+Scenario 'Avoid printing unexpected path segments and percent-encoded text' {
+    Equal (Mask 'https://github.com/org/repo/private-fixture') '[configured]'
+    Equal (Mask 'https://github.com/org/%70rivate-fixture') '[configured]'
+}
