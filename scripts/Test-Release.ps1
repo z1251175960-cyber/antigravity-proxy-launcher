@@ -121,6 +121,7 @@ if ($RequireCleanTree) { Assert-ReleaseTree }
     documentation = 'passed'
     workflow = 'passed'
     verifiedTag = if ($VerifyTag) { $metadata.tagName } else { $null }
+    verifiedTagObject = if ($VerifyTag) { $metadata.tagObject } else { $null }
     verifiedCommit = if ($VerifyTag) { $metadata.tagCommit } else { $null }
     cleanTreeRequired = [bool]$RequireCleanTree
     tagVerified = [bool]$VerifyTag

@@ -17,9 +17,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Run isolated launcher tests (Windows PowerShell 5.1)
         shell: powershell
         run: ./tests/Test-Launcher.ps1
@@ -29,9 +30,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Run isolated launcher tests (PowerShell 7)
         shell: pwsh
         run: ./tests/Test-Launcher.ps1
@@ -42,12 +44,14 @@ jobs:
     needs: [powershell-51, powershell-7]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Run release gate
         shell: pwsh
         run: |
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA) { throw 'Unexpected checkout commit.' }
           $tagOptions = @{}
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             $tagOptions = @{ VerifyTag = $true; TagName = $env:GITHUB_REF_NAME }

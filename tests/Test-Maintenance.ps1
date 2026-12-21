@@ -144,7 +144,9 @@ $relative = ConvertTo-RepositoryRelativePath -Path (Join-Path $root 'VERSION') -
 Assert-Maintenance ($relative -eq 'VERSION') 'repository relative path'
 Assert-Maintenance ((Get-Utf8Bytes -Text 'abc').Count -eq 3) 'UTF-8 byte conversion'
 Assert-Maintenance (Test-OptionalCommand -Name 'powershell.exe') 'optional command discovery'
-Assert-Maintenance (Test-CiCheckout -Text 'uses: actions/checkout@v4`nfetch-depth: 0') 'CI checkout predicate'
+$workflow = Get-Content -LiteralPath (Join-Path $root '.github\workflows\windows-tests.yml') -Raw
+Assert-Maintenance (Test-CiCheckout -Text $workflow) 'actual pinned full-history CI checkout'
+Assert-Maintenance (-not (Test-CiCheckout -Text ($workflow -replace 'actions/checkout@[0-9a-f]{40}', 'actions/checkout@v4'))) 'floating checkout regression'
 Assert-Maintenance ((Get-CrossHostShapeKey -Shape ([pscustomobject]@{ paths = @('b','a') })) -eq 'a|b') 'cross-host shape key'
 $portability = Get-PortabilitySummary
 Assert-Maintenance ($portability.utf8 -eq 'UTF-8' -and $portability.lineEndings -eq 'LF-canonical') 'portability summary'

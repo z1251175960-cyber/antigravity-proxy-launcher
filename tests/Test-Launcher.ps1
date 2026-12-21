@@ -274,6 +274,7 @@ if ($health.upstreamAvailable) {
 } else {
     Assert ($null -eq $health.upstreamHead -and $null -eq $health.aheadOfUpstream -and $null -eq $health.behindUpstream) 'repository health should tolerate an absent optional upstream ref'
 }
+& (Join-Path $PSScriptRoot 'Test-ReleaseTags.ps1')
 $metadataScript = Join-Path $root 'scripts\Test-ReleaseMetadata.ps1'
 $releaseMetadata = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $metadataScript -ExpectedVersion (Get-Content (Join-Path $root 'VERSION') -Raw).Trim() -AsJson | ConvertFrom-Json
 Assert ($releaseMetadata.versionMatches -and $releaseMetadata.changelogEntry -and $releaseMetadata.tagName) 'release metadata summary'

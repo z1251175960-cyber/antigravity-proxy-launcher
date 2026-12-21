@@ -430,7 +430,8 @@ function Test-OptionalCommand {
 
 function Test-CiCheckout {
     param([Parameter(Mandatory)][string]$Text)
-    return [bool]($Text -match 'actions/checkout@v4' -and $Text -match 'fetch-depth:\s*0')
+    return [bool]($Text -cmatch '(?m)^\s*uses: actions/checkout@[0-9a-f]{40}(?:\s+#.*)?\s*$' -and
+        $Text -match '(?m)^\s*fetch-depth: 0\s*$' -and $Text -match '(?m)^\s*persist-credentials: false\s*$')
 }
 
 function Get-CrossHostShapeKey {
