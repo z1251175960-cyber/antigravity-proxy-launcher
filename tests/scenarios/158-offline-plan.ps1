@@ -40,3 +40,12 @@ Scenario 'Keep auto discovery limits visible without guessing the eventual proxy
     Equal $r.discoveryBudgetMilliseconds 1100
     Equal $r.discoverySource 'Environment'
 }
+
+Scenario 'Preview inherited list arguments and application settings without exposing values' {
+    $r = Plan @{ConfigPath=$profileFile}
+    Equal $r.argumentSource 'file'
+    Equal $r.arguments.mode 'list'
+    Equal $r.arguments.count 2
+    Equal $r.additionalNoProxyCount 1
+    Equal $r.skipWindowCheck $true
+}
