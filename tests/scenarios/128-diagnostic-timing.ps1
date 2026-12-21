@@ -45,3 +45,11 @@ Scenario 'Avoid labeling two unavailable clients as two failed network connectio
     $b = Unavailable-Route 'localhost:8080'
     Equal (Get-DiagnosticVerdict $a $b) 'no_route_attempted'
 }
+
+Scenario 'Preserve an HTTP response despite an unavailable second route' {
+    function Invoke-DiagnosticEndpoint { New-DiagnosticEndpointResult direct '503' 0 }
+    $a = Measure-DiagnosticRoute $target
+    $b = Unavailable-Route 'localhost:8080'
+    Equal $a.httpStatus '503'
+    Equal (Get-DiagnosticVerdict $a $b) 'direct_only_reachable'
+}
