@@ -53,6 +53,8 @@ function Get-DiagnosticCurlCode {
         35 { return 'tls_handshake_failed' }
         60 { return 'certificate_verification_failed' }
         77 { return 'ca_file_error' }
+        55 { return 'send_failed' }
+        56 { return 'receive_failed' }
         default { return 'curl_failure' }
     }
 }

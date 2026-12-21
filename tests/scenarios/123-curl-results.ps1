@@ -51,3 +51,8 @@ Scenario 'Separate TLS negotiation failures from certificate verification failur
     Check-Curl 60 'certificate_verification_failed'
     Check-Curl 77 'ca_file_error'
 }
+
+Scenario 'Report failed send and receive operations separately' {
+    Check-Curl 55 'send_failed'
+    Check-Curl 56 'receive_failed'
+}

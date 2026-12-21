@@ -5787,3 +5787,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 123.0.7 - 2026-12-22
 
 - [Change / curl-results](docs/RELEASE-123.0.7.md): Separate TLS negotiation failures from certificate verification failures.
+
+## 123.0.8 - 2026-12-22
+
+- [Change / curl-results](docs/RELEASE-123.0.8.md): Report failed send and receive operations separately.
