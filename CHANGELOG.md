@@ -6895,3 +6895,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 151.0.4 - 2026-12-22
 
 - [Regression / verify-source](docs/RELEASE-151.0.4.md): Return both sides of a renamed file without opening reference paths.
+
+## 151.0.5 - 2026-12-22
+
+- [Regression / verify-source](docs/RELEASE-151.0.5.md): Ignore local settings and the reserved in-tree release report.

@@ -56,3 +56,13 @@ Scenario 'Return both sides of a renamed file without opening reference paths' {
         Equal $r.differences.changedCount 0
     }
 }
+
+Scenario 'Ignore local settings and the reserved in-tree release report' {
+    With-Report {
+        param($d,$m)
+        $local = Join-Path $d 'release-manifest.json'
+        [IO.File]::Copy($m,$local)
+        [IO.File]::WriteAllText((Join-Path $d 'launcher.local.json'),'{}')
+        Equal (& $verify $local -Root $d).valid $true
+    }
+}
