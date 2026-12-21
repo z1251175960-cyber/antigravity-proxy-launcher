@@ -8043,3 +8043,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 180.0.1 - 2026-12-22
 
 - [Change / manifest-pin](docs/RELEASE-180.0.1.md): Verify an optional trusted file digest before decoding a release manifest. Verify the exact manifest digest and the actual source in one invocation.
+
+## 180.0.2 - 2026-12-22
+
+- [Regression / manifest-pin](docs/RELEASE-180.0.2.md): Distinguish an unpinned comparison from a trusted file digest check.

@@ -14,3 +14,9 @@ Scenario 'Verify the exact manifest digest and the actual source in one invocati
     Equal $r.pinned $true
     Equal $r.contentSha256 ($text | ConvertFrom-Json).contentSha256
 }
+
+Scenario 'Distinguish an unpinned comparison from a trusted file digest check' {
+    $r = & $check -Root $dir -ManifestPath $path -RequireMatch
+    Equal $r.valid $true
+    Equal $r.pinned $false
+}
