@@ -23,3 +23,9 @@ Scenario 'Keep ownership recognition possible after the pinned app was uninstall
     $d = Inspect-Link $line
     Check ($d.owned -and $d.appPathPinned)
 }
+
+Scenario 'Report a different host executable separately from an argument mismatch' {
+    $d = Inspect-Link $baseLine 'C:\private-fixture\other.exe'
+    Equal $d.reason 'different_target'
+    Equal $d.owned $false
+}
