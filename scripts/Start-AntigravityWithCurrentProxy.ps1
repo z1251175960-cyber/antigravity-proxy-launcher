@@ -57,7 +57,11 @@ if ($hasArgumentsJson -and $PSBoundParameters.ContainsKey('Arguments')) {
 }
 # An empty array returned from an if expression becomes $null in PowerShell.
 [string[]]$argumentList = @()
-if ($hasArgumentsJson) { $argumentList = @(ConvertFrom-LauncherArgumentsJson -Json $ArgumentsJson) }
+if ($hasArgumentsJson) {
+    $argumentList = @(ConvertFrom-LauncherArgumentsJson -Json $ArgumentsJson)
+} elseif (-not $PSBoundParameters.ContainsKey('Arguments') -and $null -ne $config.ArgumentList) {
+    $argumentList = $config.ArgumentList
+}
 
 if ($StartupTimeoutSeconds -lt 1 -or $StartupTimeoutSeconds -gt 300) {
     throw 'StartupTimeoutSeconds must be between 1 and 300.'

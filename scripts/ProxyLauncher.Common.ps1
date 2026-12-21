@@ -269,7 +269,10 @@ function ConvertFrom-LauncherSettingsJson {
                 if ($fields.Contains($name)) { throw $duplicate }
                 if ((Read-LauncherJsonToken $Text ([ref]$offset)) -ne ':') { throw 'colon' }
                 $value = Read-LauncherJsonToken $Text ([ref]$offset)
-                if ($value.StartsWith('"')) { $fields[$name] = ConvertFrom-LauncherJsonString $value }
+                if ($name -ieq 'ArgumentList') {
+                    if ($value -ne '[') { throw 'string array' }
+                    $fields[$name] = Read-LauncherStringArray $Text ([ref]$offset)
+                } elseif ($value.StartsWith('"')) { $fields[$name] = ConvertFrom-LauncherJsonString $value }
                 elseif ($value -ceq 'true') { $fields[$name] = $true }
                 elseif ($value -ceq 'false') { $fields[$name] = $false }
                 elseif ($value -ceq 'null') { $fields[$name] = $null }
@@ -299,6 +302,7 @@ function Read-LauncherConfig {
         Proxy                = 'Auto'
         AppPath              = ''
         Arguments            = ''
+        ArgumentList         = $null
         StartupTimeoutSeconds = 20
         ProxyTimeoutMilliseconds = 1500
         ProxyProbeTarget     = 'www.googleapis.com:443'
@@ -338,6 +342,12 @@ function Read-LauncherConfig {
     }
     foreach ($name in 'AppPath', 'Arguments') {
         if ($defaults[$name] -isnot [string] -or $defaults[$name].IndexOf([char]0) -ge 0) { throw "Configuration field $name must be a string without NUL characters." }
+    }
+    if ($null -ne $defaults.ArgumentList) {
+        if ($defaults.Arguments) { throw 'Configuration field conflict: specify either Arguments or ArgumentList.' }
+        foreach ($arg in $defaults.ArgumentList) {
+            if ($arg.IndexOf([char]0) -ge 0) { throw 'Configuration field ArgumentList must not contain NUL.' }
+        }
     }
     if ($defaults.ChromiumBypassList -isnot [string]) { throw 'Configuration field ChromiumBypassList must be a string.' }
     $defaults.ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $defaults.ChromiumBypassList
@@ -1352,33 +1362,41 @@ function ConvertFrom-LauncherJsonString {
     return $value
 }
 
+function Read-LauncherStringArray {
+    # Called just after the '[' token. Consume exactly through its matching ']'.
+    param([string]$Text, [ref]$Offset)
+    $values = [Collections.Generic.List[string]]::new()
+    $token = Read-LauncherJsonToken $Text $Offset
+    if ($token -ne ']') {
+        while ($true) {
+            $values.Add((ConvertFrom-LauncherJsonString $token))
+            $next = Read-LauncherJsonToken $Text $Offset
+            if ($next -eq ']') { break }
+            if ($next -ne ',') { throw 'Expected a comma.' }
+            $token = Read-LauncherJsonToken $Text $Offset
+        }
+    }
+    return ,$values.ToArray()
+}
+
 function ConvertFrom-LauncherArgumentsJson {
     [CmdletBinding()]
     param([AllowEmptyString()] [string]$Json = '')
 
     $invalid = 'ArgumentsJson must be a JSON array of strings.'
     if ($Json.Length -gt 1048576 -or [string]::IsNullOrWhiteSpace($Json)) { throw $invalid }
-    $values = [Collections.Generic.List[string]]::new()
     $offset = 0
     try {
         if ((Read-LauncherJsonToken $Json ([ref]$offset)) -ne '[') { throw $invalid }
-        $token = Read-LauncherJsonToken $Json ([ref]$offset)
-        if ($token -ne ']') {
-            while ($true) {
-                $values.Add((ConvertFrom-LauncherJsonString $token))
-                $next = Read-LauncherJsonToken $Json ([ref]$offset)
-                if ($next -eq ']') { break }
-                if ($next -ne ',') { throw $invalid }
-                $token = Read-LauncherJsonToken $Json ([ref]$offset)
-            }
-        }
+        $values = Read-LauncherStringArray $Json ([ref]$offset)
         if ($offset -ne $Json.Length) { throw $invalid }
     } catch { throw $invalid }
     foreach ($value in $values) {
         if ($value.IndexOf([char]0) -ge 0) { throw 'ArgumentsJson must not contain NUL characters.' }
     }
-    return $values.ToArray()
+    return $values
 }
+
 function Split-WindowsArgumentText {
     [CmdletBinding()]
     param([AllowEmptyString()] [string]$Text = '')

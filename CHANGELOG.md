@@ -4279,3 +4279,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 85.0.10 - 2026-12-22
 
 - [Regression / bounded-files](docs/RELEASE-85.0.10.md): Report an exclusive sharing conflict without exposing a local path.
+
+## 86.0.1 - 2026-12-22
+
+- [Change / argument-list](docs/RELEASE-86.0.1.md): Load structured startup arguments from launcher settings. Read settings arguments without flattening their boundaries.

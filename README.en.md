@@ -55,7 +55,7 @@ Get the [portable Windows ZIP](https://github.com/z1251175960-cyber/antigravity-
 
 Auto mode checks process proxy variables, Windows proxy settings, top-level Clash ports and active listeners, in that order. The host and port must be explicit. Credentials and URL paths are not supported. An explicit `-AllowRemoteProxy` endpoint is protocol-only; it does not relax ownership checks for automatic discovery. A malformed or explicitly missing configuration prevents discovery unless `-NoConfig` is specified.
 
-For structured argv call the script directly from PowerShell with `-ArgumentsJson`. Empty and single-item arrays remain distinct on both hosts. An explicit list overrides configured raw arguments.
+For structured argv call the script directly from PowerShell with `-ArgumentsJson`. Empty and single-item arrays remain distinct on both hosts. An explicit list overrides configured raw arguments. Settings also support `"ArgumentList": ["--name", "two words", ""]`. Omit `Arguments` or leave it empty when using a list. Explicit `-Arguments` and `-ArgumentsJson` both override the configured mode.
 
 For machine-readable validation:
 

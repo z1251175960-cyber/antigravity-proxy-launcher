@@ -40,6 +40,8 @@ $argvJson = ConvertTo-Json -InputObject @('--user-data-dir','C:\Users\me\Antigra
 
 `-ArgumentsJson` 必须是字符串数组。`[]` 表示清空配置文件中的启动参数，`[""]` 表示一个空字符串参数。不要同时显式指定 `-Arguments` 与 `-ArgumentsJson`。
 
+配置文件也可使用 `"ArgumentList": ["--name", "two words", ""]`。此时请省略 `Arguments` 或将其留空，显式命令行参数优先。
+
 如需桌面入口但不想覆盖原版入口，可先预览再创建动态代理快捷方式：
 
 ```powershell
