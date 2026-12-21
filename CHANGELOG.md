@@ -5595,3 +5595,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 118.0.9 - 2026-12-22
 
 - [Change / probe-phases](docs/RELEASE-118.0.9.md): Preserve only counts for a successful header section containing private metadata.
+
+## 118.0.10 - 2026-12-22
+
+- [Regression / probe-phases](docs/RELEASE-118.0.10.md): Do not supply HTTP measurements for a successful SOCKS exchange.

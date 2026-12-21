@@ -70,3 +70,14 @@ Scenario 'Preserve only counts for a successful header section containing privat
         Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
     } finally { Stop-LoopbackFixture $f }
 }
+
+Scenario 'Do not supply HTTP measurements for a successful SOCKS exchange' {
+    $f = Start-LoopbackFixture -Scheme socks5h
+    try {
+        $r = Test-ProxyProtocol $f.Candidate
+        Equal $r.HttpHeaderCount $null
+        Equal $r.HttpHeadBytes $null
+        Equal $r.ProbeScope 'socks5_greeting'
+        Equal $r.SocksMethodResult 'no_auth'
+    } finally { Stop-LoopbackFixture $f }
+}
