@@ -6515,3 +6515,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 141.0.9 - 2026-12-22
 
 - [Regression / shareable-status](docs/RELEASE-141.0.9.md): Keep a rejected HTTP status and authentication category in a support report.
+
+## 141.0.10 - 2026-12-22
+
+- [Regression / shareable-status](docs/RELEASE-141.0.10.md): Keep the wildcard disclosure boolean without the configured domain list.

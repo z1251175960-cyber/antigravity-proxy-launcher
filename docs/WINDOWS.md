@@ -97,3 +97,5 @@ All three shortcut tools accept `-ShortcutDirectory` for an existing folder (def
 ```
 
 Remove `-WhatIf` to perform the indicated action. `-ReplaceExisting` keeps a backup of the prior file. `-Archive` moves an owned link to a free `.bak` or numbered `.bak.N` slot. If you want to restore it, verify the backup and rename it back to its original `.lnk` filename only when that name is free.
+
+For help with the launcher, share `.\scripts\Get-AntigravityProxyStatus.ps1 -Shareable -SkipAppCheck` instead of full JSON. Add `-IncludeDiscoveryReport` to include aggregate coverage, not individual attempts. Check the output before posting it.

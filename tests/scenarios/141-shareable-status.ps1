@@ -79,3 +79,11 @@ Scenario 'Keep a rejected HTTP status and authentication category in a support r
         Equal $r.healthy $false
     } finally { Stop-LoopbackFixture $f }
 }
+
+Scenario 'Keep the wildcard disclosure boolean without the configured domain list' {
+    $r = Summary-Status @{NoConfig=$true;Proxy='invalid';SkipAppCheck=$true;AdditionalNoProxy='private-fixture.test,*'}
+    Equal $r.noProxyHasWildcard $true
+    foreach ($key in 'appPath','configPath','proxyUrl','proxySources','proxyProbeTarget','persistentProxyVariables') {
+        Check (-not $r.PSObject.Properties[$key])
+    }
+}
