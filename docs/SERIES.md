@@ -103,3 +103,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 178 | [plan-errors](RELEASE-178.0.1.md) | Catch impossible command sizes during offline checks and give safe next steps | [tests](../tests/scenarios/178-plan-errors.ps1) |
 | 179 | [portable-recipes](RELEASE-179.0.1.md) | Test documented workflows from a clean portable extraction | [tests](../tests/scenarios/179-portable-recipes.ps1) |
 | 180 | [manifest-pin](RELEASE-180.0.1.md) | Verify an optional trusted file digest before decoding a release manifest | [tests](../tests/scenarios/180-manifest-pin.ps1) |
+| 181 | [delivery-integrity](RELEASE-181.0.1.md) | Connect release-gate evidence to the files shipped in the portable ZIP | [tests](../tests/scenarios/181-delivery-integrity.ps1) |

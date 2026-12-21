@@ -8079,3 +8079,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 180.0.10 - 2026-12-22
 
 - [Regression / manifest-pin](docs/RELEASE-180.0.10.md): Do not treat a correctly pinned report as proof that the source still matches.
+
+## 181.0.1 - 2026-12-22
+
+- [Change / delivery-integrity](docs/RELEASE-181.0.1.md): Connect release-gate evidence to the files shipped in the portable ZIP. Give source and portable inventories a common content fingerprint.

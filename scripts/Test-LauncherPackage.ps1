@@ -10,6 +10,7 @@ Set-StrictMode -Version Latest
 $root = Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
 . (Join-Path $PSScriptRoot 'LauncherPackage.Common.ps1')
+. (Join-Path $PSScriptRoot 'ReleaseManifest.Common.ps1')
 if ($PSBoundParameters.ContainsKey('ExpectedSha256') -and $ExpectedSha256 -cnotmatch '\A[0-9a-fA-F]{64}\z') {
     throw 'ExpectedSha256 must contain exactly 64 hex digits.'
 }
@@ -40,6 +41,7 @@ try {
         pinned = [bool]$ExpectedSha256
         bytes = $file.Length
         sha256 = $hash
+        portableContentSha256 = Get-PortableContentDigest $files
         fileCount = $files.Count
         files = $files
     }

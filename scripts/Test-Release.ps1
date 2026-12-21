@@ -95,6 +95,8 @@ if ($LASTEXITCODE -ne 0) { throw "Documentation consistency check failed with ex
 $documentation = $documentationJson | ConvertFrom-Json
 if (-not $documentation.valid) { throw 'Documentation consistency check returned invalid.' }
 
+. (Join-Path $PSScriptRoot 'LauncherPackage.Common.ps1')
+. (Join-Path $PSScriptRoot 'ReleaseManifest.Common.ps1')
 $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
 # Invoke in-process to avoid a lossy native console code-page round trip.
 # The generator owns both output exclusion and the exact bytes on disk.
@@ -128,6 +130,7 @@ if ($RequireCleanTree) { Assert-ReleaseTree }
     manifestFiles = @($manifest.files).Count
     manifestSha256 = $manifestSha256
     contentSha256 = $manifest.contentSha256
+    portableContentSha256 = Get-PortableContentDigest $manifest.files -FromSource
     manifestPath = if ($ManifestPath) { $ManifestPath } else { $null }
     jsonContract = if ($jsonContract) { 'passed' } else { $null }
     documentation = 'passed'

@@ -60,3 +60,25 @@ function Compare-ManifestInventory {
     }
     [pscustomobject]$delta
 }
+
+# Project source or ZIP inventory onto the same canonical portable names.
+# This digest is independent of compression metadata, unlike the ZIP hash.
+function Get-PortableContentDigest {
+    param([object[]]$Files, [switch]$FromSource)
+    $map = Get-LauncherPackageMap
+    $index = [Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+    foreach ($file in $Files) {
+        if ($index.ContainsKey($file.path)) { throw 'Duplicate payload inventory path.' }
+        $index.Add($file.path,$file)
+    }
+    if (-not $FromSource -and $index.Count -ne $map.Count) { throw 'Incorrect portable inventory count.' }
+    $portable = @(foreach ($name in $map.psbase.Keys) {
+        $key = if ($FromSource) { $map[$name] } else { $name }
+        if (-not $index.ContainsKey($key)) { throw "Missing portable inventory entry: $name" }
+        $row = $index[$key]
+        if ($row.sha256 -isnot [string] -or $row.sha256 -cnotmatch '\A[0-9a-fA-F]{64}\z') { throw 'Invalid portable content hash.' }
+        [pscustomobject]@{ path=$name; bytes=$row.bytes; sha256=$row.sha256.ToUpperInvariant() }
+    })
+    $null = Get-ManifestIndex $portable
+    return Get-ManifestContentDigest $portable
+}

@@ -60,5 +60,6 @@ $result = [pscustomobject]@{
     verified = $checked.verified
     bytes = $checked.bytes
     sha256 = $checked.sha256
+    portableContentSha256 = $checked.portableContentSha256
 }
 if ($AsJson) { $result | ConvertTo-Json -Depth 3 } else { $result }

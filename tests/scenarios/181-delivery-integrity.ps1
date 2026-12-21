@@ -1,0 +1,20 @@
+# Connect release-gate evidence to the files shipped in the portable ZIP
+
+. (Join-Path $root 'scripts\LauncherPackage.Common.ps1')
+. (Join-Path $root 'scripts\ReleaseManifest.Common.ps1')
+function Inventory([switch]$Source) {
+    $map = Get-LauncherPackageMap
+    $n = 1
+    foreach ($name in $map.psbase.Keys) {
+        $path = if ($Source) { $map[$name] } else { $name }
+        [pscustomobject]@{path=$path;bytes=$n;sha256=('a'*64)}
+        $n++
+    }
+}
+
+Scenario 'Give source and portable inventories a common content fingerprint' {
+    $fromSource = Get-PortableContentDigest @(Inventory -Source) -FromSource
+    $fromZip = Get-PortableContentDigest @(Inventory)
+    Equal $fromZip $fromSource
+    Check ($fromZip -cmatch '^[a-f0-9]{64}$')
+}
