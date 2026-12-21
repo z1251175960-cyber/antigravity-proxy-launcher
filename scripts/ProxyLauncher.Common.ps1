@@ -902,6 +902,27 @@ function ConvertTo-LocalListenerAddress {
     return $null
 }
 
+function ConvertTo-LocalListenerRow {
+    param($Row, [int]$LocalPort = 0)
+    if ($null -eq $Row) { return }
+    foreach ($key in 'LocalPort','OwningProcess','LocalAddress') {
+        if (-not $Row.PSObject.Properties[$key]) { return }
+    }
+    try {
+        $port = 0
+        $owner = 0
+        $style = [Globalization.NumberStyles]::None
+        $culture = [Globalization.CultureInfo]::InvariantCulture
+        if (-not [int]::TryParse([string]$Row.LocalPort, $style, $culture, [ref]$port) -or
+            $port -lt 1 -or $port -gt 65535 -or ($LocalPort -and $port -ne $LocalPort)) { return }
+        if (-not [int]::TryParse([string]$Row.OwningProcess, $style, $culture, [ref]$owner) -or $owner -lt 1) { return }
+        $address = ConvertTo-LocalListenerAddress $Row.LocalAddress
+        if ($address) {
+            [pscustomobject]@{ LocalAddress = $address; LocalPort = $port; OwningProcess = $owner }
+        }
+    } catch { Write-Verbose 'Skipping an unreadable listener row.' }
+}
+
 function Get-LocalTcpListeners {
     [CmdletBinding()]
     param([int]$LocalPort = 0)
@@ -920,17 +941,7 @@ function Get-LocalTcpListeners {
             if ($row) { $row }
         }
     }
-    foreach ($row in $rows) {
-        if ($LocalPort -ne 0 -and $row.LocalPort -ne $LocalPort) { continue }
-        $address = ConvertTo-LocalListenerAddress $row.LocalAddress
-        if ($address) {
-            [pscustomobject]@{
-                LocalAddress = $address
-                LocalPort = [int]$row.LocalPort
-                OwningProcess = [int]$row.OwningProcess
-            }
-        }
-    }
+    foreach ($row in $rows) { ConvertTo-LocalListenerRow -Row $row -LocalPort $LocalPort }
 }
 
 function Get-ProxyOwnerEvidence {

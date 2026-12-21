@@ -5039,3 +5039,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 104.0.10 - 2026-12-22
 
 - [Regression / clash-settings](docs/RELEASE-104.0.10.md): Isolate unreadable runtime files and preserve the filename of a later success.
+
+## 105.0.1 - 2026-12-22
+
+- [Fix / listener-input](docs/RELEASE-105.0.1.md): Fix one malformed TCP record discarding an entire listener snapshot. Keep valid neighbors when a TCP row lacks required properties.

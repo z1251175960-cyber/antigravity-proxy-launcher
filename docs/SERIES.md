@@ -27,3 +27,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 102 | [candidate-merge](RELEASE-102.0.1.md) | Fix candidate metadata leaking across independent discovery calls | [tests](../tests/scenarios/102-candidate-merge.ps1) |
 | 103 | [windows-inventory](RELEASE-103.0.1.md) | Fix disabled and malformed Windows proxy settings participating in discovery | [tests](../tests/scenarios/103-windows-inventory.ps1) |
 | 104 | [clash-settings](RELEASE-104.0.1.md) | Read unambiguous Clash listener definitions across line-ending formats | [tests](../tests/scenarios/104-clash-settings.ps1) |
+| 105 | [listener-input](RELEASE-105.0.1.md) | Fix one malformed TCP record discarding an entire listener snapshot | [tests](../tests/scenarios/105-listener-input.ps1) |
