@@ -6523,3 +6523,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 142.0.1 - 2026-12-22
 
 - [Change / package-map](docs/RELEASE-142.0.1.md): Share explicit portable file mappings between packaging and verification. Define the exact portable entry list independently from the current checkout.
+
+## 142.0.2 - 2026-12-22
+
+- [Regression / package-map](docs/RELEASE-142.0.2.md): Resolve the quick-start guide as the portable readme.
