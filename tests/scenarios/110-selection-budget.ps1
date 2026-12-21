@@ -50,3 +50,11 @@ Scenario 'Keep a successful selection if the optional report runs out of time' {
     Equal $s.Report.unattemptedCount 2
     Equal $s.Result.Error $null
 }
+
+Scenario 'Pass one monotonic clock through selection and report generation' {
+    $s = Timed-Selection @(450,300,100) -Success 12002 -Report
+    Equal $s.Clocks.Count 3
+    Check ([object]::ReferenceEquals($s.Clocks[0],$s.Clocks[2]))
+    Equal $s.Costs @(450,300,100)
+    Equal @($s.Report.attempts.reusedValidation) @($true,$true,$false)
+}
