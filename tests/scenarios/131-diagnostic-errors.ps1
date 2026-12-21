@@ -49,3 +49,12 @@ Scenario 'Use the same sanitized envelope for shareable error reports' {
     $raw = & $cmd -Shareable -EndpointUrl 'https://private-fixture.test:99999/a'
     Check-InputError $raw $LASTEXITCODE endpoint_invalid
 }
+
+Scenario 'Accept timeout boundary values while retaining route skip information' {
+    foreach ($s in 1,60) {
+        $r = & $cmd -Route Proxy -Proxy invalid -SkipProcessCheck -RequestTimeoutSeconds $s -ProxyTimeoutMilliseconds 100 -AsJson | ConvertFrom-Json
+        Equal $r.requestTimeoutSeconds $s
+        Equal $r.resultType 'diagnose'
+        Equal $r.routeVerdict 'no_route_attempted'
+    }
+}
