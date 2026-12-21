@@ -21,3 +21,8 @@ Scenario 'Ignore unrelated backup extensions and temporary suffixes' {
     $p = New-Inventory 'notes.lnk' @('.bak-old','.backup','.bak.txt','.bak.2.tmp','.bak2')
     Equal @(Get-ShortcutBackupFiles $p) @()
 }
+
+Scenario 'Match only canonical numeric slots within the actual allocator range' {
+    $p = New-Inventory 'slots.lnk' @('.bak.0','.bak.01','.bak.1000','.bak.1001','.bak.-1')
+    Equal @(Get-ShortcutBackupFiles $p) @(($p+'.bak.1000'))
+}
