@@ -3,3 +3,7 @@
 Scenario 'Do not turn a newline-terminated wildcard into an active bypass' {
     Equal @(ConvertFrom-NoProxyValue -Values "*`n,example.test") @('example.test')
 }
+
+Scenario 'Skip an embedded NUL without dropping adjacent usable tokens' {
+    Equal @(ConvertFrom-NoProxyValue -Values ('a;broken'+[char]0+'word;b')) @('a', 'b')
+}

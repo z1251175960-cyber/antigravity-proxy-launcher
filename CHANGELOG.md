@@ -4763,3 +4763,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 98.0.1 - 2026-12-22
 
 - [Fix / bypass-environment](docs/RELEASE-98.0.1.md): Fix unsafe control characters in inherited bypass entries. Do not turn a newline-terminated wildcard into an active bypass.
+
+## 98.0.2 - 2026-12-22
+
+- [Regression / bypass-environment](docs/RELEASE-98.0.2.md): Skip an embedded NUL without dropping adjacent usable tokens.
