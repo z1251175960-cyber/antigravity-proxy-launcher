@@ -4471,3 +4471,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 90.0.8 - 2026-12-22
 
 - [Regression / connect-targets](docs/RELEASE-90.0.8.md): Reject path and query components in a host and port pair.
+
+## 90.0.9 - 2026-12-22
+
+- [Regression / connect-targets](docs/RELEASE-90.0.9.md): Normalize DNS case and decimal target ports without changing rooted names.

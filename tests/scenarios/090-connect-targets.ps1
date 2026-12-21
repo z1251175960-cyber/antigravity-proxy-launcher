@@ -44,3 +44,8 @@ Scenario 'Reject path and query components in a host and port pair' {
     Reject { ConvertTo-ProxyProbeTarget 'a.test:80#fragment' } '^ProxyProbeTarget'
     Reject { ConvertTo-ProxyProbeTarget 'a.test:80?key' } '^ProxyProbeTarget'
 }
+
+Scenario 'Normalize DNS case and decimal target ports without changing rooted names' {
+    Equal (ConvertTo-ProxyProbeTarget ' EXAMPLE.TEST.:00443 ') 'example.test.:443'
+    Equal (ConvertTo-ProxyProbeTarget '192.0.2.1:00001') '192.0.2.1:1'
+}
