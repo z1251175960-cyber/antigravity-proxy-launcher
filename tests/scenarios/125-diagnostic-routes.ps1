@@ -83,3 +83,11 @@ Scenario 'Preserve a skipped verdict in default comparison mode without an avail
     Equal $s.Data.routeVerdict 'direct_only_failed'
     Equal $s.Data.verdict 'direct_failed_proxy_skipped'
 }
+
+Scenario 'Keep the two-route default and one validation handshake per invocation' {
+    $s = Measure-Routes '' -Default
+    Equal $s.Direct 1
+    Equal $s.Proxy 2
+    Equal $s.Data.route 'both'
+    Equal $s.Data.routeVerdict 'both_failed'
+}

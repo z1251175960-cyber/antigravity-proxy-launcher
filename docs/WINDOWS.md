@@ -72,3 +72,12 @@ For `-IncludeDiscoveryReport`, `allCandidatesRejected` refers only to attempts. 
 ## Interpreting protocol evidence
 
 Status `proxyProbe.scope` distinguishes TCP setup, proxy TLS, an HTTP CONNECT response, and a SOCKS5 greeting. Only a successful HTTP CONNECT verifies the proxy's acknowledgement of that tunnel request. A SOCKS greeting checks no-auth method selection only. Neither proves OAuth, account, model or app availability. Inspect `appErrorCode` separately from `configErrorCode` and `proxyErrorCode`.
+
+## Route-specific diagnostics
+
+```powershell
+.\scripts\diagnose.ps1 -Route Proxy -AsJson
+.\scripts\diagnose.ps1 -Route Direct -AsJson
+```
+
+`Proxy` never sends the diagnostic request directly, including on discovery failure. `Direct` does not resolve a proxy. The default `Both` compares the routes. Inspect `routeVerdict`, then each row's `attempted`, `state` and `code`. HTTP 4xx or 5xx still shows that a server responded, not that sign-in works.
