@@ -55,12 +55,12 @@ if (-not $AsJson) { Write-Host "== $($Method.ToUpperInvariant()) to $displayUrl 
 $directResult = if ($Route -eq 'Proxy') {
     New-SkippedDiagnosticRoute direct not_requested
 } else {
-    Invoke-DiagnosticEndpoint -Method $Method -Endpoint $endpoint -TimeoutSeconds $RequestTimeoutSeconds
+    Measure-DiagnosticRoute -Method $Method -Endpoint $endpoint -TimeoutSeconds $RequestTimeoutSeconds
 }
 $proxyResult = if ($Route -eq 'Direct') {
     New-SkippedDiagnosticRoute proxy not_requested
 } elseif ($Proxy) {
-    Invoke-DiagnosticEndpoint -Method $Method -Endpoint $endpoint -ProxyUrl $Proxy -TimeoutSeconds $RequestTimeoutSeconds
+    Measure-DiagnosticRoute -Method $Method -Endpoint $endpoint -ProxyUrl $Proxy -TimeoutSeconds $RequestTimeoutSeconds
 } else {
     New-SkippedDiagnosticRoute proxy proxy_unavailable
 }
@@ -91,7 +91,7 @@ $persistent = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY') | ForEach-Object {
 }
 
 $routeVerdict = Get-DiagnosticVerdict $directResult $proxyResult
-$verdict = if ($Route -ne 'Both') { $routeVerdict } elseif (-not $proxyResult.attempted -and -not $direct) { 'direct_failed_proxy_skipped' } elseif (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } elseif ($direct) { 'direct_works' } else { 'direct_and_proxy_failed' }
+$verdict = if ($Route -ne 'Both' -or $directResult.state -eq 'unavailable' -or $proxyResult.state -eq 'unavailable') { $routeVerdict } elseif (-not $proxyResult.attempted -and -not $direct) { 'direct_failed_proxy_skipped' } elseif (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } elseif ($direct) { 'direct_works' } else { 'direct_and_proxy_failed' }
 if ($AsJson) {
     [pscustomobject]@{
         resultSchemaVersion = 1

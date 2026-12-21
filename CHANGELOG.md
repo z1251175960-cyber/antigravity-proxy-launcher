@@ -5959,3 +5959,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 127.0.10 - 2026-12-22
 
 - [Regression / diagnostic-request](docs/RELEASE-127.0.10.md): Exercise HEAD through the real Windows client without sending external traffic.
+
+## 128.0.1 - 2026-12-22
+
+- [Change / diagnostic-timing](docs/RELEASE-128.0.1.md): Retain other route results when the diagnostic client fails. Isolate an unavailable HTTP client from endpoint reachability verdicts.

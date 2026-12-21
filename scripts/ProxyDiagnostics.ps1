@@ -69,6 +69,7 @@ function New-DiagnosticEndpointResult {
     [pscustomobject]@{
         label = $Label
         attempted = $true
+        elapsedMilliseconds = $null
         state = if ($reachable) { 'reachable' } else { 'failed' }
         code = Get-DiagnosticCurlCode -ExitCode $ExitCode -HttpStatus $code
         ok = $reachable
@@ -83,6 +84,7 @@ function New-SkippedDiagnosticRoute {
     [pscustomobject]@{
         label = $Label
         attempted = $false
+        elapsedMilliseconds = $null
         state = 'skipped'
         code = $Reason
         ok = $false
@@ -232,4 +234,28 @@ function Invoke-DiagnosticEndpoint {
         $null = $stderr.GetAwaiter().GetResult()
         return New-DiagnosticEndpointResult -Label $label -Status $stdout.GetAwaiter().GetResult() -ExitCode $process.ExitCode
     } finally { $process.Dispose() }
+}
+
+function Measure-DiagnosticRoute {
+    param([Uri]$Endpoint, [string]$ProxyUrl = '', [int]$TimeoutSeconds = 8, [string]$Method = 'Post')
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    try {
+        $row = Invoke-DiagnosticEndpoint -Endpoint $Endpoint -ProxyUrl $ProxyUrl -TimeoutSeconds $TimeoutSeconds -Method $Method
+    } catch {
+        # Do not conflate an unavailable client with a remote HTTP failure.
+        # The exception may contain a machine-specific filename or URL.
+        $row = [pscustomobject]@{
+            label = if ($ProxyUrl) { 'proxy' } else { 'direct' }
+            attempted = $false
+            state = 'unavailable'
+            code = 'client_error'
+            detail = 'HTTP client execution could not be confirmed'
+            ok = $false
+            httpStatus = ''
+            curlExitCode = $null
+            elapsedMilliseconds = $null
+        }
+    }
+    $row.elapsedMilliseconds = [int][Math]::Min([int]::MaxValue,$clock.ElapsedMilliseconds)
+    return $row
 }
