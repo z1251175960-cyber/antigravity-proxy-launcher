@@ -46,3 +46,8 @@ Scenario 'Avoid printing unexpected path segments and percent-encoded text' {
     Equal (Mask 'https://github.com/org/repo/private-fixture') '[configured]'
     Equal (Mask 'https://github.com/org/%70rivate-fixture') '[configured]'
 }
+
+Scenario 'Reject multiple records and control characters as one unsafe display value' {
+    Equal (Mask "https://github.com/org/repo`nprivate-fixture") '[configured]'
+    Equal (Mask "https://github.com/org/repo`n") '[configured]'
+}
