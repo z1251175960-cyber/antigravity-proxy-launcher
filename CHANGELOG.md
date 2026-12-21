@@ -4155,3 +4155,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 82.0.9 - 2026-12-22
 
 - [Regression / windows-switches](docs/RELEASE-82.0.9.md): Round-trip empty arguments and trailing slashes through the Windows renderer.
+
+## 82.0.10 - 2026-12-22
+
+- [Regression / windows-switches](docs/RELEASE-82.0.10.md): Do not suppress injection for similarly named switches or embedded equals signs.

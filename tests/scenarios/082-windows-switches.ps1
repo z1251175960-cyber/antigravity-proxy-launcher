@@ -55,3 +55,9 @@ Scenario 'Round-trip empty arguments and trailing slashes through the Windows re
     Equal @(Split-WindowsArgumentText (Join-WindowsCommandLineArguments $tokens)) $tokens
     Equal @(Split-WindowsArgumentText '"" ""') @('', '')
 }
+
+Scenario 'Do not suppress injection for similarly named switches or embedded equals signs' {
+    $raw = '--proxy-server-list=foo --proxy-bypass-list-extra=x --flag=--proxy-server=ignored'
+    Equal (Inspect-Arguments $raw) "$bypass $server $raw"
+    Equal @(Split-WindowsArgumentText 'one" two" "a""b"') @('one two','a"b')
+}
