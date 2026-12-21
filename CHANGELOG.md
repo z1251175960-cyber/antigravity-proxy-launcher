@@ -5535,3 +5535,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 117.0.4 - 2026-12-22
 
 - [Regression / socks-method](docs/RELEASE-117.0.4.md): Keep the existing authentication-required code without attempting login.
+
+## 117.0.5 - 2026-12-22
+
+- [Regression / socks-method](docs/RELEASE-117.0.5.md): Classify a private unoffered method without echoing response data.

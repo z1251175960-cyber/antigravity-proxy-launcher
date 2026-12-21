@@ -28,3 +28,7 @@ Scenario 'Distinguish an unoffered GSSAPI method from a password requirement' {
 Scenario 'Keep the existing authentication-required code without attempting login' {
     Probe-Method @(5, 2) 'auth_required' 'socks5_auth_required'
 }
+
+Scenario 'Classify a private unoffered method without echoing response data' {
+    Probe-Method @(5, 128) 'method_not_offered' 'socks5_handshake_rejected'
+}
