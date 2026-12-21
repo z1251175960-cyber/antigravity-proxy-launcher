@@ -1468,6 +1468,7 @@ function New-AntigravityStartInfo {
     if ($Arguments -and $ArgumentList.Count) {
         throw 'Pass either Arguments or ArgumentList, not both.'
     }
+    if ($Arguments.Length -gt 32767) { throw 'Arguments must fit within the Windows command line limit.' }
     $hasServer = $false
     $hasBypass = $false
     if ($ArgumentList.Count) {

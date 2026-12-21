@@ -56,3 +56,8 @@ Scenario 'Count separators for an array of intentionally empty arguments' {
     Equal $info.Arguments.Length 8
     Equal (Get-LauncherCommandLength $app $info.Arguments) ($app.Length + 12)
 }
+
+Scenario 'Reject a raw argument tail before tokenizing an oversized input' {
+    function Split-WindowsArgumentText { throw 'unexpected parse' }
+    Reject { New-AntigravityStartInfo @base -Arguments ('z' * 32768) -UseChromiumProxy } 'Arguments must fit'
+}
