@@ -65,3 +65,15 @@ Scenario 'Do not disclose the hostname of an unapproved profile proxy' {
     Equal $r.errorCode 'proxy_url_invalid'
     Equal $r.errorContext 'proxy_value'
 }
+
+Scenario 'Read the explicit proxy from a real profile and send the preflight to the loopback fixture' {
+    $server = Start-LoopbackFixture
+    try {
+        $text = @{ Proxy=$server.Candidate.Uri.AbsoluteUri;AllowRemoteProxy=$true } | ConvertTo-Json -Compress
+        $r = Profile-Probe $text @{RequestTimeoutSeconds=2}
+        Equal $r.route 'proxy'
+        Equal $r.endpointResults[0].attempted $false
+        Equal $r.selectedProxyPort $server.Candidate.Uri.Port
+        Check ($server.Requests.Count -ge 1)
+    } finally { Stop-LoopbackFixture $server }
+}

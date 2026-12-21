@@ -7755,3 +7755,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 172.0.9 - 2026-12-22
 
 - [Regression / diagnostic-profile](docs/RELEASE-172.0.9.md): Do not disclose the hostname of an unapproved profile proxy.
+
+## 172.0.10 - 2026-12-22
+
+- [Regression / diagnostic-profile](docs/RELEASE-172.0.10.md): Read the explicit proxy from a real profile and send the preflight to the loopback fixture.
