@@ -8,6 +8,7 @@ $ErrorActionPreference = 'Stop'
 if (-not $Root) { $Root = Split-Path $PSScriptRoot -Parent }
 $Root = (Resolve-Path -LiteralPath $Root).Path
 . (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
+. (Join-Path $PSScriptRoot 'RepositoryHealth.Common.ps1')
 $git = Get-Command git.exe -ErrorAction SilentlyContinue
 if (-not $git) { throw 'git.exe is required for repository health reporting.' }
 
@@ -59,8 +60,8 @@ $result = [pscustomobject]@{
     aheadOfUpstream = $aheadOfUpstream
     originHead = if ($originHead) { $originHead } else { $null }
     originAvailable = [bool]$originHead
-    originUrl = if ($originUrl) { $originUrl } else { $null }
-    upstreamUrl = if ($upstreamUrl) { $upstreamUrl } else { $null }
+    originUrl = ConvertTo-RepositoryDisplayUrl $originUrl
+    upstreamUrl = ConvertTo-RepositoryDisplayUrl $upstreamUrl
     remoteProvenance = $remoteProvenance
     cleanTree = [bool]($dirty.Count -eq 0)
     dirtyCount = $dirty.Count

@@ -95,3 +95,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 170 | [backup-details](RELEASE-170.0.1.md) | Inspect individual shortcut backup slots and their digests | [tests](../tests/scenarios/170-backup-details.ps1) |
 | 171 | [restore-shortcut](RELEASE-171.0.1.md) | Restore a recognized shortcut command from an archived slot | [tests](../tests/scenarios/171-restore-shortcut.ps1) |
 | 172 | [diagnostic-profile](RELEASE-172.0.1.md) | Use the same explicit proxy profile in connectivity diagnostics | [tests](../tests/scenarios/172-diagnostic-profile.ps1) |
+| 173 | [remote-privacy](RELEASE-173.0.1.md) | Fix repository health reports that could print credentials from Git URLs | [tests](../tests/scenarios/173-remote-privacy.ps1) |

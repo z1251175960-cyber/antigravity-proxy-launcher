@@ -7759,3 +7759,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 172.0.10 - 2026-12-22
 
 - [Regression / diagnostic-profile](docs/RELEASE-172.0.10.md): Read the explicit proxy from a real profile and send the preflight to the loopback fixture.
+
+## 173.0.1 - 2026-12-22
+
+- [Fix / remote-privacy](docs/RELEASE-173.0.1.md): Fix repository health reports that could print credentials from Git URLs. Keep simple GitHub HTTPS names recognizable to maintainers.
