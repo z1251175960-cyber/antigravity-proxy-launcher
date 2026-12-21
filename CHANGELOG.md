@@ -7071,3 +7071,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 155.0.8 - 2026-12-22
 
 - [Change / warning-advice](docs/RELEASE-155.0.8.md): Explain the precedence of an explicit bypass argument.
+
+## 155.0.9 - 2026-12-22
+
+- [Change / warning-advice](docs/RELEASE-155.0.9.md): Identify the child environment setting behind a wildcard bypass.

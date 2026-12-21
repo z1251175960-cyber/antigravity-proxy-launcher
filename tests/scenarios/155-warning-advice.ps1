@@ -63,3 +63,10 @@ Scenario 'Explain the precedence of an explicit bypass argument' {
     Equal $r.warningDetails[0].code 'file_bypass_overridden'
     Check ($r.warningDetails[0].hint.Contains('ChromiumBypassList'))
 }
+
+Scenario 'Identify the child environment setting behind a wildcard bypass' {
+    $r = Advice '{"AdditionalNoProxy":"private-fixture,*"}'
+    Equal $r.warningDetails.Count 1
+    Equal $r.warningDetails[0].code 'additional_bypass_all'
+    Check ($r.warningDetails[0].hint.Contains('AdditionalNoProxy'))
+}
