@@ -39,3 +39,9 @@ Scenario 'Apply CLI discovery bounds at the diagnostic entry point too' {
         Reject { & $cmd -Route Proxy -Proxy invalid @extra } 'Discovery'
     }
 }
+
+Scenario 'Do not allow protocol-only mode to silently override owner path requirements' {
+    $r = Compare-Connect @{RequireOwnerPath=$true}
+    Equal $r.Json.proxyDiscoveryErrorCode 'owner_policy_conflict'
+    Equal $r.Wire.Count 0
+}
