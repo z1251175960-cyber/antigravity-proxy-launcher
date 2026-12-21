@@ -32,3 +32,13 @@ Scenario 'Clear inherited bypass rules for an explicit IPv6 proxy' {
     Equal $t[([array]::IndexOf($t,'--noproxy')+1)] ''
     Equal $t[([array]::IndexOf($t,'--proxy')+1)] 'http://[::1]:8080'
 }
+
+Scenario 'Limit both methods to HTTPS without implicit redirects or a curl config file' {
+    foreach ($m in 'Head','Post') {
+        $t = @(Curl-Tokens $m)
+        Equal $t[([array]::IndexOf($t,'--proto')+1)] '=https'
+        Equal $t[([array]::IndexOf($t,'--max-time')+1)] '7'
+        Equal $t[-2..-1] @('--config','-')
+        Check ($t -notcontains '--location' -and $t -notcontains '--insecure')
+    }
+}
