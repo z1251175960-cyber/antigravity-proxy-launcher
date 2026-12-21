@@ -36,3 +36,13 @@ Scenario 'Record the mutually exclusive argument representations without requiri
     Equal $schemaDoc.then.properties.Arguments.const ''
     Check (-not $keys.ArgumentList.PSObject.Properties['default'])
 }
+
+Scenario 'Match timeout and discovery boundary documentation with the loader' {
+    Equal $keys.StartupTimeoutSeconds.maximum 300
+    Equal $keys.ProxyTimeoutMilliseconds.minimum 100
+    Equal $keys.ProxyTimeoutMilliseconds.maximum 10000
+    Equal $keys.DiscoveryMaxCandidates.maximum 1024
+    Equal $keys.DiscoveryBudgetMilliseconds.anyOf[0].const 0
+    Equal $keys.DiscoveryBudgetMilliseconds.anyOf[1].minimum 100
+    Equal $keys.DiscoveryBudgetMilliseconds.anyOf[1].maximum 120000
+}
