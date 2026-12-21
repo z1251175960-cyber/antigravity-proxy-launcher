@@ -20,3 +20,8 @@ Scenario 'Keep default and legacy files opt-in for additional bypass rules' {
     Equal (Profile-With '{}').AdditionalNoProxy ''
     Equal (Profile-With '{"AdditionalNoProxy":""}').AdditionalNoProxy ''
 }
+
+Scenario 'Normalize duplicate profile domains and mixed separators deterministically' {
+    $c = Profile-With '{"AdditionalNoProxy":" api.test; APP.test,api.TEST ,app.test"}'
+    Equal $c.AdditionalNoProxy 'api.TEST,APP.test'
+}
