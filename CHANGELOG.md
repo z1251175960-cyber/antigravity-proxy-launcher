@@ -5107,3 +5107,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 106.0.7 - 2026-12-22
 
 - [Regression / owner-evidence](docs/RELEASE-106.0.7.md): Reject relative, control-bearing and non-text process path observations.
+
+## 106.0.8 - 2026-12-22
+
+- [Regression / owner-evidence](docs/RELEASE-106.0.8.md): Keep unreadable executable paths distinguishable from confirmed matches.

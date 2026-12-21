@@ -52,3 +52,10 @@ Scenario 'Reject relative, control-bearing and non-text process path observation
         Equal (Evidence (Record -Path $s)).Recognized $false
     }
 }
+
+Scenario 'Keep unreadable executable paths distinguishable from confirmed matches' {
+    $p = Evidence ([pscustomobject]@{ProcessName='mihomo';Id=30})
+    Equal $p.NameMatched $true
+    Equal $p.PathMatched $false
+    Equal $p.Reason 'name_allowed_path_unavailable'
+}
