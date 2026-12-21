@@ -61,3 +61,12 @@ Scenario 'Keep literal bracket characters in the process working directory' {
     Equal $psi.WorkingDirectory 'C:\Program Files\[tools]'
     Equal $psi.Arguments ''
 }
+
+Scenario 'Use the same rendered bytes and quoting in launch preparation and preview' {
+    $items = @('','text"quoted','space and slash\','--','a')
+    $p = New-LauncherCommandPlan @base -ArgumentList $items -UseChromiumProxy
+    $psi = New-AntigravityStartInfo @base -ArgumentList $items -UseChromiumProxy
+    Equal $psi.Arguments $p.tail
+    Equal $p.minimumUnits (Get-LauncherCommandLength $psi.FileName $psi.Arguments)
+    Equal @(Split-WindowsArgumentText $psi.Arguments | Select-Object -Skip 2) $items
+}
