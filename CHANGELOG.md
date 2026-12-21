@@ -5679,3 +5679,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 120.0.10 - 2026-12-22
 
 - [Regression / connect-disposition](docs/RELEASE-120.0.10.md): Preserve unknown rejection statuses and avoid HTTP labels on SOCKS observations.
+
+## 121.0.1 - 2026-12-22
+
+- [Fix / error-precedence](docs/RELEASE-121.0.1.md): Fix launcher issues being classified as unrelated proxy failures. Prioritize application lookup over timeout words in a path.
