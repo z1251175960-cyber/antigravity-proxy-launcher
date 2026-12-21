@@ -44,3 +44,11 @@ Scenario 'Keep an explicit missing comparison distinct from a missing optional b
     Equal $r.errorContext 'missing_configuration'
     Equal $r.sameSettings $null
 }
+
+Scenario 'Keep an explicit missing baseline distinct from built-in defaults' {
+    $absent = Join-Path $temp 'private-fixture-no-base'
+    $r = & $tool -ConfigOnly -ConfigPath $absent -CompareConfigPath $b -AsJson | ConvertFrom-Json
+    Equal $r.errorSide 'base'
+    Equal $r.source 'unavailable'
+    Equal $r.changedFields @()
+}
