@@ -66,3 +66,13 @@ Scenario 'Keep the routing and startup switches boolean rather than accepting qu
     }
     Equal $keys.SchemaVersion.const 1
 }
+
+Scenario 'Exercise a list-based profile through the actual loader and available schema validator' {
+    $text = '{"ArgumentList":["","a b"],"NoProxySource":"None","DiscoveryBudgetMilliseconds":100}'
+    $file = Join-Path $temp 'list.json'
+    [IO.File]::WriteAllText($file,$text)
+    $valid = (Get-LauncherConfigCheck $file).valid
+    if ($PSVersionTable.PSVersion.Major -ge 7) { $valid = $valid -and (Test-Json -Json $text -Schema $schemaText) }
+    Equal $valid $true
+    Equal (Read-LauncherConfig $file).ArgumentList @('','a b')
+}
