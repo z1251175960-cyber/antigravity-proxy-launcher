@@ -409,6 +409,8 @@ function Get-LauncherConfigurationHint {
         'read_failed' { return 'Check file access and close any exclusive writer.' }
         'invalid_encoding' { return 'Save the file as valid UTF-8. UTF-16 and UTF-32 need a byte-order mark.' }
         'size_limit' { return 'Reduce the profile to at most 1048576 bytes.' }
+        'expected_object' { return 'Use a JSON object such as {} rather than an array or scalar.' }
+        'empty_configuration' { return 'Use {} to request defaults instead of an empty file.' }
         default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
     }
 }

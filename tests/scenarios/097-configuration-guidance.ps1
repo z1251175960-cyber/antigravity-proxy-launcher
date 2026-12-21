@@ -21,3 +21,9 @@ Scenario 'Explain file access, encoding and size constraints separately' {
     Check ((Get-LauncherConfigurationHint 'read_failed') -ne (Get-LauncherConfigurationHint other))
     Check ((Get-LauncherConfigurationHint 'size_limit') -ne (Get-LauncherConfigurationHint other))
 }
+
+Scenario 'Show a minimal object example when the JSON root is wrong' {
+    [IO.File]::WriteAllText($file,'[]')
+    Assert-Guide 'expected_object' 'object'
+    Check ((Get-LauncherConfigurationHint 'empty_configuration') -ne (Get-LauncherConfigurationHint other))
+}
