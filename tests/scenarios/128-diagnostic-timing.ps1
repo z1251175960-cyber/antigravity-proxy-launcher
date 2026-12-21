@@ -59,3 +59,13 @@ Scenario 'Do not hide a successful proxy route if the direct client was unavaila
     $b = New-DiagnosticEndpointResult proxy '204' 0
     Equal (Get-DiagnosticVerdict $a $b) 'proxy_only_reachable'
 }
+
+Scenario 'Pass request timeout and method unchanged through the measurement layer' {
+    function Invoke-DiagnosticEndpoint($Method,$TimeoutSeconds,$ProxyUrl) {
+        if ($Method -eq 'Head' -and $TimeoutSeconds -eq 5 -and $ProxyUrl) { New-DiagnosticEndpointResult proxy '200' 0 }
+        else { throw 'parameters' }
+    }
+    $r = Measure-DiagnosticRoute $target -Method Head -ProxyUrl 'localhost:8080' -TimeoutSeconds 5
+    Equal $r.ok $true
+    Equal $r.label 'proxy'
+}
