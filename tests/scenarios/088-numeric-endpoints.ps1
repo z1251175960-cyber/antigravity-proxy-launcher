@@ -27,3 +27,7 @@ Scenario 'Check the address component count before normalizing' {
 Scenario 'Preserve addresses containing a boundary octet' {
     Equal (Test-CanonicalHostNumber '192.0.2.255') $true
 }
+
+Scenario 'Leave ordinary hostnames that start with numbers to the DNS checker' {
+    Equal (Test-CanonicalHostNumber '12.edge.test') $true
+}
