@@ -7663,3 +7663,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 170.0.6 - 2026-12-22
 
 - [Regression / backup-details](docs/RELEASE-170.0.6.md): Keep an exclusive lock from failing the whole metadata report.
+
+## 170.0.7 - 2026-12-22
+
+- [Regression / backup-details](docs/RELEASE-170.0.7.md): Only calculate optional backup digests when explicitly requested.

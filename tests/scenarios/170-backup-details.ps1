@@ -57,3 +57,11 @@ Scenario 'Keep an exclusive lock from failing the whole metadata report' {
     finally { $s.Dispose() }
     Equal (Details 'locked').backupDetails[0].state 'empty'
 }
+
+Scenario 'Only calculate optional backup digests when explicitly requested' {
+    $t = Target 'basic'
+    [IO.File]::WriteAllText(($t+'.bak'),'private-fixture')
+    $r = & $tool -ShortcutDirectory $temp -ShortcutName basic.lnk -AsJson | ConvertFrom-Json
+    Equal $r.backupCount 1
+    Check (-not $r.PSObject.Properties['backupDetails'])
+}
