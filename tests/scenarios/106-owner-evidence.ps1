@@ -33,3 +33,8 @@ Scenario 'Refuse a process record belonging to a different PID' {
     Equal $e.Reason 'process_id_mismatch'
     Equal $e.Recognized $false
 }
+
+Scenario 'Treat missing or malformed process names as unavailable' {
+    Equal (Evidence ([pscustomobject]@{Id=30})).Reason 'process_query_failed'
+    Equal (Evidence (Record -Name '')).Recognized $false
+}

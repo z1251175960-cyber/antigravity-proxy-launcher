@@ -5095,3 +5095,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 106.0.4 - 2026-12-22
 
 - [Regression / owner-evidence](docs/RELEASE-106.0.4.md): Refuse a process record belonging to a different PID.
+
+## 106.0.5 - 2026-12-22
+
+- [Regression / owner-evidence](docs/RELEASE-106.0.5.md): Treat missing or malformed process names as unavailable.
