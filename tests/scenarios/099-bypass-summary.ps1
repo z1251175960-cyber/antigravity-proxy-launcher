@@ -36,3 +36,9 @@ Scenario 'Deduplicate Windows and environment tokens only after reporting their 
     Equal $r.inheritedCount 2
     Equal $r.windowsCount 3
 }
+
+Scenario 'Keep private addresses out of the summary serialization' {
+    $r = With-Bypass 'private-fixture.test' 'internal.private-fixture'
+    Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+    Equal $r.count 5
+}
