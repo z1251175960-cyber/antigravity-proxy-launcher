@@ -7475,3 +7475,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 165.0.9 - 2026-12-22
 
 - [Regression / status-origin](docs/RELEASE-165.0.9.md): Leave origin paths and profile field inventories out of support output.
+
+## 165.0.10 - 2026-12-22
+
+- [Regression / status-origin](docs/RELEASE-165.0.10.md): Report a missing required file separately and never synthesize a loaded profile.

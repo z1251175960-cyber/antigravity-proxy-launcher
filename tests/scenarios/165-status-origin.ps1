@@ -88,3 +88,11 @@ Scenario 'Leave origin paths and profile field inventories out of support output
     Check ($raw -notmatch 'private-fixture|configSuppliedFields|configOverriddenFields|configPath')
     Equal ($raw | ConvertFrom-Json).configurationValid $true
 }
+
+Scenario 'Report a missing required file separately and never synthesize a loaded profile' {
+    $r = Inspect-Origin (Join-Path $temp 'not-here.json')
+    Equal $r.configSource 'unavailable'
+    Equal $r.configErrorContext 'missing_configuration'
+    Equal $r.configPathResolved $null
+    Equal $r.configOverriddenFields @()
+}
