@@ -7567,3 +7567,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 168.0.2 - 2026-12-22
 
 - [Regression / profile-shortcut](docs/RELEASE-168.0.2.md): Recognize a canonical profile without touching its file or exposing the path.
+
+## 168.0.3 - 2026-12-22
+
+- [Regression / profile-shortcut](docs/RELEASE-168.0.3.md): Round-trip simultaneous executable and profile pins including spaces and brackets.

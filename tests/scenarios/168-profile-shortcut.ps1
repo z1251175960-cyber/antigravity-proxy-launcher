@@ -25,3 +25,12 @@ Scenario 'Recognize a canonical profile without touching its file or exposing th
     Equal $r.appPathPinned $false
     Equal $r.owned $true
 }
+
+Scenario 'Round-trip simultaneous executable and profile pins including spaces and brackets' {
+    $line = Get-AutoShortcutArguments $launcher $appPath $profilePath
+    $r = Owner $line
+    Equal $r.configPathPinned $true
+    Equal $r.appPathPinned $true
+    Equal $r.reason 'launcher_match'
+    Equal @(Split-WindowsArgumentText $line | Select-Object -Last 2) @('-AppPath',$appPath)
+}
