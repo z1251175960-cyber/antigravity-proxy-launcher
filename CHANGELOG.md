@@ -4723,3 +4723,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 97.0.1 - 2026-12-22
 
 - [Change / configuration-guidance](docs/RELEASE-97.0.1.md): Explain how to correct invalid profiles. Recommend a real file rather than a folder or missing path.
+
+## 97.0.2 - 2026-12-22
+
+- [Change / configuration-guidance](docs/RELEASE-97.0.2.md): Explain file access, encoding and size constraints separately.

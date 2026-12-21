@@ -406,6 +406,9 @@ function Get-LauncherConfigurationHint {
     switch ($Context) {
         'missing_configuration' { return 'Select an existing profile or use -NoConfig for built-in defaults.' }
         'not_a_file' { return 'Point -ConfigPath at a JSON file rather than a directory.' }
+        'read_failed' { return 'Check file access and close any exclusive writer.' }
+        'invalid_encoding' { return 'Save the file as valid UTF-8. UTF-16 and UTF-32 need a byte-order mark.' }
+        'size_limit' { return 'Reduce the profile to at most 1048576 bytes.' }
         default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
     }
 }

@@ -14,3 +14,10 @@ Scenario 'Recommend a real file rather than a folder or missing path' {
     Assert-Guide 'not_a_file' 'directory'
     Check ((Get-LauncherConfigurationHint 'missing_configuration') -ne (Get-LauncherConfigurationHint other))
 }
+
+Scenario 'Explain file access, encoding and size constraints separately' {
+    [IO.File]::WriteAllBytes($file,[byte[]]@(0xc0,0x80))
+    Assert-Guide 'invalid_encoding' 'UTF-8'
+    Check ((Get-LauncherConfigurationHint 'read_failed') -ne (Get-LauncherConfigurationHint other))
+    Check ((Get-LauncherConfigurationHint 'size_limit') -ne (Get-LauncherConfigurationHint other))
+}
