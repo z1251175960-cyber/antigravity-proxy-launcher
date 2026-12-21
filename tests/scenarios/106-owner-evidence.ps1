@@ -38,3 +38,11 @@ Scenario 'Treat missing or malformed process names as unavailable' {
     Equal (Evidence ([pscustomobject]@{Id=30})).Reason 'process_query_failed'
     Equal (Evidence (Record -Name '')).Recognized $false
 }
+
+Scenario 'Reject a namesake library or script masquerading as an executable basename' {
+    foreach ($ext in '.cmd','.dll','.exe.bak','') {
+        $e = Evidence (Record -Path ('C:\Tools\mihomo'+$ext))
+        Equal $e.Reason 'executable_name_mismatch'
+        Equal $e.PathMatched $false
+    }
+}
