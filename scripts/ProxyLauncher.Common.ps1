@@ -124,6 +124,16 @@ function Get-LauncherErrorCode {
     param([AllowEmptyString()] [string]$Message = '')
 
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
+    if ($Message -match '^(?:Remote )?Proxy protocol validation failed \[(?<code>[a-z0-9_]+)\]') {
+        switch ($Matches.code) {
+            'tcp_connect_failed' { return 'proxy_tcp_connect_failed' }
+            'tls_handshake_failed' { return 'proxy_tls_failed' }
+            'probe_timeout' { return 'proxy_timeout' }
+            'http_auth_required' { return 'proxy_auth_required' }
+            'socks5_auth_required' { return 'proxy_auth_required' }
+            default { return 'proxy_protocol_invalid' }
+        }
+    }
     switch -Regex ($Message) {
         '^Antigravity\.exe not found' { return 'app_not_found' }
         '^AppPath must' { return 'app_path_invalid' }

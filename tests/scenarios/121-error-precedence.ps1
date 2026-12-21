@@ -19,3 +19,9 @@ Scenario 'Classify an early child exit independently from startup timing' {
 Scenario 'Distinguish the startup window timeout from the protocol deadline' {
     Equal (Get-LauncherErrorCode 'Antigravity did not create a visible window within 20 seconds (PID 2).') 'app_window_timeout'
 }
+
+Scenario 'Interpret known protocol codes before free-text failure detail' {
+    Equal (Get-LauncherErrorCode 'Proxy protocol validation failed [tcp_connect_failed]: timeout') 'proxy_tcp_connect_failed'
+    Equal (Get-LauncherErrorCode 'Remote proxy protocol validation failed [probe_timeout]: TLS handshake') 'proxy_timeout'
+    Equal (Get-LauncherErrorCode 'Proxy protocol validation failed [tls_handshake_failed]: requires credentials') 'proxy_tls_failed'
+}
