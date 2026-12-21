@@ -25,3 +25,10 @@ Scenario 'Allow compatibility tabs without accepting status text as a number' {
     Equal (ConvertFrom-ProxyStatusLine "HTTP/1.0`t407`tRequired") 407
     Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1   407 auth') 407
 }
+
+Scenario 'Exclude non-HTTP protocols and unsupported major versions' {
+    Equal (ConvertFrom-ProxyStatusLine 'ICY 200 OK') $null
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/2 200 OK') $null
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.2 200 OK') $null
+    Equal (ConvertFrom-ProxyStatusLine 'http/1.1 200 OK') $null
+}
