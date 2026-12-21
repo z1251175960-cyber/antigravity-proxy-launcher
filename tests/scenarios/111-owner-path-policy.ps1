@@ -35,3 +35,10 @@ Scenario 'Do not skip the protocol check for an executable with a matching basen
     Equal $s.Result.Validation.OwnerPathVerified $true
     Equal $s.Result.Validation.ProtocolCode 'ok'
 }
+
+Scenario 'Keep owner mismatches distinct from an unavailable path' {
+    $s = Known 'C:\Fixture\unrelated.exe' -Strict -Explicit
+    Equal $s.Count 0
+    Equal $s.Result.Validation.Reason 'unrecognized_owner'
+    Equal $s.Result.Validation.OwnerReason 'executable_name_mismatch'
+}

@@ -5291,3 +5291,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 111.0.3 - 2026-12-22
 
 - [Regression / owner-path-policy](docs/RELEASE-111.0.3.md): Do not skip the protocol check for an executable with a matching basename.
+
+## 111.0.4 - 2026-12-22
+
+- [Regression / owner-path-policy](docs/RELEASE-111.0.4.md): Keep owner mismatches distinct from an unavailable path.
