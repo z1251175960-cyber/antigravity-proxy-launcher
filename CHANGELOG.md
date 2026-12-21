@@ -5951,3 +5951,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 127.0.8 - 2026-12-22
 
 - [Regression / diagnostic-request](docs/RELEASE-127.0.8.md): Keep a percent-encoded line break inside a single curl configuration directive.
+
+## 127.0.9 - 2026-12-22
+
+- [Regression / diagnostic-request](docs/RELEASE-127.0.9.md): Validate request methods before invoking curl or discovering a proxy.

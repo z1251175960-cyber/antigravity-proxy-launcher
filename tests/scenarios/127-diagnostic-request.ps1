@@ -62,3 +62,10 @@ Scenario 'Keep a percent-encoded line break inside a single curl configuration d
     Equal ($s -split "`n").Count 2
     Check ($s -match '%0A' -and $s -match '%22')
 }
+
+Scenario 'Validate request methods before invoking curl or discovering a proxy' {
+    $cmd = Join-Path $root 'scripts\diagnose.ps1'
+    Reject { & $cmd -Method Unexpected -Route Proxy -Proxy invalid } 'Method'
+    $r = & $cmd -Method Head -Route Proxy -Proxy invalid -SkipProcessCheck -AsJson | ConvertFrom-Json
+    Equal $r.requestMethod 'HEAD'
+}
