@@ -45,3 +45,9 @@ Scenario 'Keep an invalid bypass from starting discovery or exposing its text' {
     Equal $r.noProxySummary.additionalCount 0
     Equal $r.healthy $false
 }
+
+Scenario 'Reject invalid launcher additions before even checking an explicit executable' {
+    $r = & $launch -NoConfig -AppPath 'X:\missing.exe' -AdditionalNoProxy 'bad value' -ValidateOnly -AsJson | ConvertFrom-Json
+    Equal $r.errorCode 'configuration_invalid'
+    Check ($r.message -match 'AdditionalNoProxy')
+}

@@ -4903,3 +4903,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 101.0.6 - 2026-12-22
 
 - [Regression / bypass-overrides](docs/RELEASE-101.0.6.md): Keep an invalid bypass from starting discovery or exposing its text.
+
+## 101.0.7 - 2026-12-22
+
+- [Regression / bypass-overrides](docs/RELEASE-101.0.7.md): Reject invalid launcher additions before even checking an explicit executable.
