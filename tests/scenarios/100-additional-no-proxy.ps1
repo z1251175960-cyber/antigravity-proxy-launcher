@@ -30,3 +30,9 @@ Scenario 'Accept network notation and explicit IPv6 ports without URI conversion
     $v = ConvertTo-AdditionalNoProxy '[::1]:943;192.0.2.0/24;*.test'
     Equal ($v -split ',') @('*.test','192.0.2.0/24','[::1]:943')
 }
+
+Scenario 'Reject null, numeric and boolean bypass fields instead of converting them to text' {
+    foreach ($bad in 'null','false','8080') {
+        Reject { Profile-With ('{"AdditionalNoProxy":'+$bad+'}') } 'AdditionalNoProxy must be a string'
+    }
+}
