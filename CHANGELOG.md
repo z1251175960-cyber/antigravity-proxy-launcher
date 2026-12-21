@@ -7515,3 +7515,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 166.0.9 - 2026-12-22
 
 - [Regression / plan-warnings](docs/RELEASE-166.0.9.md): Keep empty hints in JSON when configuration loading is disabled.
+
+## 166.0.10 - 2026-12-22
+
+- [Regression / plan-warnings](docs/RELEASE-166.0.10.md): Report combined effective warnings in deterministic order after tokenization.

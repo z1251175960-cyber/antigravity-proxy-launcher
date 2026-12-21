@@ -62,3 +62,9 @@ Scenario 'Keep empty hints in JSON when configuration loading is disabled' {
     Equal $r.configSource 'disabled'
     Equal $r.warningDetails @()
 }
+
+Scenario 'Report combined effective warnings in deterministic order after tokenization' {
+    $r = Review-Plan '{"AllowRemoteProxy":true}' @{Arguments='--proxy-server=a --proxy-server=b --no-proxy-server';AdditionalNoProxy='*'}
+    Equal $r.warningCodes @('multiple_server_switches','direct_mode_switch','remote_permission_unused','additional_bypass_all')
+    Equal $r.warningDetails.Count 4
+}
