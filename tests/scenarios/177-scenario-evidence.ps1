@@ -27,3 +27,8 @@ Scenario 'Reject an evidence line containing malformed JSON without echoing its 
 Scenario 'Reject an earlier version report that happens to have the expected counts' {
     Reject { Read-ScenarioEvidence @($good.Replace('90.0.10','89.0.10')) $idx 5 } 'Invalid or mismatched'
 }
+
+Scenario 'Do not let one PowerShell host impersonate the other in the release evidence' {
+    Reject { Read-ScenarioEvidence @($good) $idx 7 } 'Invalid or mismatched'
+    Equal (Read-ScenarioEvidence @($good.Replace('5.1.1','7.4.0')) $idx 7).cases 90
+}
