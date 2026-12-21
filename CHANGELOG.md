@@ -4507,3 +4507,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 91.0.7 - 2026-12-22
 
 - [Regression / bypass-input](docs/RELEASE-91.0.7.md): Keep the port on a bracketed IPv6 bypass entry.
+
+## 91.0.8 - 2026-12-22
+
+- [Regression / bypass-input](docs/RELEASE-91.0.8.md): Render the normalized list as one child argument including embedded spaces.

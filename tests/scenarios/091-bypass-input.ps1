@@ -27,3 +27,9 @@ Scenario 'Leave Chromium local-name and wildcard expressions intact' {
 Scenario 'Keep the port on a bracketed IPv6 bypass entry' {
     Equal (ConvertTo-ChromiumBypassList '[::1]:443;[::1]:80;[::1]:443') '[::1]:443;[::1]:80'
 }
+
+Scenario 'Render the normalized list as one child argument including embedded spaces' {
+    function Get-ProcessNoProxyValue { 'localhost' }
+    $s = New-AntigravityStartInfo -AppPath 'C:\Demo\Antigravity.exe' -ProxyUrl 'http://localhost:80' -ChromiumBypassList 'localhost;two words' -UseChromiumProxy
+    Equal (@(Split-WindowsArgumentText $s.Arguments)[0]) '--proxy-bypass-list=localhost;two words'
+}
