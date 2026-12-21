@@ -4315,3 +4315,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 86.0.9 - 2026-12-22
 
 - [Regression / argument-list](docs/RELEASE-86.0.9.md): Count actual Windows arguments rather than splitting quoted raw text on spaces.
+
+## 86.0.10 - 2026-12-22
+
+- [Regression / argument-list](docs/RELEASE-86.0.10.md): Verify configured array arguments through the real Windows child process.

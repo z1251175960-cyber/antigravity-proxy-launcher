@@ -62,3 +62,10 @@ Scenario 'Count actual Windows arguments rather than splitting quoted raw text o
     $null = Load-ArgFile '{}'
     Equal (Get-LauncherConfigMetadata $path).argumentMode 'none'
 }
+
+Scenario 'Verify configured array arguments through the real Windows child process' {
+    $cfg = Load-ArgFile '{"ArgumentList":["--example","a b",""]}'
+    function Get-ProcessNoProxyValue { 'localhost,127.0.0.1,::1' }
+    $s = New-AntigravityStartInfo -AppPath 'C:\Fixture\Antigravity.exe' -ProxyUrl 'http://localhost:8000' -ArgumentList $cfg.ArgumentList
+    Equal $s.Arguments '--example "a b" ""'
+}
