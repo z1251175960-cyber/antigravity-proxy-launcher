@@ -6835,3 +6835,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 149.0.9 - 2026-12-22
 
 - [Regression / manifest-publish](docs/RELEASE-149.0.9.md): Keep an existing directory ending in json unchanged.
+
+## 149.0.10 - 2026-12-22
+
+- [Regression / manifest-publish](docs/RELEASE-149.0.10.md): Require a fresh filename when contents change between builds.

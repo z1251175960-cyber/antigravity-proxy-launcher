@@ -70,3 +70,15 @@ Scenario 'Keep an existing directory ending in json unchanged' {
     Reject { Write-TestReport $folder } 'Refusing to overwrite'
     Check ([IO.Directory]::Exists($folder))
 }
+
+Scenario 'Require a fresh filename when contents change between builds' {
+    $dir = Join-Path $temp 'changing'
+    $null = [IO.Directory]::CreateDirectory($dir)
+    [IO.File]::WriteAllText((Join-Path $dir 'VERSION'),'12.3.4')
+    $report = Join-Path $temp 'before.json'
+    $first = Write-TestReport $report
+    [IO.File]::WriteAllText((Join-Path $dir 'file.txt'),'hello')
+    Reject { Write-TestReport $report } 'Refusing to overwrite'
+    Equal ([IO.File]::ReadAllText($report)) ($first + "`n")
+    Equal ((Write-TestReport (Join-Path $temp 'after.json')) | ConvertFrom-Json).fileCount 2
+}
