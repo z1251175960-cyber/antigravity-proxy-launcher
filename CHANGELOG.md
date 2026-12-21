@@ -4935,3 +4935,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 102.0.4 - 2026-12-22
 
 - [Regression / candidate-merge](docs/RELEASE-102.0.4.md): Preserve compound observations once each in first-seen order.
+
+## 102.0.5 - 2026-12-22
+
+- [Regression / candidate-merge](docs/RELEASE-102.0.5.md): Treat absent candidates and blank provenance as missing evidence.

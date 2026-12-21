@@ -37,3 +37,10 @@ Scenario 'Preserve compound observations once each in first-seen order' {
     $b.Sources = @('c','d')
     Equal (Merge-ProxyCandidates @($a,$b)).Sources @('a','b','c','d')
 }
+
+Scenario 'Treat absent candidates and blank provenance as missing evidence' {
+    $a = Endpoint 'file'
+    $a.Sources = @($null,'','  ','backup')
+    Equal (Merge-ProxyCandidates @($null,$a,$null)).Sources @('file','backup')
+    Equal @(Merge-ProxyCandidates @()) @()
+}
