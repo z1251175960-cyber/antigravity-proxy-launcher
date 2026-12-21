@@ -82,3 +82,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 157 | [render-command](RELEASE-157.0.1.md) | Fix meaningful whitespace loss and share the process argument renderer | [tests](../tests/scenarios/157-render-command.ps1) |
 | 158 | [offline-plan](RELEASE-158.0.1.md) | Preview the launch command without looking up an app or opening a connection | [tests](../tests/scenarios/158-offline-plan.ps1) |
 | 159 | [no-proxy-budget](RELEASE-159.0.1.md) | Detect oversized merged NO_PROXY values without truncating bypass rules | [tests](../tests/scenarios/159-no-proxy-budget.ps1) |
+| 160 | [bypass-sources](RELEASE-160.0.1.md) | Select which existing NO_PROXY rules to inherit | [tests](../tests/scenarios/160-bypass-sources.ps1) |

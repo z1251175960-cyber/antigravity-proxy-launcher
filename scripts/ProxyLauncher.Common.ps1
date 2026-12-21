@@ -1925,12 +1925,25 @@ function Get-LauncherNoProxyBudget {
     [pscustomobject]@{ units=$units; limit=$limit; fits=($units -le $limit) }
 }
 
+function Get-InheritedNoProxyValue {
+    [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
+}
+
 function Get-ProcessNoProxyValue {
-    param([switch]$AsSummary, [string]$AdditionalNoProxy = '')
+    param(
+        [switch]$AsSummary,
+        [string]$AdditionalNoProxy = '',
+        [ValidateSet('All','Process','Windows','None')] [string]$NoProxySource = 'All'
+    )
     $extra = ConvertTo-AdditionalNoProxy $AdditionalNoProxy
-    $existing = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
-    $processTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @([string]$existing))
-    $windowsTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @(Get-WindowsProxyBypassValue))
+    $processTokens = $windowsTokens = @()
+    if ($NoProxySource -in 'All','Process') {
+        $existing = Get-InheritedNoProxyValue
+        $processTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @([string]$existing))
+    }
+    if ($NoProxySource -in 'All','Windows') {
+        $windowsTokens = @(ConvertTo-DeterministicNoProxyTokens -Values @(Get-WindowsProxyBypassValue))
+    }
     $values = @('localhost', '127.0.0.1', '::1') + $processTokens + $windowsTokens + @($extra)
     $tokens = @(ConvertTo-DeterministicNoProxyTokens -Values $values)
     $budget = Get-LauncherNoProxyBudget $tokens
@@ -1939,6 +1952,7 @@ function Get-ProcessNoProxyValue {
         return ($tokens -join ',')
     }
     [pscustomobject]@{
+        source = $NoProxySource
         valueUnits = $budget.units
         valueLimit = $budget.limit
         withinLimit = $budget.fits
