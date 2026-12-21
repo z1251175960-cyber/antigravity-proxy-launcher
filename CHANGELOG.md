@@ -4243,3 +4243,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 85.0.1 - 2026-12-22
 
 - [Fix / bounded-files](docs/RELEASE-85.0.1.md): Fix size checks and decoding on the same opened file. Accept exactly the byte limit without a wildcard path expansion.
+
+## 85.0.2 - 2026-12-22
+
+- [Regression / bounded-files](docs/RELEASE-85.0.2.md): Reject oversized input without copying its path into the error.

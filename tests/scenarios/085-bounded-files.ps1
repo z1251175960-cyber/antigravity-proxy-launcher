@@ -11,3 +11,7 @@ Scenario 'Accept exactly the byte limit without a wildcard path expansion' {
     Equal (Read-Bytes ([Text.Encoding]::ASCII.GetBytes($s))) $s
     Check ([IO.File]::Exists($file))
 }
+
+Scenario 'Reject oversized input without copying its path into the error' {
+    Reject { Read-Bytes ([byte[]]::new(1025)) } '1024-byte safety limit'
+}
