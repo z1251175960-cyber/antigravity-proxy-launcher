@@ -53,3 +53,9 @@ Scenario 'Reject a direct-only profile combination rather than ignoring the file
     Equal $r.errorCode 'mode_conflict'
     Equal $r.errorContext 'route'
 }
+
+Scenario 'Enforce owner policy before any diagnostic request is made' {
+    $r = Profile-Probe '{"RequireOwnerPath":true,"AllowRemoteProxy":true,"Proxy":"127.0.0.1:8000"}'
+    Equal $r.errorCode 'owner_policy_conflict'
+    Equal $r.errorContext 'owner_policy'
+}
