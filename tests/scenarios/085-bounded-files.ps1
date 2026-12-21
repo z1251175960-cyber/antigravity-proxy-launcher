@@ -26,3 +26,8 @@ Scenario 'Remove a single UTF-8 byte-order mark but keep a second content marker
     Equal (Read-Bytes @(239,187,191,239,187,191,65)) ([string][char]0xfeff + 'A')
     Equal (Read-Bytes @(239,187,191)) ''
 }
+
+Scenario 'Accept marked little and big endian UTF-16 settings' {
+    Equal (Read-Bytes @(255,254,65,0,66,0)) 'AB'
+    Equal (Read-Bytes @(254,255,0,65,0,66)) 'AB'
+}

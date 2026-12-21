@@ -4255,3 +4255,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 85.0.4 - 2026-12-22
 
 - [Regression / bounded-files](docs/RELEASE-85.0.4.md): Remove a single UTF-8 byte-order mark but keep a second content marker.
+
+## 85.0.5 - 2026-12-22
+
+- [Change / bounded-files](docs/RELEASE-85.0.5.md): Accept marked little and big endian UTF-16 settings.
