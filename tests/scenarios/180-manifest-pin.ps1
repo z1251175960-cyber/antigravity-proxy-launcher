@@ -26,3 +26,9 @@ Scenario 'Accept the lowercase hexadecimal spelling used in a checksum listing' 
     Equal $r.pinned $true
     Equal $r.fileCount 1
 }
+
+Scenario 'Reject an empty explicit pin rather than silently making it optional' {
+    foreach ($pin in @('',' ',('0'*65),('z'*64),($hash+"`n"))) {
+        Reject { & $check $path -Root $dir -ExpectedSha256 $pin } '64 hex digits'
+    }
+}
