@@ -40,3 +40,9 @@ Scenario 'Reject a noncanonical pinned path with traversal components' {
     $line = Get-AutoShortcutArguments $launcherPath 'C:\private-fixture\..\Antigravity.exe'
     Equal (Inspect-Link $line).reason 'invalid_app_path'
 }
+
+Scenario 'Require canonical Windows quoting rather than trimming arbitrary quotation marks' {
+    $d = Inspect-Link ($baseLine+' -AppPath ""C:\private-fixture\Antigravity.exe""')
+    Equal $d.owned $false
+    Equal $d.appPathPinned $false
+}
