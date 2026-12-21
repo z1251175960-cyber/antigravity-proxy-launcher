@@ -77,15 +77,8 @@ if (-not $AsJson) {
     }
 }
 
-$procs = Get-CimInstance Win32_Process -Filter "Name='Antigravity.exe' OR Name LIKE 'language_server%'" -ErrorAction SilentlyContinue
-$processRows = @()
-if ($procs) {
-    $processRows = @($procs | Select-Object -First 12 | ForEach-Object {
-        $parent = Get-CimInstance Win32_Process -Filter "ProcessId=$($_.ParentProcessId)" -ErrorAction SilentlyContinue
-        [pscustomobject]@{ name = $_.Name; pid = $_.ProcessId; parent = if ($parent) { $parent.Name } else { '?' } }
-    })
-}
-
+$processSnapshot = Get-DiagnosticProcessSnapshot
+$processRows = $processSnapshot.rows
 $persistent = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY') | ForEach-Object {
     $name = $_
     [pscustomobject]@{
@@ -123,6 +116,8 @@ if ($AsJson) {
         endpointResults = $endpointResults
         persistentProxyVariables = $persistent
         processes = $processRows
+        processState = $processSnapshot.state
+        processesTruncated = $processSnapshot.truncated
         routeVerdict = $routeVerdict
         verdict = $verdict
     } | ConvertTo-Json -Depth 6
@@ -133,7 +128,8 @@ Write-Host "`n== Persistent proxy variables (presence only; values are intention
 $persistent | ForEach-Object { Write-Host ("  {0,-12} User={1,-5} Machine={2,-5}" -f $_.name, $_.userPresent, $_.machinePresent) }
 Write-Host "`n== Antigravity processes"
 if ($processRows) { $processRows | ForEach-Object { Write-Host ("  {0,-28} pid {1,-6} parent {2}" -f $_.name, $_.pid, $_.parent) } }
-else { Write-Host "  (not running)" }
+elseif ($processSnapshot.state -eq 'complete') { Write-Host "  (not running)" }
+else { Write-Host "  ($($processSnapshot.state))" }
 
 Write-Host "`n== Verdict"
 if ($routeVerdict -eq 'no_route_attempted') {

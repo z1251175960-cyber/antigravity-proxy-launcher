@@ -109,6 +109,46 @@ function Get-DiagnosticVerdict {
     return 'both_failed'
 }
 
+function Get-DiagnosticProcessSnapshot {
+    [CmdletBinding()]
+    param([ValidateRange(1,100)] [int]$Limit = 12, [switch]$Skip)
+    $result = [pscustomobject]@{
+        state = 'skipped'
+        truncated = $false
+        rows = @()
+    }
+    if ($Skip) { return $result }
+    try {
+        $items = @(Get-CimInstance Win32_Process -Filter "Name='Antigravity.exe' OR Name LIKE 'language_server%'" -ErrorAction Stop)
+    } catch { $result.state = 'unavailable'; return $result }
+    $result.state = 'complete'
+    $parents = @{}
+    $seen = [Collections.Generic.HashSet[int]]::new()
+    foreach ($item in $items) {
+        try {
+            if ($item.Name -notmatch '^(?:Antigravity|language_server[a-z0-9_.-]*)\.exe\z') { continue }
+            $id = 0
+            if (-not [int]::TryParse([string]$item.ProcessId, [ref]$id) -or $id -le 0 -or -not $seen.Add($id)) { continue }
+            if ($result.rows.Count -ge $Limit) { $result.truncated = $true; break }
+            $parentName = '?'
+            $parentId = 0
+            if ($item.PSObject.Properties['ParentProcessId'] -and
+                [int]::TryParse([string]$item.ParentProcessId, [ref]$parentId) -and $parentId -gt 0) {
+                if (-not $parents.ContainsKey($parentId)) {
+                    $parents[$parentId] = '?'
+                    try {
+                        $parent = Get-CimInstance Win32_Process -Filter "ProcessId=$parentId" -ErrorAction Stop
+                        if ($parent -and $parent.Name -is [string] -and $parent.Name -notmatch '[\x00-\x1f\\/]') { $parents[$parentId] = $parent.Name }
+                    } catch { $result.state = 'partial' }
+                }
+                $parentName = $parents[$parentId]
+            }
+            $result.rows += [pscustomobject]@{ name = $item.Name; pid = $id; parent = $parentName }
+        } catch { $result.state = 'partial' }
+    }
+    return $result
+}
+
 function Invoke-DiagnosticEndpoint {
     [CmdletBinding()]
     param(

@@ -5879,3 +5879,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 125.0.10 - 2026-12-22
 
 - [Regression / diagnostic-routes](docs/RELEASE-125.0.10.md): Keep the two-route default and one validation handshake per invocation.
+
+## 126.0.1 - 2026-12-22
+
+- [Fix / process-snapshot](docs/RELEASE-126.0.1.md): Fix CIM process lookup failures hiding network diagnostics. Preserve a usable unavailable result when CIM is disabled.
