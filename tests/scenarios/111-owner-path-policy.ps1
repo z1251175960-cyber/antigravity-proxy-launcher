@@ -50,3 +50,11 @@ Scenario 'Keep unrecognized executables out of strict and default automatic sele
         Equal $r.Count 0
     }
 }
+
+Scenario 'Reuse negative strict evidence instead of rerunning a more permissive check' {
+    $s = Known '' -Strict -Report
+    Equal $s.Report.requireOwnerPath $true
+    Equal $s.Report.attempts[0].validationReason 'owner_path_required'
+    Equal $s.Report.attempts[0].reusedValidation $true
+    Equal $s.Count 0
+}
