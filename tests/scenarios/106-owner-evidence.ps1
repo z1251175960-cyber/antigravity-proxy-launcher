@@ -59,3 +59,10 @@ Scenario 'Keep unreadable executable paths distinguishable from confirmed matche
     Equal $p.PathMatched $false
     Equal $p.Reason 'name_allowed_path_unavailable'
 }
+
+Scenario 'Verify matching absolute executable paths with spaces and Windows casing' {
+    $e = Evidence (Record -Name 'Mihomo' -Path 'D:\Local Apps\MIHOMO.EXE')
+    Check ($e.Recognized -and $e.PathMatched -and $e.NameMatched)
+    Equal $e.ExecutablePath 'D:\Local Apps\MIHOMO.EXE'
+    Equal $e.Reason 'name_and_path_match'
+}
