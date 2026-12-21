@@ -7283,3 +7283,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 161.0.1 - 2026-12-22
 
 - [Change / inheritance-cli](docs/RELEASE-161.0.1.md): Control bypass inheritance in both runtime commands. Keep both NO_PROXY name variants isolated in a new process environment.
+
+## 161.0.2 - 2026-12-22
+
+- [Regression / inheritance-cli](docs/RELEASE-161.0.2.md): Honor the process-only choice in actual start info.

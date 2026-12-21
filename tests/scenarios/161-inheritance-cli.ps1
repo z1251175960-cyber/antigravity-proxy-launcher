@@ -13,3 +13,9 @@ Scenario 'Keep both NO_PROXY name variants isolated in a new process environment
     Check ($value -notmatch 'parent\.test|windows\.test')
     Equal @($value -split ',').Count 3
 }
+
+Scenario 'Honor the process-only choice in actual start info' {
+    $psi = New-AntigravityStartInfo @base -NoProxySource Process
+    $value = $psi.EnvironmentVariables['NO_PROXY']
+    Check ($value -match 'parent\.test' -and $value -notmatch 'windows\.test')
+}
