@@ -6039,3 +6039,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 129.0.10 - 2026-12-22
 
 - [Regression / diagnostic-selection](docs/RELEASE-129.0.10.md): Avoid proxy probe metadata entirely in direct-only mode.
+
+## 130.0.1 - 2026-12-22
+
+- [Change / shareable-diagnostic](docs/RELEASE-130.0.1.md): Provide a shareable diagnostic summary without machine or endpoint identifiers. Exclude endpoint details, system metadata and unknown fields by construction.

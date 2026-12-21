@@ -1,0 +1,21 @@
+# Provide a shareable diagnostic summary without machine or endpoint identifiers
+
+$cmd = Join-Path $root 'scripts\diagnose.ps1'
+function Summary-Input {
+    $row = New-DiagnosticEndpointResult direct 403 0
+    $row | Add-Member NoteProperty newProperty 'private-fixture'
+    [pscustomobject]@{
+        version='1.0.0'; requestMethod='POST';route='both';routeVerdict='direct_only_reachable'
+        url='https://private-fixture.invalid';selectedProxy='private-fixture';endpointHost='private-fixture'
+        selectedProxyTransportScheme='https';proxyProbe=[pscustomobject]@{scope='proxy_tls';other='private-fixture'}
+        proxyDiscoveryErrorCode='proxy_tls_failed';proxyDiscoveryError='private-fixture'
+        endpointResults=@($row,(New-SkippedDiagnosticRoute proxy proxy_unavailable))
+        processes=@('private-fixture');persistentProxyVariables=@('private-fixture');future='private-fixture'
+    }
+}
+
+Scenario 'Exclude endpoint details, system metadata and unknown fields by construction' {
+    $r = Get-ShareableDiagnostic (Summary-Input)
+    Equal $r.resultType 'diagnose_summary'
+    Check (($r | ConvertTo-Json -Depth 6) -notmatch 'private-fixture|persistentProxyVariables|processes|future')
+}

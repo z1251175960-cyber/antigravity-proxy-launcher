@@ -266,3 +266,34 @@ function Measure-DiagnosticRoute {
     $row.elapsedMilliseconds = [int][Math]::Min([int]::MaxValue,$clock.ElapsedMilliseconds)
     return $row
 }
+
+function Get-ShareableDiagnostic {
+    param([Parameter(Mandatory)]$Report)
+    # Use explicit projections at each nesting level. Adding a field to the
+    # full diagnostic must never automatically expand the shared report.
+    $routes = @(
+        foreach ($route in $Report.endpointResults) {
+            [pscustomobject]@{
+                label = $route.label
+                attempted = $route.attempted
+                state = $route.state
+                code = $route.code
+                httpStatus = $route.httpStatus
+                curlExitCode = $route.curlExitCode
+                elapsedMilliseconds = $route.elapsedMilliseconds
+            }
+        }
+    )
+    [pscustomobject]@{
+        resultSchemaVersion = 1
+        resultType = 'diagnose_summary'
+        version = $Report.version
+        requestMethod = $Report.requestMethod
+        route = $Report.route
+        routeVerdict = $Report.routeVerdict
+        proxyDiscoveryErrorCode = $Report.proxyDiscoveryErrorCode
+        transport = $Report.selectedProxyTransportScheme
+        probeScope = if ($Report.proxyProbe) { $Report.proxyProbe.scope } else { $null }
+        endpointResults = $routes
+    }
+}

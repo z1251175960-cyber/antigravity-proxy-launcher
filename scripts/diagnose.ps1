@@ -22,6 +22,7 @@ param(
     [switch]$UseEndpointAsProbe,
     [string]$ProxyProbeTarget = 'www.googleapis.com:443',
     [switch]$AsJson,
+    [switch]$Shareable,
     [switch]$SkipProcessCheck,
     [string]$EndpointUrl = 'https://oauth2.googleapis.com/token',
     [ValidateSet('Post','Head')] [string]$Method = 'Post',
@@ -34,6 +35,7 @@ $ErrorActionPreference = 'Stop'
 
 . (Join-Path $PSScriptRoot 'ProxyDiagnostics.ps1')
 
+if ($Shareable) { $AsJson = $true; $SkipProcessCheck = $true }
 $endpoint = ConvertTo-DiagnosticEndpoint $EndpointUrl
 if ($RequestTimeoutSeconds -lt 1 -or $RequestTimeoutSeconds -gt 60) {
     throw 'RequestTimeoutSeconds must be between 1 and 60.'
@@ -120,7 +122,8 @@ $persistent = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY') | ForEach-Object {
 $routeVerdict = Get-DiagnosticVerdict $directResult $proxyResult
 $verdict = if ($Route -ne 'Both' -or $directResult.state -eq 'unavailable' -or $proxyResult.state -eq 'unavailable') { $routeVerdict } elseif (-not $proxyResult.attempted -and -not $direct) { 'direct_failed_proxy_skipped' } elseif (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } elseif ($direct) { 'direct_works' } else { 'direct_and_proxy_failed' }
 if ($AsJson) {
-    [pscustomobject]@{
+    $report = [pscustomobject]@{
+        version = Get-LauncherVersion
         resultSchemaVersion = 1
         resultType = 'diagnose'
         url = $displayUrl
@@ -153,7 +156,9 @@ if ($AsJson) {
         processesTruncated = $processSnapshot.truncated
         routeVerdict = $routeVerdict
         verdict = $verdict
-    } | ConvertTo-Json -Depth 6
+    }
+    if ($Shareable) { $report = Get-ShareableDiagnostic $report }
+    $report | ConvertTo-Json -Depth 6
     return
 }
 

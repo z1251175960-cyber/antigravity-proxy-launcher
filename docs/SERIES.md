@@ -52,3 +52,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 127 | [diagnostic-request](RELEASE-127.0.1.md) | Offer HEAD diagnostics alongside synthetic POST and verify curl request construction | [tests](../tests/scenarios/127-diagnostic-request.ps1) |
 | 128 | [diagnostic-timing](RELEASE-128.0.1.md) | Retain other route results when the diagnostic client fails | [tests](../tests/scenarios/128-diagnostic-timing.ps1) |
 | 129 | [diagnostic-selection](RELEASE-129.0.1.md) | Choose the CONNECT target and reuse launcher discovery policy in diagnostics | [tests](../tests/scenarios/129-diagnostic-selection.ps1) |
+| 130 | [shareable-diagnostic](RELEASE-130.0.1.md) | Provide a shareable diagnostic summary without machine or endpoint identifiers | [tests](../tests/scenarios/130-shareable-diagnostic.ps1) |
