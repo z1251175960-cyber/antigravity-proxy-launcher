@@ -60,3 +60,9 @@ Scenario 'Preserve a failed read as unavailable rather than reporting the fallba
     Equal $r.configErrorContext 'unknown_field'
     Equal $r.selectionAttempts 0
 }
+
+Scenario 'Return only explicitly set profile fields in canonical order' {
+    $r = Inspect-Origin (Config-File '{"DiscoverySource":"Clash","Proxy":"Auto","SkipWindowCheck":true}')
+    Equal $r.configSuppliedFields @('Proxy','DiscoverySource','SkipWindowCheck')
+    Equal $r.configOverriddenFields @('Proxy')
+}
