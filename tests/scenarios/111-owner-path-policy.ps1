@@ -63,3 +63,8 @@ Scenario 'Refuse to combine a required local owner with protocol-only explicit m
     Reject { Resolve-LocalProxy -Proxy 'localhost:8080' -RequireOwnerPath -AllowRemoteProxy } 'RequireOwnerPath'
     Equal (Get-LauncherErrorCode 'RequireOwnerPath conflicts with protocol-only mode.') 'owner_policy_conflict'
 }
+
+Scenario 'Reject inconsistent owner policies on direct discovery reports' {
+    Reject { Get-ProxyDiscoveryReport -Candidates @() -RequireOwnerPath -AllowUnknownOwner } 'RequireOwnerPath'
+    Reject { Get-ProxyListenerValidation -Candidate (New-ProxyCandidate 'localhost:8000' test) -RequireOwnerPath -AllowUnknownOwner } 'RequireOwnerPath'
+}
