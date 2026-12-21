@@ -28,3 +28,9 @@ Scenario 'Warn on a command-line PAC option even when the profile did not contai
     Equal $r.warningCodes @('pac_switch')
     Check ($r.warningDetails[0].hint -match 'proxy-pac-url')
 }
+
+Scenario 'Suppress a profile wildcard warning when the CLI provides a narrow replacement' {
+    $r = Review-Plan '{"AdditionalNoProxy":"*"}' @{AdditionalNoProxy='private-fixture.test'}
+    Equal $r.warningCodes @()
+    Equal $r.additionalNoProxyCount 1
+}
