@@ -5759,3 +5759,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 122.0.10 - 2026-12-22
 
 - [Regression / diagnostic-endpoint](docs/RELEASE-122.0.10.md): Accept case-insensitive HTTPS with percent-encoded path data.
+
+## 123.0.1 - 2026-12-22
+
+- [Change / curl-results](docs/RELEASE-123.0.1.md): Explain curl failures without publishing stderr or response bodies. Differentiate a successful transfer from absent or malformed HTTP evidence.

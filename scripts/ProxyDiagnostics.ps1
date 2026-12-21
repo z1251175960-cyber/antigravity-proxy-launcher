@@ -31,6 +31,18 @@ function Get-DiagnosticAuthority {
     [pscustomobject]@{ hostName=$name; url="https://$authority" }
 }
 
+function Get-DiagnosticCurlCode {
+    param([Nullable[int]]$ExitCode, [string]$HttpStatus)
+    if ($null -eq $ExitCode) { return 'client_timeout' }
+    if ($ExitCode -eq 0) {
+        if ($HttpStatus -cmatch '^[1-5][0-9]{2}\z') { return 'http_response' }
+        return 'no_http_status'
+    }
+    switch ($ExitCode) {
+        default { return 'curl_failure' }
+    }
+}
+
 function New-DiagnosticEndpointResult {
     param([string]$Label, [string]$Status, [Nullable[int]]$ExitCode)
 
@@ -38,6 +50,7 @@ function New-DiagnosticEndpointResult {
     if ($code -notmatch '^(?:[1-5][0-9]{2}|000)$') { $code = '' }
     [pscustomobject]@{
         label = $Label
+        code = Get-DiagnosticCurlCode -ExitCode $ExitCode -HttpStatus $code
         ok = [bool]($ExitCode -eq 0 -and $code -and $code -ne '000')
         httpStatus = $code
         curlExitCode = $ExitCode

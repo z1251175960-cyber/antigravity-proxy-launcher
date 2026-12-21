@@ -1,0 +1,20 @@
+# Explain curl failures without publishing stderr or response bodies
+
+function Check-Curl([Nullable[int]]$ExitStatus,[string]$Expected) {
+    $r = New-DiagnosticEndpointResult proxy '200' $ExitStatus
+    Equal $r.ok $false
+    Equal $r.code $Expected
+    Equal $r.httpStatus '200'
+    Equal $r.curlExitCode $ExitStatus
+}
+
+Scenario 'Differentiate a successful transfer from absent or malformed HTTP evidence' {
+    foreach ($code in '200','302','404','500') {
+        $r = New-DiagnosticEndpointResult direct $code 0
+        Equal $r.code 'http_response'
+        Equal $r.ok $true
+    }
+    foreach ($code in '000','600','private-fixture','200 403') {
+        Equal (New-DiagnosticEndpointResult direct $code 0).code 'no_http_status'
+    }
+}
