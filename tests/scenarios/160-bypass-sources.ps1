@@ -67,3 +67,11 @@ Scenario 'Allow a narrow scope to skip an oversized unused source completely' {
 Scenario 'Keep invalid explicit rules invalid even with all inheritance disabled' {
     Reject { Get-ProcessNoProxyValue -NoProxySource None -AdditionalNoProxy 'private-fixture value' } 'AdditionalNoProxy'
 }
+
+Scenario 'Do not cache or transfer a previous selection to subsequent calls' {
+    $first = Get-ProcessNoProxyValue
+    $isolated = Get-ProcessNoProxyValue -NoProxySource None
+    Check ($first -ne $isolated)
+    Equal (Get-ProcessNoProxyValue) $first
+    Equal (Get-ProcessNoProxyValue -NoProxySource None) $isolated
+}

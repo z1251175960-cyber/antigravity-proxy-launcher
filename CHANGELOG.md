@@ -7275,3 +7275,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 160.0.9 - 2026-12-22
 
 - [Regression / bypass-sources](docs/RELEASE-160.0.9.md): Keep invalid explicit rules invalid even with all inheritance disabled.
+
+## 160.0.10 - 2026-12-22
+
+- [Regression / bypass-sources](docs/RELEASE-160.0.10.md): Do not cache or transfer a previous selection to subsequent calls.
