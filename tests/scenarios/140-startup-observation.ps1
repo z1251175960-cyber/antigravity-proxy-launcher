@@ -27,3 +27,9 @@ Scenario 'Distinguish an explicit no-window launch from a visible application' {
     Equal $r.observations 1
     Check ($r.elapsedMilliseconds -ge 0)
 }
+
+Scenario 'Do not access the native window handle when the check is disabled' {
+    $p = Fake-Process 0
+    $p.PSObject.Properties.Remove('MainWindowHandle')
+    Equal (Wait-AntigravityStartup $p -SkipWindowCheck).windowCheck 'skipped'
+}

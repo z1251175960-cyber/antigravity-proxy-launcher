@@ -6447,3 +6447,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 140.0.2 - 2026-12-22
 
 - [Regression / startup-observation](docs/RELEASE-140.0.2.md): Distinguish an explicit no-window launch from a visible application.
+
+## 140.0.3 - 2026-12-22
+
+- [Regression / startup-observation](docs/RELEASE-140.0.3.md): Do not access the native window handle when the check is disabled.
