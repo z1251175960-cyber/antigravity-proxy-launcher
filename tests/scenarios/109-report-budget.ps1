@@ -75,3 +75,11 @@ Scenario 'Reuse a previous observation even after time runs out for new work' {
     Equal $r.Summary.attempts[0].timeoutMilliseconds $null
     Equal $r.Summary.unattemptedCount 2
 }
+
+Scenario 'Distinguish a count cap from a time cutoff in report metadata' {
+    $r = (Report-Slice @(200) -Limit 1).Summary
+    Equal $r.candidatesTruncated $true
+    Equal $r.budgetExhausted $false
+    Equal $r.unattemptedCount 2
+    Equal $r.allCandidatesRejected $false
+}
