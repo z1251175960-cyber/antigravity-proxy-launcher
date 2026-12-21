@@ -7951,3 +7951,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 177.0.8 - 2026-12-22
 
 - [Regression / scenario-evidence](docs/RELEASE-177.0.8.md): Reject a partial pass count even with many recorded assertions.
+
+## 177.0.9 - 2026-12-22
+
+- [Regression / scenario-evidence](docs/RELEASE-177.0.9.md): Require at least one assertion per reported case.

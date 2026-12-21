@@ -40,3 +40,7 @@ Scenario 'Require the parsed series count as well as the total number of tests' 
 Scenario 'Reject a partial pass count even with many recorded assertions' {
     Reject { Read-ScenarioEvidence @($good.Replace('"passed":90','"passed":89')) $idx 5 } 'Invalid or mismatched'
 }
+
+Scenario 'Require at least one assertion per reported case' {
+    Reject { Read-ScenarioEvidence @($good.Replace('310','89')) $idx 5 } 'Invalid or mismatched'
+}
