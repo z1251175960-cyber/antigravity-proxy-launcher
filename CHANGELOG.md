@@ -7383,3 +7383,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 163.0.6 - 2026-12-22
 
 - [Regression / profile-discovery](docs/RELEASE-163.0.6.md): Show the file discovery settings in a launch plan without opening a listener.
+
+## 163.0.7 - 2026-12-22
+
+- [Regression / profile-discovery](docs/RELEASE-163.0.7.md): Allow command-line zero and default values to override profile limits.

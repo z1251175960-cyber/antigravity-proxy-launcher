@@ -57,3 +57,11 @@ Scenario 'Show the file discovery settings in a launch plan without opening a li
     Equal $r.discoveryMaxCandidates 8
     Equal $r.discoveryBudgetMilliseconds 400
 }
+
+Scenario 'Allow command-line zero and default values to override profile limits' {
+    $null = Discovery-Profile '{"DiscoverySource":"Windows","DiscoveryMaxCandidates":4,"DiscoveryBudgetMilliseconds":1000}'
+    $r = & $launch -ConfigPath $p -DiscoveryBudgetMilliseconds 0 -DiscoveryMaxCandidates 256 -DiscoverySource all -PlanOnly -AsJson | ConvertFrom-Json
+    Equal $r.discoverySource 'All'
+    Equal $r.discoveryMaxCandidates 256
+    Equal $r.discoveryBudgetMilliseconds 0
+}
