@@ -7203,3 +7203,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 159.0.1 - 2026-12-22
 
 - [Change / no-proxy-budget](docs/RELEASE-159.0.1.md): Detect oversized merged NO_PROXY values without truncating bypass rules. Measure a single environment value independently of the overall environment block.
+
+## 159.0.2 - 2026-12-22
+
+- [Regression / no-proxy-budget](docs/RELEASE-159.0.2.md): Treat no tokens as zero units without a negative separator adjustment.

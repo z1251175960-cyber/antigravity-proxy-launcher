@@ -8,3 +8,9 @@ Scenario 'Measure a single environment value independently of the overall enviro
     Equal $b.limit 32766
     Equal $b.fits $true
 }
+
+Scenario 'Treat no tokens as zero units without a negative separator adjustment' {
+    $b = Get-LauncherNoProxyBudget @()
+    Equal $b.units 0
+    Equal $b.fits $true
+}
