@@ -434,6 +434,16 @@ function Get-LauncherConfigMetadata {
     return [pscustomobject]$result
 }
 
+function Test-CanonicalHostNumber {
+    param([string]$Name)
+
+    # Only all-numeric labels or legacy-style numeric literals need this rule.
+    if ($Name -notmatch '^(?:0x[0-9a-f]+|[0-9]*)(?:\.(?:0x[0-9a-f]+|[0-9]*))*\z') { return $true }
+    if ($Name -notmatch '^(?:0|[1-9][0-9]{0,2})(?:\.(?:0|[1-9][0-9]{0,2})){3}\z') { return $false }
+    foreach ($octet in $Name.Split('.')) { if ([int]$octet -gt 255) { return $false } }
+    return $true
+}
+
 function ConvertTo-ProxyUri {
     [CmdletBinding()]
     param(
@@ -455,8 +465,12 @@ function ConvertTo-ProxyUri {
 
     # Validate raw authority before System.Uri can supply a default port,
     # strip an empty userinfo component or normalize paths such as /a/...
-    if ($value -notmatch '^[a-z][a-z0-9+.-]*://(?:\[[0-9a-f:.]+\]|[^/:?#%@\[\]]+):[0-9]{1,5}/?$') {
+    if ($value -notmatch '^[a-z][a-z0-9+.-]*://(?<rawHost>\[[0-9a-f:.]+\]|[^/:?#%@\[\]]+):[0-9]{1,5}/?$') {
         throw 'Proxy URL must include an explicit host and port without a path, query or fragment.'
+    }
+    $rawHost = $Matches.rawHost
+    if (-not (Test-CanonicalHostNumber $rawHost)) {
+        throw 'Proxy URL must use four decimal octets for IPv4 without leading zeroes.'
     }
     $uri = $null
     if (-not [Uri]::TryCreate($value, [UriKind]::Absolute, [ref]$uri) -or
