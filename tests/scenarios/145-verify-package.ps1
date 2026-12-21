@@ -58,3 +58,11 @@ Scenario 'Reject zero-length and oversized package files prior to decoding' {
         Reject { & $verify $f } 'outside size limits'
     }
 }
+
+Scenario 'Release the input handle after rejecting a corrupt directory' {
+    $f = Join-Path $temp 'corrupt.zip'
+    [IO.File]::WriteAllText($f, 'private-fixture')
+    Reject { & $verify $f } 'Invalid ZIP container'
+    $s = [IO.File]::Open($f, 'Open', 'ReadWrite', 'None')
+    try { Check $s.CanWrite } finally { $s.Dispose() }
+}

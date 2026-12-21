@@ -6667,3 +6667,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 145.0.7 - 2026-12-22
 
 - [Regression / verify-package](docs/RELEASE-145.0.7.md): Reject zero-length and oversized package files prior to decoding.
+
+## 145.0.8 - 2026-12-22
+
+- [Regression / verify-package](docs/RELEASE-145.0.8.md): Release the input handle after rejecting a corrupt directory.
