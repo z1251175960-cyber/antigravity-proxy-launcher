@@ -56,3 +56,9 @@ Scenario 'Re-evaluate remote permission when an explicit endpoint replaces auto 
     Equal $r.warningCodes @()
     Equal $r.proxySelection 'explicit'
 }
+
+Scenario 'Keep empty hints in JSON when configuration loading is disabled' {
+    $r = & $tool -PlanOnly -AsJson -NoConfig | ConvertFrom-Json
+    Equal $r.configSource 'disabled'
+    Equal $r.warningDetails @()
+}
