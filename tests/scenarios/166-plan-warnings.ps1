@@ -34,3 +34,8 @@ Scenario 'Suppress a profile wildcard warning when the CLI provides a narrow rep
     Equal $r.warningCodes @()
     Equal $r.additionalNoProxyCount 1
 }
+
+Scenario 'Warn when the CLI disables the file Chromium list' {
+    $r = Review-Plan '{"ChromiumBypassList":"private-fixture"}' @{NoChromiumProxy=$true}
+    Equal $r.warningCodes @('inactive_bypass_list')
+}

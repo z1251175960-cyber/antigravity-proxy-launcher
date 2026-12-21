@@ -7495,3 +7495,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 166.0.4 - 2026-12-22
 
 - [Regression / plan-warnings](docs/RELEASE-166.0.4.md): Suppress a profile wildcard warning when the CLI provides a narrow replacement.
+
+## 166.0.5 - 2026-12-22
+
+- [Regression / plan-warnings](docs/RELEASE-166.0.5.md): Warn when the CLI disables the file Chromium list.
