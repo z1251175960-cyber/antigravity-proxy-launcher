@@ -127,6 +127,7 @@ function Get-LauncherErrorCode {
     switch -Regex ($Message) {
         '^Antigravity\.exe not found' { return 'app_not_found' }
         '^AppPath must' { return 'app_path_invalid' }
+        '^Antigravity is already running' { return 'app_already_running' }
         '^RequireOwnerPath' { return 'owner_policy_conflict' }
         '^Discovery budget exhausted' { return 'discovery_budget_exhausted' }
         '^DiscoveryMaxCandidates reached' { return 'discovery_limit_reached' }

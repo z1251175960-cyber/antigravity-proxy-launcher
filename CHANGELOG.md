@@ -5687,3 +5687,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 121.0.2 - 2026-12-22
 
 - [Change / error-precedence](docs/RELEASE-121.0.2.md): Distinguish an invalid executable path from an absent installation.
+
+## 121.0.3 - 2026-12-22
+
+- [Change / error-precedence](docs/RELEASE-121.0.3.md): Identify a running application without suggesting that the proxy failed.
