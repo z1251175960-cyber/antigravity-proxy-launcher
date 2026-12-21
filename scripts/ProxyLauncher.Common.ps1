@@ -1500,6 +1500,9 @@ function New-AntigravityStartInfo {
             $effectiveArguments = "$bypassArgument $effectiveArguments".Trim()
         }
     }
+    if ((Get-LauncherCommandLength $AppPath $effectiveArguments) -gt 32767) {
+        throw 'Arguments must fit within the Windows command line limit of 32767 UTF-16 units.'
+    }
     $psi.Arguments = $effectiveArguments
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true

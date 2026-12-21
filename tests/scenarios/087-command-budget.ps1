@@ -9,3 +9,8 @@ Scenario 'Measure the command line even when there are no arguments' {
     Equal (Get-LauncherCommandLength $app '') ($app.Length + 3)
     Equal (Get-LauncherCommandLength $app '--a') ($app.Length + 7)
 }
+
+Scenario 'Reject too many UTF-16 units even when the argument count is small' {
+    $raw = 'private-fixture' + ('a' * $room)
+    Reject { New-AntigravityStartInfo @base -Arguments $raw } 'Arguments must fit'
+}

@@ -4323,3 +4323,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 87.0.1 - 2026-12-22
 
 - [Change / command-budget](docs/RELEASE-87.0.1.md): Validate the full Windows command line before starting the process. Measure the command line even when there are no arguments.
+
+## 87.0.2 - 2026-12-22
+
+- [Change / command-budget](docs/RELEASE-87.0.2.md): Reject too many UTF-16 units even when the argument count is small.
