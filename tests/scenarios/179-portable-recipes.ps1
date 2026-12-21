@@ -16,3 +16,14 @@ Scenario 'Check the bundled example using the offline status entry point' {
     Equal $r.warningDetails @()
     Equal $r.version (Get-LauncherVersion $root)
 }
+
+Scenario 'Read and validate the copyable JSON example directly from the guide' {
+    $match = [regex]::Match($guideText,'(?s)```json\s+(\{.+?\})\s+```')
+    Check $match.Success
+    $copy = Join-Path $temp 'guide-example.json'
+    [IO.File]::WriteAllText($copy,$match.Groups[1].Value)
+    $r = & $checkTool -ConfigOnly -ConfigPath $copy -AsJson | ConvertFrom-Json
+    Equal $r.valid $true
+    Equal $r.discoveryMaxCandidates 12
+    Equal $r.additionalNoProxyCount 1
+}

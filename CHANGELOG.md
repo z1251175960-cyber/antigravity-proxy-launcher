@@ -8003,3 +8003,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 179.0.1 - 2026-12-22
 
 - [Regression / portable-recipes](docs/RELEASE-179.0.1.md): Test documented workflows from a clean portable extraction. Check the bundled example using the offline status entry point.
+
+## 179.0.2 - 2026-12-22
+
+- [Regression / portable-recipes](docs/RELEASE-179.0.2.md): Read and validate the copyable JSON example directly from the guide.
