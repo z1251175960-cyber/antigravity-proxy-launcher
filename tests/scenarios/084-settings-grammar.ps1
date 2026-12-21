@@ -20,3 +20,8 @@ Scenario 'Compare escaped configuration names after decoding Unicode escapes' {
     Reject { Load-Settings '{"Proxy":"Auto","Pr\u006fxy":"private-fixture"}' } 'duplicate field'
     Equal (Load-Settings '{"Pr\u006fxy":"localhost:7891"}').Proxy 'localhost:7891'
 }
+
+Scenario 'Disallow a trailing comma after a configuration field' {
+    Reject { Load-Settings '{"Arguments":"private-fixture",}' } 'malformed JSON'
+    Equal (Load-Settings '{  }').SchemaVersion 1
+}

@@ -4211,3 +4211,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 84.0.3 - 2026-12-22
 
 - [Regression / settings-grammar](docs/RELEASE-84.0.3.md): Compare escaped configuration names after decoding Unicode escapes.
+
+## 84.0.4 - 2026-12-22
+
+- [Regression / settings-grammar](docs/RELEASE-84.0.4.md): Disallow a trailing comma after a configuration field.
