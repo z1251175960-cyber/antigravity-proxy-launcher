@@ -97,3 +97,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 172 | [diagnostic-profile](RELEASE-172.0.1.md) | Use the same explicit proxy profile in connectivity diagnostics | [tests](../tests/scenarios/172-diagnostic-profile.ps1) |
 | 173 | [remote-privacy](RELEASE-173.0.1.md) | Fix repository health reports that could print credentials from Git URLs | [tests](../tests/scenarios/173-remote-privacy.ps1) |
 | 174 | [checkout-health](RELEASE-174.0.1.md) | Make checkout health distinguish local refs, root validity and origin state | [tests](../tests/scenarios/174-checkout-health.ps1) |
+| 175 | [offline-contract](RELEASE-175.0.1.md) | Check offline JSON shapes and values across PowerShell engines | [tests](../tests/scenarios/175-offline-contract.ps1) |

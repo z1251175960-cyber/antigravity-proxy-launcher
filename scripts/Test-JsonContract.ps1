@@ -100,10 +100,31 @@ $statusValuesValid = @($statusProbes | Where-Object {
     $_.json.proxySources -isnot [array] -or $_.json.proxySources.Length -ne 0
 }).Count -eq 0
 $launcherValuesValid = @($launcherProbes | Where-Object { $_.json.errorCode -ne 'proxy_listener_invalid' }).Count -eq 0
+. (Join-Path $PSScriptRoot 'LauncherJsonContract.Common.ps1')
+$version = [IO.File]::ReadAllText((Join-Path $Root 'VERSION')).Trim()
+$offlineChecks = @(
+    @{ type='configuration'; tool=$statusScript; params=@('-NoConfig','-ConfigOnly','-FailOn','Invalid','-AsJson') }
+    @{ type='configuration_comparison'; tool=$statusScript; params=@('-NoConfig','-ConfigOnly','-CompareConfigPath',(Join-Path $Root 'launcher.example.json'),'-FailOn','Change','-AsJson') }
+    @{ type='launch_plan'; tool=$launcherScript; params=@('-NoConfig','-PlanOnly','-AdditionalNoProxy','*','-AsJson') }
+)
+$offline = @(foreach ($check in $offlineChecks) {
+    $values = @($hosts | ForEach-Object {
+        Invoke-JsonProbe -HostPath $_ -ScriptPath $check.tool -Arguments $check.params
+    })
+    $shapes = @($values | ForEach-Object { Get-ContractShape $_ })
+    $invalid = @($values | Where-Object { -not (Test-OfflineContractValue $_.json $check.type $version) })
+    [pscustomobject]@{
+        resultType = $check.type
+        hosts = $values.Count
+        valid = ($invalid.Count -eq 0 -and (Test-SameShape $shapes 0 $check.type))
+    }
+})
+$offlineValid = ($offline.Count -eq 3 -and @($offline | Where-Object { -not $_.valid }).Count -eq 0)
 $result = [pscustomobject]@{
+    offline = $offline
     statusValuesValid = $statusValuesValid
     launcherValuesValid = $launcherValuesValid
-    valid = [bool]($statusValuesValid -and $launcherValuesValid -and (Test-SameShape -Shapes $statusShapes -ExpectedExitCode 0 -ExpectedType 'status') -and (Test-SameShape -Shapes $launcherShapes -ExpectedExitCode 1 -ExpectedType 'error'))
+    valid = [bool]($offlineValid -and $statusValuesValid -and $launcherValuesValid -and (Test-SameShape -Shapes $statusShapes -ExpectedExitCode 0 -ExpectedType 'status') -and (Test-SameShape -Shapes $launcherShapes -ExpectedExitCode 1 -ExpectedType 'error'))
     hosts = @($hosts)
     status = $statusShapes
     launcherError = $launcherShapes

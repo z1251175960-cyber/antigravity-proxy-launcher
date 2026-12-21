@@ -1,0 +1,15 @@
+# Check offline JSON shapes and values across PowerShell engines
+
+. (Join-Path $root 'scripts\LauncherJsonContract.Common.ps1')
+$v = Get-LauncherVersion -Root $root
+$statusScript = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+$startScript = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+function Offline-Config { & $statusScript -NoConfig -ConfigOnly -AsJson | ConvertFrom-Json }
+function Offline-Compare { & $statusScript -NoConfig -ConfigOnly -CompareConfigPath (Join-Path $root 'launcher.example.json') -AsJson | ConvertFrom-Json }
+function Offline-Plan { & $startScript -NoConfig -PlanOnly -AdditionalNoProxy '*' -AsJson | ConvertFrom-Json }
+
+Scenario 'Validate all three real offline documents against their distinct expected types' {
+    Equal (Test-OfflineContractValue (Offline-Config) 'configuration' $v) $true
+    Equal (Test-OfflineContractValue (Offline-Compare) 'configuration_comparison' $v) $true
+    Equal (Test-OfflineContractValue (Offline-Plan) 'launch_plan' $v) $true
+}
