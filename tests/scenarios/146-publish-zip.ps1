@@ -1,0 +1,21 @@
+# Stage and verify a portable build before revealing its final name
+
+$builder = Join-Path $root 'scripts\New-LauncherPackage.ps1'
+function Build-Here([string]$Leaf) { & $builder -OutputPath (Join-Path $temp $Leaf) }
+function With-BuildCopy([scriptblock]$Inspect) {
+    $copy = Join-Path $temp ([guid]::NewGuid().ToString('N'))
+    . (Join-Path $root 'scripts\LauncherPackage.Common.ps1')
+    foreach ($f in (@((Get-LauncherPackageMap).Values) + @('scripts/New-LauncherPackage.ps1','scripts/Test-LauncherPackage.ps1','scripts/LauncherPackage.Common.ps1'))) {
+        $path = Join-Path $copy $f
+        $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
+        [IO.File]::Copy((Join-Path $root $f),$path)
+    }
+    & $Inspect $copy (Join-Path $copy 'scripts\New-LauncherPackage.ps1') (Join-Path $copy 'dist\result.zip')
+}
+
+Scenario 'Publish a package with a positive verification flag and accurate file metadata' {
+    $r = Build-Here 'first\windows.zip'
+    Equal $r.verified $true
+    Equal $r.bytes (Get-Item -LiteralPath (Join-Path $temp 'first\windows.zip')).Length
+    Equal $r.name 'windows.zip'
+}

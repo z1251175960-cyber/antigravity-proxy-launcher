@@ -6679,3 +6679,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 145.0.10 - 2026-12-22
 
 - [Regression / verify-package](docs/RELEASE-145.0.10.md): Reject a modified VERSION inside a real package and leave the original untouched.
+
+## 146.0.1 - 2026-12-22
+
+- [Change / publish-zip](docs/RELEASE-146.0.1.md): Stage and verify a portable build before revealing its final name. Publish a package with a positive verification flag and accurate file metadata.

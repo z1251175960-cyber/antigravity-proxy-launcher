@@ -19,27 +19,46 @@ $memory = [IO.MemoryStream]::new()
 try {
     $zip = [IO.Compression.ZipArchive]::new($memory, [IO.Compression.ZipArchiveMode]::Create, $true)
     try {
+        $totalBytes = [long]0
         foreach ($name in $payload) {
             $source = Get-LauncherPayloadFile -Root $root -Name $name
+            $totalBytes += $source.Length
+            if ($totalBytes -gt 8MB) { throw 'Portable ZIP payload exceeds size limit.' }
             $entry = $zip.CreateEntry($name, [IO.Compression.CompressionLevel]::Optimal)
             $entry.LastWriteTime = [DateTimeOffset]::new(2000, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
             $inputStream = $source.OpenRead()
             try {
+                $data = Read-LauncherMember $inputStream $source.Length
                 $entryStream = $entry.Open()
-                try { $inputStream.CopyTo($entryStream) } finally { $entryStream.Dispose() }
+                try { $entryStream.Write($data,0,$data.Length) } finally { $entryStream.Dispose() }
             } finally { $inputStream.Dispose() }
         }
     } finally { $zip.Dispose() }
-    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
-    $file = [IO.File]::Open($destination, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
-    try { $memory.WriteTo($file) } finally { $file.Dispose() }
+    $directory = [IO.Path]::GetDirectoryName($destination)
+    $null = [IO.Directory]::CreateDirectory($directory)
+    # Only publish a fully written ZIP. The two-argument Move never replaces
+    # an existing file, including one created after the initial path check.
+    $temporary = Join-Path $directory ('.launcher-' + [guid]::NewGuid().ToString('N') + '.zip')
+    $memory.Position = 0
+    $digest = (Get-FileHash -InputStream $memory -Algorithm SHA256).Hash.ToLowerInvariant()
+    $file = [IO.File]::Open($temporary, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+    try {
+        try { $memory.WriteTo($file) } finally { $file.Dispose() }
+        $checked = & (Join-Path $PSScriptRoot 'Test-LauncherPackage.ps1') -Path $temporary -ExpectedSha256 $digest
+        if (-not $checked.verified -or $checked.version -cne $version) { throw 'Built package verification failed.' }
+        [IO.File]::Move($temporary, $destination)
+        $temporary = $null
+    } finally {
+        if ($temporary) { [IO.File]::Delete($temporary) }
+    }
 } finally { $memory.Dispose() }
 
 $result = [pscustomobject]@{
     version = $version
     name = [IO.Path]::GetFileName($destination)
     fileCount = $payload.Count
-    bytes = (Get-Item -LiteralPath $destination).Length
-    sha256 = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash.ToLowerInvariant()
+    verified = $checked.verified
+    bytes = $checked.bytes
+    sha256 = $checked.sha256
 }
 if ($AsJson) { $result | ConvertTo-Json -Depth 3 } else { $result }
