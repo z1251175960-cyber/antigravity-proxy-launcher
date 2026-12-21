@@ -42,3 +42,11 @@ Scenario 'Expose profile pin presence in metadata without revealing the command'
     Equal $r.configPathPinned $true
     Equal $r.appPathPinned $false
 }
+
+Scenario 'Pin both file and application only when the application override is explicit' {
+    $r = Profile-Shortcut 'both.lnk' @{AppPath=$exe}
+    Equal $r.appPathPinned $true
+    Equal $r.configPathPinned $true
+    $line = (Read-Shortcut 'both.lnk').Arguments
+    Equal @(Split-WindowsArgumentText $line | Select-Object -Last 4) @('-ConfigPath',$file,'-AppPath',$exe)
+}
