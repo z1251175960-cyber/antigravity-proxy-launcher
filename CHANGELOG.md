@@ -6187,3 +6187,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 133.0.7 - 2026-12-22
 
 - [Regression / app-discovery](docs/RELEASE-133.0.7.md): Continue to the last registry view after missing earlier registrations.
+
+## 133.0.8 - 2026-12-22
+
+- [Regression / app-discovery](docs/RELEASE-133.0.8.md): Skip nonexistent earlier files while keeping literal names in a later install.

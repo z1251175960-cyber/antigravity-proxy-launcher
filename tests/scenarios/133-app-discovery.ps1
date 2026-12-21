@@ -49,3 +49,10 @@ Scenario 'Do not follow registry-supplied network paths during automatic lookup'
 Scenario 'Continue to the last registry view after missing earlier registrations' {
     Equal @(Registry-Values @($null,$null,'D:\Last\Antigravity.exe')) @('D:\Last\Antigravity.exe')
 }
+
+Scenario 'Skip nonexistent earlier files while keeping literal names in a later install' {
+    $app = Join-Path $temp 'Antigravity.exe'
+    [IO.File]::WriteAllText($app,'local fixture only')
+    function Get-AntigravityInstallCandidates { Join-Path $temp 'absent\Antigravity.exe'; $app }
+    Equal (Find-AntigravityPath) $app
+}
