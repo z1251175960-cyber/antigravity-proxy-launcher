@@ -11,3 +11,8 @@ Scenario 'Reject single-quoted strings on Windows PowerShell' {
 Scenario 'Reject a trailing comma even if the host JSON reader tolerates it' {
     Reject-Arguments '["private-fixture",]'
 }
+
+Scenario 'Reject comments between values and after the closing bracket' {
+    Reject-Arguments '["x",/*private-fixture*/"y"]'
+    Reject-Arguments '["x"]//private-fixture'
+}
