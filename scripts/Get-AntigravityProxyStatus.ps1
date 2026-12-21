@@ -78,6 +78,8 @@ $protocolCode = $null
 $protocolStatus = $null
 $listenerValidation = $null
 $discoveryReport = $null
+$selectionAttempts = 0
+$candidateLimitReached = $false
 $probeTargetInput = $null
 $normalizedProbeTarget = $null
 # A supplied bad configuration must never silently trigger Auto discovery.
@@ -92,6 +94,8 @@ if (-not $configError -and -not $proxyError) {
         $validationMode = $resolution.ValidationMode
         $proxyError = $resolution.Error
         $discoveryReport = $resolution.DiscoveryReport
+        $selectionAttempts = $resolution.SelectionAttempts
+        $candidateLimitReached = $resolution.CandidateLimitReached
         if ($validationMode -eq 'protocol_only') {
             $protocolCode = $validation.Code
             $protocolStatus = $validation.StatusCode
@@ -165,6 +169,8 @@ $status = [pscustomobject]@{
     proxyError               = $proxyError
     proxyErrorCode           = Get-LauncherErrorCode -Message $proxyError
     discoveryReport          = $discoveryReport
+    selectionAttempts        = $selectionAttempts
+    candidateLimitReached    = $candidateLimitReached
     antigravityProcessCount  = $processes.Count
     allowRemoteProxy         = [bool]$AllowRemoteProxy
     useChromiumProxy         = [bool]$config.UseChromiumProxy

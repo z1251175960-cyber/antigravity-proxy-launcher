@@ -78,3 +78,14 @@ Scenario 'Expose an actionable reason for a truncated unsuccessful search' {
     Check ($s.Result.Error -match 'DiscoveryMaxCandidates')
     Equal (Get-LauncherErrorCode (Select-TestProxy -Limit 4).Result.Error) 'proxy_not_found'
 }
+
+Scenario 'Give launcher and status the same validated discovery cap and report selection counts' {
+    foreach ($file in 'Start-AntigravityWithCurrentProxy.ps1','Get-AntigravityProxyStatus.ps1') {
+        $cmd = Join-Path $root "scripts\$file"
+        Reject { & $cmd -DiscoveryMaxCandidates 0 } 'DiscoveryMaxCandidates'
+        Reject { & $cmd -DiscoveryMaxCandidates 1025 } 'DiscoveryMaxCandidates'
+    }
+    $s = & $cmd -Proxy 'invalid' -NoConfig -SkipAppCheck -AsJson | ConvertFrom-Json
+    Equal $s.selectionAttempts 0
+    Equal $s.candidateLimitReached $false
+}

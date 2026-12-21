@@ -5195,3 +5195,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 108.0.9 - 2026-12-22
 
 - [Change / selection-cap](docs/RELEASE-108.0.9.md): Expose an actionable reason for a truncated unsuccessful search.
+
+## 108.0.10 - 2026-12-22
+
+- [Change / selection-cap](docs/RELEASE-108.0.10.md): Give launcher and status the same validated discovery cap and report selection counts.
