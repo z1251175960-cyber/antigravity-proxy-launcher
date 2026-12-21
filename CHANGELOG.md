@@ -4995,3 +4995,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 103.0.9 - 2026-12-22
 
 - [Change / windows-inventory](docs/RELEASE-103.0.9.md): Reject Unicode separator characters before trimming a Windows list part.
+
+## 103.0.10 - 2026-12-22
+
+- [Regression / windows-inventory](docs/RELEASE-103.0.10.md): Do not print a registry exception or turn it into a candidate.

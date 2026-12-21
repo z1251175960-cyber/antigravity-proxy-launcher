@@ -49,3 +49,10 @@ Scenario 'Reject Unicode separator characters before trimming a Windows list par
     $r = @(From-Settings ('http=localhost:8888'+[char]0x2028+';localhost:7777'))
     Equal @($r.Port) @(7777)
 }
+
+Scenario 'Do not print a registry exception or turn it into a candidate' {
+    function Get-ItemProperty { throw 'private-fixture' }
+    $rows = @(Get-WindowsProxyCandidates -Verbose 4>&1)
+    Check (("$rows" -notmatch 'private-fixture') -and ("$rows" -match 'unavailable'))
+    Equal @(Get-WindowsProxyCandidates) @()
+}
