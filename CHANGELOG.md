@@ -7187,3 +7187,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 158.0.7 - 2026-12-22
 
 - [Regression / offline-plan](docs/RELEASE-158.0.7.md): Reject an invalid executable shape without revealing its path.
+
+## 158.0.8 - 2026-12-22
+
+- [Regression / offline-plan](docs/RELEASE-158.0.8.md): Validate remote policy without opening any proxy connection.

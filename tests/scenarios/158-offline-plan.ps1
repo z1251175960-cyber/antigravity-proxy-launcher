@@ -71,3 +71,10 @@ Scenario 'Reject an invalid executable shape without revealing its path' {
     Equal $r.resultType 'error'
     Equal $r.errorCode 'app_path_invalid'
 }
+
+Scenario 'Validate remote policy without opening any proxy connection' {
+    Equal (Plan @{Proxy='private-fixture.test:54321'}).errorCode 'proxy_url_invalid'
+    $r = Plan @{Proxy='private-fixture.test:54321';AllowRemoteProxy=$true}
+    Equal $r.networkChecked $false
+    Equal $r.proxySelection 'explicit'
+}
