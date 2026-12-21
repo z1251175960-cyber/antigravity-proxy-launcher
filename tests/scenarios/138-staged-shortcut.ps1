@@ -77,3 +77,10 @@ Scenario 'Keep a locked existing shortcut intact and remove only the staging fil
     Equal (Get-FileHash -LiteralPath $p).Hash $before
     Equal @([IO.Directory]::GetFiles($temp,'.launcher-*.lnk')) @()
 }
+
+Scenario 'Keep similarly named user files outside staging cleanup' {
+    $other = Join-Path $temp '.launcher-user-example.lnk'
+    [IO.File]::WriteAllText($other,'unrelated')
+    $null = Install-Fresh unrelated.lnk
+    Equal ([IO.File]::ReadAllText($other)) 'unrelated'
+}
