@@ -13,3 +13,8 @@ Scenario 'Identify a directory supplied instead of a JSON profile' {
     $path = $temp
     Assert-ConfigIssue 'not_a_file'
 }
+
+Scenario 'Distinguish a top-level array from malformed JSON' {
+    [IO.File]::WriteAllText($path,'[{"Arguments":"private-fixture"}]')
+    Assert-ConfigIssue 'expected_object'
+}
