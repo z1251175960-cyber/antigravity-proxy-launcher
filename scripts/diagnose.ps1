@@ -27,7 +27,8 @@ param(
     [string]$EndpointUrl = 'https://oauth2.googleapis.com/token',
     [ValidateSet('Post','Head')] [string]$Method = 'Post',
     [int]$RequestTimeoutSeconds = 8,
-    [int]$ProxyTimeoutMilliseconds = 1500
+    [int]$ProxyTimeoutMilliseconds = 1500,
+    [string]$ConfigPath = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -36,6 +37,41 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyDiagnostics.ps1')
 
 if ($Shareable) { $AsJson = $true; $SkipProcessCheck = $true }
+# Diagnostics never auto-load a profile. An explicit file defaults to the
+# proxied route so that checking it cannot silently add a direct request.
+$fromProfile = $PSBoundParameters.ContainsKey('ConfigPath')
+if ($fromProfile) {
+    $conflict = $PSBoundParameters.ContainsKey('Route') -and $Route -eq 'Direct'
+    try {
+        if ($conflict) { throw 'A direct-only route cannot use a proxy profile.' }
+        $cfg = Read-LauncherConfig -Path $ConfigPath -Required
+        if (-not $PSBoundParameters.ContainsKey('Route')) { $Route = 'Proxy' }
+        if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $cfg.Proxy }
+        if (-not $PSBoundParameters.ContainsKey('AllowRemoteProxy')) { $AllowRemoteProxy = $cfg.AllowRemoteProxy }
+        if (-not $PSBoundParameters.ContainsKey('RequireOwnerPath')) { $RequireOwnerPath = $cfg.RequireOwnerPath }
+        if (-not $PSBoundParameters.ContainsKey('DiscoverySource')) { $DiscoverySource = $cfg.DiscoverySource }
+        if (-not $PSBoundParameters.ContainsKey('DiscoveryMaxCandidates')) { $DiscoveryMaxCandidates = $cfg.DiscoveryMaxCandidates }
+        if (-not $PSBoundParameters.ContainsKey('DiscoveryBudgetMilliseconds')) { $DiscoveryBudgetMilliseconds = $cfg.DiscoveryBudgetMilliseconds }
+        if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $cfg.ProxyTimeoutMilliseconds }
+        if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $cfg.ProxyProbeTarget }
+        Assert-LauncherOwnerPolicy $Proxy $RequireOwnerPath $AllowRemoteProxy
+        if (-not $PSBoundParameters.ContainsKey('Proxy') -and $Proxy -ine 'Auto') {
+            $null = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
+        }
+    } catch {
+        $message = if ($conflict) { 'ConfigPath cannot be combined with a direct-only route.' } else { 'Cannot use the requested diagnostic profile.' }
+        if (-not $AsJson) { throw $message }
+        [pscustomobject]@{
+            resultSchemaVersion = 1
+            resultType = 'error'
+            operation = 'diagnose'
+            errorCode = if ($conflict) { 'mode_conflict' } else { Get-LauncherErrorCode $_.Exception.Message }
+            errorContext = if ($conflict) { 'route' } else { Get-LauncherConfigurationErrorContext $_.Exception.Message }
+            message = $message
+        } | ConvertTo-Json
+        exit 1
+    }
+}
 try {
     $endpoint = ConvertTo-DiagnosticEndpoint $EndpointUrl
     if ($RequestTimeoutSeconds -lt 1 -or $RequestTimeoutSeconds -gt 60) {
@@ -146,6 +182,7 @@ if ($AsJson) {
         resultType = 'diagnose'
         url = $displayUrl
         route = $Route.ToLowerInvariant()
+        configLoaded = [bool]$fromProfile
         directAttempted = $directResult.attempted
         proxyAttempted = $proxyResult.attempted
         endpointScheme = $endpoint.Scheme

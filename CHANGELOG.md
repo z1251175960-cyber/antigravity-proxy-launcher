@@ -7719,3 +7719,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 171.0.10 - 2026-12-22
 
 - [Regression / restore-shortcut](docs/RELEASE-171.0.10.md): Do not carry custom link descriptions from the backup into a fresh launcher link.
+
+## 172.0.1 - 2026-12-22
+
+- [Change / diagnostic-profile](docs/RELEASE-172.0.1.md): Use the same explicit proxy profile in connectivity diagnostics. Use a proxy-only default for an explicit file even when proxy selection fails.
