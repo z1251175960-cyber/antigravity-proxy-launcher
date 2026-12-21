@@ -14,3 +14,9 @@ Scenario 'Check the numeric range of the last component' {
     Reject { ConvertTo-ProxyProbeTarget '192.0.2.256:999' } '^ProxyProbeTarget'
     Reject { ConvertTo-ProxyProbeTarget '192.0.2.1000:999' } '^ProxyProbeTarget'
 }
+
+Scenario 'Require ordinary DNS label edges for the target' {
+    Reject { ConvertTo-ProxyProbeTarget '-a.example:443' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget 'test-.example:443' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget 'name.-edge:443' } '^ProxyProbeTarget'
+}
