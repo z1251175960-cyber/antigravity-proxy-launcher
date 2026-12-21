@@ -25,3 +25,8 @@ Scenario 'Keep both application config paths reserved even before those files ex
         Reject { Write-TestReport (Join-Path $dir $leaf) } 'Reserved manifest'
     }
 }
+
+Scenario 'Do not create paths inside Git bookkeeping directories' {
+    Reject { Write-TestReport (Join-Path $dir '.git\report.json') } 'Reserved manifest'
+    Check (-not [IO.Directory]::Exists((Join-Path $dir '.git')))
+}
