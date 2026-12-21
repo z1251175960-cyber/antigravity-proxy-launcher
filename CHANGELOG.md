@@ -4231,3 +4231,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 84.0.8 - 2026-12-22
 
 - [Regression / settings-grammar](docs/RELEASE-84.0.8.md): Reject malformed and overflowing integers before binding timeouts.
+
+## 84.0.9 - 2026-12-22
+
+- [Regression / settings-grammar](docs/RELEASE-84.0.9.md): Preserve argument strings that resemble dates, punctuation or object syntax.

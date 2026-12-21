@@ -48,3 +48,10 @@ Scenario 'Reject malformed and overflowing integers before binding timeouts' {
     }
     Equal (Load-Settings '{"StartupTimeoutSeconds":300}').StartupTimeoutSeconds 300
 }
+
+Scenario 'Preserve argument strings that resemble dates, punctuation or object syntax' {
+    $settings = Load-Settings '{"Arguments":"\/Date(0)\/, \"Proxy\":false}","AppPath":"","ProxyTimeoutMilliseconds":1200}'
+    Equal $settings.Arguments '/Date(0)/, "Proxy":false}'
+    Equal $settings.Proxy 'Auto'
+    Equal $settings.ProxyTimeoutMilliseconds 1200
+}
