@@ -45,3 +45,10 @@ Scenario 'Query the same parent only once for several matching workers' {
     Equal @($s.rows.parent) @('parent.exe','parent.exe')
     Check (($s | ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Do not query a non-numeric parent identifier' {
+    function Get-CimInstance($Class,$Filter) { if ($Filter -like 'ProcessId=*') { throw 'invalid lookup' }; Proc 17 -Parent '1.1' }
+    $r = Get-DiagnosticProcessSnapshot
+    Equal $r.state 'complete'
+    Equal $r.rows[0].parent '?'
+}
