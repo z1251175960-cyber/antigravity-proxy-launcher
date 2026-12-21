@@ -58,3 +58,12 @@ Scenario 'Check the member digest against a fixed independent byte vector' {
         Equal (Get-LauncherMemberHash $s 3) 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
     }
 }
+
+Scenario 'Read one full-size member without PowerShell byte enumeration' {
+    With-Member ([byte[]]::new(2MB)) {
+        param($s)
+        $b = Read-LauncherMember $s 2MB
+        Check ($b -is [byte[]])
+        Equal $b.Length 2097152
+    }
+}

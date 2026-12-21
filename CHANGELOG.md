@@ -6623,3 +6623,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 144.0.6 - 2026-12-22
 
 - [Regression / zip-content](docs/RELEASE-144.0.6.md): Check the member digest against a fixed independent byte vector.
+
+## 144.0.7 - 2026-12-22
+
+- [Regression / zip-content](docs/RELEASE-144.0.7.md): Read one full-size member without PowerShell byte enumeration.
