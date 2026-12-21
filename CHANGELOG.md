@@ -7819,3 +7819,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 174.0.5 - 2026-12-22
 
 - [Regression / checkout-health](docs/RELEASE-174.0.5.md): Require real tracking refs instead of branches named after remotes.
+
+## 174.0.6 - 2026-12-22
+
+- [Regression / checkout-health](docs/RELEASE-174.0.6.md): Recognize a locally synchronized fork and upstream without network traffic.

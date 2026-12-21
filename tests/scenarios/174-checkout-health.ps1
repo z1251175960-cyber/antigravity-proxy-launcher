@@ -43,3 +43,14 @@ Scenario 'Require real tracking refs instead of branches named after remotes' {
     Equal $r.originAvailable $false
     Equal $r.upstreamAvailable $false
 }
+
+Scenario 'Recognize a locally synchronized fork and upstream without network traffic' {
+    $dir = New-HealthFixture $temp
+    Git-In $dir update-ref refs/remotes/origin/main HEAD
+    Git-In $dir update-ref refs/remotes/upstream/main HEAD
+    $r = Inspect-Tree $dir
+    Equal $r.headMatchesOrigin $true
+    Equal $r.upstreamRelation 'in_sync'
+    Equal $r.behindUpstream 0
+    Equal $r.aheadOfUpstream 0
+}
