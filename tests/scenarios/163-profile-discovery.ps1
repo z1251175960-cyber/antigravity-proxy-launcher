@@ -40,3 +40,12 @@ Scenario 'Require an integer in the enabled budget range or an explicit zero' {
         Check ($r.hint -match '120000')
     }
 }
+
+Scenario 'Honor the smallest and largest allowed configuration values' {
+    $small = Discovery-Profile '{"DiscoveryMaxCandidates":1,"DiscoveryBudgetMilliseconds":100}'
+    $large = Discovery-Profile '{"DiscoveryMaxCandidates":1024,"DiscoveryBudgetMilliseconds":120000}'
+    Equal $small.discoveryMaxCandidates 1
+    Equal $small.discoveryBudgetMilliseconds 100
+    Equal $large.discoveryMaxCandidates 1024
+    Equal $large.discoveryBudgetMilliseconds 120000
+}
