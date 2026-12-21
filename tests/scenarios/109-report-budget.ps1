@@ -50,3 +50,12 @@ Scenario 'Stop before the first listener lookup after budget exhaustion' {
     Equal $r.Summary.attempts @()
     Equal $r.Summary.allCandidatesRejected $false
 }
+
+Scenario 'Keep attempts and rejected totals distinct from omitted candidates' {
+    $r = (Report-Slice @(200,0)).Summary
+    Equal $r.candidateCount 1
+    Equal $r.rejectedCount 1
+    Equal $r.unattemptedCount 2
+    Equal $r.discoveredCandidateCount 3
+    Equal $r.allCandidatesRejected $false
+}

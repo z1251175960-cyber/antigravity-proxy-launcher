@@ -5215,3 +5215,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 109.0.4 - 2026-12-22
 
 - [Regression / report-budget](docs/RELEASE-109.0.4.md): Stop before the first listener lookup after budget exhaustion.
+
+## 109.0.5 - 2026-12-22
+
+- [Regression / report-budget](docs/RELEASE-109.0.5.md): Keep attempts and rejected totals distinct from omitted candidates.
