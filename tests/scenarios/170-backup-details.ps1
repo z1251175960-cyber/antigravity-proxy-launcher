@@ -31,3 +31,12 @@ Scenario 'Keep directory lookalikes out of the restore inventory' {
     Equal (Get-ShortcutBackupRecord $t 0).state 'not_regular'
     Equal (Details 'folders').backupDetails @()
 }
+
+Scenario 'Report an empty backup without presenting a usable digest' {
+    $t = Target 'empty'
+    [IO.File]::WriteAllText(($t+'.bak'),'')
+    $r = Get-ShortcutBackupRecord $t 0
+    Equal $r.state 'empty'
+    Equal $r.bytes 0
+    Equal $r.sha256 $null
+}
