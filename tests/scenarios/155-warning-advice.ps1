@@ -21,3 +21,10 @@ Scenario 'Recommend consolidating repeated Chromium bypass options' {
     Equal $r.warningDetails[0].code 'multiple_bypass_switches'
     Check ($r.warningDetails[0].hint.Contains('Combine'))
 }
+
+Scenario 'Explain why a direct switch can disagree with proxy health' {
+    $r = Advice '{"Arguments":"--no-proxy-server"}'
+    Equal $r.warningDetails.Count 1
+    Equal $r.warningDetails[0].code 'direct_mode_switch'
+    Check ($r.warningDetails[0].hint.Contains('--no-proxy-server'))
+}

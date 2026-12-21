@@ -7047,3 +7047,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 155.0.2 - 2026-12-22
 
 - [Change / warning-advice](docs/RELEASE-155.0.2.md): Recommend consolidating repeated Chromium bypass options.
+
+## 155.0.3 - 2026-12-22
+
+- [Change / warning-advice](docs/RELEASE-155.0.3.md): Explain why a direct switch can disagree with proxy health.
