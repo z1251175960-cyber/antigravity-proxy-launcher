@@ -17,3 +17,10 @@ Scenario 'Report explicit defaults without claiming the settings changed' {
     Equal $r.changedFields @()
     Equal $r.onlySuppliedInComparison @('SchemaVersion','Proxy','StartupTimeoutSeconds')
 }
+
+Scenario 'Compare by canonical names independently of JSON casing and property order' {
+    $r = Diff-Profiles '{"Proxy":"Auto","skipwindowcheck":true}' '{"SKIPWINDOWCHECK":true,"proxy":"AUTO"}'
+    Equal $r.sameSettings $true
+    Equal $r.onlySuppliedInBase @()
+    Equal $r.onlySuppliedInComparison @()
+}
