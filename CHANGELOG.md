@@ -5623,3 +5623,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 119.0.6 - 2026-12-22
 
 - [Regression / probe-reporting](docs/RELEASE-119.0.6.md): Keep probe evidence absent when validation stops before TCP.
+
+## 119.0.7 - 2026-12-22
+
+- [Regression / probe-reporting](docs/RELEASE-119.0.7.md): Show a null probe summary for listeners without a verified owner.

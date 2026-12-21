@@ -58,3 +58,11 @@ Scenario 'Keep probe evidence absent when validation stops before TCP' {
     Equal $r.proxyErrorCode 'proxy_url_invalid'
     Equal (Get-ProxyProbeSummary $null) $null
 }
+
+Scenario 'Show a null probe summary for listeners without a verified owner' {
+    function Get-LocalTcpListeners { @() }
+    $v = Get-ProxyListenerValidation (New-ProxyCandidate 'localhost:8000' test)
+    Equal $v.Reason 'no_listener'
+    Equal $v.ProbeSummary $null
+    Equal (Get-ProxyProbeSummary $v) $null
+}
