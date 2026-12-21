@@ -46,3 +46,9 @@ Scenario 'Require canonical Windows quoting rather than trimming arbitrary quota
     Equal $d.owned $false
     Equal $d.appPathPinned $false
 }
+
+Scenario 'Treat an unreadable shortcut object as unowned' {
+    $d = Get-AutoShortcutOwnership ([pscustomobject]@{TargetPath=$target}) $launcherPath
+    Equal $d.reason 'unreadable'
+    Equal $d.owned $false
+}

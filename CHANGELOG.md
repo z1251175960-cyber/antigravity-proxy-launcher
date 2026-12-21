@@ -6343,3 +6343,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 137.0.6 - 2026-12-22
 
 - [Regression / shortcut-identity](docs/RELEASE-137.0.6.md): Require canonical Windows quoting rather than trimming arbitrary quotation marks.
+
+## 137.0.7 - 2026-12-22
+
+- [Regression / shortcut-identity](docs/RELEASE-137.0.7.md): Treat an unreadable shortcut object as unowned.
