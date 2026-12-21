@@ -17,3 +17,8 @@ Scenario 'Keep the bypass rules when a quoted description resembles a bypass swi
     $raw = '--title="note --proxy-bypass-list=example"'
     Equal (Inspect-Arguments $raw) "$bypass $server $raw"
 }
+
+Scenario 'Recognize a quoted standalone proxy switch followed by its value' {
+    $raw = '"--proxy-server" "custom"'
+    Equal (Inspect-Arguments $raw) "$bypass $raw"
+}
