@@ -41,3 +41,9 @@ Scenario 'Keep the existing auto shortcut argument bytes and ownership flags' {
     Equal (Owner $legacy).configPathPinned $false
     Equal (Owner $legacy).owned $true
 }
+
+Scenario 'Reject relative paths, alternate streams and paths containing traversal components' {
+    foreach ($path in '.\mine.json','D:mine.json','D:\..\mine.json','D:\dir.\mine.json','D:\mine:other.json') {
+        Reject { Get-AutoShortcutArguments $launcher -ConfigPath $path } 'local absolute JSON'
+    }
+}
