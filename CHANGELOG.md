@@ -6995,3 +6995,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 153.0.9 - 2026-12-22
 
 - [Regression / profile-diff](docs/RELEASE-153.0.9.md): Report a malformed base before attempting to compare two invalid files.
+
+## 153.0.10 - 2026-12-22
+
+- [Regression / profile-diff](docs/RELEASE-153.0.10.md): Refuse a comparison that requires unapproved remote proxy use.

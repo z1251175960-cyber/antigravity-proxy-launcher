@@ -66,3 +66,12 @@ Scenario 'Report a malformed base before attempting to compare two invalid files
     Equal $r.sameSettings $null
     Equal $r.changedFields @()
 }
+
+Scenario 'Refuse a comparison that requires unapproved remote proxy use' {
+    $r = Diff-Profiles '{}' '{"Proxy":"http://private-fixture.test:8888"}'
+    Equal $r.valid $false
+    Equal $r.errorSide 'comparison'
+    Equal $r.errorContext 'proxy_value'
+    Equal $r.errorCode 'proxy_url_invalid'
+    Equal $r.sameSettings $null
+}
