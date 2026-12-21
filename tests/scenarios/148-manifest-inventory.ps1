@@ -73,3 +73,13 @@ Scenario 'Fail on a locked source without writing a partial manifest or exposing
     Check (-not [IO.File]::Exists($dest))
     Equal @(Paths-In $dir) @('VERSION','private-fixture')
 }
+
+Scenario 'Remove checkout location and modification time from the content digest' {
+    $a = Sample-Tree @('src/item')
+    $b = Sample-Tree @('src/item')
+    [IO.File]::SetLastWriteTimeUtc((Join-Path $b 'src/item'),[datetime]'2005-01-01')
+    $left = & $generate -Root $a | ConvertFrom-Json
+    $right = & $generate -Root $b | ConvertFrom-Json
+    Check ($left.rootName -cne $right.rootName)
+    Equal $left.contentSha256 $right.contentSha256
+}

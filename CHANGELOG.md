@@ -6795,3 +6795,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 148.0.9 - 2026-12-22
 
 - [Regression / manifest-inventory](docs/RELEASE-148.0.9.md): Fail on a locked source without writing a partial manifest or exposing its filename.
+
+## 148.0.10 - 2026-12-22
+
+- [Regression / manifest-inventory](docs/RELEASE-148.0.10.md): Remove checkout location and modification time from the content digest.
