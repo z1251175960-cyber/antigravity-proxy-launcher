@@ -7359,3 +7359,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 162.0.10 - 2026-12-22
 
 - [Regression / profile-inheritance](docs/RELEASE-162.0.10.md): Distinguish explicit inheritance changes in an offline comparison.
+
+## 163.0.1 - 2026-12-22
+
+- [Change / profile-discovery](docs/RELEASE-163.0.1.md): Persist discovery scope, scheduling budget and candidate cap. Use identical default discovery policy for old and absent profiles.

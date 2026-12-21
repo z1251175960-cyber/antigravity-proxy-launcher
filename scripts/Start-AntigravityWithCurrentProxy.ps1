@@ -54,6 +54,10 @@ if (-not $hasArgumentsJson -and -not $PSBoundParameters.ContainsKey('Arguments')
 if (-not $PSBoundParameters.ContainsKey('StartupTimeoutSeconds')) { $StartupTimeoutSeconds = $config.StartupTimeoutSeconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $config.ProxyProbeTarget }
+if (-not $PSBoundParameters.ContainsKey('DiscoverySource')) { $DiscoverySource = $config.DiscoverySource }
+else { $DiscoverySource = ConvertTo-LauncherChoice 'DiscoverySource' $DiscoverySource @('All','Environment','Windows','Clash','Listeners') }
+if (-not $PSBoundParameters.ContainsKey('DiscoveryMaxCandidates')) { $DiscoveryMaxCandidates = $config.DiscoveryMaxCandidates }
+if (-not $PSBoundParameters.ContainsKey('DiscoveryBudgetMilliseconds')) { $DiscoveryBudgetMilliseconds = $config.DiscoveryBudgetMilliseconds }
 if (-not $PSBoundParameters.ContainsKey('NoProxySource')) { $NoProxySource = $config.NoProxySource }
 else { $NoProxySource = ConvertTo-LauncherChoice 'NoProxySource' $NoProxySource @('All','Process','Windows','None') }
 if (-not $PSBoundParameters.ContainsKey('AdditionalNoProxy')) { $AdditionalNoProxy = $config.AdditionalNoProxy }

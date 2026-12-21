@@ -85,3 +85,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 160 | [bypass-sources](RELEASE-160.0.1.md) | Select which existing NO_PROXY rules to inherit | [tests](../tests/scenarios/160-bypass-sources.ps1) |
 | 161 | [inheritance-cli](RELEASE-161.0.1.md) | Control bypass inheritance in both runtime commands | [tests](../tests/scenarios/161-inheritance-cli.ps1) |
 | 162 | [profile-inheritance](RELEASE-162.0.1.md) | Persist NO_PROXY source selection in a profile | [tests](../tests/scenarios/162-profile-inheritance.ps1) |
+| 163 | [profile-discovery](RELEASE-163.0.1.md) | Persist discovery scope, scheduling budget and candidate cap | [tests](../tests/scenarios/163-profile-discovery.ps1) |

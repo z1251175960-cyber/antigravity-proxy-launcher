@@ -233,6 +233,9 @@ function Get-LauncherConfigurationErrorContext {
         '(?i)ProxyProbeTarget' { return 'probe_target' }
         '(?i)ChromiumBypassList' { return 'bypass_list' }
         '(?i)Proxy URL|proxy scheme|proxy credentials|field Proxy\b|^Only a local proxy' { return 'proxy_value' }
+        '^Configuration field DiscoverySource' { return 'discovery_source' }
+        '^Configuration field DiscoveryMaxCandidates' { return 'discovery_limit' }
+        '^Configuration field DiscoveryBudgetMilliseconds' { return 'discovery_budget' }
         '^Configuration field NoProxySource' { return 'no_proxy_source' }
         '^Configuration field AdditionalNoProxy' { return 'additional_no_proxy' }
         '(?i)Configuration field' { return 'field_type_or_range' }
@@ -424,6 +427,9 @@ function Read-LauncherConfig {
         ArgumentList         = $null
         AdditionalNoProxy    = ''
         NoProxySource        = 'All'
+        DiscoverySource      = 'All'
+        DiscoveryMaxCandidates = 256
+        DiscoveryBudgetMilliseconds = 0
         StartupTimeoutSeconds = 20
         ProxyTimeoutMilliseconds = 1500
         ProxyProbeTarget     = 'www.googleapis.com:443'
@@ -488,6 +494,15 @@ function Read-LauncherConfig {
     if ($defaults.AdditionalNoProxy -isnot [string]) { throw 'Configuration field AdditionalNoProxy must be a string.' }
     $defaults.AdditionalNoProxy = ConvertTo-AdditionalNoProxy $defaults.AdditionalNoProxy
     $defaults.NoProxySource = ConvertTo-LauncherChoice 'NoProxySource' $defaults.NoProxySource @('All','Process','Windows','None')
+    $defaults.DiscoverySource = ConvertTo-LauncherChoice 'DiscoverySource' $defaults.DiscoverySource @('All','Environment','Windows','Clash','Listeners')
+    $limit = $defaults.DiscoveryMaxCandidates
+    if (($limit -isnot [int] -and $limit -isnot [long]) -or $limit -lt 1 -or $limit -gt 1024) {
+        throw 'Configuration field DiscoveryMaxCandidates must be an integer between 1 and 1024.'
+    }
+    $budget = $defaults.DiscoveryBudgetMilliseconds
+    if (($budget -isnot [int] -and $budget -isnot [long]) -or ($budget -ne 0 -and ($budget -lt 100 -or $budget -gt 120000))) {
+        throw 'Configuration field DiscoveryBudgetMilliseconds must be 0 or an integer between 100 and 120000.'
+    }
     if ($defaults.ChromiumBypassList -isnot [string]) { throw 'Configuration field ChromiumBypassList must be a string.' }
     $defaults.ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $defaults.ChromiumBypassList
     foreach ($name in 'StartupTimeoutSeconds', 'ProxyTimeoutMilliseconds') {
@@ -535,6 +550,9 @@ function Get-LauncherConfigurationHint {
         'proxy_timeout_range' { return 'Set ProxyTimeoutMilliseconds to 100 through 10000 milliseconds.' }
         'proxy_value' { return 'Use Auto or a local host with an explicit port, without credentials or a URL path.' }
         'probe_target' { return 'Use host:port or [IPv6]:port without a scheme, path or credentials.' }
+        'discovery_source' { return 'Choose All, Environment, Windows, Clash or Listeners.' }
+        'discovery_limit' { return 'Set DiscoveryMaxCandidates to an integer from 1 to 1024.' }
+        'discovery_budget' { return 'Use 0 to disable the budget, or 100 to 120000 milliseconds.' }
         'no_proxy_source' { return 'Choose All, Process, Windows or None for NoProxySource.' }
         'additional_no_proxy' { return 'Use a string with comma-separated host rules and no URL, credentials or control characters.' }
         'bypass_list' { return 'Supply at least one bypass rule; separate rules with commas or semicolons and omit control characters.' }
@@ -574,6 +592,9 @@ function Get-LauncherConfigCheck {
         warningCodes = @()
         warningDetails = @()
         noProxySource = $null
+        discoverySource = $null
+        discoveryMaxCandidates = $null
+        discoveryBudgetMilliseconds = $null
         additionalNoProxyCount = $null
         arguments = $null
         hint = $null
@@ -588,6 +609,9 @@ function Get-LauncherConfigCheck {
         $result.source = $snapshot.source
         $result.suppliedFields = $snapshot.suppliedFields
         $result.noProxySource = $cfg.NoProxySource
+        $result.discoverySource = $cfg.DiscoverySource
+        $result.discoveryMaxCandidates = $cfg.DiscoveryMaxCandidates
+        $result.discoveryBudgetMilliseconds = $cfg.DiscoveryBudgetMilliseconds
         if ($cfg.Proxy -ieq 'Auto') {
             $result.proxySelection = 'auto'
         } else {
