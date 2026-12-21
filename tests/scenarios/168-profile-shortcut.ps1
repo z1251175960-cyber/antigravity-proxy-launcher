@@ -54,3 +54,9 @@ Scenario 'Require a local literal JSON filename without environment expansion or
     }
     Equal (Test-ShortcutProfileName 'E:\Team A\desk.JSON') $true
 }
+
+Scenario 'Refuse unrecognized extra switches appended to a profile shortcut' {
+    $line = Get-AutoShortcutArguments $launcher -ConfigPath $profilePath
+    Equal (Owner ($line+' -Proxy Auto')).owned $false
+    Equal (Owner ($line+' -SkipWindowCheck')).owned $false
+}

@@ -7583,3 +7583,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 168.0.6 - 2026-12-22
 
 - [Regression / profile-shortcut](docs/RELEASE-168.0.6.md): Require a local literal JSON filename without environment expansion or quotes.
+
+## 168.0.7 - 2026-12-22
+
+- [Regression / profile-shortcut](docs/RELEASE-168.0.7.md): Refuse unrecognized extra switches appended to a profile shortcut.
