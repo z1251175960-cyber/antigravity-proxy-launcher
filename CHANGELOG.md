@@ -4443,3 +4443,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 90.0.1 - 2026-12-22
 
 - [Change / connect-targets](docs/RELEASE-90.0.1.md): Apply hostname validation to CONNECT probe destinations. Reject incomplete dotted decimal CONNECT targets.
+
+## 90.0.2 - 2026-12-22
+
+- [Regression / connect-targets](docs/RELEASE-90.0.2.md): Disallow padded octets for the configured target.
