@@ -6463,3 +6463,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 140.0.6 - 2026-12-22
 
 - [Regression / startup-observation](docs/RELEASE-140.0.6.md): Wait for a later window observation without busy polling.
+
+## 140.0.7 - 2026-12-22
+
+- [Regression / startup-observation](docs/RELEASE-140.0.7.md): Stop observing a child that exits during a later refresh.

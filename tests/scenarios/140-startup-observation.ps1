@@ -49,3 +49,10 @@ Scenario 'Wait for a later window observation without busy polling' {
     Equal $r.observations 3
     Equal $delays.ToArray() @(250,250)
 }
+
+Scenario 'Stop observing a child that exits during a later refresh' {
+    function Start-Sleep {}
+    $p = Fake-Process 9 2
+    Reject { Wait-AntigravityStartup $p } 'exited'
+    Equal $p.Seen 2
+}
