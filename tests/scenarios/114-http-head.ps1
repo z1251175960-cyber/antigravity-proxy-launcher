@@ -60,3 +60,8 @@ Scenario 'Find a field terminator when CR and LF straddle a read boundary' {
     Equal $r.HeadBytes 4099
     Equal $r.HeaderCount 1
 }
+
+Scenario 'Reject a head which reaches the aggregate cap without a blank line' {
+    Reject { Head ($line+'Long: '+('x'*32768)+$blank+$blank) } 'oversized'
+    Equal (Head ($line+$blank+('x'*34000))).StatusCode 200
+}
