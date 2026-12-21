@@ -66,3 +66,9 @@ Scenario 'Reject a duplicated changelog heading without relying on substring cou
     [IO.File]::AppendAllText((Join-Path $d 'CHANGELOG.md'),"`n## 82.0.1 - again")
     Reject { & $check -Root $d } 'duplicate changelog entry'
 }
+
+Scenario 'Check the exact replay command and its case number' {
+    $d = Index-Tree
+    Edit-IndexFile (Join-Path $d 'docs\RELEASE-82.0.1.md') '-CaseNumber 1' '-CaseNumber 10'
+    Reject { & $check -Root $d } 'Inconsistent scenario'
+}

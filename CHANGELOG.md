@@ -7907,3 +7907,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 176.0.7 - 2026-12-22
 
 - [Regression / scenario-index](docs/RELEASE-176.0.7.md): Reject a duplicated changelog heading without relying on substring counts.
+
+## 176.0.8 - 2026-12-22
+
+- [Regression / scenario-index](docs/RELEASE-176.0.8.md): Check the exact replay command and its case number.
