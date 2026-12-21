@@ -13,3 +13,10 @@ Scenario 'Give a clean profile an explicit successful exit even after another sc
     Equal $LASTEXITCODE 0
     Equal ($r | ConvertFrom-Json).valid $true
 }
+
+Scenario 'Return invalid-input exit status without losing the JSON error context' {
+    $json = & $tool -ConfigOnly -ConfigPath $bad -FailOn Invalid -AsJson
+    Equal $LASTEXITCODE 2
+    Equal ($json | ConvertFrom-Json).errorContext 'unknown_field'
+    Check ($json -notmatch 'private-fixture')
+}

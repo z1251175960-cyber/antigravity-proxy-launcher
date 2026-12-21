@@ -7083,3 +7083,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 156.0.1 - 2026-12-22
 
 - [Change / config-exit](docs/RELEASE-156.0.1.md): Allow automation to fail on invalid settings, warnings or setting drift. Give a clean profile an explicit successful exit even after another script failed.
+
+## 156.0.2 - 2026-12-22
+
+- [Regression / config-exit](docs/RELEASE-156.0.2.md): Return invalid-input exit status without losing the JSON error context.
