@@ -952,16 +952,20 @@ function Get-ProxyDiscoveryReport {
         [int]$TimeoutMilliseconds = 1500,
         [string]$ConnectTarget = 'www.googleapis.com:443',
         [switch]$AllowUnknownOwner,
-        [ValidateRange(1, 1024)] [int]$MaxCandidates = 256
+        [ValidateRange(1, 1024)] [int]$MaxCandidates = 256,
+        [AllowEmptyCollection()] [object[]]$Candidates,
+        [hashtable]$Observed = @{}
     )
 
     $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
     $reportClock = [Diagnostics.Stopwatch]::StartNew()
     $attempts = New-Object 'System.Collections.Generic.List[object]'
     $sourceError = $null
-    try { $candidates = @(Get-ProxyCandidates) } catch {
-        $candidates = @()
-        $sourceError = $_.Exception.Message
+    if (-not $PSBoundParameters.ContainsKey('Candidates')) {
+        try { $candidates = @(Get-ProxyCandidates) } catch {
+            $candidates = @()
+            $sourceError = 'Proxy discovery failed.'
+        }
     }
     $discoveredCandidateCount = $candidates.Count
     $candidatesTruncated = [bool]($candidates.Count -gt $MaxCandidates)
@@ -970,12 +974,17 @@ function Get-ProxyDiscoveryReport {
     foreach ($candidate in $candidates) {
         $attemptOrdinal++
         $attemptClock = [Diagnostics.Stopwatch]::StartNew()
-        $validation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
+        $identity = Get-ProxyCandidateIdentity -Candidate $candidate
+        $reused = $Observed.ContainsKey($identity)
+        $validation = if ($reused) { $Observed[$identity] } else {
+            Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -AllowUnknownOwner:$AllowUnknownOwner -ConnectTarget $ConnectTarget
+        }
         $attemptClock.Stop()
         [void]$attempts.Add([pscustomobject]@{
             ordinal = $attemptOrdinal
             proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
-            identity = Get-ProxyCandidateIdentity -Candidate $candidate
+            identity = $identity
+            reusedValidation = $reused
             scheme = $candidate.Uri.Scheme
             source = $candidate.Source
             sources = @($candidate.Sources)
@@ -1034,34 +1043,75 @@ function Resolve-LocalProxy {
         [string]$Proxy = 'Auto',
         [switch]$AllowRemoteProxy,
         [int]$TimeoutMilliseconds = 1500,
-        [string]$ConnectTarget = 'www.googleapis.com:443'
+        [string]$ConnectTarget = 'www.googleapis.com:443',
+        [switch]$AsResult,
+        [switch]$IncludeDiscoveryReport,
+        [ValidateRange(1, 1024)] [int]$DiscoveryMaxCandidates = 256
     )
 
-    $TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $TimeoutMilliseconds
-
-    if ($Proxy -and $Proxy -ne 'Auto') {
+    $probe = @{
+        TimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds $TimeoutMilliseconds
+        ConnectTarget = ConvertTo-ProxyProbeTarget $ConnectTarget
+    }
+    $result = [pscustomobject]@{
+        Candidate = $null
+        Validation = $null
+        ValidationMode = 'listener_and_protocol'
+        Error = $null
+        DiscoveryReport = $null
+    }
+    $observed = @{}
+    $explicit = $Proxy -ne 'Auto'
+    if ($explicit) {
         $uri = ConvertTo-ProxyUri -Proxy $Proxy -AllowRemote:$AllowRemoteProxy
         $candidate = [pscustomobject]@{ Uri = $uri; Source = 'Explicit -Proxy'; Sources = @('Explicit -Proxy'); Port = $uri.Port }
         if ($AllowRemoteProxy) {
-            $protocol = Test-ProxyProtocol -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget
-            if ($protocol.Ok) { return $candidate }
-            throw "Remote proxy protocol validation failed: $($protocol.Detail)"
+            # This is a protocol observation, not proof of a local owner.
+            $result.ValidationMode = 'protocol_only'
+            $validation = Test-ProxyProtocol -Candidate $candidate @probe
+            if (-not $validation.Ok) {
+                $result.Error = "Remote proxy protocol validation failed [$($validation.Code)]: $($validation.Detail)"
+            }
+        } else {
+            $validation = Get-ProxyListenerValidation -Candidate $candidate @probe
+            $observed[(Get-ProxyCandidateIdentity $candidate)] = $validation
+            if (-not $validation.Ok) {
+                if ($validation.Reason -eq 'protocol_rejected') {
+                    $result.Error = "Proxy protocol validation failed [$($validation.ProtocolCode)]: $($validation.Detail)"
+                } else {
+                    $result.Error = "Proxy listener validation failed [$($validation.Reason)]: $($validation.Detail)"
+                }
+            }
         }
-        $validation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget
-        if ($validation.Ok) { return $candidate }
-        if ($validation.Reason -in @('no_listener', 'unrecognized_owner')) {
-            throw "Proxy listener is not reachable or is not owned by a recognized proxy process: $($uri.AbsoluteUri)"
+        $result.Validation = $validation
+        if ($validation.Ok) { $result.Candidate = $candidate }
+    } else {
+        $candidates = @(Get-ProxyCandidates)
+        foreach ($candidate in $candidates) {
+            $validation = Get-ProxyListenerValidation -Candidate $candidate @probe
+            $observed[(Get-ProxyCandidateIdentity $candidate)] = $validation
+            if ($validation.Ok) {
+                $result.Candidate = $candidate
+                $result.Validation = $validation
+                break
+            }
         }
-        if ($validation.Reason -eq 'protocol_rejected') {
-            throw "Proxy protocol validation failed [$($validation.ProtocolCode)]: $($validation.Detail)"
+        if (-not $result.Candidate) {
+            $result.Error = 'No verified local proxy listener found. Start Clash/v2rayN/Mihomo and retry, or pass -Proxy explicitly.'
         }
-        throw "Proxy listener validation failed [$($validation.Reason)]: $($validation.Detail)"
     }
 
-    foreach ($candidate in (Get-ProxyCandidates)) {
-        if (Test-ProxyListener -Candidate $candidate -TimeoutMilliseconds $TimeoutMilliseconds -ConnectTarget $ConnectTarget) { return $candidate }
+    if ($IncludeDiscoveryReport) {
+        # Only reuse observations from this call with the same budget/target.
+        # Protocol-only checks must never stand in for local owner checks.
+        $reportOptions = @{ Observed = $observed; MaxCandidates = $DiscoveryMaxCandidates }
+        if (-not $explicit) { $reportOptions.Candidates = $candidates }
+        try { $result.DiscoveryReport = Get-ProxyDiscoveryReport @probe @reportOptions }
+        catch { $result.DiscoveryReport = [pscustomobject]@{ error = 'Proxy discovery report failed.'; attempts = @() } }
     }
-    throw 'No verified local proxy listener found. Start Clash/v2rayN/Mihomo and retry, or pass -Proxy explicitly.'
+    if ($AsResult) { return $result }
+    if ($result.Error) { throw $result.Error }
+    return $result.Candidate
 }
 
 function ConvertFrom-WindowsProxyOverride {

@@ -81,14 +81,13 @@ if ($ValidateOnly) {
     }
 }
 
-$candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
+$resolution = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult
+if ($resolution.Error) { throw $resolution.Error }
+$candidate = $resolution.Candidate
 $proxyUrl = ConvertTo-ProxyEndpointDisplay -Uri $candidate.Uri
-$proxyValidation = if ($AllowRemoteProxy) {
-    Test-ProxyProtocol -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
-} else {
-    Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
-}
+$proxyValidation = $resolution.Validation
 $validationOutput = New-LauncherResult -Version (Get-LauncherVersion) -ProxyUrl $proxyUrl -ProxySource $candidate.Source -ProxySources $candidate.Sources -ProxyPort $candidate.Port -ProxyTransportScheme $candidate.Uri.Scheme -ProxyIdentity (Get-ProxyCandidateIdentity -Candidate $candidate) -ProxySourceCount @($candidate.Sources).Count -ProxyValidation $proxyValidation -ValidateOnly:$ValidateOnly -ChromiumProxyEnabled:$useChromiumProxy -ProxyProbeTarget $ProxyProbeTarget -AppPath $AppPath
+$validationOutput.proxyValidationMode = $resolution.ValidationMode
 if (-not $AsJson) {
     Write-Output "PROXY_URL=$proxyUrl"
     Write-Output "PROXY_SOURCE=$($candidate.Source); PORT=$($candidate.Port)"

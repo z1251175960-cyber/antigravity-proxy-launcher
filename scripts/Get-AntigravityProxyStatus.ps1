@@ -48,7 +48,11 @@ if (-not $SkipAppCheck) {
 
 $candidate = $null
 $proxyError = $null
-$protocol = $null
+$validation = $null
+$validationMode = $null
+$validationReason = $null
+$protocolCode = $null
+$protocolStatus = $null
 $listenerValidation = $null
 $discoveryReport = $null
 $probeTargetInput = $null
@@ -59,14 +63,23 @@ if (-not $configError) {
         $normalizedProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
         $probeTargetInput = $ProxyProbeTarget
         $ProxyProbeTarget = $normalizedProbeTarget
-        $candidate = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget
-        $protocol = Test-ProxyProtocol -Candidate $candidate -ConnectTarget $ProxyProbeTarget
-        $listenerValidation = Get-ProxyListenerValidation -Candidate $candidate -TimeoutMilliseconds $ProxyTimeoutMilliseconds -AllowUnknownOwner:$AllowRemoteProxy -ConnectTarget $ProxyProbeTarget
+        $resolution = Resolve-LocalProxy -Proxy $Proxy -AllowRemoteProxy:$AllowRemoteProxy -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AsResult -IncludeDiscoveryReport:$IncludeDiscoveryReport -DiscoveryMaxCandidates $DiscoveryMaxCandidates
+        $candidate = $resolution.Candidate
+        $validation = $resolution.Validation
+        $validationMode = $resolution.ValidationMode
+        $proxyError = $resolution.Error
+        $discoveryReport = $resolution.DiscoveryReport
+        if ($validationMode -eq 'protocol_only') {
+            $protocolCode = $validation.Code
+            $protocolStatus = $validation.StatusCode
+            $validationReason = if ($validation.Ok) { 'protocol_validated' } else { 'protocol_rejected' }
+        } elseif ($validation) {
+            $listenerValidation = $validation
+            $protocolCode = $validation.ProtocolCode
+            $protocolStatus = $validation.ProtocolStatusCode
+            $validationReason = $validation.Reason
+        }
     } catch { $proxyError = $_.Exception.Message }
-    if ($IncludeDiscoveryReport -and $normalizedProbeTarget) {
-        try { $discoveryReport = Get-ProxyDiscoveryReport -TimeoutMilliseconds $ProxyTimeoutMilliseconds -ConnectTarget $ProxyProbeTarget -AllowUnknownOwner:$AllowRemoteProxy -MaxCandidates $DiscoveryMaxCandidates }
-        catch { $discoveryReport = [pscustomobject]@{ error = $_.Exception.Message; attempts = @() } }
-    }
 }
 
 $processes = @(Get-Process -Name Antigravity -ErrorAction SilentlyContinue)
@@ -85,7 +98,7 @@ if ($candidate) { $proxySources = @($candidate.Sources) }
 $healthChecks = [pscustomobject]@{
     configuration = [bool](-not $configError)
     antigravityApp = [bool]$app
-    proxyProtocol = [bool]($candidate -and $protocol -and $protocol.Ok)
+    proxyProtocol = [bool]($candidate -and $validation -and $validation.Ok -and -not $proxyError)
 }
 $healthy = [bool]($healthChecks.configuration -and ($SkipAppCheck -or $healthChecks.antigravityApp) -and $healthChecks.proxyProtocol)
 $status = [pscustomobject]@{
@@ -114,16 +127,17 @@ $status = [pscustomobject]@{
     proxySource              = if ($candidate) { $candidate.Source } else { $null }
     proxySources             = $proxySources
     proxyListenerValidation  = $listenerValidation
-    proxyValidationOk        = if ($listenerValidation) { [bool]$listenerValidation.Ok } else { $false }
-    proxyValidationReason    = if ($listenerValidation) { $listenerValidation.Reason } else { $null }
+    proxyValidationMode      = $validationMode
+    proxyValidationOk        = $healthChecks.proxyProtocol
+    proxyValidationReason    = $validationReason
     proxyOwnerProcessId      = if ($listenerValidation) { $listenerValidation.OwnerProcessId } else { $null }
     proxyOwnerProcessName    = if ($listenerValidation) { $listenerValidation.OwnerProcessName } else { $null }
     proxyListenerCount       = if ($listenerValidation) { $listenerValidation.ListenerCount } else { 0 }
-    proxyProtocol            = if ($protocol) { $protocol.Protocol } else { $null }
-    proxyTransportScheme     = if ($protocol) { $protocol.TransportScheme } else { if ($candidate) { $candidate.Uri.Scheme } else { $null } }
-    proxyProtocolCode        = if ($protocol) { $protocol.Code } else { $null }
-    proxyProtocolStatusCode = if ($protocol) { $protocol.StatusCode } else { $null }
-    proxyProtocolOk          = if ($protocol) { [bool]$protocol.Ok } else { $false }
+    proxyProtocol            = if ($validation -and $protocolCode) { $validation.Protocol } else { $null }
+    proxyTransportScheme     = if ($validation) { $validation.TransportScheme } else { $null }
+    proxyProtocolCode        = $protocolCode
+    proxyProtocolStatusCode  = $protocolStatus
+    proxyProtocolOk          = $healthChecks.proxyProtocol
     proxyError               = $proxyError
     proxyErrorCode           = Get-LauncherErrorCode -Message $proxyError
     discoveryReport          = $discoveryReport
@@ -145,7 +159,7 @@ $status = [pscustomobject]@{
 }
 
 if ($AsJson) {
-    $status | ConvertTo-Json -Depth 6
+    $status | ConvertTo-Json -Depth 9
 } elseif ($Compact) {
     $proxyLabel = if ($candidate) { "$($candidate.Uri.Host):$($candidate.Port)" } else { '-' }
     Write-Output ("healthy={0}; appFound={1}; proxy={2}; protocol={3}; code={4}; processes={5}" -f $status.healthy, $status.appFound, $proxyLabel, $status.proxyProtocol, $status.proxyProtocolCode, $status.antigravityProcessCount)

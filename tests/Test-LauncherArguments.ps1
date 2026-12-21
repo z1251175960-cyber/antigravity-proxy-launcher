@@ -69,6 +69,7 @@ try {
     Invoke-LauncherChild -Options $options -Expected (@('--proxy-bypass-list=localhost;two words', "--proxy-server=$proxyUrl") + $argv)
     $flags = @('--proxy-bypass-list=already set', "--proxy-server=$proxyUrl")
     Invoke-LauncherChild -Options @{ NoConfig = $true; ArgumentsJson = (ConvertTo-Json -InputObject $flags -Compress) } -Expected $flags
+    Assert ($server.Requests.Count -eq 5) 'exactly one protocol check for each child startup'
     $conflict = & $start -Arguments 'foo' -ArgumentsJson '[]' -NoConfig -ValidateOnly -AsJson | ConvertFrom-Json
     Assert ($conflict.resultType -eq 'error' -and $conflict.message -match 'not both') 'two explicit argument modes must conflict'
     Assert ([Environment]::GetEnvironmentVariable('HTTP_PROXY', 'Process') -ceq $before) 'launch must not change parent proxy'

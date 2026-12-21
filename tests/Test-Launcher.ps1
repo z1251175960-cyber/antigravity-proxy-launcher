@@ -247,6 +247,7 @@ $remoteProtocolRejected = $false
 try { Resolve-LocalProxy -Proxy 'http://example.invalid:8080' -AllowRemoteProxy -TimeoutMilliseconds 100 | Out-Null } catch { $remoteProtocolRejected = $_.Exception.Message -match 'Remote proxy protocol validation failed' }
 Assert $remoteProtocolRejected 'remote proxy mode must still validate the protocol'
 & (Join-Path $PSScriptRoot 'Test-Protocols.ps1')
+& (Join-Path $PSScriptRoot 'Test-Resolution.ps1')
 
 Write-Host '[4/6] NO_PROXY preservation'
 $noProxy = Get-ProcessNoProxyValue
