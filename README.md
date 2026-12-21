@@ -1,8 +1,10 @@
 # Antigravity 反重力代理启动器（本机增强版）
 
-当前版本：`1.3.0`。本轮继续保留原始上游只读、个人 fork 发布的边界。
+版本见 [VERSION](VERSION) · [下载 Windows 便携包](https://github.com/z1251175960-cyber/antigravity-proxy-launcher/releases/latest) · [English](README.en.md)
 
-本目录已读取并保留 GitHub 上游 `gdSHAY/antigravity-proxy-launcher` 的 VBS 启动器、安装、诊断、卸载和 Agent Skill 文件；本机增强版另外解决了代理端口动态变化的问题。
+本分支保留 [上游](https://github.com/gdSHAY/antigravity-proxy-launcher) 的固定端口 VBS 方案，并提供能自动发现当前本机代理的 PowerShell 启动器。只对新启动的进程树设置代理，不更改系统代理或永久环境变量。
+
+普通用户可以下载 Release 中的 `*-windows.zip`，完整解压后按 [便携包说明](docs/WINDOWS.md) 操作。以下命令均在解压目录或仓库根目录运行。原版 VBS、测试和发布工具只包含在完整源码中。
 
 ## 推荐启动方式：每次自动发现当前代理
 
@@ -10,14 +12,14 @@
 
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File `
-  "E:\codexpro\projects\antigravity_proxy_launcher\scripts\Start-AntigravityWithCurrentProxy.ps1"
+  ".\scripts\Start-AntigravityWithCurrentProxy.ps1"
 ```
 
 只检查代理，不启动软件：
 
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File `
-  "E:\codexpro\projects\antigravity_proxy_launcher\scripts\Start-AntigravityWithCurrentProxy.ps1" `
+  ".\scripts\Start-AntigravityWithCurrentProxy.ps1" `
   -ValidateOnly
 ```
 
@@ -29,13 +31,14 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File `
   -ValidateOnly -AsJson
 ```
 
-需要安全传入含空格/引号的参数时，使用 JSON 字符串数组，避免 `powershell.exe -File` 的多 token 位置绑定：
+需要传入包含空格、引号或空字符串的参数时，在已经打开的 PowerShell 中直接调用脚本，避免再经 `powershell.exe -File` 解析 JSON 内部的引号：
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File `
-  ".\scripts\Start-AntigravityWithCurrentProxy.ps1" `
-  -ArgumentsJson '["--user-data-dir","C:\\Users\\me\\Antigravity"]'
+$argvJson = ConvertTo-Json -InputObject @('--user-data-dir','C:\Users\me\Antigravity Data') -Compress
+& .\scripts\Start-AntigravityWithCurrentProxy.ps1 -ArgumentsJson $argvJson
 ```
+
+`-ArgumentsJson` 必须是字符串数组。`[]` 表示清空配置文件中的启动参数，`[""]` 表示一个空字符串参数。不要同时显式指定 `-Arguments` 与 `-ArgumentsJson`。
 
 如需桌面入口但不想覆盖原版入口，可先预览再创建动态代理快捷方式：
 
@@ -44,15 +47,17 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\instal
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-auto.ps1
 ```
 
-查看不启动软件的结构化状态：
+安装在非标准目录时给 `install-auto.ps1` 指定 `-AppPath`，快捷方式会保留这个绝对路径。未指定时，每次启动仍会重新读取配置。快捷方式使用 `-Proxy Auto`。
+
+查看不启动软件的结构化状态（尚未安装 Antigravity 时可加 `-SkipAppCheck`）：
 
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Get-AntigravityProxyStatus.ps1 -AsJson
 ```
 
-诊断脚本也支持 `-AsJson`；诊断输出默认只报告用户/机器代理变量是否存在，不显示变量值、Cookie、OAuth 或代理凭据。
+可选的 `scripts\diagnose.ps1 -AsJson` 会发送不含登录凭据的测试 POST。`direct` 强制直连；只有选定代理后才执行 `proxy`，即使父进程设置了 `NO_PROXY=*` 也不会绕过它。输出只包含端点来源（协议、主机及端口），不显示路径、查询、片段或响应正文。HTTP 400 等响应只有在 curl 正常退出时才表示网络可达。
 
-生成当前源码清单（默认只输出 JSON，不写入仓库）：
+在完整源码中生成清单（默认只输出 JSON，不写入仓库）：
 
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\New-ReleaseManifest.ps1
@@ -66,15 +71,18 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninst
 
 脚本默认 `-Proxy Auto`，按以下顺序读取候选并验证：
 
-- Windows 当前代理提示；
-- Clash Verge 的运行配置中的 `mixed-port`、`port`、`socks-port`；
-- 进程级 `HTTP_PROXY`、`HTTPS_PROXY`、`ALL_PROXY` 环境变量（默认仍只接受回环代理）；
-- 本机 TCP 监听、代理进程归属和 TCP 连接是否同时成立。
-- 若代理配置文件不可读，还会从受支持代理进程拥有的本机监听中补充候选；`Get-NetTCPConnection` 不可用时回退到 `netstat.exe`。
+1. 进程级 `HTTP_PROXY`、`HTTPS_PROXY`、`ALL_PROXY`；
+2. 已启用的 Windows 代理设置；
+3. Clash Verge 运行配置的顶层 `mixed-port`、`port`、`socks-port`；
+4. 受支持代理进程的本机监听。`Get-NetTCPConnection` 不可用时回退到 `netstat.exe`。
 
-只有 `verge-mihomo`、`mihomo`、`clash`、`xray`、`v2ray`、`sing-box`、`v2rayN` 等代理进程占用的本机监听才会被采用。默认拒绝远端代理和带凭据的代理 URL。
+默认仅接受 `mihomo`、`clash`、`xray`、`v2ray`、`sing-box`、`v2rayN` 等支持的进程拥有的回环监听。会核对地址、端口和进程，随后做 HTTP CONNECT、HTTPS 代理 TLS + CONNECT 或 SOCKS5 无认证协商；不同地址上的同一端口不能相互证明。`-AllowRemoteProxy` 只放宽**显式**端点的本机及归属限制，仍需验证协议。自动发现不会借此跳过进程检查。
 
-可选的 `launcher.local.json` 使用 `SchemaVersion: 1`；其中 `ProxyTimeoutMilliseconds` 默认 1500，`ChromiumBypassList` 默认 `localhost;127.0.0.1;::1`。显式 `-Proxy`、`-AppPath`、`-Arguments` 等命令行参数优先于配置。显式使用 `-AllowRemoteProxy` 时仍必须通过 HTTP CONNECT 或 SOCKS5 握手。
+地址必须有明确的端口（1–65535），例如 `127.0.0.1:7890`、`http://[::1]:7890` 或 `socks5://127.0.0.1:1080`。不接受含凭据、路径、查询或片段的代理地址。
+
+可选的 `launcher.local.json` 使用 `SchemaVersion: 1`，可复制 [示例](launcher.example.json) 后编辑。默认 `ProxyTimeoutMilliseconds` 为 1500，单个候选的 TCP、TLS、发送和分片读取共用这段时间。默认 `ChromiumBypassList` 为 `localhost;127.0.0.1;::1`。命令行参数优先；显式配置缺失或内容错误时不会悄悄回退到自动探测。可加 `-NoConfig` 忽略文件排错。
+
+在状态 JSON 中，`proxyValidationMode` 区分 `listener_and_protocol` 和 `protocol_only`。后者没有本机监听属主证据。`-SkipAppCheck` 将检查范围改为 `proxy_only`；配置错误仍会导致 `healthy=false`。详见 [协议与发现说明](docs/PROTOCOL-DISCOVERY.md)。
 
 ## 上游固定 VBS 方案
 
@@ -107,5 +115,3 @@ pwsh.exe -NoLogo -NoProfile -NonInteractive -File .\scripts\Test-Release.ps1 -Ex
 ```
 
 完整测试说明见 [`docs/TESTING.md`](docs/TESTING.md)，当前上游复核与 fork 边界见 [`docs/GITHUB-UPSTREAM.md`](docs/GITHUB-UPSTREAM.md)。
-
-上游连接记录和已读取提交见 [`docs/GITHUB-UPSTREAM.md`](docs/GITHUB-UPSTREAM.md)。跨版本 release gate 还会比较 PowerShell 5.1/7 的 JSON contract；这不等同于账号、OAuth、模型或外部代理服务可用。

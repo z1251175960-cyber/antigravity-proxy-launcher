@@ -1,32 +1,51 @@
 # Testing and release verification
 
-The project is intentionally dependency-light and can be checked with the Windows-inbox Windows PowerShell 5.1 or with PowerShell 7.
+Use a full Git checkout with tags on Windows. The suite uses Windows PowerShell 5.1, PowerShell 7, Git, Windows curl, WScript.Shell and the .NET Framework C# compiler. There is no dependency download, test account or Antigravity installation requirement.
 
-## Regression suite
+## Isolated regression tests
 
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Launcher.ps1
 pwsh.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Launcher.ps1
 ```
 
-The suite checks PowerShell parsing, offline configuration and URL validation, Windows argument quoting, process-only environment inheritance, local HTTP CONNECT/SOCKS5 fixtures, HTTPS/TLS negative transport behavior, manifest boundaries, and live proxy discovery when a supported proxy is present. Live checks are informational when no proxy is available.
+The default tests do not require an external proxy or a public endpoint. They use OS-assigned loopback ports, private temporary directories and a short-lived test executable. The executable is compiled from [LauncherProbe.cs](../tests/fixtures/LauncherProbe.cs); the real application is neither launched nor stopped. It reports its PID, argument boundaries and selected process-only environment checks. Temporary shortcuts stay outside the Desktop. The desktop installer is only previewed with a unique filename.
+
+Focused tests under `tests/` can also run separately:
+
+- `Test-LauncherArguments.ps1` and `Test-InputValidation.ps1` exercise real child startup, JSON shape and precedence, invalid configuration and redacted errors.
+- `Test-Discovery.ps1` verifies listener ownership using both Windows APIs, plus controlled IPv4, IPv6, Windows registry and Clash settings.
+- `Test-Protocols.ps1` and `Test-Resolution.ps1` check actual request bytes, partial replies, deadlines, rejection evidence and handshake counts. A denied raw IPv6 loopback control is reported separately as a skip; application assertions are not swallowed.
+- `Test-Diagnostics.ps1` counts direct requests and proxy CONNECT requests with `NO_PROXY=*`. The plaintext targets deliberately do not complete TLS; no certificate validation is disabled.
+- `Test-Shortcuts.ps1`, `Test-ReleaseManifest.ps1`, `Test-LauncherPackage.ps1` and `Test-WorkflowPolicy.ps1` cover Windows shortcut round-trips, exact UTF-8 bytes, an unpacked Windows package and negative workflow cases.
+
+## Optional live proxy check
+
+```powershell
+pwsh.exe -NoProfile -File .\tests\Test-LiveProxy.ps1
+```
+
+Alternatively add `-Live` to the main suite. This may send HTTP CONNECT via an installed proxy. Absence of a supported proxy is a visible skip; subsequent assertions fail normally. Neither the offline suite nor this check validates account access, OAuth, model availability or the external provider.
 
 ## Release gate
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Release.ps1 -ExpectedVersion (Get-Content .\VERSION).Trim() -RunBothPowerShell
+$version = (Get-Content .\VERSION -Raw).Trim()
+$destination = Join-Path $env:TEMP "launcher-$version-manifest.json"
+.\scripts\Test-Workflow.ps1
+.\scripts\Test-Documentation.ps1 -ExpectedVersion $version -AsJson
+.\scripts\Test-Release.ps1 -ExpectedVersion $version -RunBothPowerShell -RequireCleanTree -ManifestPath $destination -AsJson
 ```
 
-The gate runs the regression suite, `git diff --check`, semantic version checks, cross-PowerShell JSON contract validation, and repository-relative SHA-256 manifest validation. The default manifest is deterministic; use `-IncludeGeneratedAtUtc` only for a human-timestamped export. Use `-ManifestPath` only for an output path outside the repository or an intentionally ignored export directory.
+For a tagged checkout also pass `-VerifyTag -TagName "v$version"`. The tag must be annotated, point at HEAD and have subject `Release vX.Y.Z`. The gate checks Git diffs and cleanliness, workflow policy, the two regression suites, cross-host JSON shape and key values, documentation, and manifest bytes. The Windows workflow verifies the actual tag on tag pushes.
 
-For a local cross-version release check, add `-RunBothPowerShell`; it requires
-both `powershell.exe` (Windows PowerShell 5.1) and `pwsh.exe` (PowerShell 7),
-records the tested host paths, and reports `jsonContract: passed` in the gate
-result.
+`New-ReleaseManifest.ps1` inventories raw checkout bytes. Its schema-2 `contentSha256` covers the ordered file list; `manifestSha256` in the gate covers the whole serialized file, including the checkout folder name. The default output is compact UTF-8 without BOM, with one LF. `-IncludeGeneratedAtUtc` is for non-deterministic exports only. Use an output path outside the checkout. Different line-ending settings or edits to checkout bytes can change the content digest even at the same commit.
 
-The release gate also checks that `VERSION`, `CHANGELOG.md`, and the matching
-`docs/RELEASE-X.Y.Z.md` heading agree. Run the documentation-only check with:
+## Portable distribution
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Documentation.ps1 -ExpectedVersion (Get-Content .\VERSION).Trim()
+$version = (Get-Content .\VERSION -Raw).Trim()
+.\scripts\New-LauncherPackage.ps1 -OutputPath "..\antigravity-proxy-launcher-v$version-windows.zip" -AsJson
 ```
+
+The builder writes a new ZIP from a fixed 12-file list, never an existing file. It omits local settings, the fixed-port VBS installer, developer utilities, tests and historical release notes. The ZIP checksum refers to the distributed archive, not the full source inventory. Its payload is verified byte for byte against the source, then the extracted launcher and status scripts run with a loopback fixture.

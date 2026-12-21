@@ -65,7 +65,8 @@ try {
     [IO.File]::WriteAllText($config, '{"Arguments":"--from-config"}')
     Invoke-LauncherChild -Options @{ ConfigPath = $config; ArgumentsJson = '[ ]'; NoChromiumProxy = $true } -Expected @()
     Invoke-LauncherChild -Options @{ ConfigPath = $config; ArgumentsJson = '[""]' } -Expected ($defaults + @(''))
-    $argv = @('space and quote " here', 'C:\Program Files\Test\', 'description --proxy-server=not-a-switch', '', '2026-12-20T01:02:03Z')
+    $unicode = (-join [char[]](0x6d4b, 0x8bd5, 0x03b2))
+    $argv = @($unicode, 'space and quote " here', 'C:\Program Files\Test\', 'description --proxy-server=not-a-switch', '', '2026-12-20T01:02:03Z')
     $options = @{ NoConfig = $true; ArgumentsJson = (ConvertTo-Json -InputObject $argv -Compress); ChromiumBypassList = 'localhost;two words' }
     Invoke-LauncherChild -Options $options -Expected (@('--proxy-bypass-list=localhost;two words', "--proxy-server=$proxyUrl") + $argv)
     $flags = @('--proxy-bypass-list=already set', "--proxy-server=$proxyUrl")

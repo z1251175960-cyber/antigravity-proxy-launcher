@@ -4096,3 +4096,14 @@ All notable changes to this project are documented here.
 ## 81.0.10 - 2026-12-21
 
 - Added contract coverage for final delivery integration and release closure.
+
+## 81.1.0 - 2026-12-21
+
+- Fixed default startup and preserved empty, single, quoted and timestamp-like arguments across Windows PowerShell 5.1 and PowerShell 7.
+- Matched listeners by address and port, restored IPv6 discovery, classified failures without localized exception matching, and bounded each protocol exchange by a shared deadline.
+- Reused proxy validation in launcher and status output. Invalid configurations fail closed; diagnostic errors avoid raw credentials, JSON excerpts and HTTP reason phrases.
+- Forced direct and proxied curl routes separately, even under `NO_PROXY=*`. Endpoint URLs in reports omit the path, query and fragment.
+- Preserved explicit app paths in dynamic shortcuts and restricted removal to shortcuts targeting this checkout.
+- Added a portable 12-file Windows ZIP, isolated child-process and loopback tests, byte-stable release manifests and tag-aware CI verification.
+
+See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.

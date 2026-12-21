@@ -16,8 +16,8 @@ This checkout also contains `scripts/Start-AntigravityWithCurrentProxy.ps1`. Pre
 1. **Find the proxy port.** Ask the user, or read it from their proxy client (Clash / Clash Verge / FlClash default `7890`, v2rayN `10808`/`10809`). Done when you have a URL like `http://127.0.0.1:7890`.
 2. **Diagnose.** Run `diagnose.ps1 -Proxy <url>`. Done when the verdict line is printed:
    - `direct FAIL` + `proxy OK` → this skill applies, continue.
-   - `direct OK` → network is not the cause; stop and report.
-   - `proxy FAIL` → proxy client is off or the port is wrong; fix that first.
+   - `direct OK` → this unauthenticated endpoint request completed. It does not verify OAuth, account access or the full application path.
+   - `proxy FAIL` or `proxy SKIP` → inspect proxy selection, protocol error code and curl exit code before concluding the port is wrong.
 3. **Install.** Run `install.ps1 -Proxy <url>`. It writes `%APPDATA%\Antigravity\Antigravity-Proxy.vbs`, backs up any existing launcher/shortcut to `*.bak`, and creates the desktop shortcut `Antigravity.lnk` → `wscript.exe "<vbs>"`. Add `-ReplaceStartMenu` if the user launches from the Start Menu. Done when it prints `Done.`
 4. **Relaunch.** The user must fully quit Antigravity (tray → Quit, or end every `Antigravity.exe` in Task Manager), then open it from the new shortcut. A running instance absorbs the new launch without the variables. Restarting Antigravity kills the current agent session, so hand this step to the user.
 5. **Verify.** The user signs in; success is the browser page "您已成功完成身份认证 / You have successfully authenticated" and the app proceeds past the error screen.

@@ -1,13 +1,16 @@
 # Protocol and discovery verification
 
-The launcher treats a proxy candidate as usable only after these layers pass:
+1. Endpoints must specify a host and an explicit port from 1 to 65535. Without a scheme they default to HTTP. Supported schemes are `http`, `https`, `socks5` and `socks5h`. Use brackets for IPv6. No userinfo, path other than a single trailing slash, query or fragment is accepted.
+2. Automatic candidates are loopback-only. Discovery checks process proxy variables first, then Windows proxy settings, top-level Clash listener settings, then listeners owned by recognized processes. Repeated endpoint identities retain their ordered source list.
+3. `Get-NetTCPConnection` or the `netstat.exe` fallback supplies local listener rows. Address and port must match the connect destination. An exact bind takes precedence over a same-family wildcard. Multiple owners of the same bind are ambiguous. A readable executable basename must agree with the process name; an unavailable path cannot yield `OwnerPathVerified=true`.
+4. HTTP sends CONNECT to `ProxyProbeTarget` (default `www.googleapis.com:443`). HTTPS first authenticates the TLS proxy. A complete HTTP/1.0 or HTTP/1.1 status line with code 200 is accepted; 407 reports authentication required. SOCKS5 checks the no-auth method selection only, not a connection to the target. One monotonic deadline covers connection, TLS, writes and all reply fragments for **one** candidate.
+5. The launcher and status commands reuse the selected validation rather than probing again. An optional discovery report can examine additional candidates. `reusedValidation` indicates where a local listener result was reused in that report. `DiscoveryMaxCandidates` limits report entries, not the search for the selected endpoint.
 
-1. The endpoint is a supported URL with a valid port and no embedded credentials, path, query, or fragment.
-2. Automatic candidates are loopback-only and come from Windows proxy settings, Clash runtime files, or a listener owned by a recognized proxy process.
-3. The listener is found through `Get-NetTCPConnection`, with a constrained `netstat.exe` fallback for loopback addresses.
-4. The process name and, when accessible, executable filename match the supported proxy-process policy.
-5. An HTTP/HTTPS candidate completes HTTP CONNECT, or a SOCKS5 candidate completes the no-auth greeting. Partial TCP reads are handled explicitly.
+## Interpreting JSON
 
-`-AllowRemoteProxy` only relaxes the loopback/ownership boundary for an explicitly supplied endpoint. It does not skip the protocol handshake. `ProxyProbeTarget` controls the HTTP CONNECT destination host/port and accepts only a hostname or bracketed IPv6 address plus a numeric port.
+- `proxyValidationMode=listener_and_protocol` requires the listener and protocol checks. Explicit `-AllowRemoteProxy` selects `protocol_only` instead. A successful protocol-only status does not claim any local listener or ownership evidence. Auto mode always checks the local owner.
+- `proxyProtocolCode`, `proxyProtocolStatusCode` and `proxyErrorCode` distinguish authentication, TLS, TCP and timeout failures. An unsuccessful explicit endpoint can have protocol evidence without being selected.
+- `healthCriteria` and `proxySources` are always arrays. `-SkipAppCheck` skips application discovery, not configuration or protocol checks. Invalid or explicitly missing configuration cannot silently fall back to a healthy default proxy. Use `-NoConfig` to intentionally ignore the file.
+- Error messages omit raw rejected proxy values, JSON excerpts and HTTP reason phrases. Status is not anonymous: it may include endpoint addresses, file paths, PIDs and process names. Review it before sharing.
 
-The source list is retained on each candidate as `Sources`; status JSON additionally includes `proxyListenerValidation`, `proxyProtocolCode`, and the effective probe target. These fields contain diagnostics only and never include proxy credentials or persistent proxy values.
+The optional `diagnose.ps1` request is separate from the protocol probe. It uses isolated curl child processes to make a synthetic, unauthenticated HTTPS POST directly and through the verified endpoint. It suppresses curl startup configuration and URL globbing and explicitly controls both routes regardless of inherited proxy variables. The returned `url` is the origin only; path length and query/fragment presence are separate metadata. HTTP error responses still demonstrate reachability when curl exits successfully. This is not an OAuth or account test.

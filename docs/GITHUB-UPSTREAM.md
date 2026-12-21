@@ -5,13 +5,21 @@
 - Repository: `https://github.com/gdSHAY/antigravity-proxy-launcher.git`
 - Branch: `main`
 - 已读取提交：`2e91fe4af33b40e42eb12eec076d91963779f20b`
-- 读取时间：2026-12-20
-- 本地上游快照：`E:\codexpro\output\antigravity-github-connect-20261219\upstream`
+- 最近复核：2026-12-21。`git fetch upstream --prune` 与 `git ls-remote upstream HEAD refs/heads/main` 一致；没有待合入的新提交。
+
+## v81.1.0 运行代码复核
+
+`v32.0.1`–`v81.0.10` 的 50 个系列有 500 个独立提交、500 个与 origin 一致的附注标签及 500 份对应文档。`v32.0.0` 不存在于本地或远端，不能把计划中的基线当成实际发布。与 `v31.0.10` 比较，这一阶段在 `scripts/` 和 `tests/` 下只更新了 `Maintenance.Contracts.ps1` 与 `Test-Maintenance.ps1`，不是 500 次启动器功能变更。历史标签未改写。
+
+新版本以 `v81.0.10` 为起点，直接修复启动参数、代理选择、诊断路由、快捷方式和发布清单。固定端口 VBS 及其安装、卸载脚本继续保留上游版本。见 [v81.1.0 发布说明](RELEASE-81.1.0.md)。
 
 ## 当前发布 fork
 
 - Repository: `https://github.com/z1251175960-cyber/antigravity-proxy-launcher`
 - 本地 `origin`：上述 fork；本地 `upstream`：原始仓库。
+
+### 历史版本记录
+
 - 已推送主分支：`main`，当前提交包含 `v0.2.1`–`v0.2.10`、`v0.3.0`–`v0.3.10`、`v0.4.0`–`v0.4.10`、`v0.5.0`–`v0.5.10`、`v0.6.0`–`v0.6.10`，以及修复 CI 注册表兼容性的 `v0.6.11`。
 - `v0.2.10`、`v0.4.10`、`v0.6.10`、`v0.6.11` 和 `v0.7.10`、`v0.8.10` 均已创建正式 GitHub Release；`v0.6.11` 与 `v0.8.11` 分别用于修复对应系列的 CI 兼容性问题。
 

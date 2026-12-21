@@ -2,8 +2,8 @@
 
 <h1>Antigravity Proxy Launcher</h1>
 
-<b>Fix Google Antigravity's "There was an unexpected issue setting up your account" sign-in error</b><br>
-A tiny VBS launcher that injects proxy variables <b>into Antigravity's process tree only</b> - no system changes
+<b>Launch Antigravity with a verified process-only proxy on Windows</b><br>
+PowerShell discovery and an optional legacy VBS launcher. No persistent proxy changes.
 
 [简体中文](./README.md) | **English**
 
@@ -47,10 +47,15 @@ The launcher sets the variables inside its own `wscript.exe` process (`WScript.S
 
 This fork keeps the upstream VBS launcher and adds a PowerShell launcher that discovers and actively validates the current local proxy. It supports Clash/V2Ray-style runtime listener discovery, process ownership checks, HTTP CONNECT/SOCKS5 handshakes, registry App Paths executable discovery, per-process environment injection, Chromium proxy flags, strict `launcher.local.json` schema validation, structured JSON diagnostics, safe JSON argument lists, and a PowerShell 5.1/7 regression suite. Explicit `-AllowRemoteProxy` endpoints are still required to complete a protocol handshake.
 
-Current downstream release: `v1.3.0`. Discovery also considers process proxy
-environment variables, while structured status/launcher/diagnose output exposes
-canonical proxy identity and bounded discovery evidence. This fork does not
-claim Antigravity account, OAuth, model, or external provider availability.
+Get the [portable Windows ZIP](https://github.com/z1251175960-cyber/antigravity-proxy-launcher/releases/latest), extract it, then open PowerShell in the extracted folder. See [VERSION](VERSION) for the source version. The ZIP only includes the dynamic launcher, its runtime dependencies and a quick-start guide.
+
+1. Check the proxy without starting Antigravity: `.\scripts\Get-AntigravityProxyStatus.ps1 -NoConfig -SkipAppCheck -AsJson`.
+2. Fully close Antigravity and run `.\scripts\Start-AntigravityWithCurrentProxy.ps1`. Supply `-AppPath` with an absolute path for a nonstandard install.
+3. Optional: preview the dynamic shortcut with `.\scripts\install-auto.ps1 -WhatIf`. Remove it from the original installation folder with `.\scripts\uninstall-auto.ps1`.
+
+Auto mode checks process proxy variables, Windows proxy settings, top-level Clash ports and active listeners, in that order. The host and port must be explicit. Credentials and URL paths are not supported. An explicit `-AllowRemoteProxy` endpoint is protocol-only; it does not relax ownership checks for automatic discovery. A malformed or explicitly missing configuration prevents discovery unless `-NoConfig` is specified.
+
+For structured argv call the script directly from PowerShell with `-ArgumentsJson`. Empty and single-item arrays remain distinct on both hosts. An explicit list overrides configured raw arguments.
 
 For machine-readable validation:
 
@@ -60,10 +65,10 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-
 
 See [`docs/TESTING.md`](./docs/TESTING.md) for the cross-version release gate and [`docs/GITHUB-UPSTREAM.md`](./docs/GITHUB-UPSTREAM.md) for the upstream/fork boundary.
 
-## 📥 Install
+## Legacy fixed-port VBS installation (full source only)
 
 ```powershell
-git clone https://github.com/gdSHAY/antigravity-proxy-launcher.git
+git clone https://github.com/z1251175960-cyber/antigravity-proxy-launcher.git
 cd antigravity-proxy-launcher\scripts
 powershell -ExecutionPolicy Bypass -File .\diagnose.ps1 -Proxy http://127.0.0.1:7890   # optional
 powershell -ExecutionPolicy Bypass -File .\install.ps1  -Proxy http://127.0.0.1:7890
@@ -85,9 +90,9 @@ As an **Agent Skill**: drop the repo into your skills folder; the agent follows 
 
 ## 🩺 Diagnose
 
-`diagnose.ps1` sends the failing request (`POST https://oauth2.googleapis.com/token`) with `curl.exe` - which, like Go, ignores the system proxy - once directly and once through your proxy. `direct FAIL` + `proxy OK` is exactly the case this launcher fixes.
+`diagnose.ps1` sends an unauthenticated synthetic POST directly and, if available, through the verified proxy. It ignores curl startup files and isolates both routes from inherited proxy settings. A completed HTTP response (including a 4xx) demonstrates reachability only. The reported URL omits the path, query and fragment. No account, OAuth or model access is verified.
 
-## 🧹 Uninstall
+## Uninstall the legacy VBS launcher
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1
