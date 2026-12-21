@@ -6015,3 +6015,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 129.0.4 - 2026-12-22
 
 - [Regression / diagnostic-selection](docs/RELEASE-129.0.4.md): Reject malformed custom probe targets without printing the supplied value.
+
+## 129.0.5 - 2026-12-22
+
+- [Regression / diagnostic-selection](docs/RELEASE-129.0.5.md): Apply CLI discovery bounds at the diagnostic entry point too.

@@ -33,3 +33,9 @@ Scenario 'Reject malformed custom probe targets without printing the supplied va
     Equal $r.Json.proxyAttempted $false
     Equal $r.Wire.Count 0
 }
+
+Scenario 'Apply CLI discovery bounds at the diagnostic entry point too' {
+    foreach ($extra in @(@{DiscoveryMaxCandidates=0},@{DiscoveryBudgetMilliseconds=1},@{DiscoverySource='none'})) {
+        Reject { & $cmd -Route Proxy -Proxy invalid @extra } 'Discovery'
+    }
+}
