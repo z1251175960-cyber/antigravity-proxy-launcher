@@ -45,3 +45,9 @@ Scenario 'Require concrete evidence that the right example file was compared' {
     $r.onlySuppliedInComparison = @()
     Equal (Test-OfflineContractValue $r 'configuration_comparison' $v) $false
 }
+
+Scenario 'Reject contradictory comparison results with a nonempty change list' {
+    $r = Offline-Compare
+    $r.changedFields = @('Proxy')
+    Equal (Test-OfflineContractValue $r 'configuration_comparison' $v) $false
+}
