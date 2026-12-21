@@ -53,3 +53,10 @@ Scenario 'Enforce the per-entry byte ceiling exactly' {
     Fake-Source VERSION 2097153
     Reject { Get-LauncherPayloadFile $temp VERSION } 'size limits'
 }
+
+Scenario 'Keep one caller from leaking local map edits into a later package' {
+    $m = Get-LauncherPackageMap
+    $m['VERSION'] = 'private-fixture'
+    Equal (Get-LauncherPackageMap)['VERSION'] 'VERSION'
+    Equal (Get-LauncherPackageMap).Count 12
+}
