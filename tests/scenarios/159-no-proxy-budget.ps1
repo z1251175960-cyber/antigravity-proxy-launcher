@@ -21,3 +21,8 @@ Scenario 'Include exactly one separator between successive entries at the policy
     Equal $b.fits $true
     Equal (Get-LauncherNoProxyBudget @(('a'*32764),'bb')).fits $false
 }
+
+Scenario 'Count non-BMP characters as UTF-16 pairs in inherited names' {
+    $emoji = [char]::ConvertFromUtf32(0x1f4ce)
+    Equal (Get-LauncherNoProxyBudget @($emoji,'x')).units 4
+}

@@ -7211,3 +7211,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 159.0.3 - 2026-12-22
 
 - [Regression / no-proxy-budget](docs/RELEASE-159.0.3.md): Include exactly one separator between successive entries at the policy boundary.
+
+## 159.0.4 - 2026-12-22
+
+- [Regression / no-proxy-budget](docs/RELEASE-159.0.4.md): Count non-BMP characters as UTF-16 pairs in inherited names.
