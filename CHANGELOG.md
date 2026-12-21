@@ -5435,3 +5435,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 114.0.9 - 2026-12-22
 
 - [Regression / http-head](docs/RELEASE-114.0.9.md): Reject a head which reaches the aggregate cap without a blank line.
+
+## 114.0.10 - 2026-12-22
+
+- [Regression / http-head](docs/RELEASE-114.0.10.md): Complete a fragmented header exchange with one real loopback request.

@@ -65,3 +65,13 @@ Scenario 'Reject a head which reaches the aggregate cap without a blank line' {
     Reject { Head ($line+'Long: '+('x'*32768)+$blank+$blank) } 'oversized'
     Equal (Head ($line+$blank+('x'*34000))).StatusCode 200
 }
+
+Scenario 'Complete a fragmented header exchange with one real loopback request' {
+    $wire = [Text.Encoding]::ASCII.GetBytes($line+"X: a`r`n`r`n")
+    $f = Start-LoopbackFixture -Reply $wire -FragmentDelayMs 2
+    try {
+        $r = Test-ProxyProtocol -Candidate $f.Candidate -TimeoutMilliseconds 3000
+        Equal $r.Ok $true
+        Equal $f.Requests.Count 1
+    } finally { Stop-LoopbackFixture $f }
+}
