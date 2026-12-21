@@ -56,3 +56,14 @@ Scenario 'Abort without a partial archive if the last source entry is absent' {
         Check (-not [IO.File]::Exists($dest))
     }
 }
+
+Scenario 'Apply the aggregate byte budget to source files even when compression would hide the overage' {
+    With-BuildCopy {
+        param($copy,$cmd,$dest)
+        foreach ($n in 'LICENSE','docs\WINDOWS.md','launcher.example.json','scripts\Get-ShortcutMetadata.ps1') {
+            [IO.File]::WriteAllBytes((Join-Path $copy $n),[byte[]]::new(2MB))
+        }
+        Reject { & $cmd -OutputPath $dest } 'payload exceeds'
+        Check (-not [IO.File]::Exists($dest))
+    }
+}

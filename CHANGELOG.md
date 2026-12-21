@@ -6707,3 +6707,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 146.0.7 - 2026-12-22
 
 - [Regression / publish-zip](docs/RELEASE-146.0.7.md): Abort without a partial archive if the last source entry is absent.
+
+## 146.0.8 - 2026-12-22
+
+- [Regression / publish-zip](docs/RELEASE-146.0.8.md): Apply the aggregate byte budget to source files even when compression would hide the overage.
