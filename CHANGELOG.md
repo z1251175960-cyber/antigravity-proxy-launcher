@@ -6323,3 +6323,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 137.0.1 - 2026-12-22
 
 - [Change / shortcut-identity](docs/RELEASE-137.0.1.md): Explain shortcut ownership without exposing command lines. Recognize an original automatic shortcut without requiring a pinned application.
+
+## 137.0.2 - 2026-12-22
+
+- [Regression / shortcut-identity](docs/RELEASE-137.0.2.md): Keep ownership recognition possible after the pinned app was uninstalled.

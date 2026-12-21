@@ -17,3 +17,9 @@ Scenario 'Recognize an original automatic shortcut without requiring a pinned ap
     Equal $d.reason 'launcher_match'
     Equal $d.appPathPinned $false
 }
+
+Scenario 'Keep ownership recognition possible after the pinned app was uninstalled' {
+    $line = Get-AutoShortcutArguments $launcherPath 'C:\private-fixture gone\Antigravity.exe'
+    $d = Inspect-Link $line
+    Check ($d.owned -and $d.appPathPinned)
+}
