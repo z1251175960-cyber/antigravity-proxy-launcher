@@ -7327,3 +7327,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 162.0.2 - 2026-12-22
 
 - [Regression / profile-inheritance](docs/RELEASE-162.0.2.md): Normalize allowed source spelling to a predictable enumeration.
+
+## 162.0.3 - 2026-12-22
+
+- [Regression / profile-inheritance](docs/RELEASE-162.0.3.md): Reject empty, unknown and padded choices without echoing the supplied value.

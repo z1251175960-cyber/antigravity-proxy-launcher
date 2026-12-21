@@ -21,3 +21,12 @@ Scenario 'Normalize allowed source spelling to a predictable enumeration' {
         Equal $r.valid $true
     }
 }
+
+Scenario 'Reject empty, unknown and padded choices without echoing the supplied value' {
+    foreach ($s in '', 'private-fixture', ' None ', 'Environment') {
+        $r = Select-Rules ('{"NoProxySource":"'+$s+'"}')
+        Equal $r.valid $false
+        Equal $r.errorContext 'no_proxy_source'
+        Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+    }
+}
