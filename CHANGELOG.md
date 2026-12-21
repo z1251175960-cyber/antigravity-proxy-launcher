@@ -7163,3 +7163,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 158.0.1 - 2026-12-22
 
 - [Change / offline-plan](docs/RELEASE-158.0.1.md): Preview the launch command without looking up an app or opening a connection. Return a distinct plan without invoking process, registry or network commands.
+
+## 158.0.2 - 2026-12-22
+
+- [Regression / offline-plan](docs/RELEASE-158.0.2.md): Calculate configured command size even if the application and port do not exist.

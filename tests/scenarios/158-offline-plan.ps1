@@ -21,3 +21,13 @@ Scenario 'Return a distinct plan without invoking process, registry or network c
     Equal $r.commandUnits $null
     Check (-not $r.PSObject.Properties['healthy'])
 }
+
+Scenario 'Calculate configured command size even if the application and port do not exist' {
+    $app = 'Z:\private-fixture\Antigravity.exe'
+    $r = Plan @{AppPath=$app;Proxy='127.0.0.1:54321';Arguments='private-fixture'}
+    $p = New-LauncherCommandPlan -AppPath $app -ProxyUrl 'http://127.0.0.1:54321' -Arguments 'private-fixture' -UseChromiumProxy
+    Equal $r.commandUnits $p.minimumUnits
+    Equal $r.proxyTransportScheme 'http'
+    Equal $r.discoverySource $null
+    Equal $r.argumentSource 'command_line'
+}
