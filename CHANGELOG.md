@@ -6943,3 +6943,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 152.0.6 - 2026-12-22
 
 - [Regression / profile-metadata](docs/RELEASE-152.0.6.md): Expose timeout values without conflating the seconds and milliseconds defaults.
+
+## 152.0.7 - 2026-12-22
+
+- [Regression / profile-metadata](docs/RELEASE-152.0.7.md): Do not echo the configured application path or raw arguments.

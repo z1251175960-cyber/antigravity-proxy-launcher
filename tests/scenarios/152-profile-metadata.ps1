@@ -59,3 +59,10 @@ Scenario 'Expose timeout values without conflating the seconds and milliseconds 
     Equal $r.proxyTimeoutMilliseconds 900
     Equal (Profile-Info '{"StartupTimeoutSeconds":99}').startupTimeoutSeconds 99
 }
+
+Scenario 'Do not echo the configured application path or raw arguments' {
+    $m = Profile-Info '{"AppPath":"private-fixture","Arguments":"--profile=private-fixture"}'
+    Equal $m.appPathConfigured $true
+    Equal $m.argumentCount 1
+    Check (($m | ConvertTo-Json) -notmatch 'private-fixture')
+}

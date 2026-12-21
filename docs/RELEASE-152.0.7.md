@@ -1,0 +1,13 @@
+# Release v152.0.7
+
+## Fix metadata for hidden and vanishing configuration files
+
+**Regression:** Do not echo the configured application path or raw arguments.
+
+Local metadata now distinguishes missing paths from non-file inputs, reads hidden files literally and loads an observed file as required. It reports field names, timeout settings and argument/bypass counts without returning raw arguments, application paths or bypass rules.
+
+[Executable case 7](../tests/scenarios/152-profile-metadata.ps1) · [Test guide](TESTING.md)
+
+```powershell
+.\tests\Test-Scenarios.ps1 -Series 152 -CaseNumber 7
+```
