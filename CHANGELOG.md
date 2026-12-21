@@ -4927,3 +4927,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 102.0.2 - 2026-12-22
 
 - [Regression / candidate-merge](docs/RELEASE-102.0.2.md): Prevent mutable output arrays from feeding back into an inventory snapshot.
+
+## 102.0.3 - 2026-12-22
+
+- [Regression / candidate-merge](docs/RELEASE-102.0.3.md): Keep independent reports free from previously observed sources.

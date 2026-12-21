@@ -22,3 +22,10 @@ Scenario 'Prevent mutable output arrays from feeding back into an inventory snap
     Equal $a.Source 'one'
     Equal $a.Sources @('one')
 }
+
+Scenario 'Keep independent reports free from previously observed sources' {
+    $a = Endpoint 'first'
+    $null = Merge-ProxyCandidates @($a,(Endpoint 'old'))
+    $r = Merge-ProxyCandidates @($a,(Endpoint 'current'))
+    Equal $r.Sources @('first','current')
+}
