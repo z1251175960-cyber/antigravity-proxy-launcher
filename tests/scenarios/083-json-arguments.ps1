@@ -30,3 +30,8 @@ Scenario 'Reject isolated surrogate halves without echoing the original argument
     Reject-Arguments '["private-fixture\udc00"]'
     Reject-Arguments '["\ud800x"]'
 }
+
+Scenario 'Preserve valid surrogate pairs together with non-ASCII BMP code points' {
+    $emoji = [char]::ConvertFromUtf32(0x1f680)
+    Equal @(ConvertFrom-LauncherArgumentsJson '["\ud83d\ude80","\u4e2d"]') @($emoji, [string][char]0x4e2d)
+}
