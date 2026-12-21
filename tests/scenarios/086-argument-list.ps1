@@ -53,3 +53,12 @@ Scenario 'Report the configured argument mode and token count without the values
     Equal $meta.argumentCount 2
     Check (($meta | ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Count actual Windows arguments rather than splitting quoted raw text on spaces' {
+    $null = Load-ArgFile '{"Arguments":"--example \"two words\""}'
+    $m = Get-LauncherConfigMetadata $path
+    Equal $m.argumentMode 'raw'
+    Equal $m.argumentCount 2
+    $null = Load-ArgFile '{}'
+    Equal (Get-LauncherConfigMetadata $path).argumentMode 'none'
+}
