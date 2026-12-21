@@ -41,3 +41,10 @@ Scenario 'Preserve file owner requirements in the offline plan unless explicitly
     Equal (& $launch -PlanOnly -ConfigPath $p -AsJson | ConvertFrom-Json).requireOwnerPath $true
     Equal (& $launch -PlanOnly -ConfigPath $p -RequireOwnerPath:$false -AsJson | ConvertFrom-Json).requireOwnerPath $false
 }
+
+Scenario 'Allow removal of a conflicting remote permission before enforcing effective settings' {
+    $null = Owner-Profile '{"Proxy":"127.0.0.1:8123","RequireOwnerPath":true,"AllowRemoteProxy":true}'
+    $r = & $launch -PlanOnly -ConfigPath $p -AllowRemoteProxy:$false -AsJson | ConvertFrom-Json
+    Equal $r.requireOwnerPath $true
+    Equal $r.proxySelection 'explicit'
+}

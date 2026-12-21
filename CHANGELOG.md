@@ -7419,3 +7419,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 164.0.5 - 2026-12-22
 
 - [Regression / profile-owner](docs/RELEASE-164.0.5.md): Preserve file owner requirements in the offline plan unless explicitly overridden.
+
+## 164.0.6 - 2026-12-22
+
+- [Regression / profile-owner](docs/RELEASE-164.0.6.md): Allow removal of a conflicting remote permission before enforcing effective settings.
