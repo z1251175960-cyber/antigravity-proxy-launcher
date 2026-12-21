@@ -26,3 +26,9 @@ Scenario 'Allow advisory results when only invalid input should fail a build' {
     Equal $LASTEXITCODE 0
     Equal ($json | ConvertFrom-Json).warningCodes @('direct_mode_switch')
 }
+
+Scenario 'Elevate valid warnings to exit three only on explicit request' {
+    $json = & $tool -ConfigOnly -ConfigPath $warn -FailOn Warning -Shareable
+    Equal $LASTEXITCODE 3
+    Equal ($json | ConvertFrom-Json).valid $true
+}
