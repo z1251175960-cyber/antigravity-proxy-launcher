@@ -39,3 +39,9 @@ Scenario 'Reject embedded NULs before Windows receives a truncated value' {
     Reject { Load-ArgFile '{"ArgumentList":["private-fixture\u0000tail"]}' } 'ArgumentList.*NUL'
     Equal (Load-ArgFile '{"ArgumentList":["\\u0000"]}').ArgumentList @('\u0000')
 }
+
+Scenario 'Decode Unicode and quoted commas without swallowing a following setting' {
+    $settings = Load-ArgFile '{"ArgumentList":["a,b","\"","\u4e2d"],"StartupTimeoutSeconds":44}'
+    Equal $settings.ArgumentList @('a,b','"',[string][char]0x4e2d)
+    Equal $settings.StartupTimeoutSeconds 44
+}

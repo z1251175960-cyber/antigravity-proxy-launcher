@@ -4303,3 +4303,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 86.0.6 - 2026-12-22
 
 - [Regression / argument-list](docs/RELEASE-86.0.6.md): Reject embedded NULs before Windows receives a truncated value.
+
+## 86.0.7 - 2026-12-22
+
+- [Regression / argument-list](docs/RELEASE-86.0.7.md): Decode Unicode and quoted commas without swallowing a following setting.
