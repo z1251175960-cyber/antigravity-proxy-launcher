@@ -67,3 +67,11 @@ Scenario 'Record the actual per-attempt allowance in the report' {
     Equal $r.Summary.budgetExhausted $false
     Equal $r.Summary.allCandidatesRejected $true
 }
+
+Scenario 'Reuse a previous observation even after time runs out for new work' {
+    $r = Report-Slice @(0) -Reused 1
+    Equal $r.Timeouts @()
+    Equal $r.Summary.attempts[0].reusedValidation $true
+    Equal $r.Summary.attempts[0].timeoutMilliseconds $null
+    Equal $r.Summary.unattemptedCount 2
+}

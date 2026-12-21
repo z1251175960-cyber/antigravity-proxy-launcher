@@ -5223,3 +5223,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 109.0.6 - 2026-12-22
 
 - [Regression / report-budget](docs/RELEASE-109.0.6.md): Record the actual per-attempt allowance in the report.
+
+## 109.0.7 - 2026-12-22
+
+- [Regression / report-budget](docs/RELEASE-109.0.7.md): Reuse a previous observation even after time runs out for new work.
