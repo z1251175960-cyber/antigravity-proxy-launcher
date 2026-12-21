@@ -67,3 +67,10 @@ Scenario 'Do not issue a loopback request when ownership and validation mode con
         Equal $server.Requests.Count 0
     } finally { Stop-LoopbackFixture $server }
 }
+
+Scenario 'Keep the local owner requirement when a proxy is explicitly selected on the CLI' {
+    $null = Owner-Profile '{"RequireOwnerPath":true}'
+    $r = & $launch -PlanOnly -ConfigPath $p -Proxy '127.0.0.1:8090' -AsJson | ConvertFrom-Json
+    Equal $r.requireOwnerPath $true
+    Equal $r.proxyTransportScheme 'http'
+}

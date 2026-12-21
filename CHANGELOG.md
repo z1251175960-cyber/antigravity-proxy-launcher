@@ -7431,3 +7431,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 164.0.8 - 2026-12-22
 
 - [Regression / profile-owner](docs/RELEASE-164.0.8.md): Do not issue a loopback request when ownership and validation mode conflict.
+
+## 164.0.9 - 2026-12-22
+
+- [Regression / profile-owner](docs/RELEASE-164.0.9.md): Keep the local owner requirement when a proxy is explicitly selected on the CLI.
