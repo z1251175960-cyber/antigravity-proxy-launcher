@@ -7655,3 +7655,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 170.0.4 - 2026-12-22
 
 - [Regression / backup-details](docs/RELEASE-170.0.4.md): Report an empty backup without presenting a usable digest.
+
+## 170.0.5 - 2026-12-22
+
+- [Regression / backup-details](docs/RELEASE-170.0.5.md): Avoid reading arbitrary large files that happen to have a backup name.

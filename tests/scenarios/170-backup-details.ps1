@@ -40,3 +40,12 @@ Scenario 'Report an empty backup without presenting a usable digest' {
     Equal $r.bytes 0
     Equal $r.sha256 $null
 }
+
+Scenario 'Avoid reading arbitrary large files that happen to have a backup name' {
+    $t = Target 'large'
+    [IO.File]::WriteAllBytes(($t+'.bak.1000'),[byte[]]::new(1048577))
+    $r = (Details 'large').backupDetails[0]
+    Equal $r.index 1000
+    Equal $r.state 'too_large'
+    Equal $r.sha256 $null
+}
