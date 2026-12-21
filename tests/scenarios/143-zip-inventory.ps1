@@ -32,3 +32,11 @@ Scenario 'Reject unexpected private settings and source-only scripts' {
         Reject { Get-LauncherArchiveIndex $items } 'Unexpected'
     }
 }
+
+Scenario 'Require the original case and canonical entry separator' {
+    foreach ($name in @('scripts/DIAGNOSE.PS1', 'scripts\diagnose.ps1', './VERSION')) {
+        $items = @(Entries)
+        $items[0].FullName = $name
+        Reject { Get-LauncherArchiveIndex $items } 'Unexpected'
+    }
+}

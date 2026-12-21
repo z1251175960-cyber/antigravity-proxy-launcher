@@ -6575,3 +6575,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 143.0.4 - 2026-12-22
 
 - [Regression / zip-inventory](docs/RELEASE-143.0.4.md): Reject unexpected private settings and source-only scripts.
+
+## 143.0.5 - 2026-12-22
+
+- [Regression / zip-inventory](docs/RELEASE-143.0.5.md): Require the original case and canonical entry separator.
