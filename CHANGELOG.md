@@ -5171,3 +5171,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 108.0.3 - 2026-12-22
 
 - [Regression / selection-cap](docs/RELEASE-108.0.3.md): Report no truncation for an exhausted set exactly equal to the bound.
+
+## 108.0.4 - 2026-12-22
+
+- [Regression / selection-cap](docs/RELEASE-108.0.4.md): Count zero attempts when no provider supplied a candidate.

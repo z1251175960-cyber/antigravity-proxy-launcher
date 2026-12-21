@@ -35,3 +35,11 @@ Scenario 'Report no truncation for an exhausted set exactly equal to the bound' 
     Equal $s.Report.candidatesTruncated $false
     Equal $s.Report.rejectedCount 2
 }
+
+Scenario 'Count zero attempts when no provider supplied a candidate' {
+    $s = Select-TestProxy -Total 0 -Report
+    Equal $s.Result.SelectionAttempts 0
+    Equal $s.Report.candidateCount 0
+    Equal $s.Report.attempts @()
+    Equal $s.Result.CandidateLimitReached $false
+}
