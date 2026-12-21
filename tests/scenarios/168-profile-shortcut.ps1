@@ -47,3 +47,10 @@ Scenario 'Reject relative paths, alternate streams and paths containing traversa
         Reject { Get-AutoShortcutArguments $launcher -ConfigPath $path } 'local absolute JSON'
     }
 }
+
+Scenario 'Require a local literal JSON filename without environment expansion or quotes' {
+    foreach ($path in '\\server\share\mine.json','D:\data.txt','D:\%TEMP%\mine.json','D:\bad".json',"D:\bad`n.json") {
+        Equal (Test-ShortcutProfileName $path) $false
+    }
+    Equal (Test-ShortcutProfileName 'E:\Team A\desk.JSON') $true
+}
