@@ -64,3 +64,15 @@ Scenario 'Report retained backups in JSON when removal has nothing to do' {
     Equal $r.action 'none'
     Equal $r.backups @(($p+'.bak'),($p+'.bak.2'))
 }
+
+Scenario 'List existing backups on an owned shortcut removal preview without touching files' {
+    $p = New-Inventory 'owned.lnk' @('.bak.1','.bak.old')
+    $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut($p)
+    $lnk.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $lnk.Arguments = Get-AutoShortcutArguments (Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1')
+    $lnk.Save()
+    $r = & (Join-Path $root 'scripts\uninstall-auto.ps1') -ShortcutDirectory $temp -ShortcutName owned.lnk -AsJson -WhatIf | ConvertFrom-Json
+    Equal $r.action 'would_remove'
+    Equal $r.backups @(($p+'.bak.1'))
+    Check ([IO.File]::Exists($p) -and [IO.File]::Exists($p+'.bak.old'))
+}

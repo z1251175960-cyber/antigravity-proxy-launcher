@@ -6275,3 +6275,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 135.0.9 - 2026-12-22
 
 - [Change / backup-inventory](docs/RELEASE-135.0.9.md): Report retained backups in JSON when removal has nothing to do.
+
+## 135.0.10 - 2026-12-22
+
+- [Regression / backup-inventory](docs/RELEASE-135.0.10.md): List existing backups on an owned shortcut removal preview without touching files.
