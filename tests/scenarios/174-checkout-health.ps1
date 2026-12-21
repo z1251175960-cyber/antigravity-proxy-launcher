@@ -26,3 +26,11 @@ Scenario 'Return an explicit error for an unborn branch with no history' {
     Git-In $dir init -q
     Reject { Inspect-Tree $dir } 'HEAD commit'
 }
+
+Scenario 'Treat a missing origin tracking reference as unknown rather than a mismatch' {
+    $r = Inspect-Tree (New-HealthFixture $temp)
+    Equal $r.originAvailable $false
+    Equal $r.headMatchesOrigin $null
+    Equal $r.remoteStateScope 'local_tracking_refs'
+    Equal $r.upstreamRelation 'unavailable'
+}
