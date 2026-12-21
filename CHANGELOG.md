@@ -6179,3 +6179,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 133.0.5 - 2026-12-22
 
 - [Regression / app-discovery](docs/RELEASE-133.0.5.md): Reject registry command lines and values pointing to a different application.
+
+## 133.0.6 - 2026-12-22
+
+- [Regression / app-discovery](docs/RELEASE-133.0.6.md): Do not follow registry-supplied network paths during automatic lookup.

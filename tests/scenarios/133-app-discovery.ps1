@@ -41,3 +41,7 @@ Scenario 'Read quoted registry paths as data without calling a shell' {
 Scenario 'Reject registry command lines and values pointing to a different application' {
     Equal @(Registry-Values @('"C:\App\Antigravity.exe" --extra','C:\App\other.exe','C:\program.cmd')) @()
 }
+
+Scenario 'Do not follow registry-supplied network paths during automatic lookup' {
+    Equal @(Registry-Values @('\\server\share\Antigravity.exe','relative\Antigravity.exe',42)) @()
+}
