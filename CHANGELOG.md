@@ -5123,3 +5123,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 107.0.1 - 2026-12-22
 
 - [Change / source-selection](docs/RELEASE-107.0.1.md): Let users select a single source for automatic discovery. Read only inherited proxy endpoints when the environment is selected.
+
+## 107.0.2 - 2026-12-22
+
+- [Regression / source-selection](docs/RELEASE-107.0.2.md): Use registry discovery without inspecting application runtime files.

@@ -14,3 +14,10 @@ Scenario 'Read only inherited proxy endpoints when the environment is selected' 
     Equal @($found.Port) @(7111)
     Equal $seen.ToArray() @('Environment')
 }
+
+Scenario 'Use registry discovery without inspecting application runtime files' {
+    $seen.Clear()
+    $found = @(Get-ProxyCandidates -DiscoverySource Windows)
+    Equal @($found.Port) @(7222)
+    Equal $seen.ToArray() @('Windows')
+}
