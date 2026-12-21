@@ -8103,3 +8103,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 181.0.6 - 2026-12-22
 
 - [Regression / delivery-integrity](docs/RELEASE-181.0.6.md): Reject duplicate logical names before computing a portable summary.
+
+## 181.0.7 - 2026-12-22
+
+- [Regression / delivery-integrity](docs/RELEASE-181.0.7.md): Require exact relative casing for every source mapping.

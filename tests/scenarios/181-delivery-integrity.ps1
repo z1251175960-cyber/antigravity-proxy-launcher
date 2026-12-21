@@ -58,3 +58,9 @@ Scenario 'Reject duplicate logical names before computing a portable summary' {
     $items[1].path = $items[0].path
     Reject { Get-PortableContentDigest $items } 'Duplicate payload inventory'
 }
+
+Scenario 'Require exact relative casing for every source mapping' {
+    $items = @(Inventory -Source)
+    $items[2].path = 'version'
+    Reject { Get-PortableContentDigest $items -FromSource } 'Missing portable inventory entry: VERSION'
+}
