@@ -41,3 +41,13 @@ Scenario 'Do not erase evidence of an earlier load if a profile is renamed durin
     Equal $r.configLoaded $true
     Equal $r.proxyTimeoutMilliseconds 910
 }
+
+Scenario 'Distinguish explicitly disabled configuration from a missing file' {
+    $p = Config-File '{'
+    $r = Inspect-Origin $p @{NoConfig=$true}
+    Equal $r.configSource 'disabled'
+    Equal $r.configPath $null
+    Equal $r.configPathResolved $null
+    Equal $r.configLoaded $false
+    Equal $r.configError $null
+}
