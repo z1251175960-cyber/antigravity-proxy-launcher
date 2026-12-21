@@ -62,3 +62,13 @@ Scenario 'Keep ordinary bounded text reads strict about a malformed explicit pin
     Reject { Read-BoundedTextFile $path -ExpectedSha256 'private-fixture' } '64 hex digits'
     Equal (Read-BoundedTextFile $path -ExpectedSha256 $hash) ($text+"`n")
 }
+
+Scenario 'Do not treat a correctly pinned report as proof that the source still matches' {
+    $extra = Join-Path $dir 'other.txt'
+    [IO.File]::WriteAllText($extra,'changed')
+    $r = & $check $path -Root $dir -ExpectedSha256 $hash
+    Equal $r.pinned $true
+    Equal $r.valid $false
+    Equal $r.differences.addedCount 1
+    Reject { & $check $path -Root $dir -ExpectedSha256 $hash -RequireMatch } 'does not match'
+}
