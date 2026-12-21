@@ -6295,3 +6295,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 136.0.4 - 2026-12-22
 
 - [Regression / install-preview](docs/RELEASE-136.0.4.md): Reject a missing explicit app even for a no-write preview.
+
+## 136.0.5 - 2026-12-22
+
+- [Regression / install-preview](docs/RELEASE-136.0.5.md): Require an opt-in before replacing any existing shortcut.

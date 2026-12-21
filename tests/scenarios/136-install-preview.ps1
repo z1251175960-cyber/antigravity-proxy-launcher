@@ -34,3 +34,10 @@ Scenario 'Reject a missing explicit app even for a no-write preview' {
     Reject { Preview missing.lnk @{AppPath=(Join-Path $temp 'private-fixture\Antigravity.exe')} } 'not found'
     Check (-not [IO.File]::Exists((Join-Path $temp 'missing.lnk')))
 }
+
+Scenario 'Require an opt-in before replacing any existing shortcut' {
+    $p = Join-Path $temp 'prior.lnk'
+    [IO.File]::WriteAllText($p,'preserved')
+    Reject { Preview prior.lnk } 'ReplaceExisting'
+    Equal ([IO.File]::ReadAllText($p)) 'preserved'
+}
