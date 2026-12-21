@@ -11,3 +11,7 @@ Scenario 'Reject three-component network shorthand' {
 Scenario 'Reject ambiguous padding in an address component' {
     Equal (Test-CanonicalHostNumber '192.00.2.25') $false
 }
+
+Scenario 'Check octet bounds before constructing a URI' {
+    Equal (Test-CanonicalHostNumber '192.0.2.256') $false
+}
