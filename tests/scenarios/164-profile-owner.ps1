@@ -35,3 +35,9 @@ Scenario 'Identify explicit mode conflicts with a stable code, hint and context'
     Equal $r.errorContext 'owner_policy'
     Check ($r.hint -match 'AllowRemoteProxy')
 }
+
+Scenario 'Preserve file owner requirements in the offline plan unless explicitly overridden' {
+    $null = Owner-Profile '{"RequireOwnerPath":true}'
+    Equal (& $launch -PlanOnly -ConfigPath $p -AsJson | ConvertFrom-Json).requireOwnerPath $true
+    Equal (& $launch -PlanOnly -ConfigPath $p -RequireOwnerPath:$false -AsJson | ConvertFrom-Json).requireOwnerPath $false
+}
