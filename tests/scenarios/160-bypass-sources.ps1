@@ -11,3 +11,11 @@ Scenario 'Preserve existing behavior when the source is not specified' {
     Equal $s.windowsCount 2
     Equal $s.count 7
 }
+
+Scenario 'Read only the parent process when Windows settings are disabled' {
+    function Get-WindowsProxyBypassValue { throw 'unexpected registry access' }
+    $s = Get-ProcessNoProxyValue -AsSummary -NoProxySource Process
+    Equal $s.windowsCount 0
+    Equal $s.inheritedCount 3
+    Equal $s.hasWildcard $true
+}
