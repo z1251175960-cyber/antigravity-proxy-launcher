@@ -9,3 +9,10 @@ Scenario 'Preserve Unicode whitespace that is not a Windows argument separator' 
     Equal $p.tail $value
     Equal @(Split-WindowsArgumentText $p.tail) @($value)
 }
+
+Scenario 'Preserve trailing spaces inside the final unterminated quoted token' {
+    $p = New-LauncherCommandPlan @base -Arguments '"keep this   ' -UseChromiumProxy
+    $tokens = @(Split-WindowsArgumentText $p.tail)
+    Equal $tokens[-1] 'keep this   '
+    Equal $tokens.Count 3
+}

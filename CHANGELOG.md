@@ -7123,3 +7123,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 157.0.1 - 2026-12-22
 
 - [Fix / render-command](docs/RELEASE-157.0.1.md): Fix meaningful whitespace loss and share the process argument renderer. Preserve Unicode whitespace that is not a Windows argument separator.
+
+## 157.0.2 - 2026-12-22
+
+- [Regression / render-command](docs/RELEASE-157.0.2.md): Preserve trailing spaces inside the final unterminated quoted token.
