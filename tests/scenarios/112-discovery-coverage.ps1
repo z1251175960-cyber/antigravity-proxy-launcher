@@ -63,3 +63,11 @@ Scenario 'Summarize listener rejection reasons not covered by protocol status co
     Equal $r.validationReasonCounts.no_listener 3
     Equal @($r.protocolCodeCounts.PSObject.Properties).Count 0
 }
+
+Scenario 'Preserve coverage and attempted ordinals after JSON conversion' {
+    $r = Get-ProxyDiscoveryReport -Candidates $inventory -MaxCandidates 1 | ConvertTo-Json -Depth 8 | ConvertFrom-Json
+    Equal $r.stopReason 'candidate_limit'
+    Equal $r.attempts[0].ordinal 1
+    Equal $r.validationReasonCounts.no_listener 1
+    Equal $r.skippedByBudget 0
+}
