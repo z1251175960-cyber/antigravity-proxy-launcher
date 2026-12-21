@@ -39,3 +39,7 @@ Scenario 'Refuse unsupported lengths without consuming a single byte' {
         Equal $s.Position 0
     }
 }
+
+Scenario 'Treat a short final read as data loss rather than zero padding' {
+    With-Member @(1,2,3) { param($s) Reject { Read-LauncherMember $s 4 } 'Truncated member' }
+}
