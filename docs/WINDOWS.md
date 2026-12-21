@@ -1,0 +1,44 @@
+# Antigravity 代理启动器 · Windows 便携包
+
+将 ZIP **完整解压到固定目录**，在该目录打开 PowerShell。支持 Windows PowerShell 5.1 和 PowerShell 7。程序不会写入系统代理，也不会强制关闭 Antigravity。
+
+## 1. 先检查，不启动应用
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Get-AntigravityProxyStatus.ps1 -NoConfig -SkipAppCheck -AsJson
+```
+
+只检查代理时，`healthy: true` 表示发现的本机代理通过协议探测，不表示登录成功。若 `proxyErrorCode` 为 `proxy_not_found`，请确认本机代理程序正在运行。也可以手动指定端口（将示例中的 `7890` 替换成实际端口）：
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-AntigravityWithCurrentProxy.ps1 -Proxy http://127.0.0.1:7890 -ValidateOnly -AsJson
+```
+
+## 2. 启动
+
+完全退出所有 Antigravity 窗口及后台实例，再执行：
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-AntigravityWithCurrentProxy.ps1
+```
+
+找不到应用时，追加 `-AppPath "D:\Apps\Antigravity\Antigravity.exe"`，并换成实际的绝对路径。要保存配置，请将 `launcher.example.json` 复制为 `launcher.local.json` 后编辑。不要在配置里存放密码或令牌。代理地址需要显式端口，默认仅允许受支持进程拥有的本机回环监听。
+
+## 3. 可选桌面入口
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-auto.ps1 -WhatIf
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-auto.ps1
+```
+
+快捷方式每次启动都自动发现代理。移动或更换解压目录前，用原目录中的脚本移除旧入口：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall-auto.ps1
+```
+
+## 4. 可选网络诊断
+
+`scripts\diagnose.ps1 -AsJson` 使用 Windows 自带的 curl 向默认 Google OAuth 端点发送不含账号凭据的测试 POST，分别尝试直连和已验证的代理。HTTP 400 等响应只代表网络可达，不能证明账号、OAuth 或模型可用。
+
+[源代码与版本记录](https://github.com/z1251175960-cyber/antigravity-proxy-launcher)

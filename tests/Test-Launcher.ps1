@@ -325,6 +325,7 @@ $launcherErrorExit = $LASTEXITCODE
 $launcherError = ($launcherErrorLines -join "`n") | ConvertFrom-Json
 Assert ($launcherErrorExit -ne 0 -and $launcherError.resultSchemaVersion -eq 1 -and $launcherError.resultType -eq 'error' -and $launcherError.errorCode -eq 'proxy_listener_invalid') 'launcher JSON errors should be structured'
 & (Join-Path $PSScriptRoot 'Test-ReleaseManifest.ps1')
+& (Join-Path $PSScriptRoot 'Test-LauncherPackage.ps1')
 $diagnoseScript = Join-Path $root 'scripts\diagnose.ps1'
 $savedErrorActionPreference = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
