@@ -8071,3 +8071,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 180.0.8 - 2026-12-22
 
 - [Regression / manifest-pin](docs/RELEASE-180.0.8.md): Treat an added UTF-8 byte order mark as a file change.
+
+## 180.0.9 - 2026-12-22
+
+- [Regression / manifest-pin](docs/RELEASE-180.0.9.md): Keep ordinary bounded text reads strict about a malformed explicit pin.

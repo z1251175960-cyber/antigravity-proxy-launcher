@@ -57,3 +57,8 @@ Scenario 'Treat an added UTF-8 byte order mark as a file change' {
     Reject { & $check $other -Root $dir -ExpectedSha256 $hash } 'Manifest SHA-256 mismatch'
     Equal (& $check $other -Root $dir -ExpectedSha256 (Get-FileHash -LiteralPath $other).Hash).valid $true
 }
+
+Scenario 'Keep ordinary bounded text reads strict about a malformed explicit pin' {
+    Reject { Read-BoundedTextFile $path -ExpectedSha256 'private-fixture' } '64 hex digits'
+    Equal (Read-BoundedTextFile $path -ExpectedSha256 $hash) ($text+"`n")
+}
