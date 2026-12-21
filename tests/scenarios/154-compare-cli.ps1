@@ -14,3 +14,10 @@ Scenario 'Expose the two-profile comparison separately from status and health' {
     Equal $r.onlySuppliedInComparison @('UseChromiumProxy')
     Check (-not $r.PSObject.Properties['healthy'])
 }
+
+Scenario 'Compare a profile to built-in defaults with no implicit local settings' {
+    $r = & $tool -NoConfig -ConfigOnly -CompareConfigPath $b -AsJson | ConvertFrom-Json
+    Equal $r.source 'defaults'
+    Equal $r.changedFields @('UseChromiumProxy')
+    Equal $r.valid $true
+}

@@ -7003,3 +7003,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 154.0.1 - 2026-12-22
 
 - [Change / compare-cli](docs/RELEASE-154.0.1.md): Add offline profile comparison to the status command. Expose the two-profile comparison separately from status and health.
+
+## 154.0.2 - 2026-12-22
+
+- [Regression / compare-cli](docs/RELEASE-154.0.2.md): Compare a profile to built-in defaults with no implicit local settings.
