@@ -1283,6 +1283,7 @@ function Get-ProxyDiscoveryReport {
         [switch]$AllowUnknownOwner,
         [ValidateRange(1, 1024)] [int]$MaxCandidates = 256,
         [AllowEmptyCollection()] [object[]]$Candidates,
+        [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
         [hashtable]$Observed = @{}
     )
 
@@ -1291,7 +1292,7 @@ function Get-ProxyDiscoveryReport {
     $attempts = New-Object 'System.Collections.Generic.List[object]'
     $sourceError = $null
     if (-not $PSBoundParameters.ContainsKey('Candidates')) {
-        try { $candidates = @(Get-ProxyCandidates) } catch {
+        try { $candidates = @(Get-ProxyCandidates -DiscoverySource $DiscoverySource) } catch {
             $candidates = @()
             $sourceError = 'Proxy discovery failed.'
         }
@@ -1351,6 +1352,7 @@ function Get-ProxyDiscoveryReport {
         generatedAtUtc = [DateTime]::UtcNow.ToString('o')
         connectTarget = $ConnectTarget
         timeoutMilliseconds = $TimeoutMilliseconds
+        discoverySource = $DiscoverySource
         candidateLimit = $MaxCandidates
         discoveredCandidateCount = $discoveredCandidateCount
         candidatesTruncated = $candidatesTruncated
@@ -1375,6 +1377,7 @@ function Resolve-LocalProxy {
         [string]$ConnectTarget = 'www.googleapis.com:443',
         [switch]$AsResult,
         [switch]$IncludeDiscoveryReport,
+        [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
         [ValidateRange(1, 1024)] [int]$DiscoveryMaxCandidates = 256
     )
 
@@ -1415,7 +1418,7 @@ function Resolve-LocalProxy {
         $result.Validation = $validation
         if ($validation.Ok) { $result.Candidate = $candidate }
     } else {
-        $candidates = @(Get-ProxyCandidates)
+        $candidates = @(Get-ProxyCandidates -DiscoverySource $DiscoverySource)
         foreach ($candidate in $candidates) {
             $validation = Get-ProxyListenerValidation -Candidate $candidate @probe
             $observed[(Get-ProxyCandidateIdentity $candidate)] = $validation
@@ -1433,7 +1436,7 @@ function Resolve-LocalProxy {
     if ($IncludeDiscoveryReport) {
         # Only reuse observations from this call with the same budget/target.
         # Protocol-only checks must never stand in for local owner checks.
-        $reportOptions = @{ Observed = $observed; MaxCandidates = $DiscoveryMaxCandidates }
+        $reportOptions = @{ DiscoverySource = $DiscoverySource; Observed = $observed; MaxCandidates = $DiscoveryMaxCandidates }
         if (-not $explicit) { $reportOptions.Candidates = $candidates }
         try { $result.DiscoveryReport = Get-ProxyDiscoveryReport @probe @reportOptions }
         catch { $result.DiscoveryReport = [pscustomobject]@{ error = 'Proxy discovery report failed.'; attempts = @() } }

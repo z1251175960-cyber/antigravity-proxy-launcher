@@ -5151,3 +5151,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 107.0.8 - 2026-12-22
 
 - [Regression / source-selection](docs/RELEASE-107.0.8.md): Do not invent multiple Windows source labels for one case-insensitive variable.
+
+## 107.0.9 - 2026-12-22
+
+- [Change / source-selection](docs/RELEASE-107.0.9.md): Share the requested source with automatic resolution and its discovery report.

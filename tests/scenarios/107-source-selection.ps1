@@ -73,3 +73,12 @@ Scenario 'Do not invent multiple Windows source labels for one case-insensitive 
         Equal $r[0].Port 24157
     } finally { [Environment]::SetEnvironmentVariable('HTTP_PROXY',$prior,'Process') }
 }
+
+Scenario 'Share the requested source with automatic resolution and its discovery report' {
+    $seen.Clear()
+    function Get-LocalTcpListeners { @() }
+    $r = Resolve-LocalProxy -DiscoverySource Windows -AsResult -IncludeDiscoveryReport
+    Equal $r.DiscoveryReport.candidateCount 1
+    Equal $r.DiscoveryReport.attempts[0].port 7222
+    Equal $seen.ToArray() @('Windows')
+}
