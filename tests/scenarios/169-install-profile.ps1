@@ -88,3 +88,12 @@ Scenario 'Keep the prior auto link as a byte-identical backup during migration' 
     Equal (Get-FileHash -LiteralPath $r.backupPath).Hash $oldHash
     Equal $r.configPathPinned $true
 }
+
+Scenario 'Keep a profile path stable across changes to the current shell directory' {
+    Push-Location -LiteralPath $temp
+    try {
+        $r = & $install -ShortcutDirectory $temp -ShortcutName 'relative.lnk' -ConfigPath ([IO.Path]::GetFileName($file)) -AsJson | ConvertFrom-Json
+    } finally { Pop-Location }
+    Equal $r.verified $true
+    Equal (@(Split-WindowsArgumentText (Read-Shortcut 'relative.lnk').Arguments)[-1]) $file
+}

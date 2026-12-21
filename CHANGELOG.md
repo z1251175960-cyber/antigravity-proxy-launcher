@@ -7635,3 +7635,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 169.0.9 - 2026-12-22
 
 - [Regression / install-profile](docs/RELEASE-169.0.9.md): Keep the prior auto link as a byte-identical backup during migration.
+
+## 169.0.10 - 2026-12-22
+
+- [Regression / install-profile](docs/RELEASE-169.0.10.md): Keep a profile path stable across changes to the current shell directory.
