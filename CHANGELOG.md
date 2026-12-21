@@ -8059,3 +8059,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 180.0.5 - 2026-12-22
 
 - [Regression / manifest-pin](docs/RELEASE-180.0.5.md): Reject an inventory hash supplied as the whole-file hash.
+
+## 180.0.6 - 2026-12-22
+
+- [Regression / manifest-pin](docs/RELEASE-180.0.6.md): Stop at the digest mismatch before parsing a modified document.

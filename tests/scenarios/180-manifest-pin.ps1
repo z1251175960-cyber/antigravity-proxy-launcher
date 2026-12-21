@@ -37,3 +37,9 @@ Scenario 'Reject an inventory hash supplied as the whole-file hash' {
     $content = ($text | ConvertFrom-Json).contentSha256
     Reject { & $check $path -Root $dir -ExpectedSha256 $content } 'Manifest SHA-256 mismatch'
 }
+
+Scenario 'Stop at the digest mismatch before parsing a modified document' {
+    $bad = Join-Path $temp 'private-fixture.json'
+    [IO.File]::WriteAllText($bad,'private-fixture')
+    Reject { & $check $bad -Root $dir -ExpectedSha256 $hash } 'Manifest SHA-256 mismatch'
+}
