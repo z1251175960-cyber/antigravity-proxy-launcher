@@ -23,3 +23,7 @@ Scenario 'Account for the full DNS name including separators' {
     Equal (Test-LauncherHostLabels ($prefix + ('b' * 61))) $true
     Equal (Test-LauncherHostLabels ($prefix + ('b' * 62))) $false
 }
+
+Scenario 'Reject service-record underscores in a destination host' {
+    Reject { ConvertTo-ProxyUri 'http://_service.test:80' -AllowRemote } 'valid ASCII hostname'
+}
