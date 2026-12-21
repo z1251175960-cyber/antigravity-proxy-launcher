@@ -38,3 +38,13 @@ Scenario 'Never overwrite an earlier backup during removal' {
     Equal $r.backups @(($p+'.bak'),($p+'.bak.1'))
     Equal ([IO.File]::ReadAllText($p+'.bak')) 'prior'
 }
+
+Scenario 'Leave an unrelated shortcut unchanged even when archiving was requested' {
+    $p = Join-Path $temp 'foreign.lnk'
+    $s = (New-Object -ComObject WScript.Shell).CreateShortcut($p)
+    $s.TargetPath = $dummy
+    $s.Save()
+    Reject { Archive-Link foreign.lnk } 'not created'
+    Check ([IO.File]::Exists($p))
+    Check (-not [IO.File]::Exists($p+'.bak'))
+}
