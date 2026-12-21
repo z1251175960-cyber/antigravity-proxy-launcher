@@ -6967,3 +6967,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 153.0.2 - 2026-12-22
 
 - [Regression / profile-diff](docs/RELEASE-153.0.2.md): Compare by canonical names independently of JSON casing and property order.
+
+## 153.0.3 - 2026-12-22
+
+- [Regression / profile-diff](docs/RELEASE-153.0.3.md): Normalize equivalent IPv6 endpoint spellings and DNS target case.

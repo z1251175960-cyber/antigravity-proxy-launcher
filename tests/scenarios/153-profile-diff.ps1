@@ -24,3 +24,8 @@ Scenario 'Compare by canonical names independently of JSON casing and property o
     Equal $r.onlySuppliedInBase @()
     Equal $r.onlySuppliedInComparison @()
 }
+
+Scenario 'Normalize equivalent IPv6 endpoint spellings and DNS target case' {
+    $r = Diff-Profiles '{"Proxy":"http://[::1]:80","ProxyProbeTarget":"EXAMPLE.TEST:0443"}' '{"Proxy":"http://[0:0:0:0:0:0:0:1]:80","ProxyProbeTarget":"example.test:443"}'
+    Equal $r.sameSettings $true
+}
