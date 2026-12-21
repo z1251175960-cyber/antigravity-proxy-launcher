@@ -60,3 +60,9 @@ Scenario 'Avoid looking up an unrelated port when candidates share an address' {
     Equal @(Get-LocalTcpListeners -LocalPort 99) @()
     Equal (Get-LocalTcpListeners -LocalPort 21).LocalPort 21
 }
+
+Scenario 'Reject invalid port filters before querying Windows' {
+    function Get-NetTCPConnection { throw 'private-fixture' }
+    Reject { Get-LocalTcpListeners -LocalPort -1 } 'LocalPort'
+    Reject { Get-LocalTcpListeners -LocalPort 65536 } 'LocalPort'
+}

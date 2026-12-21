@@ -928,7 +928,7 @@ function ConvertTo-LocalListenerRow {
 
 function Get-LocalTcpListeners {
     [CmdletBinding()]
-    param([int]$LocalPort = 0)
+    param([ValidateRange(0,65535)] [int]$LocalPort = 0)
 
     try {
         $rows = @(Get-NetTCPConnection -State Listen -ErrorAction Stop)

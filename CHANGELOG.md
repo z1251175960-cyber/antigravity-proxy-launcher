@@ -5075,3 +5075,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 105.0.9 - 2026-12-22
 
 - [Regression / listener-input](docs/RELEASE-105.0.9.md): Avoid looking up an unrelated port when candidates share an address.
+
+## 105.0.10 - 2026-12-22
+
+- [Change / listener-input](docs/RELEASE-105.0.10.md): Reject invalid port filters before querying Windows.
