@@ -38,3 +38,10 @@ Scenario 'Disallow line and paragraph separators inside a request URL' {
         Reject { ConvertTo-DiagnosticEndpoint ('https://localhost/private-fixture'+[char]$c) } 'HTTPS'
     }
 }
+
+Scenario 'Keep user-like text outside the authority as ordinary URL components' {
+    $r = ConvertTo-DiagnosticEndpoint 'https://example.test/a@b?to=x@y#fragment'
+    Equal $r.Host 'example.test'
+    Equal $r.UserInfo ''
+    Equal $r.Query '?to=x@y'
+}
