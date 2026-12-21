@@ -59,3 +59,11 @@ Scenario 'Recheck the literal language server prefix and deduplicate process IDs
     Equal $r.rows.Count 1
     Equal $r.rows[0].name 'language_server.exe'
 }
+
+Scenario 'Set truncation only if another usable record was omitted' {
+    function Get-CimInstance { Proc 12 -Parent 0; Proc 13 -Parent 0 }
+    Equal (Get-DiagnosticProcessSnapshot -Limit 2).truncated $false
+    $r = Get-DiagnosticProcessSnapshot -Limit 1
+    Equal $r.truncated $true
+    Equal $r.rows.Count 1
+}
