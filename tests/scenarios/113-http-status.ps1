@@ -15,3 +15,8 @@ Scenario 'Reject NUL and DEL in otherwise successful reason phrases' {
     Equal (ConvertFrom-ProxyStatusLine "HTTP/1.1 200 private-fixture`0") $null
     Equal (ConvertFrom-ProxyStatusLine ('HTTP/1.1 200 '+[char]127)) $null
 }
+
+Scenario 'Read a numeric status from a legacy proxy with no phrase' {
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.0 200') 200
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1 200 ') 200
+}

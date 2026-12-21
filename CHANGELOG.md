@@ -5363,3 +5363,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 113.0.1 - 2026-12-22
 
 - [Fix / http-status](docs/RELEASE-113.0.1.md): Fix HTTP CONNECT response classification and status-line parsing. Reject NUL and DEL in otherwise successful reason phrases.
+
+## 113.0.2 - 2026-12-22
+
+- [Regression / http-status](docs/RELEASE-113.0.2.md): Read a numeric status from a legacy proxy with no phrase.
