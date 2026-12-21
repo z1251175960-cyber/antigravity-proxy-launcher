@@ -40,3 +40,11 @@ Scenario 'Never restore over a current shortcut even if the archive is still rec
     Reject { Restore 'busy.lnk' 0 } 'free shortcut name'
     Equal ([IO.File]::ReadAllText($a.shortcutPath)) 'preserve'
 }
+
+Scenario 'Reject missing, empty and irregular backup slots before staging anything' {
+    Reject { Restore 'not-found.lnk' 3 } 'restore backup: missing'
+    [IO.File]::WriteAllText((Join-Path $temp 'void.lnk.bak'),'')
+    Reject { Restore 'void.lnk' 0 } 'restore backup: empty'
+    $null = [IO.Directory]::CreateDirectory((Join-Path $temp 'dir.lnk.bak'))
+    Reject { Restore 'dir.lnk' 0 } 'restore backup: not_regular'
+}

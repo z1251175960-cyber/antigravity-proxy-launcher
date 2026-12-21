@@ -7691,3 +7691,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 171.0.3 - 2026-12-22
 
 - [Regression / restore-shortcut](docs/RELEASE-171.0.3.md): Never restore over a current shortcut even if the archive is still recognized.
+
+## 171.0.4 - 2026-12-22
+
+- [Regression / restore-shortcut](docs/RELEASE-171.0.4.md): Reject missing, empty and irregular backup slots before staging anything.
