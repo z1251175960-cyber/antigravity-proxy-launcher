@@ -36,3 +36,9 @@ Scenario 'Leave a zero total budget disabled even after a long enumeration' {
     Equal (Window 9999999 0 1500) 1500
     Equal (Window 9999999 60000 1000) 0
 }
+
+Scenario 'Use the exact minimum probe size instead of rounding up a shorter interval' {
+    Equal (Window 400) 100
+    Equal (Window 401) 0
+    Equal (Window 500) 0
+}

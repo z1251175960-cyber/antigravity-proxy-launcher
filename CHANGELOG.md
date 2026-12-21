@@ -5207,3 +5207,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 109.0.2 - 2026-12-22
 
 - [Regression / report-budget](docs/RELEASE-109.0.2.md): Leave a zero total budget disabled even after a long enumeration.
+
+## 109.0.3 - 2026-12-22
+
+- [Regression / report-budget](docs/RELEASE-109.0.3.md): Use the exact minimum probe size instead of rounding up a shorter interval.
