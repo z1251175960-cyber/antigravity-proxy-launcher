@@ -19,3 +19,8 @@ Scenario 'Reject an archive missing just one dependency or all entries' {
     Reject { Get-LauncherArchiveIndex @(Entries | Select-Object -Skip 1) } 'Incomplete'
     Reject { Get-LauncherArchiveIndex @() } 'Incomplete'
 }
+
+Scenario 'Reject repeated names even when individual metadata agrees' {
+    $items = @(Entries)
+    Reject { Get-LauncherArchiveIndex ($items + $items[2]) } 'Duplicate'
+}
