@@ -23,3 +23,7 @@ Scenario 'Ignore an empty input set and strings with separators only' {
 Scenario 'Preserve scoped hosts, network masks and IPv6 without parsing them as URLs' {
     Equal @(ConvertFrom-NoProxyValue -Values @('a.test:8080','192.0.2.0/24;[::1]:443;::1')) @('a.test:8080', '192.0.2.0/24', '[::1]:443', '::1')
 }
+
+Scenario 'Retain the original order and case before the deterministic merge' {
+    Equal @(ConvertFrom-NoProxyValue -Values @('one;TWO','ONE,two')) @('one', 'TWO', 'ONE', 'two')
+}

@@ -4783,3 +4783,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 98.0.6 - 2026-12-22
 
 - [Regression / bypass-environment](docs/RELEASE-98.0.6.md): Preserve scoped hosts, network masks and IPv6 without parsing them as URLs.
+
+## 98.0.7 - 2026-12-22
+
+- [Regression / bypass-environment](docs/RELEASE-98.0.7.md): Retain the original order and case before the deterministic merge.
