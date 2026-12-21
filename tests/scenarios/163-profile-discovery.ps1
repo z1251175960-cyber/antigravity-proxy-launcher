@@ -24,3 +24,11 @@ Scenario 'Accept exactly the discovery sources offered by the command line' {
     }
     Equal (Discovery-Profile '{"DiscoverySource":"Process"}').errorContext 'discovery_source'
 }
+
+Scenario 'Reject invalid candidate limits before considering a runtime proxy' {
+    foreach ($v in '-1','0','1025','"10"','true','null') {
+        $r = Discovery-Profile ('{"DiscoveryMaxCandidates":'+$v+'}')
+        Equal $r.errorContext 'discovery_limit'
+        Equal $r.valid $false
+    }
+}

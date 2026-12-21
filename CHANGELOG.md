@@ -7367,3 +7367,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 163.0.2 - 2026-12-22
 
 - [Regression / profile-discovery](docs/RELEASE-163.0.2.md): Accept exactly the discovery sources offered by the command line.
+
+## 163.0.3 - 2026-12-22
+
+- [Regression / profile-discovery](docs/RELEASE-163.0.3.md): Reject invalid candidate limits before considering a runtime proxy.
