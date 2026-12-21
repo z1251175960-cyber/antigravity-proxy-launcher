@@ -6391,3 +6391,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 138.0.8 - 2026-12-22
 
 - [Regression / staged-shortcut](docs/RELEASE-138.0.8.md): Keep similarly named user files outside staging cleanup.
+
+## 138.0.9 - 2026-12-22
+
+- [Regression / staged-shortcut](docs/RELEASE-138.0.9.md): Install into a folder with brackets without touching a neighboring folder.

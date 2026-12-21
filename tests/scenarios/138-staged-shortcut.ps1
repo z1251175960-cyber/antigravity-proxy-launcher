@@ -84,3 +84,11 @@ Scenario 'Keep similarly named user files outside staging cleanup' {
     $null = Install-Fresh unrelated.lnk
     Equal ([IO.File]::ReadAllText($other)) 'unrelated'
 }
+
+Scenario 'Install into a folder with brackets without touching a neighboring folder' {
+    $dir = Join-Path $temp 'Links [2]'
+    $null = [IO.Directory]::CreateDirectory($dir)
+    $r = & $tool -AppPath $path -ShortcutDirectory $dir -ShortcutName only.lnk -AsJson | ConvertFrom-Json
+    Equal $r.shortcutPath (Join-Path $dir 'only.lnk')
+    Equal @([IO.Directory]::GetFiles($dir)).Count 1
+}
