@@ -33,3 +33,7 @@ Scenario 'Do not blame an unavailable proxy for a failed direct request' {
 Scenario 'Recognize direct reachability even when a proxy was not attempted' {
     Compare-Routes reachable skipped direct_only_reachable
 }
+
+Scenario 'Keep an all-skipped comparison distinct from two failed transfers' {
+    Compare-Routes skipped skipped no_route_attempted
+}
