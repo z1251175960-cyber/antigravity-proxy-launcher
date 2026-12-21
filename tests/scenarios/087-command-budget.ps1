@@ -50,3 +50,9 @@ Scenario 'Classify the overlength rejection as an argument error' {
     try { $null = New-AntigravityStartInfo @base -Arguments ('x' * 32767) } catch { $message = $_.Exception.Message }
     Equal (Get-LauncherErrorCode $message) 'arguments_invalid'
 }
+
+Scenario 'Count separators for an array of intentionally empty arguments' {
+    $info = New-AntigravityStartInfo @base -ArgumentList @('', '', '')
+    Equal $info.Arguments.Length 8
+    Equal (Get-LauncherCommandLength $app $info.Arguments) ($app.Length + 12)
+}

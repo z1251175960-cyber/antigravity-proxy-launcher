@@ -4351,3 +4351,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 87.0.8 - 2026-12-22
 
 - [Regression / command-budget](docs/RELEASE-87.0.8.md): Classify the overlength rejection as an argument error.
+
+## 87.0.9 - 2026-12-22
+
+- [Regression / command-budget](docs/RELEASE-87.0.9.md): Count separators for an array of intentionally empty arguments.
