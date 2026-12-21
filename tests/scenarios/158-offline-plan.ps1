@@ -65,3 +65,9 @@ Scenario 'Calculate a full length when Chromium injection is disabled for auto s
     Equal $r.chromiumProxyEnabled $false
     Equal $r.arguments.injectServer $false
 }
+
+Scenario 'Reject an invalid executable shape without revealing its path' {
+    $r = Plan @{AppPath='private-fixture.txt'}
+    Equal $r.resultType 'error'
+    Equal $r.errorCode 'app_path_invalid'
+}

@@ -7183,3 +7183,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 158.0.6 - 2026-12-22
 
 - [Regression / offline-plan](docs/RELEASE-158.0.6.md): Calculate a full length when Chromium injection is disabled for auto selection.
+
+## 158.0.7 - 2026-12-22
+
+- [Regression / offline-plan](docs/RELEASE-158.0.7.md): Reject an invalid executable shape without revealing its path.
