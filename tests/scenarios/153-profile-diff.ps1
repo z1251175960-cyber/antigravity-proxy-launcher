@@ -47,3 +47,9 @@ Scenario 'Distinguish missing arguments, empty arrays and an array containing an
     Equal (Diff-Profiles '{"ArgumentList":[]}' '{"ArgumentList":[""]}').sameSettings $false
     Equal (Diff-Profiles '{"ArgumentList":[]}' '{"ArgumentList":[]}').sameSettings $true
 }
+
+Scenario 'Preserve spelling in raw arguments and avoid disclosing arbitrary user text' {
+    $r = Diff-Profiles '{"Arguments":"private-fixture=X","AppPath":"C:\\private-fixture"}' '{"Arguments":"private-fixture=x"}'
+    Equal $r.changedFields @('AppPath','Arguments')
+    Equal $r.onlySuppliedInBase @('AppPath')
+}
