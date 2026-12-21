@@ -4831,3 +4831,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 99.0.8 - 2026-12-22
 
 - [Regression / bypass-summary](docs/RELEASE-99.0.8.md): Count only valid inherited entries after filtering control characters.
+
+## 99.0.9 - 2026-12-22
+
+- [Regression / bypass-summary](docs/RELEASE-99.0.9.md): Check the existing status fields against the new source summary.

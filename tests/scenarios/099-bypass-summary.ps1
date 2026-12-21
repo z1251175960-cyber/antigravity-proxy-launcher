@@ -63,3 +63,14 @@ Scenario 'Count only valid inherited entries after filtering control characters'
     Equal $r.inheritedCount 2
     Equal $r.hasWildcard $true
 }
+
+Scenario 'Check the existing status fields against the new source summary' {
+    function Get-ItemProperty { [pscustomobject]@{ProxyOverride='private-fixture.test;*'} }
+    $statusPath = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+    $json = & $statusPath -SkipAppCheck -ConfigPath (Join-Path $temp 'missing.json') -AsJson
+    $r = $json | ConvertFrom-Json
+    Equal $r.noProxyTokenCount $r.noProxySummary.count
+    Equal $r.noProxyHasLoopbackIpv6 $r.noProxySummary.hasLoopbackIpv6
+    Equal $r.noProxySummary.hasWildcard $true
+    Check ("$json" -notmatch 'private-fixture')
+}
