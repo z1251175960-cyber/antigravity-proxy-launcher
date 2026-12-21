@@ -27,3 +27,9 @@ Scenario 'Allow an empty CLI value to clear only the profile contribution' {
     Equal $r.noProxySummary.additionalCount 0
     Check ($r.noProxyTokenCount -ge 3)
 }
+
+Scenario 'Ignore a profile entirely on request while accepting a per-launch addition' {
+    $r = Read-Rules @{NoConfig=$true;AdditionalNoProxy='a.test'}
+    Equal $r.noProxySummary.additionalCount 1
+    Equal $r.configLoaded $false
+}
