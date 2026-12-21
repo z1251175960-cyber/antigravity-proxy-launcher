@@ -53,3 +53,10 @@ Scenario 'Sanitize an access exception even under verbose lookup' {
     Check ("$v" -notmatch 'private-fixture')
     Check ("$v" -match 'not found')
 }
+
+Scenario 'Keep JSON launcher error output free of a supplied local path' {
+    $tool = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+    $raw = & $tool -NoConfig -ValidateOnly -AppPath (Join-Path $temp 'private-fixture\Antigravity.exe') -Proxy invalid -AsJson
+    Equal ($raw | ConvertFrom-Json).errorCode 'app_not_found'
+    Check ("$raw" -notmatch 'private-fixture')
+}
