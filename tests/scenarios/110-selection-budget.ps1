@@ -58,3 +58,10 @@ Scenario 'Pass one monotonic clock through selection and report generation' {
     Equal $s.Costs @(450,300,100)
     Equal @($s.Report.attempts.reusedValidation) @($true,$true,$false)
 }
+
+Scenario 'Prefer the candidate limit if no further attempt was permitted anyway' {
+    $s = Timed-Selection @(450) -Max 1 -Report
+    Equal $s.Result.CandidateLimitReached $true
+    Equal $s.Result.BudgetExhausted $false
+    Equal $s.Clocks.Count 1
+}

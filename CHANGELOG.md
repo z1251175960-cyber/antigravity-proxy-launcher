@@ -5255,3 +5255,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 110.0.4 - 2026-12-22
 
 - [Regression / selection-budget](docs/RELEASE-110.0.4.md): Pass one monotonic clock through selection and report generation.
+
+## 110.0.5 - 2026-12-22
+
+- [Regression / selection-budget](docs/RELEASE-110.0.5.md): Prefer the candidate limit if no further attempt was permitted anyway.
