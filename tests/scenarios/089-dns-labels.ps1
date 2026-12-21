@@ -31,3 +31,8 @@ Scenario 'Reject service-record underscores in a destination host' {
 Scenario 'Retain a final dot on an absolute DNS name' {
     Equal (ConvertTo-ProxyEndpointDisplay (ConvertTo-ProxyUri 'HTTP://EDGE.TEST.:81' -AllowRemote)) 'http://edge.test.:81'
 }
+
+Scenario 'Accept an internationalized name in ASCII form' {
+    Equal (Test-LauncherHostLabels 'xn--bcher-kva.test') $true
+    Equal (Test-LauncherHostLabels ('b' + [char]0xfc + 'cher.test')) $false
+}
