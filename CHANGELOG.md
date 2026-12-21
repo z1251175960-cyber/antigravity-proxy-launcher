@@ -7127,3 +7127,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 157.0.2 - 2026-12-22
 
 - [Regression / render-command](docs/RELEASE-157.0.2.md): Preserve trailing spaces inside the final unterminated quoted token.
+
+## 157.0.3 - 2026-12-22
+
+- [Regression / render-command](docs/RELEASE-157.0.3.md): Retain the original raw tail after adding both proxy options.

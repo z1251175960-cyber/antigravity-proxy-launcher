@@ -16,3 +16,11 @@ Scenario 'Preserve trailing spaces inside the final unterminated quoted token' {
     Equal $tokens[-1] 'keep this   '
     Equal $tokens.Count 3
 }
+
+Scenario 'Retain the original raw tail after adding both proxy options' {
+    $raw = "`t`t--name=x   "
+    $p = New-LauncherCommandPlan @base -Arguments $raw -UseChromiumProxy
+    Check ($p.tail.EndsWith($raw,[StringComparison]::Ordinal))
+    Equal $p.options.mode 'raw'
+    Equal $p.complete $true
+}
