@@ -10,3 +10,8 @@ Scenario 'Reject duplicate proxy fields instead of using the last value' {
     Reject { Load-Settings '{"Proxy":"Auto","Proxy":"private-fixture"}' } 'duplicate field'
     Equal (Load-Settings '{"Proxy":"Auto"}').Proxy 'Auto'
 }
+
+Scenario 'Reject a second remote permission regardless of key casing' {
+    Reject { Load-Settings '{"AllowRemoteProxy":false,"allowremoteproxy":true}' } 'duplicate field'
+    Equal (Load-Settings '{"allowremoteproxy":false}').AllowRemoteProxy $false
+}

@@ -4203,3 +4203,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 84.0.1 - 2026-12-22
 
 - [Fix / settings-grammar](docs/RELEASE-84.0.1.md): Fix ambiguous and host-specific settings documents. Reject duplicate proxy fields instead of using the last value.
+
+## 84.0.2 - 2026-12-22
+
+- [Regression / settings-grammar](docs/RELEASE-84.0.2.md): Reject a second remote permission regardless of key casing.
