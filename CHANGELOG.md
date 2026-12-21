@@ -6999,3 +6999,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 153.0.10 - 2026-12-22
 
 - [Regression / profile-diff](docs/RELEASE-153.0.10.md): Refuse a comparison that requires unapproved remote proxy use.
+
+## 154.0.1 - 2026-12-22
+
+- [Change / compare-cli](docs/RELEASE-154.0.1.md): Add offline profile comparison to the status command. Expose the two-profile comparison separately from status and health.

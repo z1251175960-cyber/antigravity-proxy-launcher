@@ -76,3 +76,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 151 | [verify-source](RELEASE-151.0.1.md) | Verify a complete exported source directory against a release manifest | [tests](../tests/scenarios/151-verify-source.ps1) |
 | 152 | [profile-metadata](RELEASE-152.0.1.md) | Fix metadata for hidden and vanishing configuration files | [tests](../tests/scenarios/152-profile-metadata.ps1) |
 | 153 | [profile-diff](RELEASE-153.0.1.md) | Compare resolved configuration settings without returning their values | [tests](../tests/scenarios/153-profile-diff.ps1) |
+| 154 | [compare-cli](RELEASE-154.0.1.md) | Add offline profile comparison to the status command | [tests](../tests/scenarios/154-compare-cli.ps1) |

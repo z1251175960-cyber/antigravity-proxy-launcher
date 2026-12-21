@@ -4,6 +4,7 @@ param(
     [ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All',
     [string]$AppPath = '',
     [string]$ConfigPath = '',
+    [string]$CompareConfigPath = '',
     [int]$ProxyTimeoutMilliseconds = 1500,
     [ValidateScript({ $_ -eq 0 -or ($_ -ge 100 -and $_ -le 120000) })] [int]$DiscoveryBudgetMilliseconds = 0,
     [ValidateRange(1, 1024)] [int]$DiscoveryMaxCandidates = 256,
@@ -28,12 +29,23 @@ if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.
 
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $configPathWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
+if ($PSBoundParameters.ContainsKey('CompareConfigPath') -and -not $ConfigOnly) {
+    throw 'CompareConfigPath requires -ConfigOnly.'
+}
 if ($ConfigOnly) {
     foreach ($setting in 'RequireOwnerPath','DiscoveryBudgetMilliseconds','DiscoverySource','AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
         if ($PSBoundParameters.ContainsKey($setting)) { throw "ConfigOnly checks file settings without -$setting." }
     }
     if ($NoConfig -and $configPathWasExplicit) { throw 'ConfigOnly cannot combine NoConfig with ConfigPath.' }
     $checkPath = if ($NoConfig) { '' } else { $ConfigPath }
+    if ($PSBoundParameters.ContainsKey('CompareConfigPath')) {
+        $comparison = Compare-LauncherConfigProfiles -Path $checkPath -Required:$configPathWasExplicit -ComparePath $CompareConfigPath
+        if ($AsJson) { $comparison | ConvertTo-Json -Depth 5 }
+        elseif ($Compact) {
+            'valid={0}; sameSettings={1}; changed={2}; side={3}; context={4}' -f $comparison.valid,$comparison.sameSettings,($comparison.changedFields -join ','),$comparison.errorSide,$comparison.errorContext
+        } else { $comparison | Format-List }
+        return
+    }
     $check = Get-LauncherConfigCheck -Path $checkPath -Required:$configPathWasExplicit
     if ($AsJson) { $check | ConvertTo-Json -Depth 6 }
     elseif ($Compact) { 'valid={0}; source={1}; code={2}; context={3}' -f $check.valid,$check.source,$check.errorCode,$check.errorContext }
