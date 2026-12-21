@@ -125,6 +125,7 @@ function Get-LauncherErrorCode {
 
     if ([string]::IsNullOrWhiteSpace($Message)) { return $null }
     switch -Regex ($Message) {
+        '^DiscoveryMaxCandidates reached' { return 'discovery_limit_reached' }
         '^No verified local proxy listener found' { return 'proxy_not_found' }
         '^Proxy listener is not reachable|^Proxy listener validation failed' { return 'proxy_listener_invalid' }
         '^(Invalid|Unknown|Unsupported) launcher configuration|^Launcher configuration|^Configuration field' { return 'configuration_invalid' }
@@ -1435,7 +1436,9 @@ function Resolve-LocalProxy {
                 break
             }
         }
-        if (-not $result.Candidate) {
+        if ($result.CandidateLimitReached) {
+            $result.Error = 'DiscoveryMaxCandidates reached before a verified proxy was found. Select a source or increase the candidate limit.'
+        } elseif (-not $result.Candidate) {
             $result.Error = 'No verified local proxy listener found. Start Clash/v2rayN/Mihomo and retry, or pass -Proxy explicitly.'
         }
     }

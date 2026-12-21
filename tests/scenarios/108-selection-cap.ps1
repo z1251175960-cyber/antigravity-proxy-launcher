@@ -71,3 +71,10 @@ Scenario 'Exclude explicit endpoint validation from automatic selection counters
     Equal $s.Result.SelectionAttempts 0
     Equal $s.Ports @(14003)
 }
+
+Scenario 'Expose an actionable reason for a truncated unsuccessful search' {
+    $s = Select-TestProxy -Limit 1 -Total 3
+    Equal (Get-LauncherErrorCode $s.Result.Error) 'discovery_limit_reached'
+    Check ($s.Result.Error -match 'DiscoveryMaxCandidates')
+    Equal (Get-LauncherErrorCode (Select-TestProxy -Limit 4).Result.Error) 'proxy_not_found'
+}
