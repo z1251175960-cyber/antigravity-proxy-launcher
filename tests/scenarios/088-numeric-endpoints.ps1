@@ -35,3 +35,7 @@ Scenario 'Leave ordinary hostnames that start with numbers to the DNS checker' {
 Scenario 'Keep an explicit port with leading decimal zeroes on a valid address' {
     Equal (ConvertTo-ProxyEndpointDisplay (ConvertTo-ProxyUri '192.0.2.1:00080' -AllowRemote)) 'http://192.0.2.1:80'
 }
+
+Scenario 'Apply canonical spelling even for explicitly configured remote endpoints' {
+    Reject { ConvertTo-ProxyUri 'http://192.0.2.001:8080' -AllowRemote } 'Proxy URL.*decimal'
+}
