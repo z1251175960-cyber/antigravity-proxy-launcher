@@ -8035,3 +8035,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 179.0.9 - 2026-12-22
 
 - [Regression / portable-recipes](docs/RELEASE-179.0.9.md): Stop packaged diagnostics on an invalid selected profile before any network request.
+
+## 179.0.10 - 2026-12-22
+
+- [Regression / portable-recipes](docs/RELEASE-179.0.10.md): Resolve every PowerShell script path in the portable guide against its ZIP contents.

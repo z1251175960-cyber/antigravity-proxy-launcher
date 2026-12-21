@@ -76,3 +76,12 @@ Scenario 'Stop packaged diagnostics on an invalid selected profile before any ne
     Equal $r.errorContext 'missing_configuration'
     Equal $r.operation 'diagnose'
 }
+
+Scenario 'Resolve every PowerShell script path in the portable guide against its ZIP contents' {
+    $matchesInDoc = [regex]::Matches($guideText,'\.\\scripts\\([A-Za-z0-9.-]+\.ps1)')
+    Check ($matchesInDoc.Count -ge 10)
+    foreach ($link in $matchesInDoc) {
+        Check ([IO.File]::Exists((Join-Path $bundle $link.Value)))
+    }
+    Equal ([IO.Directory]::GetFiles($bundle,'*','AllDirectories')).Count 12
+}
