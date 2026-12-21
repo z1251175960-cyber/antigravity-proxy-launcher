@@ -49,3 +49,11 @@ Scenario 'Honor the smallest and largest allowed configuration values' {
     Equal $large.discoveryMaxCandidates 1024
     Equal $large.discoveryBudgetMilliseconds 120000
 }
+
+Scenario 'Show the file discovery settings in a launch plan without opening a listener' {
+    $null = Discovery-Profile '{"DiscoverySource":"Environment","DiscoveryMaxCandidates":8,"DiscoveryBudgetMilliseconds":400}'
+    $r = & $launch -ConfigPath $p -PlanOnly -AsJson | ConvertFrom-Json
+    Equal $r.discoverySource 'Environment'
+    Equal $r.discoveryMaxCandidates 8
+    Equal $r.discoveryBudgetMilliseconds 400
+}
