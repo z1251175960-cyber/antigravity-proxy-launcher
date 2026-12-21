@@ -4223,3 +4223,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 84.0.6 - 2026-12-22
 
 - [Regression / settings-grammar](docs/RELEASE-84.0.6.md): Reject single-quoted object names without disclosing their contents.
+
+## 84.0.7 - 2026-12-22
+
+- [Regression / settings-grammar](docs/RELEASE-84.0.7.md): Require one complete object and no trailing root value.

@@ -35,3 +35,9 @@ Scenario 'Reject single-quoted object names without disclosing their contents' {
     Reject { Load-Settings "{'private-fixture':'a'}" } 'malformed JSON'
     Equal (Load-Settings '{"Arguments":"it''s data"}').Arguments "it's data"
 }
+
+Scenario 'Require one complete object and no trailing root value' {
+    Reject { Load-Settings '{} {"Proxy":"private-fixture"}' } 'malformed JSON'
+    Reject { Load-Settings '{"Proxy":"Auto"]' } 'malformed JSON'
+    Equal (Load-Settings "`t{}`r`n").Proxy 'Auto'
+}
