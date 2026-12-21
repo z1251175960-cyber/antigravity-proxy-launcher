@@ -57,3 +57,9 @@ Scenario 'Avoid emitting source labels or default policy names as bypass tokens'
     Check ($value -match 'windows\.test')
     Check (($value -split ',') -notcontains 'Windows')
 }
+
+Scenario 'Allow a narrow scope to skip an oversized unused source completely' {
+    function Get-InheritedNoProxyValue { 'x'*32767 }
+    Equal (Get-ProcessNoProxyValue -NoProxySource All -AsSummary).withinLimit $false
+    Equal (Get-ProcessNoProxyValue -NoProxySource Windows -AsSummary).withinLimit $true
+}

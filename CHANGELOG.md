@@ -7267,3 +7267,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 160.0.7 - 2026-12-22
 
 - [Regression / bypass-sources](docs/RELEASE-160.0.7.md): Avoid emitting source labels or default policy names as bypass tokens.
+
+## 160.0.8 - 2026-12-22
+
+- [Regression / bypass-sources](docs/RELEASE-160.0.8.md): Allow a narrow scope to skip an oversized unused source completely.
