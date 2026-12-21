@@ -8099,3 +8099,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 181.0.5 - 2026-12-22
 
 - [Regression / delivery-integrity](docs/RELEASE-181.0.5.md): Include raw byte lengths even when a supplied digest remains constant.
+
+## 181.0.6 - 2026-12-22
+
+- [Regression / delivery-integrity](docs/RELEASE-181.0.6.md): Reject duplicate logical names before computing a portable summary.

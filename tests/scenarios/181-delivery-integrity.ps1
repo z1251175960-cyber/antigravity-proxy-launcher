@@ -52,3 +52,9 @@ Scenario 'Include raw byte lengths even when a supplied digest remains constant'
     $items[5].bytes++
     Check ((Get-PortableContentDigest $items) -cne $original)
 }
+
+Scenario 'Reject duplicate logical names before computing a portable summary' {
+    $items = @(Inventory)
+    $items[1].path = $items[0].path
+    Reject { Get-PortableContentDigest $items } 'Duplicate payload inventory'
+}
