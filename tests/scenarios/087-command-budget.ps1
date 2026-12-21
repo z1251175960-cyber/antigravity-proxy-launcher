@@ -39,3 +39,8 @@ Scenario 'Account for argument quoting and escaped trailing slashes' {
     $rendered = Join-WindowsCommandLineArguments @($data)
     Equal $rendered.Length ($data.Length + 3)
 }
+
+Scenario 'Reject embedded NULs before constructing the child environment' {
+    Reject { New-AntigravityStartInfo @base -ArgumentList @('private-fixture'+[char]0+'tail') } 'Arguments must not contain NUL'
+    Reject { New-AntigravityStartInfo @base -Arguments ("a" + [char]0 + "b") } 'Arguments must not contain NUL'
+}
