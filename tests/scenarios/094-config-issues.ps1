@@ -18,3 +18,8 @@ Scenario 'Distinguish a top-level array from malformed JSON' {
     [IO.File]::WriteAllText($path,'[{"Arguments":"private-fixture"}]')
     Assert-ConfigIssue 'expected_object'
 }
+
+Scenario 'Separate incomplete JSON from filesystem errors' {
+    [IO.File]::WriteAllText($path,'{"AppPath":"private-fixture"')
+    Assert-ConfigIssue 'invalid_json'
+}

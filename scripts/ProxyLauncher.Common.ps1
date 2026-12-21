@@ -150,6 +150,7 @@ function Get-LauncherConfigurationErrorContext {
     switch -Regex ($Message) {
         '^Launcher configuration must be a file' { return 'not_a_file' }
         '^Launcher configuration must be a JSON object' { return 'expected_object' }
+        '^Invalid launcher configuration: malformed JSON' { return 'invalid_json' }
         '^Launcher configuration not found' { return 'missing_configuration' }
         '^Invalid launcher configuration: duplicate field' { return 'duplicate_field' }
         '(?i)unknown launcher configuration field' { return 'unknown_field' }
