@@ -29,3 +29,9 @@ Scenario 'Leave no hidden staging files after a normal build' {
     $r = Build-Here 'fresh\ok.zip'
     Equal @([IO.Directory]::GetFiles((Join-Path $temp 'fresh'))) @((Join-Path $temp 'fresh\ok.zip'))
 }
+
+Scenario 'Keep a caller-supplied bracketed path literal in a JSON build' {
+    $r = & $builder -OutputPath (Join-Path $temp '[alpha]\release [1].ZIP') -AsJson | ConvertFrom-Json
+    Equal $r.name 'release [1].ZIP'
+    Equal $r.verified $true
+}
