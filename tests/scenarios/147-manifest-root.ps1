@@ -17,3 +17,8 @@ Scenario 'Resolve literal brackets and trim a normal CRLF version terminator' {
 Scenario 'Reject a nonexistent root rather than falling back to the current directory' {
     Reject { & $gen -Root (Join-Path $temp 'private-fixture') } 'Cannot open manifest root'
 }
+
+Scenario 'Reject a file masquerading as the source root' {
+    Set-TestVersion '1.2.3'
+    Reject { & $gen -Root $versionFile } 'manifest root directory'
+}
