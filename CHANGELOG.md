@@ -6223,3 +6223,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 134.0.6 - 2026-12-22
 
 - [Regression / shortcut-directory](docs/RELEASE-134.0.6.md): Reject empty visible basenames and overlong Windows leaf names.
+
+## 134.0.7 - 2026-12-22
+
+- [Regression / shortcut-directory](docs/RELEASE-134.0.7.md): Keep Windows separators and drive syntax out of the shortcut name.

@@ -40,3 +40,7 @@ Scenario 'Reject empty visible basenames and overlong Windows leaf names' {
     foreach ($v in '...lnk',' . .lnk',(('x'*252)+'.lnk')) { Reject { Get-DesktopShortcutPath $v $folder } 'ShortcutName' }
     Equal ([IO.Path]::GetFileName((Get-DesktopShortcutPath 'COM10.LNK' $folder))) 'COM10.LNK'
 }
+
+Scenario 'Keep Windows separators and drive syntax out of the shortcut name' {
+    foreach ($bad in 'D:other.lnk','.\nested.lnk','Dir/a.lnk','..\.lnk','other.lnk:payload.lnk') { Reject { Get-DesktopShortcutPath $bad $folder } 'ShortcutName' }
+}
