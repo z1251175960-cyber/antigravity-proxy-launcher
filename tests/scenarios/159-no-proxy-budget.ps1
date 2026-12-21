@@ -67,3 +67,11 @@ Scenario 'Stop process preparation without editing the parent when the merged ru
     Reject { New-AntigravityStartInfo -AppPath 'D:\Antigravity.exe' -ProxyUrl 'http://localhost:8080' } '^Merged NO_PROXY'
     Equal ([Environment]::GetEnvironmentVariable('NO_PROXY','Process')) $before
 }
+
+Scenario 'Apply the cap after deduplication rather than to the sum of registry fragments' {
+    function Get-WindowsProxyBypassValue { @('repeated.test') * 2600 }
+    $r = Get-ProcessNoProxyValue -AsSummary
+    Equal $r.windowsCount 1
+    Equal $r.withinLimit $true
+    Equal $r.valueUnits (Get-ProcessNoProxyValue).Length
+}

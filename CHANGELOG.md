@@ -7235,3 +7235,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 159.0.9 - 2026-12-22
 
 - [Regression / no-proxy-budget](docs/RELEASE-159.0.9.md): Stop process preparation without editing the parent when the merged rules are over budget.
+
+## 159.0.10 - 2026-12-22
+
+- [Regression / no-proxy-budget](docs/RELEASE-159.0.10.md): Apply the cap after deduplication rather than to the sum of registry fragments.
