@@ -7915,3 +7915,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 176.0.9 - 2026-12-22
 
 - [Regression / scenario-index](docs/RELEASE-176.0.9.md): Catch drift between a release note and the scenario name it documents.
+
+## 176.0.10 - 2026-12-22
+
+- [Regression / scenario-index](docs/RELEASE-176.0.10.md): Audit the real source tree through the current version rather than a fixed count.

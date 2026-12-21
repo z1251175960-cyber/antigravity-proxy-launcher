@@ -78,3 +78,11 @@ Scenario 'Catch drift between a release note and the scenario name it documents'
     Edit-IndexFile (Join-Path $d 'docs\RELEASE-82.0.2.md') 'second.' 'wrong.'
     Reject { & $check -Root $d } 'Inconsistent scenario'
 }
+
+Scenario 'Audit the real source tree through the current version rather than a fixed count' {
+    $r = & $check -Root $root
+    $v = [version](Get-LauncherVersion $root)
+    Equal $r.cases ((($v.Major-82)*10)+$v.Build)
+    Equal $r.groups ($v.Major-81)
+    Equal $r.releaseNotes $r.cases
+}
