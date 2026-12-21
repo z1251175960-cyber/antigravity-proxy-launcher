@@ -9,3 +9,8 @@ Scenario 'Disallow padded octets for the configured target' {
     Reject { ConvertTo-ProxyProbeTarget '192.000.2.5:8000' } '^ProxyProbeTarget'
     Reject { ConvertTo-ProxyProbeTarget '192.0.2.07:80' } '^ProxyProbeTarget'
 }
+
+Scenario 'Check the numeric range of the last component' {
+    Reject { ConvertTo-ProxyProbeTarget '192.0.2.256:999' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget '192.0.2.1000:999' } '^ProxyProbeTarget'
+}
