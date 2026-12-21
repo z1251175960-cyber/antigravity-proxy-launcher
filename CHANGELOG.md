@@ -5831,3 +5831,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 124.0.8 - 2026-12-22
 
 - [Regression / route-verdict](docs/RELEASE-124.0.8.md): Avoid diagnosing a policy block from a failed direct exchange alone.
+
+## 124.0.9 - 2026-12-22
+
+- [Regression / route-verdict](docs/RELEASE-124.0.9.md): Keep an explicit proxy failure visible when the direct path works.

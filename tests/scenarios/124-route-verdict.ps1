@@ -53,3 +53,7 @@ Scenario 'Call both routes failed only when both were actually attempted' {
 Scenario 'Avoid diagnosing a policy block from a failed direct exchange alone' {
     Compare-Routes failed reachable direct_failed_proxy_reachable
 }
+
+Scenario 'Keep an explicit proxy failure visible when the direct path works' {
+    Compare-Routes reachable failed direct_reachable_proxy_failed
+}
