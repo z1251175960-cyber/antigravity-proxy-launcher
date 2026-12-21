@@ -5795,3 +5795,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 123.0.9 - 2026-12-22
 
 - [Change / curl-results](docs/RELEASE-123.0.9.md): Explain proxy negotiation failures without including curl stderr.
+
+## 123.0.10 - 2026-12-22
+
+- [Regression / curl-results](docs/RELEASE-123.0.10.md): Keep an unknown curl exit code numeric while retaining a stable category.

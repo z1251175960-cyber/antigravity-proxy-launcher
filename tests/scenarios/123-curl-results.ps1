@@ -60,3 +60,11 @@ Scenario 'Report failed send and receive operations separately' {
 Scenario 'Explain proxy negotiation failures without including curl stderr' {
     Check-Curl 97 'proxy_handshake_failed'
 }
+
+Scenario 'Keep an unknown curl exit code numeric while retaining a stable category' {
+    $r = New-DiagnosticEndpointResult direct 'private-fixture' 987
+    Equal $r.code 'curl_failure'
+    Equal $r.curlExitCode 987
+    Equal $r.httpStatus ''
+    Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+}
