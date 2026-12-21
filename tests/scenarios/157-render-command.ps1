@@ -50,3 +50,8 @@ Scenario 'Stop oversized list payloads before attempting Windows quoting' {
     function Join-WindowsCommandLineArguments { throw 'unexpected renderer' }
     Reject { New-LauncherCommandPlan @base -ArgumentList @(('a'*18000), ('b'*18000)) } 'Arguments must fit'
 }
+
+Scenario 'Reject excessive argument counts without allocating a rendered command' {
+    function Get-LauncherArgumentPlan { throw 'unexpected preview' }
+    Reject { New-LauncherCommandPlan @base -ArgumentList (@('')*16385) } 'Arguments must fit'
+}
