@@ -8107,3 +8107,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 181.0.7 - 2026-12-22
 
 - [Regression / delivery-integrity](docs/RELEASE-181.0.7.md): Require exact relative casing for every source mapping.
+
+## 181.0.8 - 2026-12-22
+
+- [Regression / delivery-integrity](docs/RELEASE-181.0.8.md): Allow either case for SHA hex but reject truncated or invalid input digests.

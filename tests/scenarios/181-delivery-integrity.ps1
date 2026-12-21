@@ -64,3 +64,12 @@ Scenario 'Require exact relative casing for every source mapping' {
     $items[2].path = 'version'
     Reject { Get-PortableContentDigest $items -FromSource } 'Missing portable inventory entry: VERSION'
 }
+
+Scenario 'Allow either case for SHA hex but reject truncated or invalid input digests' {
+    $items = @(Inventory)
+    $original = Get-PortableContentDigest $items
+    $items[4].sha256 = 'A'*64
+    Equal (Get-PortableContentDigest $items) $original
+    $items[4].sha256 = 'A'*63
+    Reject { Get-PortableContentDigest $items } 'Invalid portable content hash'
+}
