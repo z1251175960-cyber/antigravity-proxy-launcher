@@ -32,3 +32,9 @@ Scenario 'Keep explicit Chromium settings independent of environment inheritance
     Check ($s.EnvironmentVariables['NO_PROXY'] -notmatch 'office\.test')
     Equal $s.EnvironmentVariables['HTTP_PROXY'] $base.ProxyUrl
 }
+
+Scenario 'Expose the inheritance choice in a no-network launch preview' {
+    $r = & $startTool -PlanOnly -NoConfig -NoProxySource Windows -AsJson | ConvertFrom-Json
+    Equal $r.noProxySource 'Windows'
+    Equal $r.networkChecked $false
+}

@@ -7295,3 +7295,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 161.0.4 - 2026-12-22
 
 - [Regression / inheritance-cli](docs/RELEASE-161.0.4.md): Keep explicit Chromium settings independent of environment inheritance.
+
+## 161.0.5 - 2026-12-22
+
+- [Regression / inheritance-cli](docs/RELEASE-161.0.5.md): Expose the inheritance choice in a no-network launch preview.
