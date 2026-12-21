@@ -6407,3 +6407,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 139.0.2 - 2026-12-22
 
 - [Regression / shortcut-archive](docs/RELEASE-139.0.2.md): Preview an archive path without moving the owned shortcut.
+
+## 139.0.3 - 2026-12-22
+
+- [Regression / shortcut-archive](docs/RELEASE-139.0.3.md): Never overwrite an earlier backup during removal.

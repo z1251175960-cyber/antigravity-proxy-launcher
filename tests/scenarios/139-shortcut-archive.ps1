@@ -29,3 +29,12 @@ Scenario 'Preview an archive path without moving the owned shortcut' {
     Equal $r.archivePath ($p+'.bak')
     Check ([IO.File]::Exists($p) -and -not [IO.File]::Exists($r.archivePath))
 }
+
+Scenario 'Never overwrite an earlier backup during removal' {
+    $p = Own-Link prior.lnk
+    [IO.File]::WriteAllText(($p+'.bak'),'prior')
+    $r = Archive-Link prior.lnk
+    Equal $r.archivePath ($p+'.bak.1')
+    Equal $r.backups @(($p+'.bak'),($p+'.bak.1'))
+    Equal ([IO.File]::ReadAllText($p+'.bak')) 'prior'
+}
