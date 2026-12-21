@@ -5931,3 +5931,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 127.0.3 - 2026-12-22
 
 - [Regression / diagnostic-request](docs/RELEASE-127.0.3.md): Pass an actual empty proxy argument for a direct request.
+
+## 127.0.4 - 2026-12-22
+
+- [Regression / diagnostic-request](docs/RELEASE-127.0.4.md): Clear inherited bypass rules for an explicit IPv6 proxy.
