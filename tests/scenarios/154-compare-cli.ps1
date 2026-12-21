@@ -59,3 +59,11 @@ Scenario 'Do not turn an explicitly empty comparison path into a one-file check'
     Equal $r.errorSide 'comparison'
     Equal $r.resultType 'configuration_comparison'
 }
+
+Scenario 'Confirm shareable comparison reveals no private settings or paths' {
+    $f = Join-Path $temp 'private-fixture.json'
+    [IO.File]::WriteAllText($f,'{"ArgumentList":["private-fixture"],"Proxy":"127.0.0.1:54321"}')
+    $raw = & $tool -ConfigOnly -NoConfig -CompareConfigPath $f -Shareable
+    Check ($raw -notmatch 'private-fixture|54321|127\.0\.0\.1')
+    Equal ($raw | ConvertFrom-Json).changedFields @('Proxy','ArgumentList')
+}
