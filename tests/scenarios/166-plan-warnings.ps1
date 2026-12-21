@@ -39,3 +39,9 @@ Scenario 'Warn when the CLI disables the file Chromium list' {
     $r = Review-Plan '{"ChromiumBypassList":"private-fixture"}' @{NoChromiumProxy=$true}
     Equal $r.warningCodes @('inactive_bypass_list')
 }
+
+Scenario 'Detect a file rule displaced by an explicit argument before the terminator' {
+    $r = Review-Plan '{"ChromiumBypassList":"localhost"}' @{ArgumentsJson='["--proxy-bypass-list=private-fixture","--"]'}
+    Equal $r.warningCodes @('file_bypass_overridden')
+    Equal $r.arguments.injectBypass $false
+}
