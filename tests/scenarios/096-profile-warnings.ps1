@@ -28,3 +28,7 @@ Scenario 'Report a competing PAC switch without returning its contents' {
 Scenario 'Detect an explicit proxy auto detection option ahead of the delimiter' {
     Assert-Warnings '{"ArgumentList":["--proxy-auto-detect","--","--no-proxy-server"]}' @('auto_detect_switch')
 }
+
+Scenario 'Identify an unused remote permission when automatic discovery is selected' {
+    Assert-Warnings '{"AllowRemoteProxy":true}' @('remote_permission_unused')
+}

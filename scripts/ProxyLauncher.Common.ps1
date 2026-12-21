@@ -438,6 +438,7 @@ function Get-LauncherConfigCheck {
         if ($result.arguments.directMode) { $result.warningCodes += 'direct_mode_switch' }
         if ($result.arguments.hasPac) { $result.warningCodes += 'pac_switch' }
         if ($result.arguments.autoDetect) { $result.warningCodes += 'auto_detect_switch' }
+        if ($cfg.AllowRemoteProxy -and ($result.proxySelection -eq 'auto' -or (Test-IsLocalProxyHost $endpoint.Host))) { $result.warningCodes += 'remote_permission_unused' }
         $result.valid = $true
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message

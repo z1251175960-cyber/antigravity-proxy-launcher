@@ -4699,3 +4699,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 96.0.5 - 2026-12-22
 
 - [Change / profile-warnings](docs/RELEASE-96.0.5.md): Detect an explicit proxy auto detection option ahead of the delimiter.
+
+## 96.0.6 - 2026-12-22
+
+- [Change / profile-warnings](docs/RELEASE-96.0.6.md): Identify an unused remote permission when automatic discovery is selected.
