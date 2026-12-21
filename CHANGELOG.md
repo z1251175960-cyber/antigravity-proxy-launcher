@@ -5859,3 +5859,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 125.0.5 - 2026-12-22
 
 - [Regression / diagnostic-routes](docs/RELEASE-125.0.5.md): Use a canonical route label regardless of argument casing.
+
+## 125.0.6 - 2026-12-22
+
+- [Regression / diagnostic-routes](docs/RELEASE-125.0.6.md): Prove the direct-only path makes no handshake or proxy request.

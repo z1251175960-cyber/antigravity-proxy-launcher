@@ -50,3 +50,12 @@ Scenario 'Use a canonical route label regardless of argument casing' {
     Equal $r.route 'proxy'
     Equal @($r.endpointResults.label) @('direct','proxy')
 }
+
+Scenario 'Prove the direct-only path makes no handshake or proxy request' {
+    $s = Measure-Routes Direct
+    Equal $s.Direct 1
+    Equal $s.Proxy 0
+    Equal $s.Data.selectedProxy $null
+    Equal $s.Data.proxyDiscoveryError $null
+    Equal $s.Data.endpointResults[1].code 'not_requested'
+}
