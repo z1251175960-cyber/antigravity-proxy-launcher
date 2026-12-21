@@ -70,3 +70,12 @@ Scenario 'Identify the child environment setting behind a wildcard bypass' {
     Equal $r.warningDetails[0].code 'additional_bypass_all'
     Check ($r.warningDetails[0].hint.Contains('AdditionalNoProxy'))
 }
+
+Scenario 'Return aligned hints for combined warnings and an empty list on invalid input' {
+    $r = Advice '{"Arguments":"--no-proxy-server --proxy-auto-detect","AdditionalNoProxy":"*"}'
+    Equal @($r.warningDetails | ForEach-Object { $_.code }) $r.warningCodes
+    Equal $r.warningDetails.Count 3
+    Equal (Advice '{}').warningDetails @()
+    Equal (Advice '{"private-fixture":true}').warningDetails @()
+    Check ((Get-LauncherWarningAdvice 'private-fixture') -notmatch 'private-fixture')
+}

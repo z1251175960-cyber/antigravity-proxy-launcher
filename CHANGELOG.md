@@ -7075,3 +7075,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 155.0.9 - 2026-12-22
 
 - [Change / warning-advice](docs/RELEASE-155.0.9.md): Identify the child environment setting behind a wildcard bypass.
+
+## 155.0.10 - 2026-12-22
+
+- [Regression / warning-advice](docs/RELEASE-155.0.10.md): Return aligned hints for combined warnings and an empty list on invalid input.
