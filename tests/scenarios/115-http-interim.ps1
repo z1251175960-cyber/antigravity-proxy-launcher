@@ -38,3 +38,9 @@ Scenario 'Reject an informational-only stream before it can be mistaken for a fi
     Reject { Parse-Heads $early } 'Incomplete'
     Reject { Parse-Heads ($early+'HTTP/1.') } 'Incomplete'
 }
+
+Scenario 'Apply the header limit to all interim and final bytes together' {
+    $wire = $early+$ok
+    Equal (Parse-Heads $wire $wire.Length).StatusCode 200
+    Reject { Parse-Heads $wire ($wire.Length-1) } 'oversized'
+}

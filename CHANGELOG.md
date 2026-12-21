@@ -5459,3 +5459,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 115.0.5 - 2026-12-22
 
 - [Regression / http-interim](docs/RELEASE-115.0.5.md): Reject an informational-only stream before it can be mistaken for a final response.
+
+## 115.0.6 - 2026-12-22
+
+- [Regression / http-interim](docs/RELEASE-115.0.6.md): Apply the header limit to all interim and final bytes together.
