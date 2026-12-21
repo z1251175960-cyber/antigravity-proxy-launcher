@@ -5555,3 +5555,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 117.0.9 - 2026-12-22
 
 - [Regression / socks-method](docs/RELEASE-117.0.9.md): Require a complete two-byte pair when interpreting a method selection.
+
+## 117.0.10 - 2026-12-22
+
+- [Regression / socks-method](docs/RELEASE-117.0.10.md): Cover the entire SOCKS method range without network or credentials.

@@ -51,3 +51,16 @@ Scenario 'Require a complete two-byte pair when interpreting a method selection'
     Equal (Get-Socks5MethodResult @(5,0,0)) 'incomplete'
     Equal (Get-Socks5MethodResult @(0,0)) 'wrong_version'
 }
+
+Scenario 'Cover the entire SOCKS method range without network or credentials' {
+    $totals = @{}
+    foreach ($n in 0..255) {
+        $key = Get-Socks5MethodResult @(5,$n)
+        if (-not $totals.ContainsKey($key)) { $totals[$key] = 0 }
+        $totals[$key]++
+    }
+    Equal $totals.Count 5
+    Equal $totals['no_auth'] 1
+    Equal $totals['no_acceptable_method'] 1
+    Equal $totals['method_not_offered'] 252
+}
