@@ -59,3 +59,14 @@ Scenario 'Use one monotonic elapsed time when response delivery exceeds the prob
         Check ($r.ProbeElapsedMilliseconds -ge 120 -and $r.ProbeElapsedMilliseconds -lt 1200)
     } finally { Stop-LoopbackFixture $f }
 }
+
+Scenario 'Preserve only counts for a successful header section containing private metadata' {
+    $wire = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 200 OK`r`nX-App: private-fixture`r`n`r`n")
+    $f = Start-LoopbackFixture -Reply $wire
+    try {
+        $r = Test-ProxyProtocol $f.Candidate
+        Equal $r.HttpHeaderCount 1
+        Equal $r.HttpHeadBytes $wire.Length
+        Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+    } finally { Stop-LoopbackFixture $f }
+}

@@ -748,6 +748,8 @@ function Test-ProxyProtocol {
     $scheme = $Candidate.Uri.Scheme
     $result = [pscustomobject]@{
         Ok = $false; Protocol = $scheme; TransportScheme = $scheme
+        HttpHeaderCount = $null
+        HttpHeadBytes = $null
         InformationalCount = 0
         SocksMethodResult = $null
         ProbeTimeoutMilliseconds = $TimeoutMilliseconds
@@ -805,6 +807,8 @@ function Test-ProxyProtocol {
         if ($head) {
             $result.StatusCode = $head.StatusCode
             $result.InformationalCount = $head.InformationalCount
+            $result.HttpHeaderCount = $head.HeaderCount
+            $result.HttpHeadBytes = $head.HeadBytes
         }
         # RFC 9110 section 9.3.6: any 2xx CONNECT response establishes a tunnel.
         if ($result.StatusCode -ge 200 -and $result.StatusCode -lt 300) {
