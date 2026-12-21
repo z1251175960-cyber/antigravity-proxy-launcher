@@ -66,3 +66,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 141 | [shareable-status](RELEASE-141.0.1.md) | Create a minimal status report for support requests | [tests](../tests/scenarios/141-shareable-status.ps1) |
 | 142 | [package-map](RELEASE-142.0.1.md) | Share explicit portable file mappings between packaging and verification | [tests](../tests/scenarios/142-package-map.ps1) |
 | 143 | [zip-inventory](RELEASE-143.0.1.md) | Validate the portable ZIP directory without extraction | [tests](../tests/scenarios/143-zip-inventory.ps1) |
+| 144 | [zip-content](RELEASE-144.0.1.md) | Check bounded decompression against the source payload | [tests](../tests/scenarios/144-zip-content.ps1) |

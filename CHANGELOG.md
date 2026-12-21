@@ -6599,3 +6599,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 143.0.10 - 2026-12-22
 
 - [Regression / zip-inventory](docs/RELEASE-143.0.10.md): Read the real package directory without extracting or executing any member.
+
+## 144.0.1 - 2026-12-22
+
+- [Change / zip-content](docs/RELEASE-144.0.1.md): Check bounded decompression against the source payload. Preserve a one-byte array and leave its stream open for the caller.

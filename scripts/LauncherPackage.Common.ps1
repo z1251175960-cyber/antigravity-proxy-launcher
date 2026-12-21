@@ -56,3 +56,44 @@ function Get-LauncherArchiveIndex {
     if ($byName.Count -ne $map.Count) { throw 'Incomplete portable ZIP inventory.' }
     return $byName
 }
+
+# Read at most the declared length plus a single end-of-stream probe.
+# ZIP lengths are input, not an allocation policy. Caller owns the stream.
+function Read-LauncherMember {
+    param([IO.Stream]$Stream, [long]$Length)
+    if ($Length -le 0 -or $Length -gt 2MB) { throw 'Invalid member size.' }
+    $buffer = [byte[]]::new([int]$Length)
+    $offset = 0
+    while ($offset -lt $Length) {
+        $count = $Stream.Read($buffer, $offset, ($Length - $offset))
+        if (-not $count) { throw 'Truncated member.' }
+        $offset += $count
+    }
+    if ($Stream.ReadByte() -ne -1) { throw 'Member exceeded its declared length.' }
+    return ,$buffer
+}
+
+function Get-LauncherMemberHash {
+    param([IO.Stream]$Stream, [long]$Length)
+    $bytes = Read-LauncherMember $Stream $Length
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-', '').ToLowerInvariant() }
+    finally { $sha.Dispose() }
+}
+
+function Compare-LauncherMembers {
+    param([string]$Root, $Index)
+    foreach ($name in (Get-LauncherPackageMap).psbase.Keys) {
+        $file = Get-LauncherPayloadFile $Root $name
+        $entry = $Index[$name]
+        if ($entry.Length -ne $file.Length) { throw "Portable entry size mismatch: $name" }
+        $stream = $file.OpenRead()
+        try { $expected = Get-LauncherMemberHash $stream $file.Length }
+        finally { $stream.Dispose() }
+        $stream = $entry.Open()
+        try { $actual = Get-LauncherMemberHash $stream $entry.Length }
+        finally { $stream.Dispose() }
+        if ($expected -cne $actual) { throw "Portable entry content mismatch: $name" }
+        [pscustomobject]@{ path=$name; bytes=$entry.Length; sha256=$actual }
+    }
+}
