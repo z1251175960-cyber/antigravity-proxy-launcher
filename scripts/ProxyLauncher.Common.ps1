@@ -413,6 +413,7 @@ function Get-LauncherConfigCheck {
         valid = $false
         source = 'unavailable'
         suppliedFields = @()
+        warningCodes = @()
         arguments = $null
         proxySelection = $null
         proxyTransportScheme = $null
@@ -432,6 +433,7 @@ function Get-LauncherConfigCheck {
             $result.proxyTransportScheme = $endpoint.Scheme
         }
         $result.arguments = Get-LauncherArgumentPlan -Arguments $cfg.Arguments -ArgumentList $cfg.ArgumentList -UseChromiumProxy $cfg.UseChromiumProxy
+        if ($result.arguments.serverSwitches -gt 1) { $result.warningCodes += 'multiple_server_switches' }
         $result.valid = $true
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message

@@ -1,0 +1,14 @@
+# Identify conflicting and ineffective profile options
+
+function Assert-Warnings([string]$Json,[string[]]$Expected) {
+    $path = Join-Path $temp 'warnings.json'
+    [IO.File]::WriteAllText($path,$Json)
+    $r = Get-LauncherConfigCheck -Path $path -Required
+    Equal $r.valid $true
+    Equal $r.warningCodes $Expected
+    Check (($r | ConvertTo-Json -Depth 5) -notmatch 'private-fixture')
+}
+
+Scenario 'Flag repeated Chromium server assignments only once' {
+    Assert-Warnings '{"ArgumentList":["--proxy-server=private-fixture","--proxy-server=private-fixture","--proxy-server=private-fixture"]}' @('multiple_server_switches')
+}

@@ -4679,3 +4679,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 95.0.10 - 2026-12-22
 
 - [Regression / argument-preview](docs/RELEASE-95.0.10.md): Block ambiguous previews and withhold partial plans for invalid files.
+
+## 96.0.1 - 2026-12-22
+
+- [Change / profile-warnings](docs/RELEASE-96.0.1.md): Identify conflicting and ineffective profile options. Flag repeated Chromium server assignments only once.

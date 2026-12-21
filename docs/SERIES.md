@@ -18,3 +18,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 93 | [offline-check](RELEASE-93.0.1.md) | Inspect a profile without discovery, process queries or network traffic | [tests](../tests/scenarios/093-offline-check.ps1) |
 | 94 | [config-issues](RELEASE-94.0.1.md) | Classify file, parsing and field problems in offline status | [tests](../tests/scenarios/094-config-issues.ps1) |
 | 95 | [argument-preview](RELEASE-95.0.1.md) | Show which Chromium settings would be injected without printing argv | [tests](../tests/scenarios/095-argument-preview.ps1) |
+| 96 | [profile-warnings](RELEASE-96.0.1.md) | Identify conflicting and ineffective profile options | [tests](../tests/scenarios/096-profile-warnings.ps1) |
