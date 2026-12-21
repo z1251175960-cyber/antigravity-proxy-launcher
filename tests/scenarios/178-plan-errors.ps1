@@ -56,3 +56,9 @@ Scenario 'Return the same configured size from both profile and launch previews'
     Equal $r.commandUnitsLowerBound $preview.commandUnitsLowerBound
     Equal $r.arguments.count 3
 }
+
+Scenario 'Explain a bad executable shape without showing the supplied name' {
+    $r = Failed-Plan @{AppPath='private-fixture.exe'}
+    Equal $r.errorContext 'app_path'
+    Check ($r.hint -match 'Antigravity\.exe')
+}
