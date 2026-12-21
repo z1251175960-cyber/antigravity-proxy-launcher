@@ -1,0 +1,16 @@
+# Return structured input errors from the JSON diagnostic command
+
+$cmd = Join-Path $root 'scripts\diagnose.ps1'
+function Check-InputError($Raw,[int]$ExitStatus,[string]$Code) {
+    $r = $Raw | ConvertFrom-Json
+    Equal $ExitStatus 1
+    Equal $r.resultType 'error'
+    Equal $r.operation 'diagnose'
+    Equal $r.errorCode $Code
+    Check ("$Raw" -notmatch 'private-fixture|StackTrace|\.ps1:')
+}
+
+Scenario 'Return parseable endpoint errors instead of a stack trace on JSON requests' {
+    $raw = & $cmd -AsJson -Route Proxy -Proxy invalid -EndpointUrl 'http://private-fixture.test/'
+    Check-InputError $raw $LASTEXITCODE 'endpoint_invalid'
+}

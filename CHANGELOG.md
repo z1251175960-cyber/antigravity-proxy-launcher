@@ -6079,3 +6079,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 130.0.10 - 2026-12-22
 
 - [Regression / shareable-diagnostic](docs/RELEASE-130.0.10.md): Verify a real failed TLS request remains useful without disclosing the local endpoint.
+
+## 131.0.1 - 2026-12-22
+
+- [Change / diagnostic-errors](docs/RELEASE-131.0.1.md): Return structured input errors from the JSON diagnostic command. Return parseable endpoint errors instead of a stack trace on JSON requests.

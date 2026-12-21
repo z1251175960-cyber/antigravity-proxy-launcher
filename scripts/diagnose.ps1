@@ -36,12 +36,30 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ProxyDiagnostics.ps1')
 
 if ($Shareable) { $AsJson = $true; $SkipProcessCheck = $true }
-$endpoint = ConvertTo-DiagnosticEndpoint $EndpointUrl
-if ($RequestTimeoutSeconds -lt 1 -or $RequestTimeoutSeconds -gt 60) {
-    throw 'RequestTimeoutSeconds must be between 1 and 60.'
+try {
+    $endpoint = ConvertTo-DiagnosticEndpoint $EndpointUrl
+    if ($RequestTimeoutSeconds -lt 1 -or $RequestTimeoutSeconds -gt 60) {
+        throw 'RequestTimeoutSeconds must be between 1 and 60.'
+    }
+    $ProxyTimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $ProxyTimeoutMilliseconds
+} catch {
+    if (-not $AsJson) { throw }
+    $code = 'diagnostic_input_invalid'
+    $message = 'Invalid diagnostic input.'
+    switch -Regex ($_.Exception.Message) {
+        '^EndpointUrl' { $code = 'endpoint_invalid'; $message = 'EndpointUrl must be a valid HTTPS URL without credentials.' }
+        '^RequestTimeoutSeconds' { $code = 'request_timeout_invalid'; $message = 'RequestTimeoutSeconds must be between 1 and 60.' }
+        '^(Proxy)?TimeoutMilliseconds' { $code = 'timeout_invalid'; $message = 'ProxyTimeoutMilliseconds must be between 100 and 10000.' }
+    }
+    [pscustomobject]@{
+        resultSchemaVersion = 1
+        resultType = 'error'
+        operation = 'diagnose'
+        errorCode = $code
+        message = $message
+    } | ConvertTo-Json
+    exit 1
 }
-$ProxyTimeoutMilliseconds = Assert-ProxyTimeoutMilliseconds -TimeoutMilliseconds $ProxyTimeoutMilliseconds
-
 $selected = $null
 $proxyDiscoveryError = $null
 $probeTarget = $null
