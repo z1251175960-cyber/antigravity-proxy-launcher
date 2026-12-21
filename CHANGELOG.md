@@ -6439,3 +6439,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 139.0.10 - 2026-12-22
 
 - [Regression / shortcut-archive](docs/RELEASE-139.0.10.md): Handle a literal shortcut with bracket characters during archive and listing.
+
+## 140.0.1 - 2026-12-22
+
+- [Change / startup-observation](docs/RELEASE-140.0.1.md): Use the launched process handle and a monotonic startup deadline. Observe the original process without reacquiring it by name or PID.

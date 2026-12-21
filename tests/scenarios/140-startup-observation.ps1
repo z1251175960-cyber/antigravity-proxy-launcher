@@ -1,0 +1,22 @@
+# Use the launched process handle and a monotonic startup deadline
+
+function Fake-Process([int]$VisibleOn=1,[int]$ExitOn=0) {
+    $p = [pscustomobject]@{
+        Id=199; HasExited=$false; ExitCode=4; MainWindowHandle=[IntPtr]::Zero
+        Seen=0; VisibleOn=$VisibleOn; ExitOn=$ExitOn
+    }
+    $p | Add-Member ScriptMethod Refresh {
+        $this.Seen++
+        if ($this.Seen -eq $this.VisibleOn) { $this.MainWindowHandle = [IntPtr]::new(1) }
+        if ($this.Seen -eq $this.ExitOn) { $this.HasExited = $true }
+    }
+    $p
+}
+
+Scenario 'Observe the original process without reacquiring it by name or PID' {
+    function Get-Process { throw 'unexpected lookup' }
+    $r = Wait-AntigravityStartup (Fake-Process)
+    Equal $r.processId 199
+    Equal $r.windowCheck 'visible'
+    Equal $r.observations 1
+}

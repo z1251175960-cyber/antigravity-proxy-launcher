@@ -2107,6 +2107,40 @@ function New-AntigravityStartInfo {
     return $psi
 }
 
+function Wait-AntigravityStartup {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)]$Started, [ValidateRange(1,300)] [int]$TimeoutSeconds = 20, [switch]$SkipWindowCheck)
+
+    # Inspect the process handle we launched, not another process with the
+    # same name or a recycled PID. Wall clock corrections must not reset the wait.
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    $limit = $TimeoutSeconds * 1000
+    $observations = 0
+    do {
+        $observations++
+        try {
+            $Started.Refresh()
+            $processId = $Started.Id
+            $exited = $Started.HasExited
+            if ($exited) { $exitCode = $Started.ExitCode }
+            $window = -not $exited -and -not $SkipWindowCheck -and $Started.MainWindowHandle -ne [IntPtr]::Zero
+        } catch { throw 'Antigravity startup observation failed.' }
+        if ($exited) { throw "Antigravity exited during startup (PID $processId, code $exitCode)." }
+        if ($SkipWindowCheck -or $window) {
+            return [pscustomobject]@{
+                processId = $processId
+                windowCheck = if ($SkipWindowCheck) { 'skipped' } else { 'visible' }
+                observations = $observations
+                elapsedMilliseconds = [int]$clock.ElapsedMilliseconds
+            }
+        }
+        $remaining = $limit - $clock.ElapsedMilliseconds
+        if ($remaining -le 0) { break }
+        Start-Sleep -Milliseconds ([int][Math]::Min([long]250,$remaining))
+    } while ($clock.ElapsedMilliseconds -lt $limit)
+    throw "Antigravity did not create a visible window within $TimeoutSeconds seconds (PID $processId)."
+}
+
 function Start-AntigravityWithProxy {
     [CmdletBinding()]
     param(

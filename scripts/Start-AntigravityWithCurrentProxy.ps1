@@ -112,29 +112,12 @@ if ($ValidateOnly) {
 
 $started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$useChromiumProxy -AdditionalNoProxy $AdditionalNoProxy
 try {
-    $startedId = $started.Id
-    $deadline = [DateTime]::UtcNow.AddSeconds($StartupTimeoutSeconds)
-    $window = $null
-    while ([DateTime]::UtcNow -lt $deadline) {
-        $started.Refresh()
-        if ($started.HasExited) {
-            throw "Antigravity exited during startup (PID $startedId, code $($started.ExitCode))."
-        }
-        if (-not $SkipWindowCheck) {
-            $window = Get-Process -Id $startedId -ErrorAction SilentlyContinue |
-                Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
-            if ($window) { break }
-        } else {
-            break
-        }
-        Start-Sleep -Milliseconds 250
-    }
-    if (-not $SkipWindowCheck -and -not $window) {
-        throw "Antigravity did not create a visible window within $StartupTimeoutSeconds seconds (PID $startedId)."
-    }
+    $observation = Wait-AntigravityStartup -Started $started -TimeoutSeconds $StartupTimeoutSeconds -SkipWindowCheck:$SkipWindowCheck
+    $startedId = $observation.processId
     if ($AsJson) {
         $validationOutput.validateOnly = $false
         $validationOutput.pid = $startedId
+        $validationOutput.startup = $observation
         $validationOutput | ConvertTo-Json -Depth 4
     } else {
         Write-Output "ANTIGRAVITY_PID=$startedId; PROCESS_ONLY_PROXY=$proxyUrl"

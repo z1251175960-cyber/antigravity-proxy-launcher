@@ -62,3 +62,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 137 | [shortcut-identity](RELEASE-137.0.1.md) | Explain shortcut ownership without exposing command lines | [tests](../tests/scenarios/137-shortcut-identity.ps1) |
 | 138 | [staged-shortcut](RELEASE-138.0.1.md) | Verify a staged Windows shortcut before publishing it | [tests](../tests/scenarios/138-staged-shortcut.ps1) |
 | 139 | [shortcut-archive](RELEASE-139.0.1.md) | Offer reversible removal of a verified project shortcut | [tests](../tests/scenarios/139-shortcut-archive.ps1) |
+| 140 | [startup-observation](RELEASE-140.0.1.md) | Use the launched process handle and a monotonic startup deadline | [tests](../tests/scenarios/140-startup-observation.ps1) |
