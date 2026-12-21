@@ -27,3 +27,9 @@ Scenario 'Reject a wrong program version or mismatched result kind' {
     Equal (Test-OfflineContractValue $r 'configuration' '0.0.0') $false
     Equal (Test-OfflineContractValue $r 'launch_plan' $v) $false
 }
+
+Scenario 'Detect a flattened empty list in configuration output' {
+    $r = Offline-Config
+    $r.warningCodes = $null
+    Equal (Test-OfflineContractValue $r 'configuration' $v) $false
+}
