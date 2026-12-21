@@ -14,3 +14,10 @@ Scenario 'Read a coalesced interim and final reply without losing buffered bytes
     Equal $r.InformationalCount 1
     Equal $r.HeadBytes ($early.Length+$ok.Length)
 }
+
+Scenario 'Reset field counters between interim and final responses' {
+    $r = Parse-Heads ($early+$early+$auth)
+    Equal $r.StatusCode 407
+    Equal $r.HeaderCount 0
+    Equal $r.InformationalCount 2
+}
