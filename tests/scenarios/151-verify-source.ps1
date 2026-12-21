@@ -77,3 +77,11 @@ Scenario 'Detect a version metadata mismatch even with a matching inventory dige
         Equal $r.valid $false
     }
 }
+
+Scenario 'Reject a declared count that disagrees with the inventory' {
+    With-Report {
+        param($d,$m,$text)
+        [IO.File]::WriteAllText($m,$text.Replace('"fileCount":2','"fileCount":3'))
+        Reject { & $verify $m -Root $d } 'schema-2'
+    }
+}

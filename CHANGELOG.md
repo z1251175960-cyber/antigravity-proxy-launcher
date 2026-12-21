@@ -6903,3 +6903,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 151.0.6 - 2026-12-22
 
 - [Regression / verify-source](docs/RELEASE-151.0.6.md): Detect a version metadata mismatch even with a matching inventory digest.
+
+## 151.0.7 - 2026-12-22
+
+- [Regression / verify-source](docs/RELEASE-151.0.7.md): Reject a declared count that disagrees with the inventory.
