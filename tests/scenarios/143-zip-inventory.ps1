@@ -24,3 +24,11 @@ Scenario 'Reject repeated names even when individual metadata agrees' {
     $items = @(Entries)
     Reject { Get-LauncherArchiveIndex ($items + $items[2]) } 'Duplicate'
 }
+
+Scenario 'Reject unexpected private settings and source-only scripts' {
+    foreach ($name in @('launcher.local.json', 'scripts/install.ps1', 'private-fixture')) {
+        $items = @(Entries)
+        $items[0].FullName = $name
+        Reject { Get-LauncherArchiveIndex $items } 'Unexpected'
+    }
+}

@@ -6571,3 +6571,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 143.0.3 - 2026-12-22
 
 - [Regression / zip-inventory](docs/RELEASE-143.0.3.md): Reject repeated names even when individual metadata agrees.
+
+## 143.0.4 - 2026-12-22
+
+- [Regression / zip-inventory](docs/RELEASE-143.0.4.md): Reject unexpected private settings and source-only scripts.
