@@ -34,3 +34,11 @@ Scenario 'Preserve route order, HTTP evidence and skip reason codes' {
     Equal $r.endpointResults[0].httpStatus '403'
     Equal $r.endpointResults[1].code 'proxy_unavailable'
 }
+
+Scenario 'Do not share newly added nested fields or mutable source rows' {
+    $old = Summary-Input
+    $r = Get-ShareableDiagnostic $old
+    $r.endpointResults[0].state = 'changed'
+    Equal $old.endpointResults[0].state 'reachable'
+    Check (-not $r.endpointResults[0].PSObject.Properties['newProperty'])
+}
