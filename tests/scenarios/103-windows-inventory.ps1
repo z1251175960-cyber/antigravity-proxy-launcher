@@ -32,3 +32,9 @@ Scenario 'Retain valid local items after malformed, remote or unsupported sectio
     Equal $r.Count 1
     Equal (Get-ProxyCandidateIdentity $r[0]) 'socks5://[::1]:1080'
 }
+
+Scenario 'Allow spaces around a protocol assignment without relaxing URL syntax' {
+    $r = @(From-Settings ' HTTPS = localhost:444 ; http = 127.0.0.1:88 ')
+    Equal @($r.Port) @(444,88)
+    Equal $r[0].Uri.Scheme 'https'
+}

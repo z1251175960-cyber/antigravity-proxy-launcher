@@ -964,7 +964,7 @@ function ConvertFrom-WindowsProxyServerEntry {
     if (-not $clean -or $Value -match '[\x00-\x1f\x7f]') { return $null }
     $kind = 'http'
     $proxyValue = $clean
-    if ($clean -match '^(?<kind>https?|socks(?:5h?)?)=(?<value>.+)$') {
+    if ($clean -match '^(?<kind>https?|socks(?:5h?)?) *= *(?<value>.+)$') {
         $kind = $Matches.kind.ToLowerInvariant()
         $proxyValue = $Matches.value.Trim()
     }
