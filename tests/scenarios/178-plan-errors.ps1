@@ -39,3 +39,11 @@ Scenario 'Include the configured executable and auto-injected Chromium flags in 
     Equal $r.valid $true
     Equal $r.commandUnits (Get-LauncherCommandLength 'C:\Antigravity.exe' $raw)
 }
+
+Scenario 'Do not conflate an empty argument list with a missing one in the offline renderer' {
+    $r = Check-Rendered @{ArgumentList=@()}
+    Equal $r.arguments.mode 'list'
+    Equal $r.arguments.count 0
+    Equal $r.commandUnits $null
+    Check ($r.commandUnitsLowerBound -gt 0)
+}
