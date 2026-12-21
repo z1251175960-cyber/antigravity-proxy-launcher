@@ -6,10 +6,16 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'ProxyLauncher.Common.ps1')
 if (-not $Root) { $Root = Split-Path $PSScriptRoot -Parent }
-$Root = (Get-Item -LiteralPath $Root -ErrorAction Stop).FullName
+try { $source = Get-Item -LiteralPath $Root -Force -ErrorAction Stop }
+catch { throw 'Cannot open manifest root.' }
+if ($source -isnot [IO.DirectoryInfo] -or ($source.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+    throw 'Expected a regular manifest root directory.'
+}
+$Root = $source.FullName
 $prefix = $Root.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
-$version = (Get-Content -LiteralPath (Join-Path $Root 'VERSION') -Raw).Trim()
+$version = Get-LauncherVersion -Root $Root
 $outputFullPath = if ($OutputPath) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath) } else { $null }
 
 # Prune relative directory entries before descending. The checkout itself can
@@ -39,7 +45,7 @@ while ($pending.Count) {
 $manifest = [pscustomobject]@{
     schemaVersion = 2
     deterministic = [bool](-not $IncludeGeneratedAtUtc)
-    rootName = Split-Path $Root -Leaf
+    rootName = $source.Name
     version = $version
     generatedAtUtc = if ($IncludeGeneratedAtUtc) { [DateTime]::UtcNow.ToString('o') } else { $null }
     fileCount = $files.Count

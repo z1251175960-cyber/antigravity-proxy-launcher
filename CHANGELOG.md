@@ -6719,3 +6719,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 146.0.10 - 2026-12-22
 
 - [Regression / publish-zip](docs/RELEASE-146.0.10.md): Do not publish when the staged verifier reports a different version.
+
+## 147.0.1 - 2026-12-22
+
+- [Change / manifest-root](docs/RELEASE-147.0.1.md): Validate the manifest root and share the bounded version reader. Resolve literal brackets and trim a normal CRLF version terminator.

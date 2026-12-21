@@ -81,9 +81,14 @@ function Get-LauncherVersion {
     param([string]$Root = (Split-Path $PSScriptRoot -Parent))
 
     $versionPath = Join-Path $Root 'VERSION'
+    try { $item = Get-Item -LiteralPath $versionPath -Force -ErrorAction Stop }
+    catch { throw 'Cannot read VERSION file.' }
+    if ($item -isnot [IO.FileInfo] -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'VERSION must be a regular file.'
+    }
     $version = (Read-BoundedTextFile -Path $versionPath -MaxBytes 1024 -RetryCount 1).Trim()
-    if ($version -notmatch '^\d+\.\d+\.\d+$') {
-        throw "VERSION is not a semantic three-part version: $version"
+    if ($version -cnotmatch '\A[0-9]+\.[0-9]+\.[0-9]+\z') {
+        throw 'VERSION is not a three-part ASCII version.'
     }
     return $version
 }

@@ -1,0 +1,15 @@
+# Validate the manifest root and share the bounded version reader
+
+$gen = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
+$sourceDir = Join-Path $temp 'source [one]'
+$null = [IO.Directory]::CreateDirectory($sourceDir)
+$versionFile = Join-Path $sourceDir 'VERSION'
+function Set-TestVersion([string]$Value) { [IO.File]::WriteAllText($versionFile,$Value) }
+
+Scenario 'Resolve literal brackets and trim a normal CRLF version terminator' {
+    Set-TestVersion "12.34.56`r`n"
+    $r = & $gen -Root $sourceDir | ConvertFrom-Json
+    Equal $r.version '12.34.56'
+    Equal $r.rootName 'source [one]'
+    Equal $r.files[0].path 'VERSION'
+}
