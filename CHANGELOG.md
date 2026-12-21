@@ -6883,3 +6883,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 151.0.1 - 2026-12-22
 
 - [Change / verify-source](docs/RELEASE-151.0.1.md): Verify a complete exported source directory against a release manifest. Verify the full reference without exposing names in machine output.
+
+## 151.0.2 - 2026-12-22
+
+- [Regression / verify-source](docs/RELEASE-151.0.2.md): Accept a relocated export and a reference that recorded a generation timestamp.

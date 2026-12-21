@@ -24,3 +24,13 @@ Scenario 'Verify the full reference without exposing names in machine output' {
         Equal $r.fileCount 2
     }
 }
+
+Scenario 'Accept a relocated export and a reference that recorded a generation timestamp' {
+    With-Report -Timestamp -RunSample {
+        param($d,$m)
+        $dest = $d + '-renamed'
+        [IO.Directory]::CreateDirectory($dest) | Out-Null
+        foreach ($f in 'VERSION','private-fixture.txt') { [IO.File]::Copy((Join-Path $d $f),(Join-Path $dest $f)) }
+        Equal (& $verify $m -Root $dest -RequireMatch).valid $true
+    }
+}
