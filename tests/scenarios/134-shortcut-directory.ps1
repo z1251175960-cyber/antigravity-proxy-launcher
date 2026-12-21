@@ -50,3 +50,12 @@ Scenario 'Use the exact requested folder for metadata even if the shortcut is ab
     Equal $r.shortcutPath (Join-Path $folder $leafName)
     Equal $r.exists $false
 }
+
+Scenario 'Preview a custom installation without creating files in the target folder' {
+    # ShouldProcess writes WhatIf via the host, outside stream 6.
+    $engine = (Get-Process -Id $PID).Path
+    $log = & $engine -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $bin 'install-auto.ps1') -ShortcutDirectory $folder -ShortcutName $leafName -WhatIf
+    Equal $LASTEXITCODE 0
+    Check ("$log".Contains($leafName))
+    Equal @([IO.Directory]::EnumerateFiles($folder)) @()
+}
