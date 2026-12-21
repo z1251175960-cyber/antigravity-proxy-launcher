@@ -744,6 +744,8 @@ function Get-ConnectDisposition {
     switch ($Status) {
         101 { return 'unexpected_upgrade' }
         403 { return 'forbidden' }
+        405 { return 'connect_not_supported' }
+        501 { return 'connect_not_supported' }
         407 { return 'authentication_required' }
         default { return 'rejected' }
     }

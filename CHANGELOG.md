@@ -5655,3 +5655,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 120.0.4 - 2026-12-22
 
 - [Change / connect-disposition](docs/RELEASE-120.0.4.md): Differentiate a policy refusal from missing proxy authentication.
+
+## 120.0.5 - 2026-12-22
+
+- [Change / connect-disposition](docs/RELEASE-120.0.5.md): Identify method rejection or missing gateway support.

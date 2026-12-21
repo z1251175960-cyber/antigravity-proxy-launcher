@@ -33,3 +33,8 @@ Scenario 'Recognize redirect responses without making a second request' {
 Scenario 'Differentiate a policy refusal from missing proxy authentication' {
     Check-ConnectPolicy 403 'forbidden'
 }
+
+Scenario 'Identify method rejection or missing gateway support' {
+    Check-ConnectPolicy 405 'connect_not_supported'
+    Check-ConnectPolicy 501 'connect_not_supported'
+}
