@@ -5647,3 +5647,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 120.0.2 - 2026-12-22
 
 - [Change / connect-disposition](docs/RELEASE-120.0.2.md): Keep protocol upgrades distinct from a tunnel acknowledgement.
+
+## 120.0.3 - 2026-12-22
+
+- [Change / connect-disposition](docs/RELEASE-120.0.3.md): Recognize redirect responses without making a second request.

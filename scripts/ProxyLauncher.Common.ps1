@@ -740,6 +740,7 @@ function Get-ConnectDisposition {
     param($Status)
     if ($null -eq $Status) { return $null }
     if ($Status -ge 200 -and $Status -lt 300) { return 'tunnel_acknowledged' }
+    if ($Status -ge 300 -and $Status -lt 400) { return 'redirect_not_followed' }
     switch ($Status) {
         101 { return 'unexpected_upgrade' }
         407 { return 'authentication_required' }

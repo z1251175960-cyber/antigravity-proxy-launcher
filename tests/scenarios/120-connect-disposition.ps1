@@ -23,3 +23,9 @@ Scenario 'Expose a disposition for successful responses and proxy authentication
 Scenario 'Keep protocol upgrades distinct from a tunnel acknowledgement' {
     Check-ConnectPolicy 101 'unexpected_upgrade'
 }
+
+Scenario 'Recognize redirect responses without making a second request' {
+    Check-ConnectPolicy 302 'redirect_not_followed'
+    Equal (Get-ConnectDisposition 399) 'redirect_not_followed'
+    Equal (Get-ConnectDisposition 400) 'rejected'
+}
