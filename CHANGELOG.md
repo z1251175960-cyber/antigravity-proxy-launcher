@@ -7331,3 +7331,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 162.0.3 - 2026-12-22
 
 - [Regression / profile-inheritance](docs/RELEASE-162.0.3.md): Reject empty, unknown and padded choices without echoing the supplied value.
+
+## 162.0.4 - 2026-12-22
+
+- [Regression / profile-inheritance](docs/RELEASE-162.0.4.md): Require a real JSON string rather than booleans, integers or null.

@@ -30,3 +30,11 @@ Scenario 'Reject empty, unknown and padded choices without echoing the supplied 
         Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
     }
 }
+
+Scenario 'Require a real JSON string rather than booleans, integers or null' {
+    foreach ($v in 'false','0','null') {
+        $r = Select-Rules ('{"NoProxySource":'+$v+'}')
+        Equal $r.errorCode 'configuration_invalid'
+        Equal $r.noProxySource $null
+    }
+}
