@@ -37,3 +37,13 @@ Scenario 'Reject unrelated JSON at the destination and preserve its original byt
     Reject { Write-TestReport $report } 'Refusing to overwrite'
     Equal ([IO.File]::ReadAllText($report)) 'private-fixture'
 }
+
+Scenario 'Do not accept a different document just because its byte count matches' {
+    $report = Join-Path $temp 'changed.json'
+    $null = Write-TestReport $report
+    $bytes = [IO.File]::ReadAllBytes($report)
+    $bytes[0] = 32
+    [IO.File]::WriteAllBytes($report,$bytes)
+    Reject { Write-TestReport $report } 'Refusing to overwrite'
+    Equal ([int][IO.File]::ReadAllBytes($report)[0]) 32
+}
