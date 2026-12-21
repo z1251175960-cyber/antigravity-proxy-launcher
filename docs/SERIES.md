@@ -59,3 +59,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 134 | [shortcut-directory](RELEASE-134.0.1.md) | Support non-desktop shortcut locations with literal Windows filename checks | [tests](../tests/scenarios/134-shortcut-directory.ps1) |
 | 135 | [backup-inventory](RELEASE-135.0.1.md) | Fix shortcut backup lists including unrelated files and missing previews | [tests](../tests/scenarios/135-backup-inventory.ps1) |
 | 136 | [install-preview](RELEASE-136.0.1.md) | Return verified creation and no-write preview results as JSON | [tests](../tests/scenarios/136-install-preview.ps1) |
+| 137 | [shortcut-identity](RELEASE-137.0.1.md) | Explain shortcut ownership without exposing command lines | [tests](../tests/scenarios/137-shortcut-identity.ps1) |

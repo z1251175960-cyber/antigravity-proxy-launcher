@@ -1875,26 +1875,36 @@ function Get-AutoShortcutArguments {
     return Join-WindowsCommandLineArguments -ArgumentList $tokens
 }
 
-function Test-AutoShortcutOwnership {
-    param(
-        [Parameter(Mandatory)] $Shortcut,
-        [Parameter(Mandatory)] [string]$Launcher
-    )
-
-    # A filename substring in another command is not proof of ownership.
-    $target = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+function Get-AutoShortcutOwnership {
+    param([Parameter(Mandatory)]$Shortcut, [Parameter(Mandatory)][string]$Launcher)
+    $decision = [pscustomobject]@{ owned = $false; reason = 'unreadable'; appPathPinned = $false }
+    try {
+        $targetPath = [string]$Shortcut.TargetPath
+        $actual = [string]$Shortcut.Arguments
+    } catch { return $decision }
+    $expectedTarget = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
     $comparison = [StringComparison]::OrdinalIgnoreCase
-    if (-not $target.Equals([string]$Shortcut.TargetPath, $comparison)) { return $false }
+    if (-not $expectedTarget.Equals($targetPath,$comparison)) { $decision.reason = 'different_target'; return $decision }
     $expected = Get-AutoShortcutArguments -Launcher $Launcher
-    $actual = [string]$Shortcut.Arguments
-    if ($actual.Equals($expected, $comparison)) { return $true } # original shortcut
-    $prefix = $expected + ' -AppPath '
-    if (-not $actual.StartsWith($prefix, $comparison)) { return $false }
-    $path = $actual.Substring($prefix.Length).Trim('"')
-    if ($path -notmatch '^(?:[a-z]:\\|\\\\[^\\]+\\[^\\]+\\)(?:[^\\:"<>|?*\x00-\x1f]+\\)*Antigravity\.exe\z') { return $false }
-    return $actual.Equals((Get-AutoShortcutArguments -Launcher $Launcher -AppPath $path), $comparison)
+    if (-not $actual.Equals($expected,$comparison)) {
+        $decision.reason = 'different_arguments'
+        $prefix = $expected + ' -AppPath '
+        if (-not $actual.StartsWith($prefix,$comparison)) { return $decision }
+        $path = $actual.Substring($prefix.Length).Trim('"')
+        if (-not (Test-AntigravityExecutableName $path)) { $decision.reason = 'invalid_app_path'; return $decision }
+        $roundTrip = Get-AutoShortcutArguments -Launcher $Launcher -AppPath $path
+        if (-not $actual.Equals($roundTrip,$comparison)) { return $decision }
+        $decision.appPathPinned = $true
+    }
+    $decision.owned = $true
+    $decision.reason = 'launcher_match'
+    return $decision
 }
 
+function Test-AutoShortcutOwnership {
+    param([Parameter(Mandatory)]$Shortcut, [Parameter(Mandatory)][string]$Launcher)
+    return (Get-AutoShortcutOwnership -Shortcut $Shortcut -Launcher $Launcher).owned
+}
 # A deliberately small, anchored lexer for the launcher's JSON subset. A
 # token must start at the current offset. In particular neither comments nor
 # PowerShell's single-quote extension can silently change meaning across hosts.

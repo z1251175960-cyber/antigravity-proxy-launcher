@@ -1,0 +1,19 @@
+# Explain shortcut ownership without exposing command lines
+
+$launcherPath = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+$target = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$baseLine = Get-AutoShortcutArguments $launcherPath
+function Inspect-Link([string]$Text, [string]$Exe=$target) {
+    $s = [pscustomobject]@{TargetPath=$Exe;Arguments=$Text}
+    $r = Get-AutoShortcutOwnership $s $launcherPath
+    Equal (Test-AutoShortcutOwnership $s $launcherPath) $r.owned
+    Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+    $r
+}
+
+Scenario 'Recognize an original automatic shortcut without requiring a pinned application' {
+    $d = Inspect-Link $baseLine
+    Equal $d.owned $true
+    Equal $d.reason 'launcher_match'
+    Equal $d.appPathPinned $false
+}

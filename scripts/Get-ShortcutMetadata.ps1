@@ -12,6 +12,8 @@ $result = [ordered]@{
     shortcutPath = $shortcut
     exists = [bool](Test-Path -LiteralPath $shortcut -PathType Leaf)
     ownedByProject = $false
+    ownershipReason = 'missing'
+    appPathPinned = $false
     targetPath = $null
     argumentsPresent = $false
 }
@@ -23,6 +25,9 @@ if ($result.exists) {
     $result.targetPath = $item.TargetPath
     $result.argumentsPresent = [bool]$item.Arguments
     $launcher = Join-Path $PSScriptRoot 'Start-AntigravityWithCurrentProxy.ps1'
-    $result.ownedByProject = Test-AutoShortcutOwnership -Shortcut $item -Launcher $launcher
+    $owner = Get-AutoShortcutOwnership -Shortcut $item -Launcher $launcher
+    $result.ownedByProject = $owner.owned
+    $result.ownershipReason = $owner.reason
+    $result.appPathPinned = $owner.appPathPinned
 }
 if ($AsJson) { $result | ConvertTo-Json -Depth 3 } else { [pscustomobject]$result | Format-List }

@@ -6319,3 +6319,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 136.0.10 - 2026-12-22
 
 - [Regression / install-preview](docs/RELEASE-136.0.10.md): Check agreement between independent metadata inspection and the install result.
+
+## 137.0.1 - 2026-12-22
+
+- [Change / shortcut-identity](docs/RELEASE-137.0.1.md): Explain shortcut ownership without exposing command lines. Recognize an original automatic shortcut without requiring a pinned application.
