@@ -52,3 +52,10 @@ Scenario 'Do not query a non-numeric parent identifier' {
     Equal $r.state 'complete'
     Equal $r.rows[0].parent '?'
 }
+
+Scenario 'Recheck the literal language server prefix and deduplicate process IDs' {
+    function Get-CimInstance { Proc 20 'languageXserver.exe' 0; Proc 21 'language_server.exe' 0; Proc 21 -Parent 0; Proc 0 }
+    $r = Get-DiagnosticProcessSnapshot
+    Equal $r.rows.Count 1
+    Equal $r.rows[0].name 'language_server.exe'
+}

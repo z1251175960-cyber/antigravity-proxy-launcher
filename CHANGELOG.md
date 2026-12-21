@@ -5903,3 +5903,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 126.0.6 - 2026-12-22
 
 - [Regression / process-snapshot](docs/RELEASE-126.0.6.md): Do not query a non-numeric parent identifier.
+
+## 126.0.7 - 2026-12-22
+
+- [Regression / process-snapshot](docs/RELEASE-126.0.7.md): Recheck the literal language server prefix and deduplicate process IDs.
