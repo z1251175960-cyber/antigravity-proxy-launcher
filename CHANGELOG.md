@@ -6163,3 +6163,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 133.0.1 - 2026-12-22
 
 - [Fix / app-discovery](docs/RELEASE-133.0.1.md): Fix missing installation roots and validate registered application paths. Handle an empty set of installation roots without building relative candidates.
+
+## 133.0.2 - 2026-12-22
+
+- [Regression / app-discovery](docs/RELEASE-133.0.2.md): Keep alternate user installation folders ahead of machine-wide choices.

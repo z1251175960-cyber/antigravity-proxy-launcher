@@ -20,3 +20,11 @@ Scenario 'Handle an empty set of installation roots without building relative ca
     Equal @(Roots) @()
     Equal @(Roots -Program 'C:\Applications') @('C:\Applications\Antigravity\Antigravity.exe')
 }
+
+Scenario 'Keep alternate user installation folders ahead of machine-wide choices' {
+    $r = @(Roots 'C:\Local' 'D:\Apps' 'E:\Apps32')
+    Equal $r.Count 5
+    Equal $r[0] 'C:\Local\Programs\Antigravity\Antigravity.exe'
+    Equal $r[1] 'C:\Local\Programs\Antigravity IDE\Antigravity.exe'
+    Equal $r[4] 'E:\Apps32\Antigravity\Antigravity.exe'
+}
