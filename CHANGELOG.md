@@ -6263,3 +6263,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 135.0.6 - 2026-12-22
 
 - [Regression / backup-inventory](docs/RELEASE-135.0.6.md): Return the first unused slot without overwriting a later numbered backup.
+
+## 135.0.7 - 2026-12-22
+
+- [Regression / backup-inventory](docs/RELEASE-135.0.7.md): Include hidden backups without changing their attributes.

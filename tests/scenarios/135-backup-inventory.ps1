@@ -39,3 +39,13 @@ Scenario 'Return the first unused slot without overwriting a later numbered back
     Equal (Get-UniqueBackupPath $p) ($p+'.bak.2')
     Equal ([IO.File]::ReadAllText($p+'.bak.3')) 'fixture'
 }
+
+Scenario 'Include hidden backups without changing their attributes' {
+    $p = New-Inventory 'hidden.lnk' @('.bak')
+    $b = $p+'.bak'
+    try {
+        [IO.File]::SetAttributes($b,[IO.FileAttributes]::Hidden)
+        Equal @(Get-ShortcutBackupFiles $p) @($b)
+        Check ([bool]([IO.File]::GetAttributes($b) -band [IO.FileAttributes]::Hidden))
+    } finally { [IO.File]::SetAttributes($b,[IO.FileAttributes]::Normal) }
+}
