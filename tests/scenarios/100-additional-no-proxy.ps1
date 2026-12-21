@@ -36,3 +36,9 @@ Scenario 'Reject null, numeric and boolean bypass fields instead of converting t
         Reject { Profile-With ('{"AdditionalNoProxy":'+$bad+'}') } 'AdditionalNoProxy must be a string'
     }
 }
+
+Scenario 'Reject credentials, full URLs and control characters before activation' {
+    foreach ($value in 'private-fixture@localhost','https://private-fixture','private-fixture\path',"a`rb","app`ttest") {
+        Reject { ConvertTo-AdditionalNoProxy $value } 'AdditionalNoProxy'
+    }
+}
