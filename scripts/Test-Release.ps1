@@ -5,7 +5,8 @@ param(
     [switch]$RequireCleanTree,
     [switch]$VerifyTag,
     [string]$TagName = '',
-    [switch]$RunBothPowerShell
+    [switch]$RunBothPowerShell,
+    [switch]$AsJson
 )
 
 $ErrorActionPreference = 'Stop'
@@ -23,21 +24,26 @@ $git = Get-Command git.exe -ErrorAction SilentlyContinue
 if (-not $git -and ($RequireCleanTree -or $VerifyTag)) {
     throw 'git.exe is required to check the working tree or verify a release tag.'
 }
+function Assert-ReleaseTree {
+    $dirty = @(& $git.Source -C $root status --porcelain)
+    if ($LASTEXITCODE -ne 0) { throw 'git status failed.' }
+    if ($dirty.Count -gt 0) { throw "Working tree is not clean: $($dirty -join '; ')" }
+}
 if ($git) {
     & $git.Source -C $root diff --check
     if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
-    if ($RequireCleanTree) {
-        $dirty = @(& $git.Source -C $root status --porcelain)
-        if ($LASTEXITCODE -ne 0) { throw 'git status failed.' }
-        if ($dirty.Count -gt 0) { throw "Working tree is not clean: $($dirty -join '; ')" }
-    }
-    if ($VerifyTag) {
-        if (-not $TagName) { $TagName = "v$actualVersion" }
-        $tagCommit = (& $git.Source -C $root rev-parse --verify "refs/tags/$TagName^{commit}" 2>$null).Trim()
-        $headCommit = (& $git.Source -C $root rev-parse HEAD).Trim()
-        if (-not $tagCommit -or $tagCommit -ne $headCommit) { throw "Tag '$TagName' does not resolve to HEAD." }
-    }
+    & $git.Source -C $root diff --cached --check
+    if ($LASTEXITCODE -ne 0) { throw 'git diff --cached --check failed.' }
+    if ($RequireCleanTree) { Assert-ReleaseTree }
 }
+if ($VerifyTag) {
+    if (-not $TagName) { $TagName = "v$actualVersion" }
+    # Enforce name, tag type, subject, version and peeled commit together.
+    $metadata = & (Join-Path $root 'scripts\Test-ReleaseMetadata.ps1') -ExpectedVersion $actualVersion -TagName $TagName -RequireTag -AsJson | ConvertFrom-Json
+    if (-not $metadata.tagMatchesHead) { throw 'Release tag does not resolve to HEAD.' }
+}
+$workflow = & (Join-Path $root 'scripts\Test-Workflow.ps1') | ConvertFrom-Json
+if (-not $workflow.valid) { throw 'Workflow policy check failed.' }
 
 $hostExe = if ($PSVersionTable.PSEdition -eq 'Core') {
     Join-Path $PSHOME 'pwsh.exe'
@@ -54,15 +60,15 @@ if ($RunBothPowerShell) {
     if ($testHosts.Count -lt 2) { throw 'RunBothPowerShell requires both powershell.exe and pwsh.exe.' }
 }
 $testedHosts = @()
-foreach ($testHost in $testHosts) {
-    & $testHost -NoLogo -NoProfile -ExecutionPolicy Bypass -File $testScript
-    if ($LASTEXITCODE -ne 0) { throw "Launcher tests failed in '$testHost' with exit code $LASTEXITCODE." }
-    $testedHosts += $testHost
-}
 $maintenanceTestScript = Join-Path $root 'tests\Test-Maintenance.ps1'
 foreach ($testHost in $testHosts) {
-    & $testHost -NoLogo -NoProfile -ExecutionPolicy Bypass -File $maintenanceTestScript
-    if ($LASTEXITCODE -ne 0) { throw "Maintenance contract tests failed in '$testHost' with exit code $LASTEXITCODE." }
+    foreach ($scriptPath in $testScript, $maintenanceTestScript) {
+        $output = @(& $testHost -NoLogo -NoProfile -ExecutionPolicy Bypass -File $scriptPath)
+        $code = $LASTEXITCODE
+        if (-not $AsJson -or $code -ne 0) { $output | ForEach-Object { Write-Host $_ } }
+        if ($code -ne 0) { throw "Tests '$scriptPath' failed in '$testHost' with exit code $code." }
+    }
+    $testedHosts += $testHost
 }
 
 $jsonContract = $null
@@ -101,6 +107,8 @@ if ($ManifestPath) {
     } finally { $sha.Dispose() }
 }
 
+if ($RequireCleanTree) { Assert-ReleaseTree }
+
 [pscustomobject]@{
     version = $actualVersion
     tests = 'passed'
@@ -111,6 +119,9 @@ if ($ManifestPath) {
     manifestPath = if ($ManifestPath) { $ManifestPath } else { $null }
     jsonContract = if ($jsonContract) { 'passed' } else { $null }
     documentation = 'passed'
+    workflow = 'passed'
+    verifiedTag = if ($VerifyTag) { $metadata.tagName } else { $null }
+    verifiedCommit = if ($VerifyTag) { $metadata.tagCommit } else { $null }
     cleanTreeRequired = [bool]$RequireCleanTree
     tagVerified = [bool]$VerifyTag
 } | ConvertTo-Json -Depth 3

@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Run offline and live-safe tests (Windows PowerShell 5.1)
+      - name: Run isolated launcher tests (Windows PowerShell 5.1)
         shell: powershell
         run: ./tests/Test-Launcher.ps1
 
@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Run offline and live-safe tests (PowerShell 7)
+      - name: Run isolated launcher tests (PowerShell 7)
         shell: pwsh
         run: ./tests/Test-Launcher.ps1
 
@@ -47,4 +47,9 @@ jobs:
           fetch-depth: 0
       - name: Run release gate
         shell: pwsh
-        run: ./scripts/Test-Release.ps1 -ExpectedVersion (Get-Content ./VERSION).Trim() -RequireCleanTree -RunBothPowerShell
+        run: |
+          $tagOptions = @{}
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $tagOptions = @{ VerifyTag = $true; TagName = $env:GITHUB_REF_NAME }
+          }
+          ./scripts/Test-Release.ps1 -ExpectedVersion (Get-Content ./VERSION).Trim() -RequireCleanTree -RunBothPowerShell @tagOptions

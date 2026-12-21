@@ -80,6 +80,7 @@ function Test-IPv6Loopback {
 if (Test-IPv6Loopback) {
     Test-Exchange @{ Scheme = 'http'; Address = [Net.IPAddress]::IPv6Loopback } 'ok' -HttpStatus 200
     Test-Exchange @{ Scheme = 'socks5'; Address = [Net.IPAddress]::IPv6Loopback } 'ok'
+    Write-Host 'IPv6 live loopback: HTTP and SOCKS5 passed.'
 }
 # Keep the TCP port reserved but not listening; no unrelated process is probed.
 $socket = [Net.Sockets.Socket]::new([Net.Sockets.AddressFamily]::InterNetwork, [Net.Sockets.SocketType]::Stream, [Net.Sockets.ProtocolType]::Tcp)

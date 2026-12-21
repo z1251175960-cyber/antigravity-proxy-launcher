@@ -18,7 +18,7 @@ function Invoke-JsonProbe {
     $lines = @(& $HostPath -NoLogo -NoProfile -ExecutionPolicy Bypass -File $ScriptPath @Arguments 2>$null)
     $exitCode = $LASTEXITCODE
     $raw = $lines -join "`n"
-    try { $json = $raw | ConvertFrom-Json -ErrorAction Stop } catch { throw "Host '$HostPath' returned invalid JSON: $raw" }
+    try { $json = $raw | ConvertFrom-Json -ErrorAction Stop } catch { throw "Host '$HostPath' returned invalid JSON." }
     [pscustomobject]@{ host = $HostPath; exitCode = $exitCode; json = $json }
 }
 
@@ -90,8 +90,20 @@ function Test-SameShape([object[]]$Shapes, [int]$ExpectedExitCode, [string]$Expe
     }
     return $true
 }
+# Matching each other is not enough if both hosts flatten the same array or
+# return the same incorrect failure state.
+$statusValuesValid = @($statusProbes | Where-Object {
+    $_.json.healthy -ne $false -or $_.json.proxyProtocolOk -ne $false -or
+    $_.json.proxyErrorCode -ne 'proxy_listener_invalid' -or
+    $_.json.healthCriteria -isnot [array] -or $_.json.healthCriteria.Length -ne 1 -or
+    $_.json.healthCriteria[0] -ne 'proxy_protocol' -or
+    $_.json.proxySources -isnot [array] -or $_.json.proxySources.Length -ne 0
+}).Count -eq 0
+$launcherValuesValid = @($launcherProbes | Where-Object { $_.json.errorCode -ne 'proxy_listener_invalid' }).Count -eq 0
 $result = [pscustomobject]@{
-    valid = [bool]((Test-SameShape -Shapes $statusShapes -ExpectedExitCode 0 -ExpectedType 'status') -and (Test-SameShape -Shapes $launcherShapes -ExpectedExitCode 1 -ExpectedType 'error'))
+    statusValuesValid = $statusValuesValid
+    launcherValuesValid = $launcherValuesValid
+    valid = [bool]($statusValuesValid -and $launcherValuesValid -and (Test-SameShape -Shapes $statusShapes -ExpectedExitCode 0 -ExpectedType 'status') -and (Test-SameShape -Shapes $launcherShapes -ExpectedExitCode 1 -ExpectedType 'error'))
     hosts = @($hosts)
     status = $statusShapes
     launcherError = $launcherShapes

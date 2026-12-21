@@ -246,6 +246,7 @@ $orderedNoProxyA = @(ConvertTo-DeterministicNoProxyTokens -Values @('EXAMPLE.tes
 $orderedNoProxyB = @(ConvertTo-DeterministicNoProxyTokens -Values @('example.test;127.0.0.1', 'localhost,EXAMPLE.test'))
 Assert (($orderedNoProxyA -join ',') -ceq ($orderedNoProxyB -join ',') -and $orderedNoProxyA.Count -eq 3) 'NO_PROXY normalization must be deterministic'
 & (Join-Path $PSScriptRoot 'Test-Shortcuts.ps1')
+& (Join-Path $PSScriptRoot 'Test-WorkflowPolicy.ps1')
 $workflowScript = Join-Path $root 'scripts\Test-Workflow.ps1'
 $workflowCheck = & $testEngine -NoLogo -NoProfile -ExecutionPolicy Bypass -File $workflowScript | ConvertFrom-Json
 Assert ($workflowCheck.valid -and $workflowCheck.dynamicShellExpression -eq $false) 'static workflow check'
