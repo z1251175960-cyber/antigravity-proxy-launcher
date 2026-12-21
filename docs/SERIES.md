@@ -30,3 +30,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 105 | [listener-input](RELEASE-105.0.1.md) | Fix one malformed TCP record discarding an entire listener snapshot | [tests](../tests/scenarios/105-listener-input.ps1) |
 | 106 | [owner-evidence](RELEASE-106.0.1.md) | Fix process lookup failures obscuring later candidates | [tests](../tests/scenarios/106-owner-evidence.ps1) |
 | 107 | [source-selection](RELEASE-107.0.1.md) | Let users select a single source for automatic discovery | [tests](../tests/scenarios/107-source-selection.ps1) |
+| 108 | [selection-cap](RELEASE-108.0.1.md) | Fix discovery limits applying to reports but not automatic selection | [tests](../tests/scenarios/108-selection-cap.ps1) |

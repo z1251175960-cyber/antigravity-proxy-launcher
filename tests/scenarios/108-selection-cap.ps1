@@ -1,0 +1,23 @@
+# Fix discovery limits applying to reports but not automatic selection
+
+function Select-TestProxy([int]$Limit=2,[int]$Good=0,[int]$Total=3,[switch]$Report,[string]$Proxy='Auto') {
+    $probes = [Collections.Generic.List[int]]::new()
+    function Get-ProxyCandidates {
+        for ($i=1;$i -le $Total;$i++) { New-ProxyCandidate ('localhost:'+(14000+$i)) test }
+    }
+    function Get-LocalTcpListeners([int]$LocalPort) {
+        $probes.Add($LocalPort)
+        if ($LocalPort -eq $Good) { [pscustomobject]@{LocalAddress='127.0.0.1';LocalPort=$LocalPort;OwningProcess=34} }
+    }
+    function Get-ProxyOwnerEvidence { [pscustomobject]@{Recognized=$true;ProcessName='mihomo';PathMatched=$true;ExecutablePath=$null;Reason='name_and_path_match'} }
+    function Test-ProxyProtocol { [pscustomobject]@{Ok=$true;Detail='accepted';Code='ok';StatusCode=200;Protocol='http';TransportScheme='http'} }
+    $r = Resolve-LocalProxy -Proxy $Proxy -DiscoveryMaxCandidates $Limit -IncludeDiscoveryReport:$Report -AsResult
+    [pscustomobject]@{Result=$r;Ports=$probes.ToArray();Report=$r.DiscoveryReport}
+}
+
+Scenario 'Stop before a working candidate outside the configured prefix' {
+    $s = Select-TestProxy -Limit 1 -Good 14002
+    Equal $s.Ports @(14001)
+    Equal $s.Result.Candidate $null
+    Equal $s.Result.CandidateLimitReached $true
+}

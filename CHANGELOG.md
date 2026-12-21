@@ -5159,3 +5159,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 107.0.10 - 2026-12-22
 
 - [Change / source-selection](docs/RELEASE-107.0.10.md): Expose the same source switch on the start and status commands.
+
+## 108.0.1 - 2026-12-22
+
+- [Fix / selection-cap](docs/RELEASE-108.0.1.md): Fix discovery limits applying to reports but not automatic selection. Stop before a working candidate outside the configured prefix.

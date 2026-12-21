@@ -1391,6 +1391,8 @@ function Resolve-LocalProxy {
         ValidationMode = 'listener_and_protocol'
         Error = $null
         DiscoveryReport = $null
+        SelectionAttempts = 0
+        CandidateLimitReached = $false
     }
     $observed = @{}
     $explicit = $Proxy -ne 'Auto'
@@ -1420,6 +1422,11 @@ function Resolve-LocalProxy {
     } else {
         $candidates = @(Get-ProxyCandidates -DiscoverySource $DiscoverySource)
         foreach ($candidate in $candidates) {
+            if ($result.SelectionAttempts -ge $DiscoveryMaxCandidates) {
+                $result.CandidateLimitReached = $true
+                break
+            }
+            $result.SelectionAttempts++
             $validation = Get-ProxyListenerValidation -Candidate $candidate @probe
             $observed[(Get-ProxyCandidateIdentity $candidate)] = $validation
             if ($validation.Ok) {
