@@ -6511,3 +6511,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 141.0.8 - 2026-12-22
 
 - [Regression / shareable-status](docs/RELEASE-141.0.8.md): Preserve health and transport scope from a successful loopback check.
+
+## 141.0.9 - 2026-12-22
+
+- [Regression / shareable-status](docs/RELEASE-141.0.9.md): Keep a rejected HTTP status and authentication category in a support report.

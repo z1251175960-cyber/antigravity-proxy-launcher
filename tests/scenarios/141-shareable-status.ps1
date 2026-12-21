@@ -69,3 +69,13 @@ Scenario 'Preserve health and transport scope from a successful loopback check' 
         Equal $f.Requests.Count 1
     } finally { Stop-LoopbackFixture $f }
 }
+
+Scenario 'Keep a rejected HTTP status and authentication category in a support report' {
+    $f = Start-LoopbackFixture -Reply ([Text.Encoding]::ASCII.GetBytes("HTTP/1.1 407 private-fixture`r`n`r`n"))
+    try {
+        $r = Summary-Status @{NoConfig=$true;Proxy=$f.Candidate.Uri.AbsoluteUri;AllowRemoteProxy=$true;SkipAppCheck=$true}
+        Equal $r.proxyProtocolStatus 407
+        Equal $r.proxyErrorCode 'proxy_auth_required'
+        Equal $r.healthy $false
+    } finally { Stop-LoopbackFixture $f }
+}
