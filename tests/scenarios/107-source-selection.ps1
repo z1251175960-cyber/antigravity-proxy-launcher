@@ -35,3 +35,10 @@ Scenario 'Permit active listener discovery independently of saved settings' {
     Equal @($found.Port) @(7444)
     Equal $seen.ToArray() @('Listeners')
 }
+
+Scenario 'Keep the default source order stable across all four providers' {
+    $seen.Clear()
+    $r = @(Get-ProxyCandidates)
+    Equal @($r.Port) @(7111,7222,7333,7444)
+    Equal $seen.ToArray() @('Environment','Windows','Clash','Listeners')
+}

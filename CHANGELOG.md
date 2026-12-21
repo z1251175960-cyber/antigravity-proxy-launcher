@@ -5135,3 +5135,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 107.0.4 - 2026-12-22
 
 - [Regression / source-selection](docs/RELEASE-107.0.4.md): Permit active listener discovery independently of saved settings.
+
+## 107.0.5 - 2026-12-22
+
+- [Regression / source-selection](docs/RELEASE-107.0.5.md): Keep the default source order stable across all four providers.
