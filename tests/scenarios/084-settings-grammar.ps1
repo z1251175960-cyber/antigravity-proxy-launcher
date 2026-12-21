@@ -15,3 +15,8 @@ Scenario 'Reject a second remote permission regardless of key casing' {
     Reject { Load-Settings '{"AllowRemoteProxy":false,"allowremoteproxy":true}' } 'duplicate field'
     Equal (Load-Settings '{"allowremoteproxy":false}').AllowRemoteProxy $false
 }
+
+Scenario 'Compare escaped configuration names after decoding Unicode escapes' {
+    Reject { Load-Settings '{"Proxy":"Auto","Pr\u006fxy":"private-fixture"}' } 'duplicate field'
+    Equal (Load-Settings '{"Pr\u006fxy":"localhost:7891"}').Proxy 'localhost:7891'
+}
