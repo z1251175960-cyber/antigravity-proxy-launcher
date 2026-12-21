@@ -93,3 +93,11 @@ Scenario 'Make budgeting available consistently to both command-line tools' {
     }
     Reject { & $cmd -ConfigOnly -DiscoveryBudgetMilliseconds 500 } 'without -DiscoveryBudgetMilliseconds'
 }
+
+Scenario 'Expose the requested budget and no false timeout before a probe can start' {
+    $cmd = Join-Path $root 'scripts\Get-AntigravityProxyStatus.ps1'
+    $r = & $cmd -NoConfig -SkipAppCheck -DiscoveryBudgetMilliseconds 2500 -Proxy 'invalid' -AsJson | ConvertFrom-Json
+    Equal $r.discoveryBudgetMilliseconds 2500
+    Equal $r.discoveryBudgetExhausted $false
+    Equal $r.selectionAttempts 0
+}

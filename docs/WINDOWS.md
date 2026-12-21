@@ -62,3 +62,5 @@ Use `-AdditionalNoProxy 'one.example.test;two.example.test'` on the start or sta
 ## Controlling discovery
 
 Select `-DiscoverySource Environment`, `Windows`, `Clash` or `Listeners` to limit where automatic selection looks for candidates. The default `All` follows this order. This does not disable owner checks, change explicit `-Proxy` validation, or affect where Windows bypass rules are read.
+
+`-DiscoveryMaxCandidates 12` caps automatic selection and reporting (default 256, range 1–1024). `-DiscoveryBudgetMilliseconds 3000` limits new checks using one stopwatch shared with the optional report. Use 0 to disable it, or 100–120000 ms. If less than 100 ms remains, no new validation starts. It is a scheduling limit, not cancellation of Windows API calls. Explicit proxy validation does not spend this budget. Compare `selectionAttempts`, `candidateLimitReached` and `discoveryBudgetExhausted` with the report's `unattemptedCount` and `budgetExhausted`.

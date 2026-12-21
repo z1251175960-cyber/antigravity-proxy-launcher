@@ -81,6 +81,7 @@ $listenerValidation = $null
 $discoveryReport = $null
 $selectionAttempts = 0
 $candidateLimitReached = $false
+$discoveryBudgetExhausted = $false
 $probeTargetInput = $null
 $normalizedProbeTarget = $null
 # A supplied bad configuration must never silently trigger Auto discovery.
@@ -97,6 +98,7 @@ if (-not $configError -and -not $proxyError) {
         $discoveryReport = $resolution.DiscoveryReport
         $selectionAttempts = $resolution.SelectionAttempts
         $candidateLimitReached = $resolution.CandidateLimitReached
+        $discoveryBudgetExhausted = $resolution.BudgetExhausted
         if ($validationMode -eq 'protocol_only') {
             $protocolCode = $validation.Code
             $protocolStatus = $validation.StatusCode
@@ -142,6 +144,8 @@ $status = [pscustomobject]@{
     configErrorCode           = Get-LauncherErrorCode -Message $configError
     configErrorContext       = Get-LauncherConfigurationErrorContext -Message $configError
     proxyTimeoutMilliseconds = $ProxyTimeoutMilliseconds
+    discoveryBudgetMilliseconds = $DiscoveryBudgetMilliseconds
+    discoveryBudgetExhausted = $discoveryBudgetExhausted
     discoverySource = $DiscoverySource
     discoveryMaxCandidates = $DiscoveryMaxCandidates
     proxyProbeTarget         = $normalizedProbeTarget

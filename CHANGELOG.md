@@ -5275,3 +5275,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 110.0.9 - 2026-12-22
 
 - [Change / selection-budget](docs/RELEASE-110.0.9.md): Make budgeting available consistently to both command-line tools.
+
+## 110.0.10 - 2026-12-22
+
+- [Change / selection-budget](docs/RELEASE-110.0.10.md): Expose the requested budget and no false timeout before a probe can start.
