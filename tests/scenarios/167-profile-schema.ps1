@@ -46,3 +46,15 @@ Scenario 'Match timeout and discovery boundary documentation with the loader' {
     Equal $keys.DiscoveryBudgetMilliseconds.anyOf[1].minimum 100
     Equal $keys.DiscoveryBudgetMilliseconds.anyOf[1].maximum 120000
 }
+
+Scenario 'Keep the two source enumerations separate and executable' {
+    Equal $keys.NoProxySource.enum @('All','Process','Windows','None')
+    Equal $keys.DiscoverySource.enum @('All','Environment','Windows','Clash','Listeners')
+    foreach ($k in 'NoProxySource','DiscoverySource') {
+        foreach ($v in $keys.$k.enum) {
+            $p = Join-Path $temp 'choice.json'
+            [IO.File]::WriteAllText($p,('{"'+$k+'":"'+$v+'"}'))
+            Equal (Read-LauncherConfig $p).$k $v
+        }
+    }
+}

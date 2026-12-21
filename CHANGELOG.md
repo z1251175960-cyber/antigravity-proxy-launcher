@@ -7539,3 +7539,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 167.0.5 - 2026-12-22
 
 - [Regression / profile-schema](docs/RELEASE-167.0.5.md): Match timeout and discovery boundary documentation with the loader.
+
+## 167.0.6 - 2026-12-22
+
+- [Regression / profile-schema](docs/RELEASE-167.0.6.md): Keep the two source enumerations separate and executable.
