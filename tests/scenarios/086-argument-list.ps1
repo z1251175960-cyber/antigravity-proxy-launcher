@@ -28,3 +28,9 @@ Scenario 'Reject an explicit null, a scalar or an object in place of the array' 
         Reject { Load-ArgFile ('{"ArgumentList":'+$bad+'}') } 'malformed JSON'
     }
 }
+
+Scenario 'Reject non-string and nested list entries rather than stringifying them' {
+    foreach ($bad in '[null]','["a",false]','[[]]','["a",]','[{"private-fixture":"v"}]') {
+        Reject { Load-ArgFile ('{"ArgumentList":'+$bad+'}') } 'malformed JSON'
+    }
+}

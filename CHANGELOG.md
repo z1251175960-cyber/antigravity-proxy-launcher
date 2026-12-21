@@ -4295,3 +4295,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 86.0.4 - 2026-12-22
 
 - [Regression / argument-list](docs/RELEASE-86.0.4.md): Reject an explicit null, a scalar or an object in place of the array.
+
+## 86.0.5 - 2026-12-22
+
+- [Regression / argument-list](docs/RELEASE-86.0.5.md): Reject non-string and nested list entries rather than stringifying them.
