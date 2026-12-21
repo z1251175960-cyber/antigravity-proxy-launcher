@@ -45,3 +45,8 @@ Scenario 'An explicit Chromium server switch can make the tail independent of di
     Equal $p.options.injectServer $false
     Equal $p.minimumUnits (Get-LauncherCommandLength $base.AppPath $p.tail)
 }
+
+Scenario 'Stop oversized list payloads before attempting Windows quoting' {
+    function Join-WindowsCommandLineArguments { throw 'unexpected renderer' }
+    Reject { New-LauncherCommandPlan @base -ArgumentList @(('a'*18000), ('b'*18000)) } 'Arguments must fit'
+}
