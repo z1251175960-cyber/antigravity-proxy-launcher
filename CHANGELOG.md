@@ -7255,3 +7255,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 160.0.4 - 2026-12-22
 
 - [Regression / bypass-sources](docs/RELEASE-160.0.4.md): Read neither source when an isolated child environment is requested.
+
+## 160.0.5 - 2026-12-22
+
+- [Regression / bypass-sources](docs/RELEASE-160.0.5.md): Retain user additions in isolation and canonicalize duplicate loopback entries.

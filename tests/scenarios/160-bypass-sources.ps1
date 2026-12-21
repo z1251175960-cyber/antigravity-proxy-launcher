@@ -35,3 +35,10 @@ Scenario 'Read neither source when an isolated child environment is requested' {
     Equal $s.count 3
     Check ($s.hasLocalhost -and $s.hasLoopbackIpv4 -and $s.hasLoopbackIpv6)
 }
+
+Scenario 'Retain user additions in isolation and canonicalize duplicate loopback entries' {
+    $s = Get-ProcessNoProxyValue -AsSummary -NoProxySource None -AdditionalNoProxy 'localhost,extra.test'
+    Equal $s.count 4
+    Equal $s.additionalCount 2
+    Equal $s.hasWildcard $false
+}
