@@ -5283,3 +5283,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 111.0.1 - 2026-12-22
 
 - [Change / owner-path-policy](docs/RELEASE-111.0.1.md): Offer stricter local selection that requires matching process paths. Stop before probing a name-only listener when a path is required.
+
+## 111.0.2 - 2026-12-22
+
+- [Regression / owner-path-policy](docs/RELEASE-111.0.2.md): Retain compatibility with unavailable paths under the default policy.

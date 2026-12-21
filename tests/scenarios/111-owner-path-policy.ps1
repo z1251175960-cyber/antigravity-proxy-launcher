@@ -21,3 +21,10 @@ Scenario 'Stop before probing a name-only listener when a path is required' {
     Equal $s.Result.Validation.Reason 'owner_path_required'
     Equal $s.Result.Candidate $null
 }
+
+Scenario 'Retain compatibility with unavailable paths under the default policy' {
+    $s = Known '' -Explicit
+    Equal $s.Count 1
+    Equal $s.Result.Validation.OwnerPathVerified $false
+    Equal $s.Result.Validation.Ok $true
+}
