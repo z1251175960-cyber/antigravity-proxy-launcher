@@ -70,3 +70,16 @@ Scenario 'Bound the sum even when each declared entry fits its own limit' {
     foreach ($item in $items) { $item.Length = 1MB }
     Reject { Get-LauncherArchiveIndex $items } 'payload exceeds'
 }
+
+Scenario 'Read the real package directory without extracting or executing any member' {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $p = Join-Path $temp 'inventory.zip'
+    $null = & (Join-Path $root 'scripts\New-LauncherPackage.ps1') -OutputPath $p
+    $z = [IO.Compression.ZipFile]::OpenRead($p)
+    try {
+        $index = Get-LauncherArchiveIndex $z.Entries
+        Equal $index.Count $z.Entries.Count
+        Check ($index['VERSION'].Length -gt 0)
+    } finally { $z.Dispose() }
+    Equal ([IO.Directory]::GetFiles($temp)).Count 1
+}
