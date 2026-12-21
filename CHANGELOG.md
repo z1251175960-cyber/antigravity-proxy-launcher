@@ -6535,3 +6535,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 142.0.4 - 2026-12-22
 
 - [Regression / package-map](docs/RELEASE-142.0.4.md): Do not expose user settings even when a local profile exists beside the package inputs.
+
+## 142.0.5 - 2026-12-22
+
+- [Regression / package-map](docs/RELEASE-142.0.5.md): Reject case-only entry aliases and noncanonical ZIP separators.

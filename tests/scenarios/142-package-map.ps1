@@ -26,3 +26,9 @@ Scenario 'Do not expose user settings even when a local profile exists beside th
     Reject { Get-LauncherPayloadFile $temp 'launcher.local.json' } 'Unknown portable'
     Reject { Get-LauncherPayloadFile $temp '../private-fixture' } 'Unknown portable'
 }
+
+Scenario 'Reject case-only entry aliases and noncanonical ZIP separators' {
+    foreach ($entry in 'version','readme.md','scripts\diagnose.ps1','./LICENSE') {
+        Reject { Get-LauncherPayloadFile $root $entry } 'Unknown portable'
+    }
+}
