@@ -66,3 +66,14 @@ Scenario 'Ignore local settings and the reserved in-tree release report' {
         Equal (& $verify $local -Root $d).valid $true
     }
 }
+
+Scenario 'Detect a version metadata mismatch even with a matching inventory digest' {
+    With-Report {
+        param($d,$m,$text)
+        [IO.File]::WriteAllText($m,$text.Replace('1.2.3','1.2.4'))
+        $r = & $verify $m -Root $d
+        Equal $r.differences.same $true
+        Equal $r.referenceVersion '1.2.4'
+        Equal $r.valid $false
+    }
+}
