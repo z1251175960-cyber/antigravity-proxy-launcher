@@ -74,3 +74,13 @@ Scenario 'Exclude malformed process records while keeping later matches' {
     Equal $r.state 'partial'
     Equal $r.rows[0].pid 12
 }
+
+Scenario 'Expose an opt-out switch and process collection state in diagnostic JSON' {
+    function Get-CimInstance { throw 'private-fixture' }
+    $cmd = Join-Path $root 'scripts\diagnose.ps1'
+    $o = @{Route='Proxy';Proxy='invalid';EndpointUrl='https://localhost:1';AsJson=$true}
+    $s = & $cmd @o -SkipProcessCheck | ConvertFrom-Json
+    Equal $s.processState 'skipped'
+    Equal $s.processes @()
+    Equal (& $cmd @o | ConvertFrom-Json).processState 'unavailable'
+}

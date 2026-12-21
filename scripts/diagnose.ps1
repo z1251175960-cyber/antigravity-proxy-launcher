@@ -16,6 +16,7 @@ param(
     [ValidateSet('Both','Proxy','Direct')] [string]$Route = 'Both',
     [switch]$AllowRemoteProxy,
     [switch]$AsJson,
+    [switch]$SkipProcessCheck,
     [string]$EndpointUrl = 'https://oauth2.googleapis.com/token',
     [int]$RequestTimeoutSeconds = 8,
     [int]$ProxyTimeoutMilliseconds = 1500
@@ -77,7 +78,7 @@ if (-not $AsJson) {
     }
 }
 
-$processSnapshot = Get-DiagnosticProcessSnapshot
+$processSnapshot = Get-DiagnosticProcessSnapshot -Skip:$SkipProcessCheck
 $processRows = $processSnapshot.rows
 $persistent = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY') | ForEach-Object {
     $name = $_
