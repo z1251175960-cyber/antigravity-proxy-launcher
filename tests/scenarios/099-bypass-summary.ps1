@@ -49,3 +49,11 @@ Scenario 'Keep the merged text independent of source order and spelling' {
     Equal $a $b
     Equal ($a -split ',').Count 6
 }
+
+Scenario 'Read the registry once per summary even when values are repeated' {
+    $calls = [Collections.Generic.List[int]]::new()
+    function Get-WindowsProxyBypassValue { $calls.Add(1); 'example.test'; 'EXAMPLE.test' }
+    $r = Get-ProcessNoProxyValue -AsSummary
+    Equal $calls.Count 1
+    Equal $r.windowsCount 1
+}
