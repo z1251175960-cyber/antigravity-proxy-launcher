@@ -44,3 +44,10 @@ Scenario 'Use profile inheritance in the offline preview without registry access
     $null = Select-Rules '{"NoProxySource":"Process"}'
     Equal (& $startTool -PlanOnly -ConfigPath $file -AsJson | ConvertFrom-Json).noProxySource 'Process'
 }
+
+Scenario 'Apply a canonical command-line override without changing the file' {
+    $null = Select-Rules '{"NoProxySource":"Windows"}'
+    $r = & $startTool -PlanOnly -ConfigPath $file -NoProxySource none -AsJson | ConvertFrom-Json
+    Equal $r.noProxySource 'None'
+    Equal (Read-LauncherConfig $file).NoProxySource 'Windows'
+}

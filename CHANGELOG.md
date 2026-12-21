@@ -7339,3 +7339,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 162.0.5 - 2026-12-22
 
 - [Regression / profile-inheritance](docs/RELEASE-162.0.5.md): Use profile inheritance in the offline preview without registry access.
+
+## 162.0.6 - 2026-12-22
+
+- [Regression / profile-inheritance](docs/RELEASE-162.0.6.md): Apply a canonical command-line override without changing the file.
