@@ -24,3 +24,10 @@ Scenario 'Look up a numbered backup by suffix rather than its position in a spar
     Equal (Get-ShortcutBackupRecord $t 1).state 'missing'
     Equal (Get-ShortcutBackupRecord $t 0).sha256 $null
 }
+
+Scenario 'Keep directory lookalikes out of the restore inventory' {
+    $t = Target 'folders'
+    $null = [IO.Directory]::CreateDirectory($t+'.bak')
+    Equal (Get-ShortcutBackupRecord $t 0).state 'not_regular'
+    Equal (Details 'folders').backupDetails @()
+}
