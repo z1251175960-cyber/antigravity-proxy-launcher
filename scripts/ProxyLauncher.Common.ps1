@@ -411,6 +411,7 @@ function Get-LauncherConfigurationHint {
         'size_limit' { return 'Reduce the profile to at most 1048576 bytes.' }
         'expected_object' { return 'Use a JSON object such as {} rather than an array or scalar.' }
         'empty_configuration' { return 'Use {} to request defaults instead of an empty file.' }
+        'invalid_json' { return 'Use double quotes, no comments or trailing commas, and string arrays only for ArgumentList.' }
         default { return 'Check the profile against launcher.example.json and run -ConfigOnly again.' }
     }
 }

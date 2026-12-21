@@ -27,3 +27,8 @@ Scenario 'Show a minimal object example when the JSON root is wrong' {
     Assert-Guide 'expected_object' 'object'
     Check ((Get-LauncherConfigurationHint 'empty_configuration') -ne (Get-LauncherConfigurationHint other))
 }
+
+Scenario 'Describe the accepted JSON grammar after a syntax failure' {
+    [IO.File]::WriteAllText($file,'{"Arguments":"private-fixture",}')
+    Assert-Guide 'invalid_json' 'trailing commas'
+}
