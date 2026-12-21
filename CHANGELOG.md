@@ -6563,3 +6563,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 143.0.1 - 2026-12-22
 
 - [Change / zip-inventory](docs/RELEASE-143.0.1.md): Validate the portable ZIP directory without extraction. Index the exact runtime entries independently of central directory order.
+
+## 143.0.2 - 2026-12-22
+
+- [Regression / zip-inventory](docs/RELEASE-143.0.2.md): Reject an archive missing just one dependency or all entries.

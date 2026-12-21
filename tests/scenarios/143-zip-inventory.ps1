@@ -14,3 +14,8 @@ Scenario 'Index the exact runtime entries independently of central directory ord
     Equal $index.Count 12
     Equal $index['scripts/diagnose.ps1'].FullName 'scripts/diagnose.ps1'
 }
+
+Scenario 'Reject an archive missing just one dependency or all entries' {
+    Reject { Get-LauncherArchiveIndex @(Entries | Select-Object -Skip 1) } 'Incomplete'
+    Reject { Get-LauncherArchiveIndex @() } 'Incomplete'
+}
