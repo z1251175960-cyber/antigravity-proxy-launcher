@@ -49,3 +49,9 @@ Scenario 'Parse tabs between options without rewriting their original spacing' {
     Equal (Inspect-Arguments $raw) $raw
     Equal @(Split-WindowsArgumentText $raw) @('--wide','--proxy-server=existing','--proxy-bypass-list=present')
 }
+
+Scenario 'Round-trip empty arguments and trailing slashes through the Windows renderer' {
+    $tokens = @('','C:\Data Files\A\','one\\','a"b','end \\\','')
+    Equal @(Split-WindowsArgumentText (Join-WindowsCommandLineArguments $tokens)) $tokens
+    Equal @(Split-WindowsArgumentText '"" ""') @('', '')
+}
