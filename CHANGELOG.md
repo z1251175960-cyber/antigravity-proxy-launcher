@@ -5359,3 +5359,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 112.0.10 - 2026-12-22
 
 - [Regression / discovery-coverage](docs/RELEASE-112.0.10.md): Do not claim complete rejection when a reused candidate was accepted.
+
+## 113.0.1 - 2026-12-22
+
+- [Fix / http-status](docs/RELEASE-113.0.1.md): Fix HTTP CONNECT response classification and status-line parsing. Reject NUL and DEL in otherwise successful reason phrases.

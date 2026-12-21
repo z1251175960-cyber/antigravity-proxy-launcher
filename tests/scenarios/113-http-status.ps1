@@ -1,0 +1,17 @@
+# Fix HTTP CONNECT response classification and status-line parsing
+
+function Connect-Status([int]$Number) {
+    $reply = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 $Number private-fixture`r`n`r`n")
+    $server = Start-LoopbackFixture -Reply $reply
+    try {
+        $r = Test-ProxyProtocol -Candidate $server.Candidate -ConnectTarget 'example.test:443'
+        Equal $server.Requests.Count 1
+        Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+        $r
+    } finally { Stop-LoopbackFixture $server }
+}
+
+Scenario 'Reject NUL and DEL in otherwise successful reason phrases' {
+    Equal (ConvertFrom-ProxyStatusLine "HTTP/1.1 200 private-fixture`0") $null
+    Equal (ConvertFrom-ProxyStatusLine ('HTTP/1.1 200 '+[char]127)) $null
+}

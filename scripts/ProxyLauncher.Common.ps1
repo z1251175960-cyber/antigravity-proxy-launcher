@@ -710,6 +710,16 @@ function Wait-ProxyTask {
     }
 }
 
+function ConvertFrom-ProxyStatusLine {
+    param([AllowEmptyString()] [string]$Line)
+    # Accept the traditional HTTP/1.x tab/absent phrase variants. The
+    # numeric result is the only part safe to put into diagnostics.
+    if ($Line -cmatch '^HTTP/1\.[01][ \t]+(?<status>[1-5][0-9]{2})(?:[ \t]+[^\x00-\x08\x0a-\x1f\x7f]*)?\z') {
+        return [int]$Matches.status
+    }
+    return $null
+}
+
 function Test-ProxyProtocol {
     [CmdletBinding()]
     param(
@@ -770,11 +780,7 @@ function Test-ProxyProtocol {
         $bytes = [Text.Encoding]::ASCII.GetBytes($request)
         Wait-ProxyTask -Task $stream.WriteAsync($bytes, 0, $bytes.Length) @budget
         $line = Read-ProxyStatusLine -Stream $stream -MaxBytes 4096 @budget
-        # Only the numeric status is evidence. Reason phrases are untrusted
-        # and may contain credentials, newlines or other sensitive content.
-        if ($line -cmatch '^HTTP/1\.[01][ \t]+(?<status>[1-5][0-9]{2})(?:[ \t]+[^\r\n]*)?\z') {
-            $result.StatusCode = [int]$Matches.status
-        }
+        $result.StatusCode = ConvertFrom-ProxyStatusLine $line
         if ($result.StatusCode -eq 200) {
             $result.Ok = $true
             $result.Code = 'ok'
