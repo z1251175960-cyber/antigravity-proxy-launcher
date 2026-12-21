@@ -47,3 +47,12 @@ Scenario 'Do not accept a different document just because its byte count matches
     Reject { Write-TestReport $report } 'Refusing to overwrite'
     Equal ([int][IO.File]::ReadAllBytes($report)[0]) 32
 }
+
+Scenario 'Do not rewrite even the timestamp of an identical deterministic report' {
+    $report = Join-Path $temp 'same.json'
+    $first = Write-TestReport $report
+    [IO.File]::SetLastWriteTimeUtc($report,[datetime]'2001-01-01')
+    $stamp = [IO.File]::GetLastWriteTimeUtc($report)
+    Equal (Write-TestReport $report) $first
+    Equal ([IO.File]::GetLastWriteTimeUtc($report)) $stamp
+}

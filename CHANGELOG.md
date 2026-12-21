@@ -6823,3 +6823,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 149.0.6 - 2026-12-22
 
 - [Regression / manifest-publish](docs/RELEASE-149.0.6.md): Do not accept a different document just because its byte count matches.
+
+## 149.0.7 - 2026-12-22
+
+- [Regression / manifest-publish](docs/RELEASE-149.0.7.md): Do not rewrite even the timestamp of an identical deterministic report.
