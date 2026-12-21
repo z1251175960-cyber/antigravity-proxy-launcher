@@ -19,3 +19,7 @@ Scenario 'Check octet bounds before constructing a URI' {
 Scenario 'Reject empty octets rather than treating them as zero' {
     Equal (Test-CanonicalHostNumber '192..2.8') $false
 }
+
+Scenario 'Check the address component count before normalizing' {
+    Equal (Test-CanonicalHostNumber '192.0.2.25.1') $false
+}
