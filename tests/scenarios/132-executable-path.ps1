@@ -9,3 +9,8 @@ Scenario 'Omit private directory names from missing executable errors' {
     Reject { Find-AntigravityPath $path } 'not found'
     Equal (Get-LauncherErrorCode 'Antigravity.exe not found at the supplied AppPath.') 'app_not_found'
 }
+
+Scenario 'Resolve a literal application path containing brackets and spaces' {
+    [IO.File]::WriteAllText($file,'fixture')
+    Equal (Find-AntigravityPath $file) $file
+}
