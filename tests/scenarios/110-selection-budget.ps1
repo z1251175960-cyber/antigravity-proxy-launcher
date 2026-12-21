@@ -34,3 +34,10 @@ Scenario 'Do not start a candidate after inventory consumes the entire schedulin
     Equal $s.Result.SelectionAttempts 0
     Equal (Get-LauncherErrorCode $s.Result.Error) 'discovery_budget_exhausted'
 }
+
+Scenario 'Shorten a later selection attempt instead of resetting the entire timeout' {
+    $s = Timed-Selection @(450,110,0)
+    Equal $s.Costs @(450,110)
+    Equal $s.Result.SelectionAttempts 2
+    Equal $s.Result.CandidateLimitReached $false
+}

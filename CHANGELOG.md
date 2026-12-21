@@ -5243,3 +5243,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 110.0.1 - 2026-12-22
 
 - [Change / selection-budget](docs/RELEASE-110.0.1.md): Share a scheduling deadline between Auto selection and its optional report. Do not start a candidate after inventory consumes the entire scheduling allowance.
+
+## 110.0.2 - 2026-12-22
+
+- [Regression / selection-budget](docs/RELEASE-110.0.2.md): Shorten a later selection attempt instead of resetting the entire timeout.
