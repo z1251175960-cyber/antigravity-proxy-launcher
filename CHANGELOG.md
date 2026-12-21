@@ -4875,3 +4875,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 100.0.9 - 2026-12-22
 
 - [Regression / additional-no-proxy](docs/RELEASE-100.0.9.md): Keep environment bypass settings out of the Chromium argument list.
+
+## 100.0.10 - 2026-12-22
+
+- [Change / additional-no-proxy](docs/RELEASE-100.0.10.md): Report only the configured token count and a broad bypass warning offline.

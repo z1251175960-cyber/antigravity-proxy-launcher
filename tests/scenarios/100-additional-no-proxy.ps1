@@ -61,3 +61,12 @@ Scenario 'Keep environment bypass settings out of the Chromium argument list' {
     Check ($s.EnvironmentVariables['NO_PROXY'] -split ',' -contains 'private-fixture.test')
     Equal ([Environment]::GetEnvironmentVariable('NO_PROXY','Process')) $old
 }
+
+Scenario 'Report only the configured token count and a broad bypass warning offline' {
+    $file = Join-Path $temp 'offline-extra.json'
+    [IO.File]::WriteAllText($file,'{"AdditionalNoProxy":"*,private-fixture.test,*"}')
+    $r = Get-LauncherConfigCheck -Path $file -Required
+    Equal $r.additionalNoProxyCount 2
+    Equal $r.warningCodes @('additional_bypass_all')
+    Check (($r | ConvertTo-Json -Depth 5) -notmatch 'private-fixture')
+}

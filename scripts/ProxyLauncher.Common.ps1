@@ -444,6 +444,7 @@ function Get-LauncherConfigCheck {
         source = 'unavailable'
         suppliedFields = @()
         warningCodes = @()
+        additionalNoProxyCount = $null
         arguments = $null
         hint = $null
         proxySelection = $null
@@ -472,6 +473,9 @@ function Get-LauncherConfigCheck {
         if ($cfg.AllowRemoteProxy -and ($result.proxySelection -eq 'auto' -or (Test-IsLocalProxyHost $endpoint.Host))) { $result.warningCodes += 'remote_permission_unused' }
         if ((-not $cfg.UseChromiumProxy) -and $snapshot.suppliedFields -contains 'ChromiumBypassList') { $result.warningCodes += 'inactive_bypass_list' }
         if ($cfg.UseChromiumProxy -and $result.arguments.bypassSwitches -gt 0 -and $snapshot.suppliedFields -contains 'ChromiumBypassList') { $result.warningCodes += 'file_bypass_overridden' }
+        $additional = @(ConvertFrom-NoProxyValue @($cfg.AdditionalNoProxy))
+        $result.additionalNoProxyCount = $additional.Count
+        if ($additional -contains '*') { $result.warningCodes += 'additional_bypass_all' }
         $result.valid = $true
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message
