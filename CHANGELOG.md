@@ -5379,3 +5379,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 113.0.5 - 2026-12-22
 
 - [Regression / http-status](docs/RELEASE-113.0.5.md): Require exactly three ASCII status digits.
+
+## 113.0.6 - 2026-12-22
+
+- [Regression / http-status](docs/RELEASE-113.0.6.md): Reject invalid status classes and attached punctuation.

@@ -39,3 +39,9 @@ Scenario 'Require exactly three ASCII status digits' {
     Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1 2e2') $null
     Equal (ConvertFrom-ProxyStatusLine ('HTTP/1.1 20'+[char]0xff10)) $null
 }
+
+Scenario 'Reject invalid status classes and attached punctuation' {
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1 000') $null
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1 600 OK') $null
+    Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.0 200.OK') $null
+}
