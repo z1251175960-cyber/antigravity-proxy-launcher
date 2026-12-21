@@ -5675,3 +5675,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 120.0.9 - 2026-12-22
 
 - [Change / connect-disposition](docs/RELEASE-120.0.9.md): Surface temporary service unavailability without assuming a retry time.
+
+## 120.0.10 - 2026-12-22
+
+- [Regression / connect-disposition](docs/RELEASE-120.0.10.md): Preserve unknown rejection statuses and avoid HTTP labels on SOCKS observations.

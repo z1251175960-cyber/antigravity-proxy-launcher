@@ -55,3 +55,13 @@ Scenario 'Report a bad gateway separately from a TCP socket failure' {
 Scenario 'Surface temporary service unavailability without assuming a retry time' {
     Check-ConnectPolicy 503 'unavailable'
 }
+
+Scenario 'Preserve unknown rejection statuses and avoid HTTP labels on SOCKS observations' {
+    Check-ConnectPolicy 599 'rejected'
+    $f = Start-LoopbackFixture -Scheme socks5
+    try {
+        $r = Test-ProxyProtocol $f.Candidate
+        Equal $r.HttpDisposition $null
+        Equal (Get-ProxyProbeSummary $r).httpDisposition $null
+    } finally { Stop-LoopbackFixture $f }
+}
