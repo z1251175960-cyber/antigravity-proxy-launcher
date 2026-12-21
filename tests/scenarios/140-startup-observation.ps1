@@ -56,3 +56,10 @@ Scenario 'Stop observing a child that exits during a later refresh' {
     Reject { Wait-AntigravityStartup $p } 'exited'
     Equal $p.Seen 2
 }
+
+Scenario 'Categorize inaccessible process properties without displaying native errors' {
+    $p = Fake-Process
+    $p | Add-Member ScriptMethod Refresh { throw 'private-fixture' } -Force
+    Reject { Wait-AntigravityStartup $p } 'startup observation failed'
+    Equal (Get-LauncherErrorCode 'Antigravity startup observation failed.') 'app_observation_failed'
+}
