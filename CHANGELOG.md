@@ -7035,3 +7035,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 154.0.9 - 2026-12-22
 
 - [Regression / compare-cli](docs/RELEASE-154.0.9.md): Confirm shareable comparison reveals no private settings or paths.
+
+## 154.0.10 - 2026-12-22
+
+- [Regression / compare-cli](docs/RELEASE-154.0.10.md): Compare identical files even when process, listener and registry commands are unavailable.

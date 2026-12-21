@@ -67,3 +67,12 @@ Scenario 'Confirm shareable comparison reveals no private settings or paths' {
     Check ($raw -notmatch 'private-fixture|54321|127\.0\.0\.1')
     Equal ($raw | ConvertFrom-Json).changedFields @('Proxy','ArgumentList')
 }
+
+Scenario 'Compare identical files even when process, listener and registry commands are unavailable' {
+    function Get-Process { throw 'no process inspection' }
+    function Get-NetTCPConnection { throw 'no listener inspection' }
+    function Get-ItemProperty { throw 'no registry inspection' }
+    $r = & $tool -ConfigOnly -ConfigPath $a -CompareConfigPath $a -AsJson | ConvertFrom-Json
+    Equal $r.sameSettings $true
+    Equal $r.changedFields @()
+}
