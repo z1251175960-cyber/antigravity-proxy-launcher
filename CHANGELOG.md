@@ -5611,3 +5611,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 119.0.3 - 2026-12-22
 
 - [Regression / probe-reporting](docs/RELEASE-119.0.3.md): Keep a failed HTTPS negotiation distinguishable from a rejected CONNECT request.
+
+## 119.0.4 - 2026-12-22
+
+- [Regression / probe-reporting](docs/RELEASE-119.0.4.md): Surface an HTTP refusal without reporting a selected proxy.

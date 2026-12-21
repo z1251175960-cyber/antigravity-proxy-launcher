@@ -34,3 +34,11 @@ Scenario 'Keep a failed HTTPS negotiation distinguishable from a rejected CONNEC
     Equal $r.proxyProtocolCode 'tls_handshake_failed'
     Equal $r.proxyUrl $null
 }
+
+Scenario 'Surface an HTTP refusal without reporting a selected proxy' {
+    $r = Check-Status 'http' @{Reply=[Text.Encoding]::ASCII.GetBytes("HTTP/1.1 403 private-fixture`r`n`r`n")}
+    Equal $r.proxyProbe.scope 'http_connect'
+    Equal $r.proxyProbe.phase 'http'
+    Equal $r.proxyProtocolCode 'http_connect_rejected'
+    Equal $r.proxyUrl $null
+}
