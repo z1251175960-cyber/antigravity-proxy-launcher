@@ -20,3 +20,8 @@ Scenario 'Require ordinary DNS label edges for the target' {
     Reject { ConvertTo-ProxyProbeTarget 'test-.example:443' } '^ProxyProbeTarget'
     Reject { ConvertTo-ProxyProbeTarget 'name.-edge:443' } '^ProxyProbeTarget'
 }
+
+Scenario 'Check target lengths before building a request' {
+    Reject { ConvertTo-ProxyProbeTarget 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.test:443' } '^ProxyProbeTarget'
+    Reject { ConvertTo-ProxyProbeTarget 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:443' } '^ProxyProbeTarget'
+}
