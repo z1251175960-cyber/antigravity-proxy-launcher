@@ -4947,3 +4947,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 102.0.7 - 2026-12-22
 
 - [Regression / candidate-merge](docs/RELEASE-102.0.7.md): Keep different transport schemes at one address distinct.
+
+## 102.0.8 - 2026-12-22
+
+- [Regression / candidate-merge](docs/RELEASE-102.0.8.md): Do not reorder interleaved candidate evidence by port or source name.

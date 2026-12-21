@@ -56,3 +56,11 @@ Scenario 'Keep different transport schemes at one address distinct' {
     $r = @(Merge-ProxyCandidates $all)
     Equal @($r | ForEach-Object { $_.Uri.Scheme }) @('https','http','socks5h','socks5')
 }
+
+Scenario 'Do not reorder interleaved candidate evidence by port or source name' {
+    $x = Endpoint z 'localhost:999'
+    $r = @(Merge-ProxyCandidates @($x,(Endpoint a),(Endpoint b 'localhost:999')))
+    Equal @($r.Port) @(999,80)
+    Equal $r[0].Source 'z'
+    Equal $r[0].Sources @('z','b')
+}
