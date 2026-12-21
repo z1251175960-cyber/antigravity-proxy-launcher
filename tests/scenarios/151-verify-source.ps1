@@ -34,3 +34,14 @@ Scenario 'Accept a relocated export and a reference that recorded a generation t
         Equal (& $verify $m -Root $dest -RequireMatch).valid $true
     }
 }
+
+Scenario 'Expose a same-length edit only in explicitly requested detail output' {
+    With-Report {
+        param($d,$m)
+        [IO.File]::WriteAllText((Join-Path $d 'private-fixture.txt'),'ABD')
+        $r = & $verify $m -Root $d -IncludePaths
+        Equal $r.valid $false
+        Equal $r.differences.changed @('private-fixture.txt')
+        Reject { & $verify $m -Root $d -RequireMatch } 'does not match'
+    }
+}
