@@ -5411,3 +5411,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 114.0.3 - 2026-12-22
 
 - [Regression / http-head](docs/RELEASE-114.0.3.md): Count complete fields without retaining response values.
+
+## 114.0.4 - 2026-12-22
+
+- [Regression / http-head](docs/RELEASE-114.0.4.md): Do not interpret data following a successful tunnel boundary as headers.

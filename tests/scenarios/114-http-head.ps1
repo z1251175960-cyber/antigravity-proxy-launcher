@@ -30,3 +30,10 @@ Scenario 'Count complete fields without retaining response values' {
     Equal $r.StatusCode 200
     Check (($r | ConvertTo-Json) -notmatch 'private-fixture|X-Note')
 }
+
+Scenario 'Do not interpret data following a successful tunnel boundary as headers' {
+    $r = Head ($line+$blank+"HTTP/1.1 407 No`r`n`r`n")
+    Equal $r.StatusCode 200
+    Equal $r.HeaderCount 0
+    Equal $r.HeadBytes ($line.Length+2)
+}
