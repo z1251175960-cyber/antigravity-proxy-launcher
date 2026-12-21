@@ -56,3 +56,11 @@ Scenario 'Reject non-regular Unix file types and Windows directory or reparse at
         Reject { Get-LauncherArchiveIndex $items } 'Non-regular'
     }
 }
+
+Scenario 'Check individual uncompressed byte limits before opening any member' {
+    foreach ($size in -1,0,2097153) {
+        $items = @(Entries)
+        $items[2].Length = $size
+        Reject { Get-LauncherArchiveIndex $items } 'entry size'
+    }
+}

@@ -6587,3 +6587,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 143.0.7 - 2026-12-22
 
 - [Regression / zip-inventory](docs/RELEASE-143.0.7.md): Reject non-regular Unix file types and Windows directory or reparse attributes.
+
+## 143.0.8 - 2026-12-22
+
+- [Regression / zip-inventory](docs/RELEASE-143.0.8.md): Check individual uncompressed byte limits before opening any member.
