@@ -7795,3 +7795,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 173.0.9 - 2026-12-22
 
 - [Regression / remote-privacy](docs/RELEASE-173.0.9.md): Distinguish absent remotes from configured but hidden locations.
+
+## 173.0.10 - 2026-12-22
+
+- [Regression / remote-privacy](docs/RELEASE-173.0.10.md): Prove the command sanitizes both actual remotes in a temporary Git repository.

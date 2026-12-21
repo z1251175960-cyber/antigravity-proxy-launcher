@@ -57,3 +57,15 @@ Scenario 'Distinguish absent remotes from configured but hidden locations' {
     Equal (ConvertTo-RepositoryDisplayUrl $null) $null
     Equal (Mask 'git@private-fixture:project') '[configured]'
 }
+
+Scenario 'Prove the command sanitizes both actual remotes in a temporary Git repository' {
+    $dir = New-HealthFixture $temp
+    Invoke-HealthFixtureGit $dir @('remote','add','origin','https://private-fixture@github.com/org/repo.git')
+    Invoke-HealthFixtureGit $dir @('remote','add','upstream','https://github.com/org/repo?private-fixture')
+    $raw = & (Join-Path $root 'scripts\Get-RepositoryHealth.ps1') -Root $dir -AsJson
+    Check ($raw -notmatch 'private-fixture')
+    $r = $raw | ConvertFrom-Json
+    Equal $r.originUrl '[configured]'
+    Equal $r.upstreamUrl '[configured]'
+    Equal $r.remoteProvenance 'origin_and_upstream'
+}
