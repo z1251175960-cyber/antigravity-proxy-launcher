@@ -30,3 +30,12 @@ Scenario 'Account for spaces and quotes added to list arguments in a profile che
     Equal $r.errorCode 'arguments_invalid'
     Equal $r.commandUnits $null
 }
+
+Scenario 'Include the configured executable and auto-injected Chromium flags in offline size checks' {
+    $raw = 'x'*32720
+    $r = Check-Rendered @{Arguments=$raw; AppPath='C:\Antigravity.exe';Proxy='localhost:8080'}
+    Equal $r.errorContext 'command_limit'
+    $r = Check-Rendered @{Arguments=$raw; AppPath='C:\Antigravity.exe';Proxy='localhost:8080';UseChromiumProxy=$false}
+    Equal $r.valid $true
+    Equal $r.commandUnits (Get-LauncherCommandLength 'C:\Antigravity.exe' $raw)
+}
