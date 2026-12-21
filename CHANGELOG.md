@@ -7879,3 +7879,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 175.0.10 - 2026-12-22
 
 - [Regression / offline-contract](docs/RELEASE-175.0.10.md): Do not certify previews that report runtime checks or an invented exact size.
+
+## 176.0.1 - 2026-12-22
+
+- [Change / scenario-index](docs/RELEASE-176.0.1.md): Audit release notes against executable scenarios without running test code. Read two top-level declarations without executing the fixture script.

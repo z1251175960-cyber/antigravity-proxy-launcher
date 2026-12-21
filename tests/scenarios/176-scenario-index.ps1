@@ -1,0 +1,30 @@
+# Audit release notes against executable scenarios without running test code
+
+$check = Join-Path $root 'scripts\Test-ScenarioIndex.ps1'
+function Index-Tree {
+    $d = Join-Path $temp ([guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory((Join-Path $d 'tests\scenarios'))
+    $null = [IO.Directory]::CreateDirectory((Join-Path $d 'docs'))
+    $link = '../tests/scenarios/082-example.ps1'
+    [IO.File]::WriteAllText((Join-Path $d 'VERSION'),'82.0.2')
+    [IO.File]::WriteAllText((Join-Path $d 'tests\scenarios\082-example.ps1'),"throw 'never execute'`nScenario 'first' { Check 1 }`nScenario 'second' { Check 2 }")
+    [IO.File]::WriteAllText((Join-Path $d 'CHANGELOG.md'),"## 82.0.1 - date`n## 82.0.2 - date")
+    [IO.File]::WriteAllText((Join-Path $d 'docs\SERIES.md'),"[tests]($link)")
+    foreach ($j in 1,2) {
+        $name = if ($j -eq 1) { 'first' } else { 'second' }
+        $note = "# Release v82.0.$j`n**Change:** $name.`n[Executable case $j]($link)`n.\tests\Test-Scenarios.ps1 -Series 82 -CaseNumber $j`n"
+        [IO.File]::WriteAllText((Join-Path $d "docs\RELEASE-82.0.$j.md"),$note)
+    }
+    $d
+}
+function Edit-IndexFile([string]$Path,[string]$From,[string]$To) {
+    [IO.File]::WriteAllText($Path,[IO.File]::ReadAllText($Path).Replace($From,$To))
+}
+
+Scenario 'Read two top-level declarations without executing the fixture script' {
+    $r = & $check -Root (Index-Tree) -AsJson | ConvertFrom-Json
+    Equal $r.groups 1
+    Equal $r.cases 2
+    Equal $r.releaseNotes 2
+    Equal $r.valid $true
+}
