@@ -5011,3 +5011,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 104.0.3 - 2026-12-22
 
 - [Regression / clash-settings](docs/RELEASE-104.0.3.md): Keep mixed, HTTP and SOCKS priority independent of input order.
+
+## 104.0.4 - 2026-12-22
+
+- [Regression / clash-settings](docs/RELEASE-104.0.4.md): Read quoted decimal values followed by a separated YAML comment.
