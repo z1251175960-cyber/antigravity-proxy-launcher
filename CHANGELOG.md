@@ -6443,3 +6443,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 140.0.1 - 2026-12-22
 
 - [Change / startup-observation](docs/RELEASE-140.0.1.md): Use the launched process handle and a monotonic startup deadline. Observe the original process without reacquiring it by name or PID.
+
+## 140.0.2 - 2026-12-22
+
+- [Regression / startup-observation](docs/RELEASE-140.0.2.md): Distinguish an explicit no-window launch from a visible application.

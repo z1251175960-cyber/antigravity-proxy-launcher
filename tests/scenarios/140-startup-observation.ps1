@@ -20,3 +20,10 @@ Scenario 'Observe the original process without reacquiring it by name or PID' {
     Equal $r.windowCheck 'visible'
     Equal $r.observations 1
 }
+
+Scenario 'Distinguish an explicit no-window launch from a visible application' {
+    $r = Wait-AntigravityStartup (Fake-Process 0) -SkipWindowCheck
+    Equal $r.windowCheck 'skipped'
+    Equal $r.observations 1
+    Check ($r.elapsedMilliseconds -ge 0)
+}
