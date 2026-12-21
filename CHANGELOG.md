@@ -7315,3 +7315,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 161.0.9 - 2026-12-22
 
 - [Regression / inheritance-cli](docs/RELEASE-161.0.9.md): Carry the source choice through a genuine loopback validation result.
+
+## 161.0.10 - 2026-12-22
+
+- [Regression / inheritance-cli](docs/RELEASE-161.0.10.md): Verify the isolated environment in an actual short-lived child, not only the start info.

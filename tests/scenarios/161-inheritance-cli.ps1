@@ -68,3 +68,18 @@ Scenario 'Carry the source choice through a genuine loopback validation result' 
         Equal $server.Requests.Count 1
     } finally { Stop-LoopbackFixture $server }
 }
+
+Scenario 'Verify the isolated environment in an actual short-lived child, not only the start info' {
+    $exe = if ($PSVersionTable.PSEdition -eq 'Core') { Join-Path $PSHOME 'pwsh.exe' } else { Join-Path $PSHOME 'powershell.exe' }
+    $file = Join-Path $temp 'child-env.txt'
+    $arg = "[IO.File]::WriteAllText('" + $file.Replace("'","''") + "',[Environment]::GetEnvironmentVariable('NO_PROXY'))"
+    $items = @('-NoLogo','-NoProfile','-NonInteractive','-Command',$arg)
+    $before = [Environment]::GetEnvironmentVariable('NO_PROXY','Process')
+    $child = Start-AntigravityWithProxy -AppPath $exe -ProxyUrl $base.ProxyUrl -ArgumentList $items -NoProxySource None -AdditionalNoProxy 'fixture.test'
+    try {
+        Check ($child.WaitForExit(15000))
+        Equal $child.ExitCode 0
+        Equal ([IO.File]::ReadAllText($file)) (Get-ProcessNoProxyValue -NoProxySource None -AdditionalNoProxy 'fixture.test')
+        Equal ([Environment]::GetEnvironmentVariable('NO_PROXY','Process')) $before
+    } finally { $child.Dispose() }
+}
