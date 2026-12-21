@@ -74,3 +74,10 @@ Scenario 'Reject a profile path replaced with an option-like relative value' {
     Equal $r.owned $false
     Equal $r.reason 'invalid_profile_path'
 }
+
+Scenario 'Require the canonical command even when redundant quoting gives identical tokens' {
+    $line = Get-AutoShortcutArguments $launcher -ConfigPath 'D:\mine.json'
+    $alias = $line.Replace('D:\mine.json','"D:\mine.json"')
+    Equal @(Split-WindowsArgumentText $alias) @(Split-WindowsArgumentText $line)
+    Equal (Owner $alias).owned $false
+}

@@ -7595,3 +7595,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 168.0.9 - 2026-12-22
 
 - [Regression / profile-shortcut](docs/RELEASE-168.0.9.md): Reject a profile path replaced with an option-like relative value.
+
+## 168.0.10 - 2026-12-22
+
+- [Regression / profile-shortcut](docs/RELEASE-168.0.10.md): Require the canonical command even when redundant quoting gives identical tokens.
