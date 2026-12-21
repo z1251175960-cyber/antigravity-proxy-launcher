@@ -32,3 +32,8 @@ Scenario 'Treat arguments after the option terminator as data in raw mode' {
     $raw = '-- --proxy-server=after --proxy-bypass-list=after'
     Equal (Inspect-Arguments $raw) "$bypass $server $raw"
 }
+
+Scenario 'Honor the same option terminator for a JSON argument array' {
+    $tokens = @(ConvertFrom-LauncherArgumentsJson '["--proxy-server=kept","--","--proxy-bypass-list=later"]')
+    Equal (Inspect-Arguments '' $tokens) "$bypass --proxy-server=kept -- --proxy-bypass-list=later"
+}

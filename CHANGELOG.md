@@ -4139,3 +4139,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 82.0.5 - 2026-12-22
 
 - [Change / windows-switches](docs/RELEASE-82.0.5.md): Treat arguments after the option terminator as data in raw mode.
+
+## 82.0.6 - 2026-12-22
+
+- [Regression / windows-switches](docs/RELEASE-82.0.6.md): Honor the same option terminator for a JSON argument array.
