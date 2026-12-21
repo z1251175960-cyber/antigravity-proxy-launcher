@@ -36,3 +36,9 @@ Scenario 'Do not mistake a directory for version text' {
     $null = [IO.Directory]::CreateDirectory((Join-Path $dir 'VERSION'))
     Reject { & $gen -Root $dir } 'regular file'
 }
+
+Scenario 'Prevent invalid release text from leaking via errors in either entry point' {
+    Set-TestVersion 'private-fixture'
+    Reject { & $gen -Root $sourceDir } 'three-part ASCII'
+    Reject { Get-LauncherVersion -Root $sourceDir } 'three-part ASCII'
+}
