@@ -35,3 +35,8 @@ Scenario 'Reject arbitrary unrelated command tails without publishing them' {
     Equal $d.reason 'different_arguments'
     Equal $d.owned $false
 }
+
+Scenario 'Reject a noncanonical pinned path with traversal components' {
+    $line = Get-AutoShortcutArguments $launcherPath 'C:\private-fixture\..\Antigravity.exe'
+    Equal (Inspect-Link $line).reason 'invalid_app_path'
+}

@@ -6335,3 +6335,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 137.0.4 - 2026-12-22
 
 - [Regression / shortcut-identity](docs/RELEASE-137.0.4.md): Reject arbitrary unrelated command tails without publishing them.
+
+## 137.0.5 - 2026-12-22
+
+- [Regression / shortcut-identity](docs/RELEASE-137.0.5.md): Reject a noncanonical pinned path with traversal components.
