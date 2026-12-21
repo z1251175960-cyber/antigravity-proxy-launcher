@@ -4895,3 +4895,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 101.0.4 - 2026-12-22
 
 - [Regression / bypass-overrides](docs/RELEASE-101.0.4.md): Ignore a profile entirely on request while accepting a per-launch addition.
+
+## 101.0.5 - 2026-12-22
+
+- [Regression / bypass-overrides](docs/RELEASE-101.0.5.md): Exclude transient routing switches from an offline file assessment.

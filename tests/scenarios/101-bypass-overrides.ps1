@@ -33,3 +33,7 @@ Scenario 'Ignore a profile entirely on request while accepting a per-launch addi
     Equal $r.noProxySummary.additionalCount 1
     Equal $r.configLoaded $false
 }
+
+Scenario 'Exclude transient routing switches from an offline file assessment' {
+    Reject { & $probe -ConfigOnly -AdditionalNoProxy 'private-fixture' } 'without -AdditionalNoProxy'
+}
