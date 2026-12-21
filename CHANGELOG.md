@@ -4527,3 +4527,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 92.0.2 - 2026-12-22
 
 - [Regression / config-snapshot](docs/RELEASE-92.0.2.md): Keep the existing plain settings API free of wrapper fields.
+
+## 92.0.3 - 2026-12-22
+
+- [Regression / config-snapshot](docs/RELEASE-92.0.3.md): Distinguish an empty profile from a missing file without reading registry settings.

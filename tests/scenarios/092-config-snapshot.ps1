@@ -19,3 +19,10 @@ Scenario 'Keep the existing plain settings API free of wrapper fields' {
     Check (-not $a.PSObject.Properties['suppliedFields'])
     Equal (Read-LauncherConfig -Path '' -AsSnapshot).source 'defaults'
 }
+
+Scenario 'Distinguish an empty profile from a missing file without reading registry settings' {
+    $s = Snapshot '{}'
+    Equal $s.source 'file'
+    Equal $s.suppliedFields @()
+    Equal $s.config.SkipWindowCheck $false
+}
