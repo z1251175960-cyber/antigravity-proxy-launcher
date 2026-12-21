@@ -26,3 +26,10 @@ Scenario 'Detect missing files when the new inventory is empty' {
     Equal $d.removedCount 2
     Equal $d.changedCount 0
 }
+
+Scenario 'Treat a case-only rename as removal followed by addition' {
+    $d = Compare-ManifestInventory @((Row 'README')) @((Row 'readme')) -IncludePaths
+    Equal $d.removed @('README')
+    Equal $d.added @('readme')
+    Equal $d.changed @()
+}
