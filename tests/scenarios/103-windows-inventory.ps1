@@ -16,3 +16,8 @@ Scenario 'Recognize enabled boolean, DWORD and textual registry representations'
 Scenario 'Fail closed on null, unknown and composite enable flags' {
     foreach ($flag in $null,'disabled',2,-1,'true',@('1','0')) { Equal @(From-Settings 'localhost:7777' $flag) @() }
 }
+
+Scenario 'Keep compatibility with a snapshot that has no ProxyEnable property' {
+    function Get-ItemProperty { [pscustomobject]@{ProxyServer='localhost:80'} }
+    Equal (Get-WindowsProxyCandidates).Source 'Windows proxy (http)'
+}
