@@ -5391,3 +5391,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 113.0.8 - 2026-12-22
 
 - [Change / http-status](docs/RELEASE-113.0.8.md): Treat successful non-200 CONNECT replies as tunnel acknowledgements.
+
+## 113.0.9 - 2026-12-22
+
+- [Regression / http-status](docs/RELEASE-113.0.9.md): Exercise the upper boundary of the CONNECT success class on loopback.

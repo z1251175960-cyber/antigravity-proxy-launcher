@@ -57,3 +57,9 @@ Scenario 'Treat successful non-200 CONNECT replies as tunnel acknowledgements' {
     Equal $r.StatusCode 204
     Equal $r.Detail 'HTTP CONNECT succeeded (204).'
 }
+
+Scenario 'Exercise the upper boundary of the CONNECT success class on loopback' {
+    $r = Connect-Status 299
+    Equal $r.Code 'ok'
+    Equal $r.StatusCode 299
+}
