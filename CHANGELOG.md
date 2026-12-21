@@ -5995,3 +5995,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 128.0.9 - 2026-12-22
 
 - [Regression / diagnostic-timing](docs/RELEASE-128.0.9.md): Pass request timeout and method unchanged through the measurement layer.
+
+## 128.0.10 - 2026-12-22
+
+- [Regression / diagnostic-timing](docs/RELEASE-128.0.10.md): Include elapsed milliseconds in a real loopback route failure.

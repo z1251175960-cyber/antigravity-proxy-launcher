@@ -69,3 +69,14 @@ Scenario 'Pass request timeout and method unchanged through the measurement laye
     Equal $r.ok $true
     Equal $r.label 'proxy'
 }
+
+Scenario 'Include elapsed milliseconds in a real loopback route failure' {
+    $f = Start-LoopbackFixture -Scheme https
+    try {
+        $cmd = Join-Path $root 'scripts\diagnose.ps1'
+        $r = & $cmd -Route Direct -EndpointUrl $f.Candidate.Uri.AbsoluteUri -SkipProcessCheck -AsJson | ConvertFrom-Json
+        Equal $r.endpointResults[0].state 'failed'
+        Check ($r.endpointResults[0].elapsedMilliseconds -ge 0)
+        Equal $r.endpointResults[1].elapsedMilliseconds $null
+    } finally { Stop-LoopbackFixture $f }
+}
