@@ -60,3 +60,9 @@ Scenario 'Reject duplicate names even when their assertion bodies differ' {
     Edit-IndexFile (Join-Path $d 'tests\scenarios\082-example.ps1') "'second'" "'first'"
     Reject { & $check -Root $d } 'duplicate scenario declaration'
 }
+
+Scenario 'Reject a duplicated changelog heading without relying on substring counts' {
+    $d = Index-Tree
+    [IO.File]::AppendAllText((Join-Path $d 'CHANGELOG.md'),"`n## 82.0.1 - again")
+    Reject { & $check -Root $d } 'duplicate changelog entry'
+}
