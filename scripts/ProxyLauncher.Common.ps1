@@ -720,6 +720,21 @@ function ConvertFrom-ProxyStatusLine {
     return $null
 }
 
+function Get-Socks5MethodResult {
+    param([byte[]]$Reply)
+    # Only no-auth is offered. Do not negotiate a method not offered or
+    # send further data. The greeting is not an end-to-end SOCKS CONNECT.
+    if ($null -eq $Reply -or $Reply.Length -ne 2) { return 'incomplete' }
+    if ($Reply[0] -ne 5) { return 'wrong_version' }
+    switch ([int]$Reply[1]) {
+        0 { return 'no_auth' }
+        1 { return 'gssapi_not_offered' }
+        2 { return 'auth_required' }
+        255 { return 'no_acceptable_method' }
+        default { return 'method_not_offered' }
+    }
+}
+
 function Test-ProxyProtocol {
     [CmdletBinding()]
     param(
@@ -734,6 +749,7 @@ function Test-ProxyProtocol {
     $result = [pscustomobject]@{
         Ok = $false; Protocol = $scheme; TransportScheme = $scheme
         InformationalCount = 0
+        SocksMethodResult = $null
         StatusCode = $null; Code = 'probe_exception'; Detail = 'Proxy exchange failed.'
     }
     $connectHost = ConvertTo-ProxyConnectHost -Uri $Candidate.Uri
@@ -761,11 +777,12 @@ function Test-ProxyProtocol {
             $hello = [byte[]](5, 1, 0)
             Wait-ProxyTask -Task $stream.WriteAsync($hello, 0, $hello.Length) @budget
             $reply = Read-ProxyExactBytes -Stream $stream -Count 2 @budget
-            if ($reply[0] -eq 5 -and $reply[1] -eq 0) {
+            $result.SocksMethodResult = Get-Socks5MethodResult $reply
+            if ($result.SocksMethodResult -eq 'no_auth') {
                 $result.Ok = $true
                 $result.Code = 'ok'
                 $result.Detail = 'SOCKS5 no-auth handshake succeeded.'
-            } elseif ($reply[0] -eq 5 -and $reply[1] -eq 2) {
+            } elseif ($result.SocksMethodResult -eq 'auth_required') {
                 $result.Code = 'socks5_auth_required'
                 $result.Detail = 'SOCKS5 requires credentials.'
             } else {
@@ -815,6 +832,7 @@ function Test-ProxyProtocol {
             $result.Detail = 'TLS handshake failed.'
         } elseif ($phase -eq 'socks5' -and $cause -is [IO.EndOfStreamException]) {
             $result.Code = 'socks5_handshake_rejected'
+            $result.SocksMethodResult = 'incomplete'
             $result.Detail = 'SOCKS5 handshake was incomplete.'
         } elseif ($phase -eq 'http' -and $cause -is [FormatException]) {
             $result.Code = 'http_headers_invalid'

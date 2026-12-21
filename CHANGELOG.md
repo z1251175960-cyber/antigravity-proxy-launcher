@@ -5519,3 +5519,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 116.0.10 - 2026-12-22
 
 - [Regression / http-fields](docs/RELEASE-116.0.10.md): Classify invalid fields separately from a truncated reply on a live fixture.
+
+## 117.0.1 - 2026-12-22
+
+- [Change / socks-method](docs/RELEASE-117.0.1.md): Explain SOCKS5 greeting results without attempting authentication. Separate no acceptable method from a generic SOCKS refusal.

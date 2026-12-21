@@ -1,0 +1,18 @@
+# Explain SOCKS5 greeting results without attempting authentication
+
+function Probe-Method([byte[]]$Reply,[string]$Expected,[string]$Code,[string]$Scheme='socks5',[int]$Delay=0) {
+    $f = Start-LoopbackFixture -Scheme $Scheme -Reply $Reply -FragmentDelayMs $Delay
+    try {
+        $r = Test-ProxyProtocol -Candidate $f.Candidate
+        Equal $r.SocksMethodResult $Expected
+        Equal $r.Code $Code
+        Equal $r.TransportScheme $Scheme
+        Equal $r.Ok ([bool]($Code -eq 'ok'))
+        Equal $r.StatusCode $null
+        Equal $f.Requests.ToArray() @('05-01-00')
+    } finally { Stop-LoopbackFixture $f }
+}
+
+Scenario 'Separate no acceptable method from a generic SOCKS refusal' {
+    Probe-Method @(5, 255) 'no_acceptable_method' 'socks5_handshake_rejected'
+}

@@ -39,3 +39,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 114 | [http-head](RELEASE-114.0.1.md) | Fix truncated CONNECT replies being accepted after only a status line | [tests](../tests/scenarios/114-http-head.ps1) |
 | 115 | [http-interim](RELEASE-115.0.1.md) | Process provisional HTTP responses before a final CONNECT reply | [tests](../tests/scenarios/115-http-interim.ps1) |
 | 116 | [http-fields](RELEASE-116.0.1.md) | Validate response field boundaries without logging proxy headers | [tests](../tests/scenarios/116-http-fields.ps1) |
+| 117 | [socks-method](RELEASE-117.0.1.md) | Explain SOCKS5 greeting results without attempting authentication | [tests](../tests/scenarios/117-socks-method.ps1) |
