@@ -29,3 +29,8 @@ Scenario 'Distinguish a failed proxy lookup from destination DNS resolution' {
     Check-Curl 5 'proxy_dns_failed'
     Check-Curl 6 'endpoint_dns_failed'
 }
+
+Scenario 'Separate a connection failure from an empty HTTP reply' {
+    Check-Curl 7 'connect_failed'
+    Check-Curl 52 'empty_reply'
+}

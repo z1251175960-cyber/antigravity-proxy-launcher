@@ -44,6 +44,8 @@ function Get-DiagnosticCurlCode {
         3 { return 'invalid_url' }
         5 { return 'proxy_dns_failed' }
         6 { return 'endpoint_dns_failed' }
+        7 { return 'connect_failed' }
+        52 { return 'empty_reply' }
         default { return 'curl_failure' }
     }
 }
