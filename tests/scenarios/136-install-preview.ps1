@@ -22,3 +22,10 @@ Scenario 'Do not require an installed application when only previewing the defau
     Equal $r.appPathPinned $false
     Equal $r.backupPath $null
 }
+
+Scenario 'Verify a supplied app location during preview but do not include its path in the report' {
+    $r = Preview pinned.lnk @{AppPath=$app}
+    Equal $r.appChecked $true
+    Equal $r.appPathPinned $true
+    Check (-not $r.PSObject.Properties['appPath'])
+}
