@@ -58,3 +58,9 @@ Scenario 'Apply an isolated profile to the runtime status summary' {
     Equal $r.noProxySummary.source 'None'
     Equal $r.noProxyTokenCount 4
 }
+
+Scenario 'Prefer an explicitly supplied default over the file on status as well as startup' {
+    $null = Select-Rules '{"NoProxySource":"None"}'
+    $r = & $statusTool -ConfigPath $file -NoProxySource all -SkipAppCheck -Proxy invalid -Shareable | ConvertFrom-Json
+    Equal $r.noProxySource 'All'
+}
