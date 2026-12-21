@@ -22,3 +22,9 @@ Scenario 'Use configured probe settings without inheriting application argument 
     Equal $r.proxyTimeoutMilliseconds 870
     Equal $r.probeTarget 'example.test:8443'
 }
+
+Scenario 'Keep explicit diagnostic overrides ahead of profile values' {
+    $r = Profile-Probe '{"ProxyTimeoutMilliseconds":800,"ProxyProbeTarget":"example.test:8443"}' @{Proxy='invalid';ProxyTimeoutMilliseconds=200;ProxyProbeTarget='localhost:123'}
+    Equal $r.proxyTimeoutMilliseconds 200
+    Equal $r.probeTarget 'localhost:123'
+}
