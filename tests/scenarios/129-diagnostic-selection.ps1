@@ -66,3 +66,13 @@ Scenario 'Preserve independently chosen preflight and request destinations' {
     Check ($r.Wire[1].StartsWith('CONNECT example.test:9443 '))
     Equal $r.Json.selectionAttempts 0
 }
+
+Scenario 'Avoid proxy probe metadata entirely in direct-only mode' {
+    $f = Start-LoopbackFixture -Scheme https
+    try {
+        $r = & $cmd -Route Direct -SkipProcessCheck -EndpointUrl $f.Candidate.Uri.AbsoluteUri -AsJson | ConvertFrom-Json
+        Equal $r.probeTarget $null
+        Equal $r.proxyProbe $null
+        Equal $r.selectionAttempts 0
+    } finally { Stop-LoopbackFixture $f }
+}
