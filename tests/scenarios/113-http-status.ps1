@@ -45,3 +45,8 @@ Scenario 'Reject invalid status classes and attached punctuation' {
     Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.1 600 OK') $null
     Equal (ConvertFrom-ProxyStatusLine 'HTTP/1.0 200.OK') $null
 }
+
+Scenario 'Do not search for a success line inside another response' {
+    Equal (ConvertFrom-ProxyStatusLine "HTTP/1.1 407 no`r`nHTTP/1.1 200 OK") $null
+    Equal (ConvertFrom-ProxyStatusLine 'X: HTTP/1.1 200 OK') $null
+}

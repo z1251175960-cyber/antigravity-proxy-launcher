@@ -5383,3 +5383,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 113.0.6 - 2026-12-22
 
 - [Regression / http-status](docs/RELEASE-113.0.6.md): Reject invalid status classes and attached punctuation.
+
+## 113.0.7 - 2026-12-22
+
+- [Regression / http-status](docs/RELEASE-113.0.7.md): Do not search for a success line inside another response.
