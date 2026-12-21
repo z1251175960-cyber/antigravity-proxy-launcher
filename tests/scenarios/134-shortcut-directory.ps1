@@ -16,3 +16,9 @@ Scenario 'Reject superscript DOS device aliases and composite extensions' {
         foreach ($p in 'COM','LPT') { Reject { Get-DesktopShortcutPath ($p+[char]$d+'.auto.lnk') $folder } 'ShortcutName' }
     }
 }
+
+Scenario 'Protect against a device basename padded before its extension' {
+    foreach ($v in 'NUL .lnk','aux  .custom.lnk','prn.lnk','CON.notes.lnk') {
+        Reject { Get-DesktopShortcutPath $v $folder } 'ShortcutName'
+    }
+}
