@@ -30,3 +30,8 @@ Scenario 'Separate real JSON comments from comment-like text inside values' {
     Reject { Load-Settings '{/*private-fixture*/"SkipWindowCheck":true}' } 'malformed JSON'
     Equal (Load-Settings '{"Arguments":"/* data */"}').Arguments '/* data */'
 }
+
+Scenario 'Reject single-quoted object names without disclosing their contents' {
+    Reject { Load-Settings "{'private-fixture':'a'}" } 'malformed JSON'
+    Equal (Load-Settings '{"Arguments":"it''s data"}').Arguments "it's data"
+}
