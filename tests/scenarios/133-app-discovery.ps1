@@ -28,3 +28,7 @@ Scenario 'Keep alternate user installation folders ahead of machine-wide choices
     Equal $r[1] 'C:\Local\Programs\Antigravity IDE\Antigravity.exe'
     Equal $r[4] 'E:\Apps32\Antigravity\Antigravity.exe'
 }
+
+Scenario 'Deduplicate platform aliases while preserving the first spelling' {
+    Equal @(Roots '' 'C:\Tools' 'c:/TOOLS') @('C:\Tools\Antigravity\Antigravity.exe')
+}
