@@ -29,3 +29,10 @@ Scenario 'Count empty argv items separately from embedded spaces in raw text' {
     Equal $p.count 2
     Equal $p.serverSwitches 0
 }
+
+Scenario 'Count duplicate server options without exposing either endpoint' {
+    $p = Preview '{"ArgumentList":["--proxy-server=a","--PROXY-SERVER=private-fixture"]}'
+    Equal $p.serverSwitches 2
+    Equal $p.injectServer $false
+    Equal $p.injectBypass $true
+}

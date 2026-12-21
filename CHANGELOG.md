@@ -4651,3 +4651,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 95.0.3 - 2026-12-22
 
 - [Regression / argument-preview](docs/RELEASE-95.0.3.md): Count empty argv items separately from embedded spaces in raw text.
+
+## 95.0.4 - 2026-12-22
+
+- [Regression / argument-preview](docs/RELEASE-95.0.4.md): Count duplicate server options without exposing either endpoint.
