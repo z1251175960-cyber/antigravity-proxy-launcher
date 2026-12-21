@@ -51,3 +51,10 @@ Scenario 'Apply a canonical command-line override without changing the file' {
     Equal $r.noProxySource 'None'
     Equal (Read-LauncherConfig $file).NoProxySource 'Windows'
 }
+
+Scenario 'Apply an isolated profile to the runtime status summary' {
+    $null = Select-Rules '{"NoProxySource":"None","AdditionalNoProxy":"office.test"}'
+    $r = & $statusTool -ConfigPath $file -SkipAppCheck -Proxy invalid -AsJson | ConvertFrom-Json
+    Equal $r.noProxySummary.source 'None'
+    Equal $r.noProxyTokenCount 4
+}

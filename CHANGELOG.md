@@ -7343,3 +7343,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 162.0.6 - 2026-12-22
 
 - [Regression / profile-inheritance](docs/RELEASE-162.0.6.md): Apply a canonical command-line override without changing the file.
+
+## 162.0.7 - 2026-12-22
+
+- [Regression / profile-inheritance](docs/RELEASE-162.0.7.md): Apply an isolated profile to the runtime status summary.
