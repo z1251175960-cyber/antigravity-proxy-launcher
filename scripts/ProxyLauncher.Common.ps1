@@ -2077,6 +2077,43 @@ function Get-ShortcutBackupFiles {
     return $index.Values
 }
 
+function Get-ShortcutBackupRecord {
+    param(
+        [Parameter(Mandatory)] [string]$TargetPath,
+        [Parameter(Mandatory)] [ValidateRange(0,1000)] [int]$Index
+    )
+    $path = $TargetPath + '.bak'
+    if ($Index) { $path += '.' + $Index.ToString([Globalization.CultureInfo]::InvariantCulture) }
+    $record = [pscustomobject]@{
+        index = $Index
+        path = $path
+        state = 'unreadable'
+        bytes = $null
+        lastWriteTimeUtc = $null
+        sha256 = $null
+    }
+    try {
+        $item = Get-Item -LiteralPath $path -Force -ErrorAction Stop
+        if ($item -isnot [IO.FileInfo] -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            $record.state = 'not_regular'
+            return $record
+        }
+        $stream = $item.OpenRead()
+        try {
+            $record.bytes = $stream.Length
+            $record.lastWriteTimeUtc = $item.LastWriteTimeUtc.ToString('o')
+            if ($stream.Length -eq 0) { $record.state = 'empty' }
+            elseif ($stream.Length -gt 1MB) { $record.state = 'too_large' }
+            else {
+                $record.sha256 = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash.ToLowerInvariant()
+                $record.state = 'readable'
+            }
+        } finally { $stream.Dispose() }
+    } catch [System.Management.Automation.ItemNotFoundException] { $record.state = 'missing' }
+    catch { $record.state = 'unreadable' }
+    return $record
+}
+
 function Get-UniqueBackupPath {
     [CmdletBinding()]
     param([Parameter(Mandatory)] [string]$TargetPath)

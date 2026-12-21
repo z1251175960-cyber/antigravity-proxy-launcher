@@ -2,6 +2,7 @@
 param(
     [string]$ShortcutName = 'Antigravity (Auto Proxy).lnk',
     [string]$ShortcutDirectory = '',
+    [switch]$IncludeBackupDetails,
     [switch]$AsJson
 )
 
@@ -20,6 +21,13 @@ $result = [ordered]@{
 }
 $result.backups = @(Get-ShortcutBackupFiles $shortcut)
 $result.backupCount = $result.backups.Count
+if ($IncludeBackupDetails) {
+    $result.backupDetails = @(foreach ($backup in $result.backups) {
+        if ($backup -match '\.bak(?:\.(?<index>[0-9]+))?\z') {
+            Get-ShortcutBackupRecord -TargetPath $shortcut -Index ([int]$Matches['index'])
+        }
+    })
+}
 if ($result.exists) {
     $wsh = New-Object -ComObject WScript.Shell
     $item = $wsh.CreateShortcut($shortcut)

@@ -1,0 +1,18 @@
+# Inspect individual shortcut backup slots and their digests
+
+$tool = Join-Path $root 'scripts\Get-ShortcutMetadata.ps1'
+function Target([string]$Name) { Join-Path $temp ($Name+'.lnk') }
+function Details([string]$Name) {
+    & $tool -ShortcutDirectory $temp -ShortcutName ($Name+'.lnk') -IncludeBackupDetails -AsJson | ConvertFrom-Json
+}
+
+Scenario 'Expose slot zero and hash the original bytes without relying on shortcut ownership' {
+    $t = Target 'first'
+    [IO.File]::WriteAllText(($t+'.bak'),'old shortcut')
+    $r = Get-ShortcutBackupRecord $t 0
+    Equal $r.index 0
+    Equal $r.state 'readable'
+    Equal $r.bytes 12
+    Equal $r.sha256 (Get-FileHash -LiteralPath ($t+'.bak')).Hash.ToLowerInvariant()
+    Check ($r.lastWriteTimeUtc -match 'Z$')
+}

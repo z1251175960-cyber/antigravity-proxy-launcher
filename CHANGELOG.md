@@ -7639,3 +7639,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 169.0.10 - 2026-12-22
 
 - [Regression / install-profile](docs/RELEASE-169.0.10.md): Keep a profile path stable across changes to the current shell directory.
+
+## 170.0.1 - 2026-12-22
+
+- [Change / backup-details](docs/RELEASE-170.0.1.md): Inspect individual shortcut backup slots and their digests. Expose slot zero and hash the original bytes without relying on shortcut ownership.
