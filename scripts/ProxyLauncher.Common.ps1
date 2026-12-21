@@ -1401,6 +1401,7 @@ function Get-ProxyDiscoveryReport {
         allDiscoveredCandidatesRejected = [bool]($discoveredCandidateCount -gt 0 -and $rejectedCount -eq $discoveredCandidateCount)
         protocolCodeCounts = [pscustomobject]$orderedProtocolCodeCounts
         inventoryComplete = [bool](-not $sourceError -and $discoveredCandidateCount -eq $attemptArray.Length)
+        stopReason = if ($sourceError) { 'source_error' } elseif ($budgetExhausted) { 'budget' } elseif ($candidatesTruncated) { 'candidate_limit' } else { 'complete' }
         sourceError = $sourceError
         attempts = $attemptArray
     }

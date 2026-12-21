@@ -5335,3 +5335,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 112.0.4 - 2026-12-22
 
 - [Change / discovery-coverage](docs/RELEASE-112.0.4.md): Expose whether enumeration and all permitted attempts completed.
+
+## 112.0.5 - 2026-12-22
+
+- [Change / discovery-coverage](docs/RELEASE-112.0.5.md): Separate provider failures from a successful empty query.

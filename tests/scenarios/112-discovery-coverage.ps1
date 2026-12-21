@@ -30,3 +30,12 @@ Scenario 'Expose whether enumeration and all permitted attempts completed' {
     Equal (Get-ProxyDiscoveryReport -Candidates $inventory -MaxCandidates 2).inventoryComplete $false
     Equal (Get-ProxyDiscoveryReport -Candidates @()).inventoryComplete $true
 }
+
+Scenario 'Separate provider failures from a successful empty query' {
+    function Get-ProxyCandidates { throw 'private-fixture' }
+    $r = Get-ProxyDiscoveryReport
+    Equal $r.inventoryComplete $false
+    Equal $r.sourceError 'Proxy discovery failed.'
+    Equal $r.stopReason 'source_error'
+    Equal (Get-ProxyDiscoveryReport -Candidates @()).stopReason 'complete'
+}
