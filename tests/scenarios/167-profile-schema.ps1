@@ -58,3 +58,11 @@ Scenario 'Keep the two source enumerations separate and executable' {
         }
     }
 }
+
+Scenario 'Keep the routing and startup switches boolean rather than accepting quoted truthy values' {
+    foreach ($k in 'SkipWindowCheck','AllowRemoteProxy','RequireOwnerPath','UseChromiumProxy') {
+        Equal $keys.$k.type 'boolean'
+        Check ($keys.$k.default -is [bool])
+    }
+    Equal $keys.SchemaVersion.const 1
+}
