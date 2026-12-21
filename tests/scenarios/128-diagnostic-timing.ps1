@@ -13,3 +13,10 @@ Scenario 'Isolate an unavailable HTTP client from endpoint reachability verdicts
     Equal $r.code 'client_error'
     Equal $r.ok $false
 }
+
+Scenario 'Report a measured duration even when the client produced no status' {
+    $r = Unavailable-Route
+    Check ($r.elapsedMilliseconds -is [int] -and $r.elapsedMilliseconds -ge 0)
+    Equal $r.httpStatus ''
+    Equal $r.curlExitCode $null
+}

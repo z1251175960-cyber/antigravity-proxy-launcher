@@ -5963,3 +5963,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 128.0.1 - 2026-12-22
 
 - [Change / diagnostic-timing](docs/RELEASE-128.0.1.md): Retain other route results when the diagnostic client fails. Isolate an unavailable HTTP client from endpoint reachability verdicts.
+
+## 128.0.2 - 2026-12-22
+
+- [Regression / diagnostic-timing](docs/RELEASE-128.0.2.md): Report a measured duration even when the client produced no status.
