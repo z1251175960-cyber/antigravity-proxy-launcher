@@ -7751,3 +7751,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 172.0.8 - 2026-12-22
 
 - [Regression / diagnostic-profile](docs/RELEASE-172.0.8.md): Enforce owner policy before any diagnostic request is made.
+
+## 172.0.9 - 2026-12-22
+
+- [Regression / diagnostic-profile](docs/RELEASE-172.0.9.md): Do not disclose the hostname of an unapproved profile proxy.

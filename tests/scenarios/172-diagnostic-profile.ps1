@@ -59,3 +59,9 @@ Scenario 'Enforce owner policy before any diagnostic request is made' {
     Equal $r.errorCode 'owner_policy_conflict'
     Equal $r.errorContext 'owner_policy'
 }
+
+Scenario 'Do not disclose the hostname of an unapproved profile proxy' {
+    $r = Profile-Probe '{"Proxy":"private-fixture.invalid:8000"}' @{Shareable=$true}
+    Equal $r.errorCode 'proxy_url_invalid'
+    Equal $r.errorContext 'proxy_value'
+}
