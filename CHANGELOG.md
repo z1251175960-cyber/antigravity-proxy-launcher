@@ -5835,3 +5835,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 124.0.9 - 2026-12-22
 
 - [Regression / route-verdict](docs/RELEASE-124.0.9.md): Keep an explicit proxy failure visible when the direct path works.
+
+## 124.0.10 - 2026-12-22
+
+- [Regression / route-verdict](docs/RELEASE-124.0.10.md): Report both routes reachable even when the server returns HTTP errors.
