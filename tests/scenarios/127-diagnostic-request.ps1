@@ -55,3 +55,10 @@ Scenario 'Recheck callers that supply a Uri object directly to the request build
     Reject { ConvertTo-CurlRequestBytes ([uri]'https://private-fixture@example.test') } 'HTTPS'
     Reject { New-DiagnosticCurlArguments -ProxyUrl 'http://private-fixture@localhost:80' } 'credentials'
 }
+
+Scenario 'Keep a percent-encoded line break inside a single curl configuration directive' {
+    $b = ConvertTo-CurlRequestBytes ([uri]'https://localhost/a%0Ab?q=%22')
+    $s = [Text.Encoding]::UTF8.GetString($b)
+    Equal ($s -split "`n").Count 2
+    Check ($s -match '%0A' -and $s -match '%22')
+}
