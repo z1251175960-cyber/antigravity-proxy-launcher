@@ -26,3 +26,9 @@ Scenario 'Do not coerce a registry multi-string into a single proxy URL' {
     Equal @(From-Settings @('localhost:8888')) @()
     Equal @(From-Settings $null) @()
 }
+
+Scenario 'Retain valid local items after malformed, remote or unsupported sections' {
+    $r = @(From-Settings 'ftp=localhost:20;http=invalid;http=outside.invalid:80;;socks=[::1]:1080')
+    Equal $r.Count 1
+    Equal (Get-ProxyCandidateIdentity $r[0]) 'socks5://[::1]:1080'
+}

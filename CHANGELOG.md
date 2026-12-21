@@ -4979,3 +4979,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 103.0.5 - 2026-12-22
 
 - [Regression / windows-inventory](docs/RELEASE-103.0.5.md): Do not coerce a registry multi-string into a single proxy URL.
+
+## 103.0.6 - 2026-12-22
+
+- [Regression / windows-inventory](docs/RELEASE-103.0.6.md): Retain valid local items after malformed, remote or unsupported sections.
