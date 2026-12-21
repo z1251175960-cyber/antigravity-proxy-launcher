@@ -50,3 +50,9 @@ Scenario 'Do not flag a disabled file list when it was replaced on the command l
     $r = Review-Plan '{"ChromiumBypassList":"unused.test"}' @{ChromiumBypassList='working.test';NoChromiumProxy=$true}
     Equal $r.warningCodes @()
 }
+
+Scenario 'Re-evaluate remote permission when an explicit endpoint replaces auto selection' {
+    $r = Review-Plan '{"AllowRemoteProxy":true}' @{Proxy='private-fixture.test:7890'}
+    Equal $r.warningCodes @()
+    Equal $r.proxySelection 'explicit'
+}

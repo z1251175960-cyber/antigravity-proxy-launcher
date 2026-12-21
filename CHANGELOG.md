@@ -7507,3 +7507,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 166.0.7 - 2026-12-22
 
 - [Regression / plan-warnings](docs/RELEASE-166.0.7.md): Do not flag a disabled file list when it was replaced on the command line.
+
+## 166.0.8 - 2026-12-22
+
+- [Regression / plan-warnings](docs/RELEASE-166.0.8.md): Re-evaluate remote permission when an explicit endpoint replaces auto selection.
