@@ -76,3 +76,12 @@ Scenario 'Count untracked files individually while keeping their names out of JS
     Equal $r.dirtyCount 2
     Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
 }
+
+Scenario 'Exclude aliases and four-part tags from numeric latest-version selection' {
+    $dir = New-HealthFixture $temp
+    foreach ($tag in 'v1.0.9','v1.0.10','v9.0.0.1','v9.0.0-rc') { Git-In $dir tag $tag }
+    $r = Inspect-Tree $dir
+    Equal $r.latestTag 'v1.0.10'
+    Equal $r.tagCount 4
+    Equal $r.versionTagCount 2
+}
