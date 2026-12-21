@@ -29,3 +29,11 @@ Scenario 'Keep independent reports free from previously observed sources' {
     $r = Merge-ProxyCandidates @($a,(Endpoint 'current'))
     Equal $r.Sources @('first','current')
 }
+
+Scenario 'Preserve compound observations once each in first-seen order' {
+    $a = Endpoint 'a'
+    $a.Sources = @('b','b','a','c')
+    $b = Endpoint 'b'
+    $b.Sources = @('c','d')
+    Equal (Merge-ProxyCandidates @($a,$b)).Sources @('a','b','c','d')
+}
