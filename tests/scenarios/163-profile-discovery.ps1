@@ -32,3 +32,11 @@ Scenario 'Reject invalid candidate limits before considering a runtime proxy' {
         Equal $r.valid $false
     }
 }
+
+Scenario 'Require an integer in the enabled budget range or an explicit zero' {
+    foreach ($v in '-1','1','99','120001','"0"','true','null') {
+        $r = Discovery-Profile ('{"DiscoveryBudgetMilliseconds":'+$v+'}')
+        Equal $r.errorContext 'discovery_budget'
+        Check ($r.hint -match '120000')
+    }
+}
