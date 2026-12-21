@@ -43,3 +43,7 @@ Scenario 'Separate destination or gateway timeout responses from a local stopwat
     Check-ConnectPolicy 408 'response_timeout'
     Check-ConnectPolicy 504 'response_timeout'
 }
+
+Scenario 'Recognize rate limiting without adding hidden retries' {
+    Check-ConnectPolicy 429 'rate_limited'
+}

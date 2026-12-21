@@ -5663,3 +5663,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 120.0.6 - 2026-12-22
 
 - [Change / connect-disposition](docs/RELEASE-120.0.6.md): Separate destination or gateway timeout responses from a local stopwatch timeout.
+
+## 120.0.7 - 2026-12-22
+
+- [Change / connect-disposition](docs/RELEASE-120.0.7.md): Recognize rate limiting without adding hidden retries.

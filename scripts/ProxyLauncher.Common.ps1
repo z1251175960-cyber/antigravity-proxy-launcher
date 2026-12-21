@@ -748,6 +748,7 @@ function Get-ConnectDisposition {
         501 { return 'connect_not_supported' }
         408 { return 'response_timeout' }
         504 { return 'response_timeout' }
+        429 { return 'rate_limited' }
         407 { return 'authentication_required' }
         default { return 'rejected' }
     }
