@@ -6687,3 +6687,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 146.0.2 - 2026-12-22
 
 - [Regression / publish-zip](docs/RELEASE-146.0.2.md): Return exactly the same digest as an independent post-publication read.
+
+## 146.0.3 - 2026-12-22
+
+- [Regression / publish-zip](docs/RELEASE-146.0.3.md): Leave no hidden staging files after a normal build.

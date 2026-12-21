@@ -24,3 +24,8 @@ Scenario 'Return exactly the same digest as an independent post-publication read
     $r = Build-Here 'hash\payload.zip'
     Equal $r.sha256 (Get-FileHash -LiteralPath (Join-Path $temp 'hash\payload.zip')).Hash.ToLowerInvariant()
 }
+
+Scenario 'Leave no hidden staging files after a normal build' {
+    $r = Build-Here 'fresh\ok.zip'
+    Equal @([IO.Directory]::GetFiles((Join-Path $temp 'fresh'))) @((Join-Path $temp 'fresh\ok.zip'))
+}
