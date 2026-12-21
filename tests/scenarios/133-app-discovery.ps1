@@ -32,3 +32,8 @@ Scenario 'Keep alternate user installation folders ahead of machine-wide choices
 Scenario 'Deduplicate platform aliases while preserving the first spelling' {
     Equal @(Roots '' 'C:\Tools' 'c:/TOOLS') @('C:\Tools\Antigravity\Antigravity.exe')
 }
+
+Scenario 'Read quoted registry paths as data without calling a shell' {
+    $r = @(Registry-Values @('  "C:\Apps Here\Antigravity.exe"  ','D:\IDE\Antigravity.exe',$null))
+    Equal $r @('C:\Apps Here\Antigravity.exe','D:\IDE\Antigravity.exe')
+}
