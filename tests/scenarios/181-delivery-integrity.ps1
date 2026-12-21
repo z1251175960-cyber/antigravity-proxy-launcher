@@ -73,3 +73,12 @@ Scenario 'Allow either case for SHA hex but reject truncated or invalid input di
     $items[4].sha256 = 'A'*63
     Reject { Get-PortableContentDigest $items } 'Invalid portable content hash'
 }
+
+Scenario 'Tie the reported builder fingerprint to a fresh verification of the written archive' {
+    $path = Join-Path $temp 'first.zip'
+    $built = & (Join-Path $root 'scripts\New-LauncherPackage.ps1') -OutputPath $path -AsJson | ConvertFrom-Json
+    $report = & (Join-Path $root 'scripts\Test-LauncherPackage.ps1') -Path $path -ExpectedSha256 $built.sha256 -AsJson | ConvertFrom-Json
+    Equal $report.portableContentSha256 $built.portableContentSha256
+    Equal $report.portableContentSha256 (Get-PortableContentDigest $report.files)
+    Check ($report.portableContentSha256 -cne $built.sha256)
+}
