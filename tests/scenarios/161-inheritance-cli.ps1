@@ -58,3 +58,13 @@ Scenario 'Share only the inheritance policy and fit indicator without revealing 
 Scenario 'Keep runtime inheritance overrides out of file-only inspection' {
     Reject { & $statusTool -ConfigOnly -NoConfig -NoProxySource Process } 'without -NoProxySource'
 }
+
+Scenario 'Carry the source choice through a genuine loopback validation result' {
+    $server = Start-LoopbackFixture
+    try {
+        $r = & $startTool -ValidateOnly -NoConfig -NoProxySource None -Proxy $server.Candidate.Uri.AbsoluteUri -AllowRemoteProxy -AsJson | ConvertFrom-Json
+        Equal $r.noProxySource 'None'
+        Equal $r.validateOnly $true
+        Equal $server.Requests.Count 1
+    } finally { Stop-LoopbackFixture $server }
+}
