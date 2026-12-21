@@ -32,3 +32,9 @@ Scenario 'Describe the accepted JSON grammar after a syntax failure' {
     [IO.File]::WriteAllText($file,'{"Arguments":"private-fixture",}')
     Assert-Guide 'invalid_json' 'trailing commas'
 }
+
+Scenario 'Explain the difference between unknown keys and duplicate keys' {
+    [IO.File]::WriteAllText($file,'{"Arguments":"private-fixture","arguments":""}')
+    Assert-Guide 'duplicate_field' 'duplicate'
+    Check ((Get-LauncherConfigurationHint 'unknown_field') -ne (Get-LauncherConfigurationHint other))
+}
