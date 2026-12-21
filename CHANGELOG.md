@@ -6767,3 +6767,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 148.0.2 - 2026-12-22
 
 - [Regression / manifest-inventory](docs/RELEASE-148.0.2.md): Descend through hidden workflow folders without entering Git object storage.
+
+## 148.0.3 - 2026-12-22
+
+- [Regression / manifest-inventory](docs/RELEASE-148.0.3.md): Exclude environment files at any depth without excluding similar source names.

@@ -26,3 +26,8 @@ Scenario 'Descend through hidden workflow folders without entering Git object st
     [IO.File]::SetAttributes((Join-Path $dir '.github'),'Hidden')
     Equal @(Paths-In $dir) @('.github/workflows/ci.yml','VERSION')
 }
+
+Scenario 'Exclude environment files at any depth without excluding similar source names' {
+    $dir = Sample-Tree @('.env','.env.production','src/.ENV.local','src/.environment','src/env.ps1')
+    Equal @(Paths-In $dir) @('VERSION','src/.environment','src/env.ps1')
+}
