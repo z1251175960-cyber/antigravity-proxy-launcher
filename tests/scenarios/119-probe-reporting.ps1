@@ -18,3 +18,11 @@ Scenario 'Show greeting scope in runtime status instead of implying destination 
     Equal $r.proxyProtocolCode 'ok'
     Equal $r.proxyProbe.socksMethod 'no_auth'
 }
+
+Scenario 'Report the SOCKS method decision on a rejected protocol-only endpoint' {
+    $r = Check-Status 'socks5h' @{Reply=[byte[]]@(5, 2)}
+    Equal $r.proxyProbe.scope 'socks5_greeting'
+    Equal $r.proxyProbe.phase 'socks5'
+    Equal $r.proxyProtocolCode 'socks5_auth_required'
+    Equal $r.proxyProbe.socksMethod 'auth_required'
+}
