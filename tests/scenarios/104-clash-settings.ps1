@@ -22,3 +22,7 @@ Scenario 'Keep mixed, HTTP and SOCKS priority independent of input order' {
 Scenario 'Read quoted decimal values followed by a separated YAML comment' {
     Equal @(Ports "mixed-port : '7890' # ok`nport: `"8123`"`t# ok") @(7890,8123)
 }
+
+Scenario 'Skip numeric-looking strings with an attached fragment' {
+    Equal @(Ports "port: 7890#fragment`nsocks-port: '8080#note'") @()
+}
