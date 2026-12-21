@@ -63,3 +63,10 @@ Scenario 'Do not auto-select an unrelated file even if an inventory source retur
     function Get-AntigravityInstallCandidates { $unrelated }
     Reject { Find-AntigravityPath } 'not found'
 }
+
+Scenario 'Keep explicit executable resolution independent of automatic search failures' {
+    function Get-AntigravityInstallCandidates { throw 'must not be enumerated' }
+    $app = Join-Path $temp 'Antigravity.exe'
+    [IO.File]::WriteAllText($app,'fixture only')
+    Equal (Find-AntigravityPath $app) $app
+}

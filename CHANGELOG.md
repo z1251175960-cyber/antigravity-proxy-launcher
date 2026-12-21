@@ -6195,3 +6195,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 133.0.9 - 2026-12-22
 
 - [Regression / app-discovery](docs/RELEASE-133.0.9.md): Do not auto-select an unrelated file even if an inventory source returns it.
+
+## 133.0.10 - 2026-12-22
+
+- [Regression / app-discovery](docs/RELEASE-133.0.10.md): Keep explicit executable resolution independent of automatic search failures.
