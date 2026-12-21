@@ -67,3 +67,10 @@ Scenario 'Set truncation only if another usable record was omitted' {
     Equal $r.truncated $true
     Equal $r.rows.Count 1
 }
+
+Scenario 'Exclude malformed process records while keeping later matches' {
+    function Get-CimInstance { [pscustomobject]@{ProcessId=10}; Proc 12 -Parent 0 }
+    $r = Get-DiagnosticProcessSnapshot
+    Equal $r.state 'partial'
+    Equal $r.rows[0].pid 12
+}
