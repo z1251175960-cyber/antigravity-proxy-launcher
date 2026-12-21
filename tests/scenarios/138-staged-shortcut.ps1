@@ -92,3 +92,11 @@ Scenario 'Install into a folder with brackets without touching a neighboring fol
     Equal $r.shortcutPath (Join-Path $dir 'only.lnk')
     Equal @([IO.Directory]::GetFiles($dir)).Count 1
 }
+
+Scenario 'Leave an existing shortcut unchanged after a preparation error' {
+    $p = Old-Link badapp.lnk
+    $before = (Get-FileHash -LiteralPath $p).Hash
+    Reject { & $tool -ShortcutDirectory $temp -ShortcutName badapp.lnk -ReplaceExisting -AppPath 'bad.exe' } 'absolute path'
+    Equal (Get-FileHash -LiteralPath $p).Hash $before
+    Check (-not [IO.File]::Exists($p+'.bak'))
+}

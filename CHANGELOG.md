@@ -6395,3 +6395,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 138.0.9 - 2026-12-22
 
 - [Regression / staged-shortcut](docs/RELEASE-138.0.9.md): Install into a folder with brackets without touching a neighboring folder.
+
+## 138.0.10 - 2026-12-22
+
+- [Regression / staged-shortcut](docs/RELEASE-138.0.10.md): Leave an existing shortcut unchanged after a preparation error.
