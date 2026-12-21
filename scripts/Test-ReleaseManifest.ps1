@@ -4,7 +4,8 @@ param(
     [string]$Root = (Split-Path $PSScriptRoot -Parent),
     [switch]$IncludePaths,
     [switch]$RequireMatch,
-    [switch]$AsJson
+    [switch]$AsJson,
+    [AllowEmptyString()] [string]$ExpectedSha256
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,8 +15,13 @@ Set-StrictMode -Version Latest
 
 # Treat the reference as data only. No path inside it is ever resolved or
 # used to open a file. Always enumerate the supplied directory independently.
+$pin = @{}
+if ($PSBoundParameters.ContainsKey('ExpectedSha256')) {
+    if ($ExpectedSha256 -cnotmatch '\A[A-Fa-f0-9]{64}\z') { throw 'ExpectedSha256 must contain exactly 64 hex digits.' }
+    $pin.ExpectedSha256 = $ExpectedSha256
+}
 try {
-    $text = Read-BoundedTextFile $ManifestPath -MaxBytes 16777216
+    $text = Read-BoundedTextFile $ManifestPath -MaxBytes 16777216 @pin
     if ($text -notmatch '\A\s*\{') { throw 'expected object' }
     $ref = ConvertFrom-Json -InputObject $text -ErrorAction Stop
     if (($ref.schemaVersion -isnot [int] -and $ref.schemaVersion -isnot [long]) -or
@@ -29,7 +35,10 @@ try {
     $idx = Get-ManifestIndex $ref.files
     if (-not $idx.ContainsKey('VERSION')) { throw 'missing version entry' }
     if ((Get-ManifestContentDigest $ref.files) -cne $ref.contentSha256) { throw 'invalid content digest' }
-} catch { throw 'Cannot read a valid schema-2 release manifest.' }
+} catch {
+    if ($_.Exception.Message -ceq 'Input SHA-256 mismatch.') { throw 'Manifest SHA-256 mismatch.' }
+    throw 'Cannot read a valid schema-2 release manifest.'
+}
 
 $now = & (Join-Path $PSScriptRoot 'New-ReleaseManifest.ps1') -Root $Root | ConvertFrom-Json
 $diff = Compare-ManifestInventory -Reference $ref.files -Current $now.files -IncludePaths:$IncludePaths
@@ -37,6 +46,7 @@ $match = ($ref.version -ceq $now.version -and $diff.same -and $ref.contentSha256
 if ($RequireMatch -and -not $match) { throw 'Source tree does not match the release manifest.' }
 $report = [pscustomobject]@{
     valid = $match
+    pinned = [bool]$ExpectedSha256
     version = $now.version
     referenceVersion = $ref.version
     fileCount = $now.fileCount

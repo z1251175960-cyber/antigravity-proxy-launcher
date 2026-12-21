@@ -8039,3 +8039,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 179.0.10 - 2026-12-22
 
 - [Regression / portable-recipes](docs/RELEASE-179.0.10.md): Resolve every PowerShell script path in the portable guide against its ZIP contents.
+
+## 180.0.1 - 2026-12-22
+
+- [Change / manifest-pin](docs/RELEASE-180.0.1.md): Verify an optional trusted file digest before decoding a release manifest. Verify the exact manifest digest and the actual source in one invocation.

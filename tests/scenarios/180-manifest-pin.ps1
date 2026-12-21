@@ -1,0 +1,16 @@
+# Verify an optional trusted file digest before decoding a release manifest
+
+$dir = Join-Path $temp 'source'
+$null = [IO.Directory]::CreateDirectory($dir)
+[IO.File]::WriteAllText((Join-Path $dir 'VERSION'),'1.0.0')
+$path = Join-Path $temp 'release-manifest.json'
+$check = Join-Path $root 'scripts\Test-ReleaseManifest.ps1'
+$text = & (Join-Path $root 'scripts\New-ReleaseManifest.ps1') -Root $dir -OutputPath $path
+$hash = (Get-FileHash -LiteralPath $path).Hash
+
+Scenario 'Verify the exact manifest digest and the actual source in one invocation' {
+    $r = & $check -Root $dir -ManifestPath $path -ExpectedSha256 $hash -RequireMatch -AsJson | ConvertFrom-Json
+    Equal $r.valid $true
+    Equal $r.pinned $true
+    Equal $r.contentSha256 ($text | ConvertFrom-Json).contentSha256
+}

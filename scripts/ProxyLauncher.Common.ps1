@@ -44,7 +44,8 @@ function Read-BoundedTextFile {
         [Parameter(Mandatory)] [string]$Path,
         [ValidateRange(1024, 16777216)] [int]$MaxBytes = 1048576,
         [ValidateRange(0, 5)] [int]$RetryCount = 3,
-        [ValidateRange(0, 1000)] [int]$RetryDelayMilliseconds = 50
+        [ValidateRange(0, 1000)] [int]$RetryDelayMilliseconds = 50,
+        [AllowEmptyString()] [string]$ExpectedSha256
     )
 
     try {
@@ -73,6 +74,15 @@ function Read-BoundedTextFile {
             if ($stream) { $stream.Dispose() }
         }
         Start-Sleep -Milliseconds $RetryDelayMilliseconds
+    }
+    if ($PSBoundParameters.ContainsKey('ExpectedSha256')) {
+        if ($ExpectedSha256 -cnotmatch '\A[A-Fa-f0-9]{64}\z') { throw 'ExpectedSha256 must contain exactly 64 hex digits.' }
+        # Hash precisely the buffer we decode, including its original BOM and
+        # line endings. No second path lookup between verification and use.
+        $digest = [Security.Cryptography.SHA256]::Create()
+        try { $hex = [BitConverter]::ToString($digest.ComputeHash($bytes)).Replace('-', '') }
+        finally { $digest.Dispose() }
+        if ($hex -ine $ExpectedSha256) { throw 'Input SHA-256 mismatch.' }
     }
     return ConvertFrom-LauncherFileBytes -Data $bytes
 }

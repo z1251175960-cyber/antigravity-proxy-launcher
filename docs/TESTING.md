@@ -70,3 +70,9 @@ Use a trusted SHA-256 value, not one calculated from the download itself. Withou
 In a trusted matching checkout run `.\scripts\Test-ReleaseManifest.ps1 -Root .\unpacked-source -ManifestPath .\release-manifest.json -AsJson`. A valid report has `valid: true`. Use `-RequireMatch` to fail a build on drift, and `-IncludePaths` only if the relative filenames can safely be disclosed. Use a trusted reference outside the tree, or its reserved name `release-manifest.json`. The report covers the file inventory and VERSION, not signatures, the root folder name or the optional timestamp.
 
 Excluded from the inventory: Git metadata, output directories, reparse points, launcher.local.json, release-manifest.json, .env and .env.* files, shortcuts, .bak and numbered .bak backups, and .test.vbs files. Other hidden files are inventoried. Use a fresh export, not a working folder containing private files.
+
+### Source inventory and cross-host evidence
+
+Use `.\scripts\Test-ScenarioIndex.ps1 -AsJson` to audit the executable series and their release notes. The release gate compares the index with scenario counts emitted by each host and requires both the original runtime contract and the offline configuration, comparison and launch-plan checks. This does not imply one GitHub Actions run per tag. See `scenarioIndex` and `scenarioEvidence` in the gate result.
+
+You can add `-ExpectedSha256 $trustedManifestFileHash` to `Test-ReleaseManifest.ps1` to check the report bytes before reading the inventory. Get the **file** hash of release-manifest.json from a trusted source; do not use the contentSha256 field. A pin checks the exact bytes, not the publisher. The manifest packed with a release describes the contents of its attached `*-source.zip` after extraction, not the 12-file portable ZIP, the GitHub auto-generated archives or an arbitrary checkout with different line endings.
