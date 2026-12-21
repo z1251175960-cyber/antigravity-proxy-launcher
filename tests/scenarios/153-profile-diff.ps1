@@ -53,3 +53,8 @@ Scenario 'Preserve spelling in raw arguments and avoid disclosing arbitrary user
     Equal $r.changedFields @('AppPath','Arguments')
     Equal $r.onlySuppliedInBase @('AppPath')
 }
+
+Scenario 'Compare normalized bypass lists rather than input punctuation' {
+    $r = Diff-Profiles '{"AdditionalNoProxy":"b.test,a.test","ChromiumBypassList":"one,two"}' '{"AdditionalNoProxy":"a.test;b.test","ChromiumBypassList":"one;two;two"}'
+    Equal $r.sameSettings $true
+}
