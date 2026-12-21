@@ -6919,3 +6919,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 151.0.10 - 2026-12-22
 
 - [Regression / verify-source](docs/RELEASE-151.0.10.md): Require a VERSION inventory row even for a recomputed reference digest.
+
+## 152.0.1 - 2026-12-22
+
+- [Fix / profile-metadata](docs/RELEASE-152.0.1.md): Fix metadata for hidden and vanishing configuration files. Read hidden configuration metadata by literal path and preserve byte size.

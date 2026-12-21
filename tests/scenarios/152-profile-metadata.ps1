@@ -1,0 +1,18 @@
+# Fix metadata for hidden and vanishing configuration files
+
+$p = Join-Path $temp 'settings [x].json'
+function Profile-Info([string]$Text) {
+    $f = Join-Path $temp ([guid]::NewGuid().ToString('N') + '.json')
+    [IO.File]::WriteAllText($f,$Text)
+    Get-LauncherConfigMetadata $f
+}
+
+Scenario 'Read hidden configuration metadata by literal path and preserve byte size' {
+    [IO.File]::WriteAllText($p,'{}')
+    [IO.File]::SetAttributes($p,'Hidden')
+    $m = Get-LauncherConfigMetadata $p
+    Equal $m.exists $true
+    Equal $m.loaded $true
+    Equal $m.bytes 2
+    Check ($m.lastWriteTimeUtc -match 'Z$')
+}

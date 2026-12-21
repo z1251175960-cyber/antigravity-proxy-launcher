@@ -590,6 +590,11 @@ function Get-LauncherConfigMetadata {
         lastWriteTimeUtc = $null
         loaded = $false
         schemaVersion = 1
+        suppliedFields = @()
+        additionalNoProxyCount = $null
+        appPathConfigured = $null
+        startupTimeoutSeconds = $null
+        proxyTimeoutMilliseconds = $null
         argumentMode = $null
         argumentCount = $null
         proxySelection = $null
@@ -603,15 +608,24 @@ function Get-LauncherConfigMetadata {
         errorCode = $null
         errorContext = $null
     }
-    if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
-        return [pscustomobject]$result
-    }
-    $result.exists = $true
+    if (-not $Path) { return [pscustomobject]$result }
     try {
-        $item = Get-Item -LiteralPath $Path -ErrorAction Stop
+        try { $item = Get-Item -LiteralPath $Path -Force -ErrorAction Stop }
+        catch [System.Management.Automation.ItemNotFoundException] { return [pscustomobject]$result }
+        catch { throw 'Invalid launcher configuration: cannot inspect file.' }
+        $result.exists = $true
+        if ($item -isnot [IO.FileInfo]) { throw 'Launcher configuration must be a file.' }
         $result.bytes = [long]$item.Length
         $result.lastWriteTimeUtc = $item.LastWriteTimeUtc.ToString('o')
-        $config = Read-LauncherConfig -Path $Path
+        # A missing optional profile is fine before inspection. If the file
+        # disappears after we saw it, do not report built-in defaults as loaded.
+        $snapshot = Read-LauncherConfig -Path $item.FullName -Required -AsSnapshot
+        $config = $snapshot.config
+        $result.suppliedFields = $snapshot.suppliedFields
+        $result.additionalNoProxyCount = @(ConvertFrom-NoProxyValue @($config.AdditionalNoProxy)).Count
+        $result.appPathConfigured = -not [string]::IsNullOrEmpty($config.AppPath)
+        $result.startupTimeoutSeconds = $config.StartupTimeoutSeconds
+        $result.proxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds
         $result.schemaVersion = $config.SchemaVersion
         if ($null -ne $config.ArgumentList) {
             $result.argumentMode = 'list'

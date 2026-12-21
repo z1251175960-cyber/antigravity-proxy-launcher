@@ -74,3 +74,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 149 | [manifest-publish](RELEASE-149.0.1.md) | Prevent a manifest output from overwriting unrelated data | [tests](../tests/scenarios/149-manifest-publish.ps1) |
 | 150 | [manifest-delta](RELEASE-150.0.1.md) | Compare inventories without opening any filenames from a reference | [tests](../tests/scenarios/150-manifest-delta.ps1) |
 | 151 | [verify-source](RELEASE-151.0.1.md) | Verify a complete exported source directory against a release manifest | [tests](../tests/scenarios/151-verify-source.ps1) |
+| 152 | [profile-metadata](RELEASE-152.0.1.md) | Fix metadata for hidden and vanishing configuration files | [tests](../tests/scenarios/152-profile-metadata.ps1) |
