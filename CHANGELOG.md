@@ -7395,3 +7395,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 163.0.9 - 2026-12-22
 
 - [Regression / profile-discovery](docs/RELEASE-163.0.9.md): Reject a malformed policy before contacting even an explicit loopback proxy.
+
+## 163.0.10 - 2026-12-22
+
+- [Regression / profile-discovery](docs/RELEASE-163.0.10.md): Compare discovery policy in canonical order even when input properties are reversed.

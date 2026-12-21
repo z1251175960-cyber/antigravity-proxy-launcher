@@ -84,3 +84,9 @@ Scenario 'Reject a malformed policy before contacting even an explicit loopback 
         Equal $server.Requests.Count 0
     } finally { Stop-LoopbackFixture $server }
 }
+
+Scenario 'Compare discovery policy in canonical order even when input properties are reversed' {
+    $null = Discovery-Profile '{"DiscoveryBudgetMilliseconds":900,"DiscoveryMaxCandidates":5,"DiscoverySource":"listeners"}'
+    $r = Compare-LauncherConfigProfiles -ComparePath $p
+    Equal $r.changedFields @('DiscoverySource','DiscoveryMaxCandidates','DiscoveryBudgetMilliseconds')
+}
