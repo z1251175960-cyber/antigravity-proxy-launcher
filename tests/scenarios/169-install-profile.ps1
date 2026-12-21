@@ -63,3 +63,9 @@ Scenario 'Reject an invalid profile even if an explicit app path would otherwise
     Reject { & $install -ShortcutDirectory $temp -ShortcutName 'invalid.lnk' -AppPath $exe -ConfigPath $bad } 'Unknown launcher'
     Check (-not [IO.File]::Exists((Join-Path $temp 'invalid.lnk')))
 }
+
+Scenario 'Preserve the original auto mode and its command-line proxy selection' {
+    $r = & $install -ShortcutDirectory $temp -ShortcutName 'auto.lnk' -AppPath $exe -AsJson | ConvertFrom-Json
+    Equal $r.configPathPinned $false
+    Check ((Read-Shortcut 'auto.lnk').Arguments -match '-Proxy Auto')
+}

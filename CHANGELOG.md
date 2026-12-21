@@ -7623,3 +7623,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 169.0.6 - 2026-12-22
 
 - [Regression / install-profile](docs/RELEASE-169.0.6.md): Reject an invalid profile even if an explicit app path would otherwise be usable.
+
+## 169.0.7 - 2026-12-22
+
+- [Regression / install-profile](docs/RELEASE-169.0.7.md): Preserve the original auto mode and its command-line proxy selection.
