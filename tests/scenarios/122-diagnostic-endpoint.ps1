@@ -20,3 +20,8 @@ Scenario 'Do not turn an encoded or ambiguous hostname into a curl destination' 
     Reject { ConvertTo-DiagnosticEndpoint 'https://-private-fixture.test/' } 'HTTPS'
     Reject { ConvertTo-DiagnosticEndpoint 'https://private-fixture..test/' } 'HTTPS'
 }
+
+Scenario 'Reject empty and non-empty user information in the raw authority' {
+    Reject { ConvertTo-DiagnosticEndpoint 'https://@localhost/' } 'HTTPS'
+    Reject { ConvertTo-DiagnosticEndpoint 'https://private-fixture@localhost:8080/' } 'HTTPS'
+}
