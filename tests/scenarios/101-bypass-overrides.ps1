@@ -37,3 +37,11 @@ Scenario 'Ignore a profile entirely on request while accepting a per-launch addi
 Scenario 'Exclude transient routing switches from an offline file assessment' {
     Reject { & $probe -ConfigOnly -AdditionalNoProxy 'private-fixture' } 'without -AdditionalNoProxy'
 }
+
+Scenario 'Keep an invalid bypass from starting discovery or exposing its text' {
+    $r = Read-Rules @{AdditionalNoProxy='private-fixture@localhost';IncludeDiscoveryReport=$true}
+    Equal $r.proxyErrorCode 'configuration_invalid'
+    Equal $r.discoveryReport $null
+    Equal $r.noProxySummary.additionalCount 0
+    Equal $r.healthy $false
+}
