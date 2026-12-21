@@ -7443,3 +7443,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 165.0.1 - 2026-12-22
 
 - [Fix / status-origin](docs/RELEASE-165.0.1.md): Fix profile origin reporting when files change during validation. Take the resolved source path from the same snapshot as loaded settings.
+
+## 165.0.2 - 2026-12-22
+
+- [Regression / status-origin](docs/RELEASE-165.0.2.md): Keep hidden profiles loaded even without a successful Resolve-Path call.

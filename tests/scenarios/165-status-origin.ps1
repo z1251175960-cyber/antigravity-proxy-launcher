@@ -17,3 +17,14 @@ Scenario 'Take the resolved source path from the same snapshot as loaded setting
     Equal (Read-LauncherConfig '' -AsSnapshot).sourcePath $null
     Check (-not (Read-LauncherConfig $p).PSObject.Properties['sourcePath'])
 }
+
+Scenario 'Keep hidden profiles loaded even without a successful Resolve-Path call' {
+    $p = Config-File '{"UseChromiumProxy":false}'
+    [IO.File]::SetAttributes($p,'Hidden')
+    function Resolve-Path { throw 'must not re-resolve the file' }
+    $r = Inspect-Origin $p
+    Equal $r.configPathResolved $p
+    Equal $r.configSource 'file'
+    Equal $r.configLoaded $true
+    Equal $r.useChromiumProxy $false
+}
