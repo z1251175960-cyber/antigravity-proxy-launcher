@@ -24,3 +24,8 @@ Scenario 'Explain unsupported protocol, curl initialization and URL format error
     Check-Curl 2 'client_initialization'
     Check-Curl 3 'invalid_url'
 }
+
+Scenario 'Distinguish a failed proxy lookup from destination DNS resolution' {
+    Check-Curl 5 'proxy_dns_failed'
+    Check-Curl 6 'endpoint_dns_failed'
+}

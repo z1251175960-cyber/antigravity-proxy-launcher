@@ -5767,3 +5767,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 123.0.2 - 2026-12-22
 
 - [Change / curl-results](docs/RELEASE-123.0.2.md): Explain unsupported protocol, curl initialization and URL format errors.
+
+## 123.0.3 - 2026-12-22
+
+- [Change / curl-results](docs/RELEASE-123.0.3.md): Distinguish a failed proxy lookup from destination DNS resolution.

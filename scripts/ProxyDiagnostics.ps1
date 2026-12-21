@@ -42,6 +42,8 @@ function Get-DiagnosticCurlCode {
         1 { return 'unsupported_protocol' }
         2 { return 'client_initialization' }
         3 { return 'invalid_url' }
+        5 { return 'proxy_dns_failed' }
+        6 { return 'endpoint_dns_failed' }
         default { return 'curl_failure' }
     }
 }
