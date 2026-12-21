@@ -41,3 +41,12 @@ Scenario 'Shorten a later selection attempt instead of resetting the entire time
     Equal $s.Result.SelectionAttempts 2
     Equal $s.Result.CandidateLimitReached $false
 }
+
+Scenario 'Keep a successful selection if the optional report runs out of time' {
+    $s = Timed-Selection @(450,0) -Success 12001 -Report
+    Equal $s.Result.Candidate.Port 12001
+    Equal $s.Result.BudgetExhausted $false
+    Equal $s.Report.budgetExhausted $true
+    Equal $s.Report.unattemptedCount 2
+    Equal $s.Result.Error $null
+}

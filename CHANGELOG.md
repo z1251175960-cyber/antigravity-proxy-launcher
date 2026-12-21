@@ -5247,3 +5247,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 110.0.2 - 2026-12-22
 
 - [Regression / selection-budget](docs/RELEASE-110.0.2.md): Shorten a later selection attempt instead of resetting the entire timeout.
+
+## 110.0.3 - 2026-12-22
+
+- [Regression / selection-budget](docs/RELEASE-110.0.3.md): Keep a successful selection if the optional report runs out of time.
