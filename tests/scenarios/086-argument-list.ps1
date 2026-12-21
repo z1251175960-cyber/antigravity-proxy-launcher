@@ -22,3 +22,9 @@ Scenario 'Reject raw and structured values in the same settings document' {
     Reject { Load-ArgFile '{"Arguments":"private-fixture","ArgumentList":[]}' } 'either Arguments or ArgumentList'
     Equal (Load-ArgFile '{"Arguments":"","ArgumentList":["z"]}').ArgumentList @('z')
 }
+
+Scenario 'Reject an explicit null, a scalar or an object in place of the array' {
+    foreach ($bad in 'null','42','true','"abc"','{}') {
+        Reject { Load-ArgFile ('{"ArgumentList":'+$bad+'}') } 'malformed JSON'
+    }
+}
