@@ -24,3 +24,7 @@ Scenario 'Warn when a direct mode switch can override Chromium settings' {
 Scenario 'Report a competing PAC switch without returning its contents' {
     Assert-Warnings '{"Arguments":"--proxy-pac-url=private-fixture"}' @('pac_switch')
 }
+
+Scenario 'Detect an explicit proxy auto detection option ahead of the delimiter' {
+    Assert-Warnings '{"ArgumentList":["--proxy-auto-detect","--","--no-proxy-server"]}' @('auto_detect_switch')
+}

@@ -437,6 +437,7 @@ function Get-LauncherConfigCheck {
         if ($result.arguments.bypassSwitches -gt 1) { $result.warningCodes += 'multiple_bypass_switches' }
         if ($result.arguments.directMode) { $result.warningCodes += 'direct_mode_switch' }
         if ($result.arguments.hasPac) { $result.warningCodes += 'pac_switch' }
+        if ($result.arguments.autoDetect) { $result.warningCodes += 'auto_detect_switch' }
         $result.valid = $true
     } catch {
         $result.errorCode = Get-LauncherErrorCode -Message $_.Exception.Message
@@ -1566,10 +1567,12 @@ function Get-LauncherArgumentPlan {
     }
     $directMode = $false
     $hasPac = $false
+    $autoDetect = $false
     $server = $bypass = 0
     $end = $false
     foreach ($token in $tokens) {
         if ($token -ceq '--') { $end = $true; break }
+        if ($token -match '^--proxy-auto-detect(?:=|\z)') { $autoDetect = $true }
         if ($token -match '^--proxy-pac-url(?:=|\z)') { $hasPac = $true }
         if ($token -match '^--no-proxy-server(?:=|\z)') { $directMode = $true }
         if ($token -match '^--proxy-server(?:=|\z)') { $server++ }
@@ -1582,6 +1585,7 @@ function Get-LauncherArgumentPlan {
         bypassSwitches = $bypass
         directMode = $directMode
         hasPac = $hasPac
+        autoDetect = $autoDetect
         hasTerminator = $end
         injectServer = [bool]($UseChromiumProxy -and $server -eq 0)
         injectBypass = [bool]($UseChromiumProxy -and $bypass -eq 0)
