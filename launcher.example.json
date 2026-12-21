@@ -3,11 +3,17 @@
   "Proxy": "Auto",
   "AppPath": "",
   "Arguments": "",
+  "AdditionalNoProxy": "",
+  "NoProxySource": "All",
+  "DiscoverySource": "All",
+  "DiscoveryMaxCandidates": 256,
+  "DiscoveryBudgetMilliseconds": 0,
   "StartupTimeoutSeconds": 20,
   "ProxyTimeoutMilliseconds": 1500,
   "ProxyProbeTarget": "www.googleapis.com:443",
-  "ChromiumBypassList": "localhost;127.0.0.1;::1",
   "SkipWindowCheck": false,
   "AllowRemoteProxy": false,
-  "UseChromiumProxy": true
+  "RequireOwnerPath": false,
+  "UseChromiumProxy": true,
+  "ChromiumBypassList": "localhost;127.0.0.1;::1"
 }

@@ -7519,3 +7519,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 166.0.10 - 2026-12-22
 
 - [Regression / plan-warnings](docs/RELEASE-166.0.10.md): Report combined effective warnings in deterministic order after tokenization.
+
+## 167.0.1 - 2026-12-22
+
+- [Regression / profile-schema](docs/RELEASE-167.0.1.md): Provide an editor schema and a complete copyable profile. Describe exactly the known configuration keys in runtime order.

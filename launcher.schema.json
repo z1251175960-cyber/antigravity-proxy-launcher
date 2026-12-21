@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Antigravity Proxy Launcher profile",
+  "description": "Canonical editor spellings. Run -ConfigOnly to check endpoint syntax and policy.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "SchemaVersion": {
+      "type": "integer",
+      "default": 1,
+      "description": "Profile format version.",
+      "const": 1
+    },
+    "Proxy": {
+      "type": "string",
+      "default": "Auto",
+      "description": "Auto or an explicit host and port with optional protocol. No URL credentials.",
+      "minLength": 1
+    },
+    "AppPath": {
+      "type": "string",
+      "default": "",
+      "description": "Absolute path to Antigravity.exe. Leave empty to discover it."
+    },
+    "Arguments": {
+      "type": "string",
+      "default": "",
+      "description": "Raw Windows argument tail. Prefer ArgumentList for literal arguments."
+    },
+    "ArgumentList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Individual Windows arguments, including intentionally empty ones."
+    },
+    "AdditionalNoProxy": {
+      "type": "string",
+      "default": "",
+      "description": "Additional child environment bypass rules, separated by commas or semicolons.",
+      "maxLength": 8192
+    },
+    "NoProxySource": {
+      "type": "string",
+      "default": "All",
+      "description": "Sources inherited into child NO_PROXY, unrelated to discovery.",
+      "enum": [
+        "All",
+        "Process",
+        "Windows",
+        "None"
+      ]
+    },
+    "DiscoverySource": {
+      "type": "string",
+      "default": "All",
+      "description": "Which source to use when searching for local proxy listeners.",
+      "enum": [
+        "All",
+        "Environment",
+        "Windows",
+        "Clash",
+        "Listeners"
+      ]
+    },
+    "DiscoveryMaxCandidates": {
+      "type": "integer",
+      "default": 256,
+      "description": "Limit the number of distinct candidates checked.",
+      "minimum": 1,
+      "maximum": 1024
+    },
+    "DiscoveryBudgetMilliseconds": {
+      "type": "integer",
+      "default": 0,
+      "description": "Stop scheduling new checks after this budget. Zero disables it.",
+      "anyOf": [
+        {
+          "const": 0
+        },
+        {
+          "minimum": 100,
+          "maximum": 120000
+        }
+      ]
+    },
+    "StartupTimeoutSeconds": {
+      "type": "integer",
+      "default": 20,
+      "description": "Window observation timeout, in seconds.",
+      "minimum": 1,
+      "maximum": 300
+    },
+    "ProxyTimeoutMilliseconds": {
+      "type": "integer",
+      "default": 1500,
+      "description": "Per-probe timeout, in milliseconds.",
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "ProxyProbeTarget": {
+      "type": "string",
+      "default": "www.googleapis.com:443",
+      "description": "HTTP CONNECT authority, such as example.test:443.",
+      "minLength": 1
+    },
+    "SkipWindowCheck": {
+      "type": "boolean",
+      "default": false,
+      "description": "Check process startup without waiting for a visible window."
+    },
+    "AllowRemoteProxy": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow an explicit endpoint to use protocol-only validation."
+    },
+    "RequireOwnerPath": {
+      "type": "boolean",
+      "default": false,
+      "description": "Require local listener process path evidence."
+    },
+    "UseChromiumProxy": {
+      "type": "boolean",
+      "default": true,
+      "description": "Add Chromium proxy switches where absent."
+    },
+    "ChromiumBypassList": {
+      "type": "string",
+      "default": "localhost;127.0.0.1;::1",
+      "description": "Chromium rules, separate from NO_PROXY.",
+      "minLength": 1,
+      "maxLength": 32767
+    }
+  },
+  "if": {
+    "required": [
+      "ArgumentList"
+    ]
+  },
+  "then": {
+    "properties": {
+      "Arguments": {
+        "const": ""
+      }
+    }
+  }
+}

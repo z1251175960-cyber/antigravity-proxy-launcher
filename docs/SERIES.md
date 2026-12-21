@@ -89,3 +89,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 164 | [profile-owner](RELEASE-164.0.1.md) | Apply the same owner-path requirement in profiles and runtime checks | [tests](../tests/scenarios/164-profile-owner.ps1) |
 | 165 | [status-origin](RELEASE-165.0.1.md) | Fix profile origin reporting when files change during validation | [tests](../tests/scenarios/165-status-origin.ps1) |
 | 166 | [plan-warnings](RELEASE-166.0.1.md) | Explain the effective launch settings after command-line overrides | [tests](../tests/scenarios/166-plan-warnings.ps1) |
+| 167 | [profile-schema](RELEASE-167.0.1.md) | Provide an editor schema and a complete copyable profile | [tests](../tests/scenarios/167-profile-schema.ps1) |
