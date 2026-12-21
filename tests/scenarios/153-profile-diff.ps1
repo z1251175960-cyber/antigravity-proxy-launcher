@@ -58,3 +58,11 @@ Scenario 'Compare normalized bypass lists rather than input punctuation' {
     $r = Diff-Profiles '{"AdditionalNoProxy":"b.test,a.test","ChromiumBypassList":"one,two"}' '{"AdditionalNoProxy":"a.test;b.test","ChromiumBypassList":"one;two;two"}'
     Equal $r.sameSettings $true
 }
+
+Scenario 'Report a malformed base before attempting to compare two invalid files' {
+    $r = Diff-Profiles '{"private-fixture":true}' '{'
+    Equal $r.errorSide 'base'
+    Equal $r.errorContext 'unknown_field'
+    Equal $r.sameSettings $null
+    Equal $r.changedFields @()
+}
