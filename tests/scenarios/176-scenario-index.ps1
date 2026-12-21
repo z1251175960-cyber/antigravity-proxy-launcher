@@ -54,3 +54,9 @@ Scenario 'Ignore text in comments and strings instead of counting it as executab
     Edit-IndexFile (Join-Path $d 'tests\scenarios\082-example.ps1') "Scenario 'second'" "# Scenario 'second'"
     Reject { & $check -Root $d } 'Unexpected scenario count'
 }
+
+Scenario 'Reject duplicate names even when their assertion bodies differ' {
+    $d = Index-Tree
+    Edit-IndexFile (Join-Path $d 'tests\scenarios\082-example.ps1') "'second'" "'first'"
+    Reject { & $check -Root $d } 'duplicate scenario declaration'
+}
