@@ -57,3 +57,12 @@ Scenario 'Keep an unknown prior file recoverable even if it was not a readable s
     Equal ([IO.File]::ReadAllText($r.backupPath)) 'previous fixture'
     Equal $r.verified $true
 }
+
+Scenario 'Do not consume a backup name during a preview of a staged installation' {
+    $p = Old-Link dry.lnk
+    $before = (Get-FileHash -LiteralPath $p).Hash
+    $r = & $tool -ShortcutDirectory $temp -ShortcutName dry.lnk -ReplaceExisting -WhatIf -AsJson | ConvertFrom-Json
+    Equal (Get-FileHash -LiteralPath $p).Hash $before
+    Check (-not [IO.File]::Exists($r.backupPath))
+    Equal $r.verified $false
+}
