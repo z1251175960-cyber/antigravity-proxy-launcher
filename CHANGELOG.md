@@ -5739,3 +5739,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 122.0.5 - 2026-12-22
 
 - [Regression / diagnostic-endpoint](docs/RELEASE-122.0.5.md): Reject empty and non-empty user information in the raw authority.
+
+## 122.0.6 - 2026-12-22
+
+- [Regression / diagnostic-endpoint](docs/RELEASE-122.0.6.md): Apply a finite length before preparing the curl stdin payload.

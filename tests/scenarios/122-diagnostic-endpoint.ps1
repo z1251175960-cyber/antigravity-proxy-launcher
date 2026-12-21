@@ -25,3 +25,10 @@ Scenario 'Reject empty and non-empty user information in the raw authority' {
     Reject { ConvertTo-DiagnosticEndpoint 'https://@localhost/' } 'HTTPS'
     Reject { ConvertTo-DiagnosticEndpoint 'https://private-fixture@localhost:8080/' } 'HTTPS'
 }
+
+Scenario 'Apply a finite length before preparing the curl stdin payload' {
+    $s = 'https://localhost/'
+    $v = $s+('a'*(8192-$s.Length))
+    Equal (ConvertTo-DiagnosticEndpoint $v).Host 'localhost'
+    Reject { ConvertTo-DiagnosticEndpoint ($v+'x') } 'HTTPS'
+}
