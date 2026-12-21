@@ -50,7 +50,7 @@ $directResult = Invoke-DiagnosticEndpoint -Endpoint $endpoint -TimeoutSeconds $R
 $proxyResult = if ($Proxy) {
     Invoke-DiagnosticEndpoint -Endpoint $endpoint -ProxyUrl $Proxy -TimeoutSeconds $RequestTimeoutSeconds
 } else {
-    [pscustomobject]@{ label = 'proxy'; ok = $false; httpStatus = ''; curlExitCode = $null; detail = 'no verified proxy URL' }
+    New-SkippedDiagnosticRoute proxy proxy_unavailable
 }
 $endpointResults = @($directResult, $proxyResult)
 $direct = $directResult.ok
@@ -85,7 +85,8 @@ $persistent = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY') | ForEach-Object {
     }
 }
 
-$verdict = if (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } elseif ($direct) { 'direct_works' } else { 'direct_and_proxy_failed' }
+$routeVerdict = Get-DiagnosticVerdict $directResult $proxyResult
+$verdict = if (-not $proxyResult.attempted -and -not $direct) { 'direct_failed_proxy_skipped' } elseif (-not $direct -and $proxied) { 'direct_blocked_proxy_works' } elseif ($direct) { 'direct_works' } else { 'direct_and_proxy_failed' }
 if ($AsJson) {
     [pscustomobject]@{
         resultSchemaVersion = 1
@@ -109,6 +110,7 @@ if ($AsJson) {
         endpointResults = $endpointResults
         persistentProxyVariables = $persistent
         processes = $processRows
+        routeVerdict = $routeVerdict
         verdict = $verdict
     } | ConvertTo-Json -Depth 6
     return

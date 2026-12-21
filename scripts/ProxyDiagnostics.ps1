@@ -65,13 +65,48 @@ function New-DiagnosticEndpointResult {
 
     $code = $Status.Trim()
     if ($code -notmatch '^(?:[1-5][0-9]{2}|000)$') { $code = '' }
+    $reachable = [bool]($ExitCode -eq 0 -and $code -and $code -ne '000')
     [pscustomobject]@{
         label = $Label
+        attempted = $true
+        state = if ($reachable) { 'reachable' } else { 'failed' }
         code = Get-DiagnosticCurlCode -ExitCode $ExitCode -HttpStatus $code
-        ok = [bool]($ExitCode -eq 0 -and $code -and $code -ne '000')
+        ok = $reachable
         httpStatus = $code
         curlExitCode = $ExitCode
     }
+}
+
+function New-SkippedDiagnosticRoute {
+    param([ValidateSet('direct','proxy')] [string]$Label,
+          [ValidateSet('proxy_unavailable','not_requested')] [string]$Reason)
+    [pscustomobject]@{
+        label = $Label
+        attempted = $false
+        state = 'skipped'
+        code = $Reason
+        ok = $false
+        httpStatus = ''
+        curlExitCode = $null
+        detail = if ($Reason -eq 'proxy_unavailable') { 'no verified proxy URL' } else { 'not requested' }
+    }
+}
+
+function Get-DiagnosticVerdict {
+    param($Direct, $Proxied)
+    if (-not $Direct.attempted) {
+        if (-not $Proxied.attempted) { return 'no_route_attempted' }
+        if ($Proxied.ok) { return 'proxy_only_reachable' }
+        return 'proxy_only_failed'
+    }
+    if (-not $Proxied.attempted) {
+        if ($Direct.ok) { return 'direct_only_reachable' }
+        return 'direct_only_failed'
+    }
+    if ($Direct.ok -and $Proxied.ok) { return 'both_reachable' }
+    if ($Direct.ok) { return 'direct_reachable_proxy_failed' }
+    if ($Proxied.ok) { return 'direct_failed_proxy_reachable' }
+    return 'both_failed'
 }
 
 function Invoke-DiagnosticEndpoint {

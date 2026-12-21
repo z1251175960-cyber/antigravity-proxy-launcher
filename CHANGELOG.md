@@ -5799,3 +5799,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 123.0.10 - 2026-12-22
 
 - [Regression / curl-results](docs/RELEASE-123.0.10.md): Keep an unknown curl exit code numeric while retaining a stable category.
+
+## 124.0.1 - 2026-12-22
+
+- [Fix / route-verdict](docs/RELEASE-124.0.1.md): Fix skipped diagnostic routes being counted as failed network requests. Represent a missing verified proxy as skipped rather than failed.

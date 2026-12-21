@@ -46,3 +46,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 121 | [error-precedence](RELEASE-121.0.1.md) | Fix launcher issues being classified as unrelated proxy failures | [tests](../tests/scenarios/121-error-precedence.ps1) |
 | 122 | [diagnostic-endpoint](RELEASE-122.0.1.md) | Fix ambiguous diagnostic endpoint authorities before URI normalization | [tests](../tests/scenarios/122-diagnostic-endpoint.ps1) |
 | 123 | [curl-results](RELEASE-123.0.1.md) | Explain curl failures without publishing stderr or response bodies | [tests](../tests/scenarios/123-curl-results.ps1) |
+| 124 | [route-verdict](RELEASE-124.0.1.md) | Fix skipped diagnostic routes being counted as failed network requests | [tests](../tests/scenarios/124-route-verdict.ps1) |

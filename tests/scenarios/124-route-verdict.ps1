@@ -1,0 +1,27 @@
+# Fix skipped diagnostic routes being counted as failed network requests
+
+function Fake-Transfer([string]$Label,[string]$State) {
+    switch ($State) {
+        'reachable' { New-DiagnosticEndpointResult $Label '403' 0 }
+        'failed' { New-DiagnosticEndpointResult $Label '000' 28 }
+        'skipped' { New-SkippedDiagnosticRoute $Label not_requested }
+    }
+}
+function Compare-Routes($Direct,$Proxy,$Expected) {
+    $a = Fake-Transfer direct $Direct
+    $b = Fake-Transfer proxy $Proxy
+    Equal (Get-DiagnosticVerdict $a $b) $Expected
+    Equal $a.state $Direct
+    Equal $b.state $Proxy
+    Equal $a.attempted ($Direct -ne 'skipped')
+    Equal $b.attempted ($Proxy -ne 'skipped')
+}
+
+Scenario 'Represent a missing verified proxy as skipped rather than failed' {
+    $row = New-SkippedDiagnosticRoute proxy proxy_unavailable
+    Equal $row.attempted $false
+    Equal $row.state 'skipped'
+    Equal $row.curlExitCode $null
+    Equal $row.ok $false
+    Equal $row.code 'proxy_unavailable'
+}
