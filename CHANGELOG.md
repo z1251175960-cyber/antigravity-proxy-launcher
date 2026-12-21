@@ -7643,3 +7643,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 170.0.1 - 2026-12-22
 
 - [Change / backup-details](docs/RELEASE-170.0.1.md): Inspect individual shortcut backup slots and their digests. Expose slot zero and hash the original bytes without relying on shortcut ownership.
+
+## 170.0.2 - 2026-12-22
+
+- [Regression / backup-details](docs/RELEASE-170.0.2.md): Look up a numbered backup by suffix rather than its position in a sparse list.

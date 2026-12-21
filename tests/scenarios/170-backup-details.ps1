@@ -16,3 +16,11 @@ Scenario 'Expose slot zero and hash the original bytes without relying on shortc
     Equal $r.sha256 (Get-FileHash -LiteralPath ($t+'.bak')).Hash.ToLowerInvariant()
     Check ($r.lastWriteTimeUtc -match 'Z$')
 }
+
+Scenario 'Look up a numbered backup by suffix rather than its position in a sparse list' {
+    $t = Target 'sparse'
+    [IO.File]::WriteAllText(($t+'.bak.17'),'17')
+    Equal (Get-ShortcutBackupRecord $t 17).path ($t+'.bak.17')
+    Equal (Get-ShortcutBackupRecord $t 1).state 'missing'
+    Equal (Get-ShortcutBackupRecord $t 0).sha256 $null
+}
