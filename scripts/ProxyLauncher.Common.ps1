@@ -750,6 +750,10 @@ function Test-ProxyProtocol {
         Ok = $false; Protocol = $scheme; TransportScheme = $scheme
         InformationalCount = 0
         SocksMethodResult = $null
+        ProbeTimeoutMilliseconds = $TimeoutMilliseconds
+        ProbeElapsedMilliseconds = 0
+        ProbePhase = 'connect'
+        ProbeScope = 'tcp_connect'
         StatusCode = $null; Code = 'probe_exception'; Detail = 'Proxy exchange failed.'
     }
     $connectHost = ConvertTo-ProxyConnectHost -Uri $Candidate.Uri
@@ -842,6 +846,15 @@ function Test-ProxyProtocol {
             $result.Detail = 'HTTP response head exceeded a size limit or was incomplete.'
         }
     } finally {
+        $budget.Clock.Stop()
+        $result.ProbePhase = $phase
+        $result.ProbeScope = switch ($phase) {
+            'http' { 'http_connect' }
+            'socks5' { 'socks5_greeting' }
+            'tls' { 'proxy_tls' }
+            default { 'tcp_connect' }
+        }
+        $result.ProbeElapsedMilliseconds = [int][Math]::Min([int]::MaxValue, $budget.Clock.ElapsedMilliseconds)
         $client.Dispose()
         if ($tlsStream) { $tlsStream.Dispose() }
     }

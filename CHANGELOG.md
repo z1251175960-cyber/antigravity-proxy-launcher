@@ -5559,3 +5559,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 117.0.10 - 2026-12-22
 
 - [Regression / socks-method](docs/RELEASE-117.0.10.md): Cover the entire SOCKS method range without network or credentials.
+
+## 118.0.1 - 2026-12-22
+
+- [Change / probe-phases](docs/RELEASE-118.0.1.md): Make transport failures and the limits of successful probes explicit. Expose HTTP success as a CONNECT acknowledgement, not end-to-end app health.

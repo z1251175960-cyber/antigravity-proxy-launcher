@@ -1,0 +1,18 @@
+# Make transport failures and the limits of successful probes explicit
+
+function Probe-Phase([string]$Scheme,[hashtable]$Options,[string]$Phase,[string]$Scope,[string]$Code) {
+    $f = Start-LoopbackFixture -Scheme $Scheme @Options
+    try {
+        $r = Test-ProxyProtocol -Candidate $f.Candidate -TimeoutMilliseconds 3000
+        Equal $r.Code $Code
+        Equal $r.ProbePhase $Phase
+        Equal $r.ProbeScope $Scope
+        Check ($r.ProbeElapsedMilliseconds -ge 0 -and $r.ProbeElapsedMilliseconds -lt 4500)
+        Equal $r.ProbeTimeoutMilliseconds 3000
+        Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
+    } finally { Stop-LoopbackFixture $f }
+}
+
+Scenario 'Expose HTTP success as a CONNECT acknowledgement, not end-to-end app health' {
+    Probe-Phase 'http' @{} 'http' 'http_connect' 'ok'
+}
