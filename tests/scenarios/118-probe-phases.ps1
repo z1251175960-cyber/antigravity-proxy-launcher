@@ -20,3 +20,7 @@ Scenario 'Expose HTTP success as a CONNECT acknowledgement, not end-to-end app h
 Scenario 'Keep SOCKS method selection distinct from a destination tunnel' {
     Probe-Phase 'socks5' @{} 'socks5' 'socks5_greeting' 'ok'
 }
+
+Scenario 'Mark a failed HTTPS proxy negotiation as TLS, not a destination refusal' {
+    Probe-Phase 'https' @{} 'tls' 'proxy_tls' 'tls_handshake_failed'
+}

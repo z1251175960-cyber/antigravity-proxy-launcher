@@ -5567,3 +5567,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 118.0.2 - 2026-12-22
 
 - [Regression / probe-phases](docs/RELEASE-118.0.2.md): Keep SOCKS method selection distinct from a destination tunnel.
+
+## 118.0.3 - 2026-12-22
+
+- [Regression / probe-phases](docs/RELEASE-118.0.3.md): Mark a failed HTTPS proxy negotiation as TLS, not a destination refusal.
