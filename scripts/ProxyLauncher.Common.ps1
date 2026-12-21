@@ -216,6 +216,41 @@ function Find-AntigravityPath {
     throw 'Antigravity.exe not found. Pass -AppPath with an absolute path.'
 }
 
+function ConvertFrom-LauncherSettingsJson {
+    param([string]$Text)
+    $offset = 0
+    $fields = [ordered]@{}
+    $duplicate = 'Invalid launcher configuration: duplicate field.'
+    try {
+        if ((Read-LauncherJsonToken $Text ([ref]$offset)) -ne '{') { throw 'object' }
+        $key = Read-LauncherJsonToken $Text ([ref]$offset)
+        if ($key -ne '}') {
+            while ($true) {
+                $name = ConvertFrom-LauncherJsonString $key
+                if ($fields.Contains($name)) { throw $duplicate }
+                if ((Read-LauncherJsonToken $Text ([ref]$offset)) -ne ':') { throw 'colon' }
+                $value = Read-LauncherJsonToken $Text ([ref]$offset)
+                if ($value.StartsWith('"')) { $fields[$name] = ConvertFrom-LauncherJsonString $value }
+                elseif ($value -ceq 'true') { $fields[$name] = $true }
+                elseif ($value -ceq 'false') { $fields[$name] = $false }
+                elseif ($value -ceq 'null') { $fields[$name] = $null }
+                elseif ($value -match '^-?[0-9]+$') {
+                    $fields[$name] = [long]::Parse($value, [Globalization.CultureInfo]::InvariantCulture)
+                } else { throw 'scalar' }
+                $next = Read-LauncherJsonToken $Text ([ref]$offset)
+                if ($next -eq '}') { break }
+                if ($next -ne ',') { throw 'comma' }
+                $key = Read-LauncherJsonToken $Text ([ref]$offset)
+            }
+        }
+        if ($offset -ne $Text.Length) { throw 'trailing data' }
+    } catch {
+        if ($_.Exception.Message -ceq $duplicate) { throw $duplicate }
+        throw 'Invalid launcher configuration: malformed JSON.'
+    }
+    return $fields
+}
+
 function Read-LauncherConfig {
     [CmdletBinding()]
     param([string]$Path, [switch]$Required)
@@ -242,18 +277,11 @@ function Read-LauncherConfig {
     try { $raw = Read-BoundedTextFile -Path $Path }
     catch { throw 'Invalid launcher configuration: cannot read file within the size limit.' }
     if ([string]::IsNullOrWhiteSpace($raw)) { throw 'Launcher configuration is empty.' }
-    # ConvertFrom-Json can unwrap a singleton root array on PS7. Check the
-    # original token first and never include parser excerpts in diagnostics.
     if (-not $raw.TrimStart().StartsWith('{')) { throw 'Launcher configuration must be a JSON object.' }
-    $jsonOptions = @{}
-    if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) { $jsonOptions.DateKind = 'String' }
-    try { $inputConfig = ConvertFrom-Json -InputObject $raw @jsonOptions -ErrorAction Stop }
-    catch { throw 'Invalid launcher configuration: malformed JSON.' }
-
-    $allowed = @($defaults.Keys)
-    foreach ($property in $inputConfig.PSObject.Properties) {
-        if ($property.Name -notin $allowed) { throw 'Unknown launcher configuration field.' }
-        $defaults[$property.Name] = $property.Value
+    $inputConfig = ConvertFrom-LauncherSettingsJson $raw
+    foreach ($field in $inputConfig.psbase.Keys) {
+        if (-not $defaults.Contains($field)) { throw 'Unknown launcher configuration field.' }
+        $defaults[$field] = $inputConfig[$field]
     }
     if ($defaults.SchemaVersion -isnot [int] -and $defaults.SchemaVersion -isnot [long]) {
         throw 'Configuration field SchemaVersion must be an integer.'

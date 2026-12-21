@@ -4199,3 +4199,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 83.0.10 - 2026-12-22
 
 - [Change / json-arguments](docs/RELEASE-83.0.10.md): Bound an oversized argument document before tokenization.
+
+## 84.0.1 - 2026-12-22
+
+- [Fix / settings-grammar](docs/RELEASE-84.0.1.md): Fix ambiguous and host-specific settings documents. Reject duplicate proxy fields instead of using the last value.

@@ -80,6 +80,8 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninst
 
 地址必须有明确的端口（1–65535），例如 `127.0.0.1:7890`、`http://[::1]:7890` 或 `socks5://127.0.0.1:1080`。不接受含凭据、路径、查询或片段的代理地址。
 
+配置文件只接受一个 JSON 对象。请用双引号，不使用注释、尾逗号或重复键；字段名称忽略大小写。
+
 可选的 `launcher.local.json` 使用 `SchemaVersion: 1`，可复制 [示例](launcher.example.json) 后编辑。默认 `ProxyTimeoutMilliseconds` 为 1500，单个候选的 TCP、TLS、发送和分片读取共用这段时间。默认 `ChromiumBypassList` 为 `localhost;127.0.0.1;::1`。命令行参数优先；显式配置缺失或内容错误时不会悄悄回退到自动探测。可加 `-NoConfig` 忽略文件排错。
 
 在状态 JSON 中，`proxyValidationMode` 区分 `listener_and_protocol` 和 `protocol_only`。后者没有本机监听属主证据。`-SkipAppCheck` 将检查范围改为 `proxy_only`；配置错误仍会导致 `healthy=false`。详见 [协议与发现说明](docs/PROTOCOL-DISCOVERY.md)。
