@@ -32,3 +32,9 @@ Scenario 'Apply a finite length before preparing the curl stdin payload' {
     Equal (ConvertTo-DiagnosticEndpoint $v).Host 'localhost'
     Reject { ConvertTo-DiagnosticEndpoint ($v+'x') } 'HTTPS'
 }
+
+Scenario 'Disallow line and paragraph separators inside a request URL' {
+    foreach ($c in 0x85,0x2028,0x2029) {
+        Reject { ConvertTo-DiagnosticEndpoint ('https://localhost/private-fixture'+[char]$c) } 'HTTPS'
+    }
+}
