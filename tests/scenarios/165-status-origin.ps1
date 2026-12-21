@@ -74,3 +74,10 @@ Scenario 'Count explicitly bound false and zero as real overrides' {
     Equal $r.discoveryBudgetMilliseconds 0
     Equal $r.requireOwnerPath $false
 }
+
+Scenario 'Do not report an override for an option absent from the file' {
+    $r = Inspect-Origin (Config-File '{}') @{NoProxySource='None';DiscoverySource='Listeners'}
+    Equal $r.configSuppliedFields @()
+    Equal $r.configOverriddenFields @()
+    Check ($r.healthCriteria -contains 'configuration')
+}
