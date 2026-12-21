@@ -50,3 +50,5 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall-auto
 ```
 
 This checks only the specified settings and the file's own remote permission. It does not contact a proxy or check the executable. Look at `valid`, not the shell exit code. Use `-NoConfig` instead of `-ConfigPath` to see the defaults. The report omits paths, hostnames and argument text.
+
+The `arguments` object counts input switches and predicts automatic injection. `warningCodes` is advisory: repeated or conflicting Chromium switches, unused permission and a bypass setting superseded by argv are reported without changing the file or rejecting explicit choices. Review these warnings before launching; file validation cannot determine the app's final routing.

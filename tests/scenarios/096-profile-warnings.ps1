@@ -44,3 +44,7 @@ Scenario 'Report when an argv bypass replaces the file setting' {
 Scenario 'Keep a stable list order for independent policy warnings' {
     Assert-Warnings '{"Proxy":"http://localhost:8080","AllowRemoteProxy":true,"Arguments":"--proxy-pac-url=x --NO-PROXY-SERVER --proxy-auto-detect"}' @('direct_mode_switch', 'pac_switch', 'auto_detect_switch', 'remote_permission_unused')
 }
+
+Scenario 'Treat lookalikes and text after the option terminator as data' {
+    Assert-Warnings '{"ArgumentList":["--description=--proxy-pac-url","--no-proxy-servers","--","--proxy-auto-detect","--proxy-server=a","--proxy-server=b"]}' @()
+}
