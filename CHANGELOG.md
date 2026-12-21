@@ -6643,3 +6643,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 145.0.1 - 2026-12-22
 
 - [Change / verify-package](docs/RELEASE-145.0.1.md): Verify a Windows ZIP against a trusted source copy. Verify a complete package without requiring a caller-provided digest.
+
+## 145.0.2 - 2026-12-22
+
+- [Regression / verify-package](docs/RELEASE-145.0.2.md): Accept an uppercase digest and produce one JSON document with per-member hashes.

@@ -14,3 +14,13 @@ Scenario 'Verify a complete package without requiring a caller-provided digest' 
     Equal $r.sha256 $info.sha256
     Equal $r.files.Count 12
 }
+
+Scenario 'Accept an uppercase digest and produce one JSON document with per-member hashes' {
+    $lines = @(& $verify $p -ExpectedSha256 $info.sha256.ToUpperInvariant() -AsJson)
+    Equal $lines.Count 1
+    Check ($lines[0] -notmatch 'private-fixture')
+    $report = $lines[0] | ConvertFrom-Json
+    Equal $report.pinned $true
+    Equal $report.fileCount 12
+    foreach ($row in $report.files) { Check ($row.sha256 -cmatch '^[a-f0-9]{64}$' -and $row.bytes -gt 0) }
+}
