@@ -1,0 +1,16 @@
+# Let users select a single source for automatic discovery
+
+$realListeners = (Get-Command Get-ActiveProxyCandidates).ScriptBlock
+$realEnv = (Get-Command Get-EnvironmentProxyCandidates).ScriptBlock
+$seen = [Collections.Generic.List[string]]::new()
+function Get-EnvironmentProxyCandidates { $seen.Add('Environment'); New-ProxyCandidate 'localhost:7111' env }
+function Get-WindowsProxyCandidates { $seen.Add('Windows'); New-ProxyCandidate 'localhost:7222' windows }
+function Get-ClashProxyCandidates { $seen.Add('Clash'); New-ProxyCandidate 'localhost:7333' yaml }
+function Get-ActiveProxyCandidates { $seen.Add('Listeners'); New-ProxyCandidate 'localhost:7444' listener }
+
+Scenario 'Read only inherited proxy endpoints when the environment is selected' {
+    $seen.Clear()
+    $found = @(Get-ProxyCandidates -DiscoverySource Environment)
+    Equal @($found.Port) @(7111)
+    Equal $seen.ToArray() @('Environment')
+}

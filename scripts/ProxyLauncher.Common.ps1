@@ -1090,44 +1090,50 @@ function Get-ClashProxyCandidates {
     }
 }
 
+function Get-EnvironmentProxyCandidates {
+    # Windows variable names are case insensitive. Query each once.
+    $names = @('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY')
+    if ([Environment]::OSVersion.Platform -ne 'Win32NT') { $names += @('http_proxy','https_proxy','all_proxy') }
+    foreach ($name in $names) {
+        $value = [Environment]::GetEnvironmentVariable($name, 'Process')
+        if (-not [string]::IsNullOrWhiteSpace($value)) { New-ProxyCandidate -Value $value -Source "Environment: $name" }
+    }
+}
+
+function Get-ActiveProxyCandidates {
+    # Cache only within this inventory. Validation always requests fresh
+    # owner evidence; a PID observed during enumeration can disappear.
+    $owners = @{}
+    try {
+        $listeners = @(Get-LocalTcpListeners | Sort-Object LocalPort, LocalAddress, OwningProcess)
+    } catch { Write-Verbose 'Active listener discovery unavailable.'; return }
+    foreach ($listener in $listeners) {
+        $address = ConvertTo-LocalListenerAddress $listener.LocalAddress
+        if (-not $address) { continue }
+        $id = [int]$listener.OwningProcess
+        if (-not $owners.ContainsKey($id)) { $owners[$id] = Get-ProxyOwnerEvidence -ProcessId $id }
+        $owner = $owners[$id]
+        if (-not $owner -or -not $owner.Recognized) { continue }
+        if ($address -eq '0.0.0.0') { $address = '127.0.0.1' }
+        if ($address -eq '::') { $address = '::1' }
+        if ($address.Contains(':')) { $address = "[$address]" }
+        foreach ($scheme in 'http','socks5') {
+            New-ProxyCandidate -Value "${scheme}://$($address):$($listener.LocalPort)" -Source "Active listener: $($owner.ProcessName)/$($listener.LocalPort)"
+        }
+    }
+}
+
 function Get-ProxyCandidates {
     [CmdletBinding()]
-    param()
+    param([ValidateSet('All','Environment','Windows','Clash','Listeners')] [string]$DiscoverySource = 'All')
 
-    $result = [System.Collections.Generic.List[object]]::new()
-    foreach ($name in 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy') {
-        $environmentValue = [Environment]::GetEnvironmentVariable($name, 'Process')
-        if ([string]::IsNullOrWhiteSpace($environmentValue)) { continue }
-        $candidate = New-ProxyCandidate -Value $environmentValue -Source "Environment: $name"
-        if ($candidate) { [void]$result.Add($candidate) }
-    }
-    foreach ($candidate in (Get-WindowsProxyCandidates)) { $result.Add($candidate) }
-    foreach ($candidate in (Get-ClashProxyCandidates)) { $result.Add($candidate) }
-    # A running proxy may expose a port without leaving a readable Clash YAML
-    # file (portable builds, v2rayN profiles, and generated runtime configs are
-    # common examples).  Add only loopback listeners owned by a recognized
-    # proxy process; Resolve-LocalProxy still performs the active protocol
-    # handshake before accepting one.
-    try {
-        $runtimeListeners = @(Get-LocalTcpListeners | Sort-Object LocalPort, LocalAddress, OwningProcess)
-        foreach ($listener in $runtimeListeners) {
-            $ownerEvidence = Get-ProxyOwnerEvidence -ProcessId $listener.OwningProcess
-            if (-not $ownerEvidence.Recognized) { continue }
-            $address = ConvertTo-LocalListenerAddress $listener.LocalAddress
-            if (-not $address) { continue }
-            if ($address -eq '0.0.0.0') { $address = '127.0.0.1' }
-            if ($address -eq '::') { $address = '::1' }
-            if ($address.Contains(':')) { $address = "[$address]" }
-            foreach ($scheme in 'http', 'socks5') {
-                $candidate = New-ProxyCandidate -Value "${scheme}://$($address):$($listener.LocalPort)" -Source "Active listener: $($ownerEvidence.ProcessName)/$($listener.LocalPort)"
-                if ($candidate) { $result.Add($candidate) }
-            }
-        }
-    } catch {
-        Write-Verbose "Active proxy listener discovery unavailable: $($_.Exception.Message)"
-    }
-
-    return Merge-ProxyCandidates -Candidates $result.ToArray()
+    $candidates = @(
+        if ($DiscoverySource -in 'All','Environment') { Get-EnvironmentProxyCandidates }
+        if ($DiscoverySource -in 'All','Windows') { Get-WindowsProxyCandidates }
+        if ($DiscoverySource -in 'All','Clash') { Get-ClashProxyCandidates }
+        if ($DiscoverySource -in 'All','Listeners') { Get-ActiveProxyCandidates }
+    )
+    Merge-ProxyCandidates -Candidates $candidates
 }
 
 function Get-ProxyCandidateIdentity {

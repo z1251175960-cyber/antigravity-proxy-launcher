@@ -5119,3 +5119,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 106.0.10 - 2026-12-22
 
 - [Regression / owner-evidence](docs/RELEASE-106.0.10.md): Omit unrelated program paths from rejected process evidence.
+
+## 107.0.1 - 2026-12-22
+
+- [Change / source-selection](docs/RELEASE-107.0.1.md): Let users select a single source for automatic discovery. Read only inherited proxy endpoints when the environment is selected.

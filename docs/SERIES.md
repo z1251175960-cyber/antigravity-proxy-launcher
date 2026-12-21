@@ -29,3 +29,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 104 | [clash-settings](RELEASE-104.0.1.md) | Read unambiguous Clash listener definitions across line-ending formats | [tests](../tests/scenarios/104-clash-settings.ps1) |
 | 105 | [listener-input](RELEASE-105.0.1.md) | Fix one malformed TCP record discarding an entire listener snapshot | [tests](../tests/scenarios/105-listener-input.ps1) |
 | 106 | [owner-evidence](RELEASE-106.0.1.md) | Fix process lookup failures obscuring later candidates | [tests](../tests/scenarios/106-owner-evidence.ps1) |
+| 107 | [source-selection](RELEASE-107.0.1.md) | Let users select a single source for automatic discovery | [tests](../tests/scenarios/107-source-selection.ps1) |
