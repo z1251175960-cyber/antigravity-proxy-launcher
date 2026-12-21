@@ -48,3 +48,9 @@ Scenario 'Check that the series catalog actually links the script' {
     [IO.File]::WriteAllText((Join-Path $d 'docs\SERIES.md'),'[tests](old.ps1)')
     Reject { & $check -Root $d } 'Missing scenario link'
 }
+
+Scenario 'Ignore text in comments and strings instead of counting it as executable code' {
+    $d = Index-Tree
+    Edit-IndexFile (Join-Path $d 'tests\scenarios\082-example.ps1') "Scenario 'second'" "# Scenario 'second'"
+    Reject { & $check -Root $d } 'Unexpected scenario count'
+}

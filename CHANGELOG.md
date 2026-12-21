@@ -7895,3 +7895,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 176.0.4 - 2026-12-22
 
 - [Regression / scenario-index](docs/RELEASE-176.0.4.md): Check that the series catalog actually links the script.
+
+## 176.0.5 - 2026-12-22
+
+- [Regression / scenario-index](docs/RELEASE-176.0.5.md): Ignore text in comments and strings instead of counting it as executable code.
