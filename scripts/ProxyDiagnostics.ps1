@@ -46,6 +46,9 @@ function Get-DiagnosticCurlCode {
         6 { return 'endpoint_dns_failed' }
         7 { return 'connect_failed' }
         52 { return 'empty_reply' }
+        18 { return 'partial_transfer' }
+        23 { return 'client_write_error' }
+        26 { return 'client_read_error' }
         default { return 'curl_failure' }
     }
 }

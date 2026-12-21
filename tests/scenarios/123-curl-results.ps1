@@ -34,3 +34,9 @@ Scenario 'Separate a connection failure from an empty HTTP reply' {
     Check-Curl 7 'connect_failed'
     Check-Curl 52 'empty_reply'
 }
+
+Scenario 'Use transport completion rather than a partial HTTP response as success' {
+    Check-Curl 18 'partial_transfer'
+    Check-Curl 23 'client_write_error'
+    Check-Curl 26 'client_read_error'
+}

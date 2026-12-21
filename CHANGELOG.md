@@ -5775,3 +5775,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 123.0.4 - 2026-12-22
 
 - [Change / curl-results](docs/RELEASE-123.0.4.md): Separate a connection failure from an empty HTTP reply.
+
+## 123.0.5 - 2026-12-22
+
+- [Change / curl-results](docs/RELEASE-123.0.5.md): Use transport completion rather than a partial HTTP response as success.
