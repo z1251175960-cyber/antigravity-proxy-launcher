@@ -16,3 +16,9 @@ Scenario 'Keep file-only and resolved warnings aligned when no override is suppl
     Equal @($r.warningDetails | ForEach-Object { $_.hint }) @($fileCheck.warningDetails | ForEach-Object { $_.hint })
     Equal $r.configSource 'file'
 }
+
+Scenario 'Remove an obsolete PAC warning when the user clears raw profile arguments' {
+    $r = Review-Plan '{"Arguments":"--proxy-pac-url=private-fixture"}' @{Arguments=''}
+    Equal $r.warningCodes @()
+    Equal $r.argumentSource 'command_line'
+}

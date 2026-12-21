@@ -7483,3 +7483,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 166.0.1 - 2026-12-22
 
 - [Change / plan-warnings](docs/RELEASE-166.0.1.md): Explain the effective launch settings after command-line overrides. Keep file-only and resolved warnings aligned when no override is supplied.
+
+## 166.0.2 - 2026-12-22
+
+- [Regression / plan-warnings](docs/RELEASE-166.0.2.md): Remove an obsolete PAC warning when the user clears raw profile arguments.
