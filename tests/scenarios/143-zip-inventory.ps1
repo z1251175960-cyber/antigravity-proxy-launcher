@@ -48,3 +48,11 @@ Scenario 'Exclude directory entries as well as non-relative ZIP paths' {
         Reject { Get-LauncherArchiveIndex $items } 'Unexpected'
     }
 }
+
+Scenario 'Reject non-regular Unix file types and Windows directory or reparse attributes' {
+    foreach ($attr in 0x10,0x400,0xa0000000,0x40000000) {
+        $items = @(Entries)
+        $items[0].ExternalAttributes = $attr
+        Reject { Get-LauncherArchiveIndex $items } 'Non-regular'
+    }
+}
