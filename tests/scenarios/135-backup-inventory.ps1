@@ -16,3 +16,8 @@ Scenario 'Sort numbered backup slots numerically and keep the unnumbered one fir
     $p = New-Inventory 'numeric.lnk' @('.bak.11','.bak.2','.bak','.bak.1')
     Equal @(Get-ShortcutBackupFiles $p) @(($p+'.bak'),($p+'.bak.1'),($p+'.bak.2'),($p+'.bak.11'))
 }
+
+Scenario 'Ignore unrelated backup extensions and temporary suffixes' {
+    $p = New-Inventory 'notes.lnk' @('.bak-old','.backup','.bak.txt','.bak.2.tmp','.bak2')
+    Equal @(Get-ShortcutBackupFiles $p) @()
+}
