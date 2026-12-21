@@ -22,3 +22,9 @@ Scenario 'Protect against a device basename padded before its extension' {
         Reject { Get-DesktopShortcutPath $v $folder } 'ShortcutName'
     }
 }
+
+Scenario 'Handle a missing shortcut directory without creating it or printing its name' {
+    $missing = Join-Path $temp 'private-fixture'
+    Reject { Get-DesktopShortcutPath $leafName $missing } 'ShortcutDirectory'
+    Check (-not [IO.Directory]::Exists($missing))
+}

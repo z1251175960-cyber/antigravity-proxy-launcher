@@ -6211,3 +6211,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 134.0.3 - 2026-12-22
 
 - [Regression / shortcut-directory](docs/RELEASE-134.0.3.md): Protect against a device basename padded before its extension.
+
+## 134.0.4 - 2026-12-22
+
+- [Regression / shortcut-directory](docs/RELEASE-134.0.4.md): Handle a missing shortcut directory without creating it or printing its name.
