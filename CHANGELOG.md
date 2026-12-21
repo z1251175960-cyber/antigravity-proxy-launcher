@@ -4175,3 +4175,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 83.0.4 - 2026-12-22
 
 - [Regression / json-arguments](docs/RELEASE-83.0.4.md): Preserve literal date syntax and its original timezone spelling.
+
+## 83.0.5 - 2026-12-22
+
+- [Regression / json-arguments](docs/RELEASE-83.0.5.md): Decode the JSON escape alphabet without interpreting a second escape layer.

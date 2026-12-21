@@ -20,3 +20,8 @@ Scenario 'Reject comments between values and after the closing bracket' {
 Scenario 'Preserve literal date syntax and its original timezone spelling' {
     Equal @(ConvertFrom-LauncherArgumentsJson '["\/Date(0)\/","2027-03-01T04:05:00+03:00"]') @('/Date(0)/','2027-03-01T04:05:00+03:00')
 }
+
+Scenario 'Decode the JSON escape alphabet without interpreting a second escape layer' {
+    Equal @(ConvertFrom-LauncherArgumentsJson '["a\\b\"c\/d","\b\f\r\n\t","\\u0041"]') @('a\b"c/d', "`b`f`r`n`t", '\u0041')
+    Reject-Arguments '["\v"]'
+}
