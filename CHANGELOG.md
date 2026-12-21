@@ -7067,3 +7067,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 155.0.7 - 2026-12-22
 
 - [Change / warning-advice](docs/RELEASE-155.0.7.md): Explain how to reactivate a bypass list in the file.
+
+## 155.0.8 - 2026-12-22
+
+- [Change / warning-advice](docs/RELEASE-155.0.8.md): Explain the precedence of an explicit bypass argument.

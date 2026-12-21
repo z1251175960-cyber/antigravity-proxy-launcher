@@ -534,6 +534,7 @@ function Get-LauncherWarningAdvice {
         'auto_detect_switch' { return 'Choose one Chromium proxy policy instead of combining automatic detection with explicit options.' }
         'remote_permission_unused' { return 'Remove AllowRemoteProxy when using Auto or a loopback proxy to keep listener checks enabled.' }
         'inactive_bypass_list' { return 'Enable UseChromiumProxy or remove the inactive ChromiumBypassList setting.' }
+        'file_bypass_overridden' { return 'Remove the argument --proxy-bypass-list to let ChromiumBypassList supply the rules.' }
         default { return 'Review the file settings and command-line arguments together.' }
     }
 }

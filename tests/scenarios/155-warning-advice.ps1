@@ -56,3 +56,10 @@ Scenario 'Explain how to reactivate a bypass list in the file' {
     Equal $r.warningDetails[0].code 'inactive_bypass_list'
     Check ($r.warningDetails[0].hint.Contains('UseChromiumProxy'))
 }
+
+Scenario 'Explain the precedence of an explicit bypass argument' {
+    $r = Advice '{"Arguments":"--proxy-bypass-list=private-fixture","ChromiumBypassList":"other"}'
+    Equal $r.warningDetails.Count 1
+    Equal $r.warningDetails[0].code 'file_bypass_overridden'
+    Check ($r.warningDetails[0].hint.Contains('ChromiumBypassList'))
+}
