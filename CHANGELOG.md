@@ -6519,3 +6519,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 141.0.10 - 2026-12-22
 
 - [Regression / shareable-status](docs/RELEASE-141.0.10.md): Keep the wildcard disclosure boolean without the configured domain list.
+
+## 142.0.1 - 2026-12-22
+
+- [Change / package-map](docs/RELEASE-142.0.1.md): Share explicit portable file mappings between packaging and verification. Define the exact portable entry list independently from the current checkout.

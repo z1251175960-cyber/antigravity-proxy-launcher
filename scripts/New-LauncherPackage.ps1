@@ -12,34 +12,15 @@ $destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFrom
 if ([IO.Path]::GetExtension($destination) -ine '.zip') { throw 'OutputPath must be a new .zip file.' }
 if (Test-Path -LiteralPath $destination) { throw 'Refusing to overwrite an existing package.' }
 
-# Build directly from an allowlist. Never recursively archive user configs,
-# local shortcuts, backups, Git metadata, tests or release history.
-$payload = @(
-    'LICENSE'
-    'README.md'
-    'VERSION'
-    'launcher.example.json'
-    'scripts/Get-AntigravityProxyStatus.ps1'
-    'scripts/Get-ShortcutMetadata.ps1'
-    'scripts/ProxyDiagnostics.ps1'
-    'scripts/ProxyLauncher.Common.ps1'
-    'scripts/Start-AntigravityWithCurrentProxy.ps1'
-    'scripts/diagnose.ps1'
-    'scripts/install-auto.ps1'
-    'scripts/uninstall-auto.ps1'
-)
-
+. (Join-Path $PSScriptRoot 'LauncherPackage.Common.ps1')
+$payload = @((Get-LauncherPackageMap).psbase.Keys)
 Add-Type -AssemblyName System.IO.Compression
 $memory = [IO.MemoryStream]::new()
 try {
     $zip = [IO.Compression.ZipArchive]::new($memory, [IO.Compression.ZipArchiveMode]::Create, $true)
     try {
         foreach ($name in $payload) {
-            $relative = if ($name -eq 'README.md') { 'docs/WINDOWS.md' } else { $name }
-            $source = Get-Item -LiteralPath (Join-Path $root $relative) -ErrorAction Stop
-            if ($source.PSIsContainer -or ($source.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-                throw "Expected a regular package file: $name"
-            }
+            $source = Get-LauncherPayloadFile -Root $root -Name $name
             $entry = $zip.CreateEntry($name, [IO.Compression.CompressionLevel]::Optimal)
             $entry.LastWriteTime = [DateTimeOffset]::new(2000, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
             $inputStream = $source.OpenRead()
