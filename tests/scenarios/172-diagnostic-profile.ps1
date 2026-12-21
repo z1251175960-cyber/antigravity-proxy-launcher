@@ -28,3 +28,8 @@ Scenario 'Keep explicit diagnostic overrides ahead of profile values' {
     Equal $r.proxyTimeoutMilliseconds 200
     Equal $r.probeTarget 'localhost:123'
 }
+
+Scenario 'Use the endpoint authority instead of a file target when explicitly requested' {
+    $r = Profile-Probe '{"ProxyProbeTarget":"example.test:8443"}' @{Proxy='invalid';UseEndpointAsProbe=$true}
+    Equal $r.probeTarget '127.0.0.1:1'
+}

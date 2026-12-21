@@ -7731,3 +7731,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 172.0.3 - 2026-12-22
 
 - [Regression / diagnostic-profile](docs/RELEASE-172.0.3.md): Keep explicit diagnostic overrides ahead of profile values.
+
+## 172.0.4 - 2026-12-22
+
+- [Regression / diagnostic-profile](docs/RELEASE-172.0.4.md): Use the endpoint authority instead of a file target when explicitly requested.
