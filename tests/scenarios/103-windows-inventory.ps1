@@ -44,3 +44,8 @@ Scenario 'Prefer an explicitly typed endpoint over the Windows protocol label' {
     Equal $r.Source 'Windows proxy (https)'
     Equal $r.Uri.Scheme 'http'
 }
+
+Scenario 'Reject Unicode separator characters before trimming a Windows list part' {
+    $r = @(From-Settings ('http=localhost:8888'+[char]0x2028+';localhost:7777'))
+    Equal @($r.Port) @(7777)
+}

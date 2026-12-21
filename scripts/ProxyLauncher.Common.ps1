@@ -961,7 +961,7 @@ function ConvertFrom-WindowsProxyServerEntry {
     param([AllowEmptyString()] [string]$Value = '')
 
     $clean = $Value.Trim()
-    if (-not $clean -or $Value -match '[\x00-\x1f\x7f]') { return $null }
+    if (-not $clean -or $Value -match '[\x00-\x1f\x7f-\x9f\u2028\u2029]') { return $null }
     $kind = 'http'
     $proxyValue = $clean
     if ($clean -match '^(?<kind>https?|socks(?:5h?)?) *= *(?<value>.+)$') {
