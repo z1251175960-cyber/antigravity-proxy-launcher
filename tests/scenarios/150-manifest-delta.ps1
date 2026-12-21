@@ -12,3 +12,10 @@ Scenario 'Recognize an unchanged file list and keep empty detail fields as array
     Equal $d.removed @()
     Equal $d.changed @()
 }
+
+Scenario 'Do not disclose paths in the default change summary' {
+    $d = Compare-ManifestInventory @((Row 'base')) @((Row 'base'),(Row 'private-fixture'))
+    Equal $d.same $false
+    Equal $d.addedCount 1
+    Check (($d | ConvertTo-Json) -notmatch 'private-fixture')
+}

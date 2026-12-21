@@ -6843,3 +6843,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 150.0.1 - 2026-12-22
 
 - [Change / manifest-delta](docs/RELEASE-150.0.1.md): Compare inventories without opening any filenames from a reference. Recognize an unchanged file list and keep empty detail fields as arrays.
+
+## 150.0.2 - 2026-12-22
+
+- [Regression / manifest-delta](docs/RELEASE-150.0.2.md): Do not disclose paths in the default change summary.
