@@ -72,3 +72,9 @@ Scenario 'Check the exact replay command and its case number' {
     Edit-IndexFile (Join-Path $d 'docs\RELEASE-82.0.1.md') '-CaseNumber 1' '-CaseNumber 10'
     Reject { & $check -Root $d } 'Inconsistent scenario'
 }
+
+Scenario 'Catch drift between a release note and the scenario name it documents' {
+    $d = Index-Tree
+    Edit-IndexFile (Join-Path $d 'docs\RELEASE-82.0.2.md') 'second.' 'wrong.'
+    Reject { & $check -Root $d } 'Inconsistent scenario'
+}

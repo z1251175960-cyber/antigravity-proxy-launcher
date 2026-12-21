@@ -7911,3 +7911,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 176.0.8 - 2026-12-22
 
 - [Regression / scenario-index](docs/RELEASE-176.0.8.md): Check the exact replay command and its case number.
+
+## 176.0.9 - 2026-12-22
+
+- [Regression / scenario-index](docs/RELEASE-176.0.9.md): Catch drift between a release note and the scenario name it documents.
