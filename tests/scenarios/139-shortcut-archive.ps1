@@ -79,3 +79,11 @@ Scenario 'Make repeated archival removal idempotent and retain the first backup'
     Equal $next.action 'none'
     Equal $next.backups @(($p+'.bak'))
 }
+
+Scenario 'Keep the normal removal preview independent from archive mode' {
+    $p = Own-Link ordinary.lnk
+    $r = & $uninstaller -ShortcutDirectory $temp -ShortcutName ordinary.lnk -WhatIf -AsJson | ConvertFrom-Json
+    Equal $r.action 'would_remove'
+    Equal $r.archivePath $null
+    Check ([IO.File]::Exists($p))
+}

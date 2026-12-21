@@ -6431,3 +6431,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 139.0.8 - 2026-12-22
 
 - [Regression / shortcut-archive](docs/RELEASE-139.0.8.md): Make repeated archival removal idempotent and retain the first backup.
+
+## 139.0.9 - 2026-12-22
+
+- [Regression / shortcut-archive](docs/RELEASE-139.0.9.md): Keep the normal removal preview independent from archive mode.
