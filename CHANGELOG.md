@@ -7103,3 +7103,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 156.0.6 - 2026-12-22
 
 - [Regression / config-exit](docs/RELEASE-156.0.6.md): Use exit four only for a valid comparison with changed settings.
+
+## 156.0.7 - 2026-12-22
+
+- [Regression / config-exit](docs/RELEASE-156.0.7.md): Ignore explicit default presence for the comparison gate.

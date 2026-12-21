@@ -47,3 +47,9 @@ Scenario 'Use exit four only for a valid comparison with changed settings' {
     $null = & $tool -ConfigOnly -NoConfig -CompareConfigPath $warn -FailOn Invalid -Compact
     Equal $LASTEXITCODE 0
 }
+
+Scenario 'Ignore explicit default presence for the comparison gate' {
+    $json = & $tool -ConfigOnly -NoConfig -CompareConfigPath $same -FailOn Change -AsJson
+    Equal $LASTEXITCODE 0
+    Equal ($json | ConvertFrom-Json).onlySuppliedInComparison @('Proxy')
+}
