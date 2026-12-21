@@ -25,3 +25,7 @@ Scenario 'Validate UNC structure without contacting a share' {
     Equal (Test-AntigravityExecutableName '\\server\Antigravity.exe') $false
     Equal (Test-AntigravityExecutableName '\\.\share\Antigravity.exe') $false
 }
+
+Scenario 'Disable path traversal and ambiguous trailing dot or space segments' {
+    foreach ($x in '..','.','app.','app ') { Equal (Test-AntigravityExecutableName "D:\$x\Antigravity.exe") $false }
+}
