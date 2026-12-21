@@ -6703,3 +6703,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 146.0.6 - 2026-12-22
 
 - [Regression / publish-zip](docs/RELEASE-146.0.6.md): Reject a wrong extension before creating parent directories.
+
+## 146.0.7 - 2026-12-22
+
+- [Regression / publish-zip](docs/RELEASE-146.0.7.md): Abort without a partial archive if the last source entry is absent.

@@ -47,3 +47,12 @@ Scenario 'Reject a wrong extension before creating parent directories' {
     Reject { Build-Here 'untouched\package.txt' } 'new .zip file'
     Check (-not [IO.Directory]::Exists((Join-Path $temp 'untouched')))
 }
+
+Scenario 'Abort without a partial archive if the last source entry is absent' {
+    With-BuildCopy {
+        param($copy,$cmd,$dest)
+        [IO.File]::Move((Join-Path $copy 'scripts\uninstall-auto.ps1'), (Join-Path $copy 'missing'))
+        Reject { & $cmd -OutputPath $dest } 'Missing portable source'
+        Check (-not [IO.File]::Exists($dest))
+    }
+}
