@@ -6043,3 +6043,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 130.0.1 - 2026-12-22
 
 - [Change / shareable-diagnostic](docs/RELEASE-130.0.1.md): Provide a shareable diagnostic summary without machine or endpoint identifiers. Exclude endpoint details, system metadata and unknown fields by construction.
+
+## 130.0.2 - 2026-12-22
+
+- [Regression / shareable-diagnostic](docs/RELEASE-130.0.2.md): Retain human-actionable failure codes rather than free-text details.

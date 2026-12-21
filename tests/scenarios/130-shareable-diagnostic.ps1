@@ -19,3 +19,11 @@ Scenario 'Exclude endpoint details, system metadata and unknown fields by constr
     Equal $r.resultType 'diagnose_summary'
     Check (($r | ConvertTo-Json -Depth 6) -notmatch 'private-fixture|persistentProxyVariables|processes|future')
 }
+
+Scenario 'Retain human-actionable failure codes rather than free-text details' {
+    $r = Get-ShareableDiagnostic (Summary-Input)
+    Equal $r.proxyDiscoveryErrorCode 'proxy_tls_failed'
+    Equal $r.transport 'https'
+    Equal $r.probeScope 'proxy_tls'
+    Check (-not $r.PSObject.Properties['proxyDiscoveryError'])
+}
