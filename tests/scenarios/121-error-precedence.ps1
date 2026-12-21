@@ -38,3 +38,8 @@ Scenario 'Prevent server-provided text from changing the failure class of an unk
     Equal (Get-LauncherErrorCode 'Proxy protocol validation failed [other]: requires credentials') 'proxy_protocol_invalid'
     Equal (Get-LauncherErrorCode 'Proxy protocol validation failed [http_auth_required]: invalid') 'proxy_auth_required'
 }
+
+Scenario 'Handle the raw argument conflict consistently with the CLI conflict' {
+    Equal (Get-LauncherErrorCode 'Pass either Arguments or ArgumentList, not both.') 'arguments_invalid'
+    Equal (Get-LauncherErrorCode 'Pass either -Arguments or -ArgumentsJson, not both.') 'arguments_invalid'
+}

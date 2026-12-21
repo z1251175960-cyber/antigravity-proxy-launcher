@@ -146,7 +146,7 @@ function Get-LauncherErrorCode {
         '^No verified local proxy listener found' { return 'proxy_not_found' }
         '^Proxy listener is not reachable|^Proxy listener validation failed' { return 'proxy_listener_invalid' }
         '^(Invalid|Unknown|Unsupported) launcher configuration|^Launcher configuration|^Configuration field' { return 'configuration_invalid' }
-        '^ArgumentsJson|^Arguments must|^Pass either -Arguments' { return 'arguments_invalid' }
+        '^ArgumentsJson|^Arguments must|^Pass either -?Arguments' { return 'arguments_invalid' }
         '^Proxy URL|^Invalid proxy URL|^Unsupported proxy scheme|^Proxy credentials|^Only a local proxy' { return 'proxy_url_invalid' }
         'ProxyProbeTarget' { return 'probe_target_invalid' }
         'ChromiumBypassList' { return 'bypass_list_invalid' }

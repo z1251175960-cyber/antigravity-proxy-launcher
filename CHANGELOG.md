@@ -5711,3 +5711,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 121.0.8 - 2026-12-22
 
 - [Regression / error-precedence](docs/RELEASE-121.0.8.md): Prevent server-provided text from changing the failure class of an unknown status.
+
+## 121.0.9 - 2026-12-22
+
+- [Change / error-precedence](docs/RELEASE-121.0.9.md): Handle the raw argument conflict consistently with the CLI conflict.
