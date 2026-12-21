@@ -10,3 +10,10 @@ Scenario 'Restore the bounded report contract and distinguish complete rejection
     Equal $r.discoveredCandidateCount 3
     Equal $r.rejectedCount 1
 }
+
+Scenario 'Report full rejection only after visiting the whole inventory' {
+    $r = Get-ProxyDiscoveryReport -Candidates $inventory
+    Equal $r.allCandidatesRejected $true
+    Equal $r.allDiscoveredCandidatesRejected $true
+    Equal $r.unattemptedCount 0
+}
