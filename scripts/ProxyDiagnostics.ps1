@@ -39,6 +39,9 @@ function Get-DiagnosticCurlCode {
         return 'no_http_status'
     }
     switch ($ExitCode) {
+        1 { return 'unsupported_protocol' }
+        2 { return 'client_initialization' }
+        3 { return 'invalid_url' }
         default { return 'curl_failure' }
     }
 }

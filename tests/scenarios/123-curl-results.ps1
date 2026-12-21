@@ -18,3 +18,9 @@ Scenario 'Differentiate a successful transfer from absent or malformed HTTP evid
         Equal (New-DiagnosticEndpointResult direct $code 0).code 'no_http_status'
     }
 }
+
+Scenario 'Explain unsupported protocol, curl initialization and URL format errors' {
+    Check-Curl 1 'unsupported_protocol'
+    Check-Curl 2 'client_initialization'
+    Check-Curl 3 'invalid_url'
+}
