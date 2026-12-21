@@ -42,3 +42,9 @@ Scenario 'Report both a size change and a same-size digest change just once' {
     Equal $d.changedCount 2
     Equal $d.addedCount 0
 }
+
+Scenario 'Require strictly increasing paths rather than silently taking the last duplicate' {
+    Reject { Get-ManifestIndex @((Row 'a'),(Row 'a' 2)) } 'strictly ordered'
+    Reject { Get-ManifestIndex @((Row 'b'),(Row 'a')) } 'strictly ordered'
+    Equal (Get-ManifestIndex @((Row 'Z'),(Row 'a'))).Count 2
+}
