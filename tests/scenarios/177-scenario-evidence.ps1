@@ -19,3 +19,7 @@ Scenario 'Do not treat a successful human-readable message as a scenario count' 
 Scenario 'Reject repeated evidence even if the records are identical' {
     Reject { Read-ScenarioEvidence @($good,$good) $idx 5 } 'exactly one'
 }
+
+Scenario 'Reject an evidence line containing malformed JSON without echoing its contents' {
+    Reject { Read-ScenarioEvidence @('LAUNCHER_SCENARIOS=private-fixture') $idx 5 } 'Invalid or mismatched'
+}
