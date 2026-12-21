@@ -74,3 +74,13 @@ Scenario 'Keep launch and status overrides independent between successive invoca
     Equal $r.discoveryBudgetMilliseconds 900
     Equal (Read-LauncherConfig $p).DiscoveryMaxCandidates 6
 }
+
+Scenario 'Reject a malformed policy before contacting even an explicit loopback proxy' {
+    $null = Discovery-Profile '{"DiscoveryBudgetMilliseconds":15}'
+    $server = Start-LoopbackFixture
+    try {
+        $r = & $tool -ConfigPath $p -Proxy $server.Candidate.Uri.AbsoluteUri -AllowRemoteProxy -SkipAppCheck -AsJson | ConvertFrom-Json
+        Equal $r.configErrorContext 'discovery_budget'
+        Equal $server.Requests.Count 0
+    } finally { Stop-LoopbackFixture $server }
+}
