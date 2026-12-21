@@ -7,6 +7,7 @@ param(
     [int]$StartupTimeoutSeconds = 20,
     [int]$ProxyTimeoutMilliseconds = 1500,
     [string]$ProxyProbeTarget = 'www.googleapis.com:443',
+    [string]$AdditionalNoProxy = '',
     [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [string]$ConfigPath = '',
     [switch]$NoConfig,
@@ -47,6 +48,7 @@ if (-not $hasArgumentsJson -and -not $PSBoundParameters.ContainsKey('Arguments')
 if (-not $PSBoundParameters.ContainsKey('StartupTimeoutSeconds')) { $StartupTimeoutSeconds = $config.StartupTimeoutSeconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $config.ProxyProbeTarget }
+if (-not $PSBoundParameters.ContainsKey('AdditionalNoProxy')) { $AdditionalNoProxy = $config.AdditionalNoProxy }
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
 if (-not $PSBoundParameters.ContainsKey('SkipWindowCheck')) { $SkipWindowCheck = $config.SkipWindowCheck }
 if (-not $PSBoundParameters.ContainsKey('AllowRemoteProxy')) { $AllowRemoteProxy = $config.AllowRemoteProxy }
@@ -70,6 +72,7 @@ if ($ProxyTimeoutMilliseconds -lt 100 -or $ProxyTimeoutMilliseconds -gt 10000) {
     throw 'ProxyTimeoutMilliseconds must be between 100 and 10000.'
 }
 $ProxyProbeTarget = ConvertTo-ProxyProbeTarget -Target $ProxyProbeTarget
+$AdditionalNoProxy = ConvertTo-AdditionalNoProxy $AdditionalNoProxy
 $ChromiumBypassList = ConvertTo-ChromiumBypassList -Value $ChromiumBypassList
 
 # Validation-only mode is intentionally usable when Antigravity is running or
@@ -102,7 +105,7 @@ if ($ValidateOnly) {
     return
 }
 
-$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$useChromiumProxy -AdditionalNoProxy $config.AdditionalNoProxy
+$started = Start-AntigravityWithProxy -AppPath $AppPath -ProxyUrl $proxyUrl -Arguments $Arguments -ArgumentList $argumentList -ChromiumBypassList $ChromiumBypassList -UseChromiumProxy:$useChromiumProxy -AdditionalNoProxy $AdditionalNoProxy
 try {
     $startedId = $started.Id
     $deadline = [DateTime]::UtcNow.AddSeconds($StartupTimeoutSeconds)

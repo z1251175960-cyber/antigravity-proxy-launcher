@@ -23,3 +23,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 98 | [bypass-environment](RELEASE-98.0.1.md) | Fix unsafe control characters in inherited bypass entries | [tests](../tests/scenarios/098-bypass-environment.ps1) |
 | 99 | [bypass-summary](RELEASE-99.0.1.md) | Report broad NO_PROXY settings without listing private domains | [tests](../tests/scenarios/099-bypass-summary.ps1) |
 | 100 | [additional-no-proxy](RELEASE-100.0.1.md) | Add profile-specific bypass rules to the child environment | [tests](../tests/scenarios/100-additional-no-proxy.ps1) |
+| 101 | [bypass-overrides](RELEASE-101.0.1.md) | Support per-launch NO_PROXY additions and explicit clearing | [tests](../tests/scenarios/101-bypass-overrides.ps1) |

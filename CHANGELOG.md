@@ -4879,3 +4879,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 100.0.10 - 2026-12-22
 
 - [Change / additional-no-proxy](docs/RELEASE-100.0.10.md): Report only the configured token count and a broad bypass warning offline.
+
+## 101.0.1 - 2026-12-22
+
+- [Change / bypass-overrides](docs/RELEASE-101.0.1.md): Support per-launch NO_PROXY additions and explicit clearing. Use the file rules when neither command line supplies a replacement.

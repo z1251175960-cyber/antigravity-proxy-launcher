@@ -1427,6 +1427,7 @@ function Get-ProcessNoProxyValue {
         count = $tokens.Count
         inheritedCount = $processTokens.Count
         windowsCount = $windowsTokens.Count
+        additionalCount = @(ConvertFrom-NoProxyValue @($extra)).Count
         hasWildcard = $tokens -ccontains '*'
         hasLocalhost = $tokens -contains 'localhost'
         hasLoopbackIpv4 = $tokens -contains '127.0.0.1'

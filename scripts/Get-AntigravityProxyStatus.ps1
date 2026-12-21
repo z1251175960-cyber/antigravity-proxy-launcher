@@ -6,6 +6,7 @@ param(
     [int]$ProxyTimeoutMilliseconds = 1500,
     [ValidateRange(1, 1024)] [int]$DiscoveryMaxCandidates = 256,
     [string]$ProxyProbeTarget = 'www.googleapis.com:443',
+    [string]$AdditionalNoProxy = '',
     [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
     [switch]$NoConfig,
     [switch]$AllowRemoteProxy,
@@ -23,7 +24,7 @@ if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $configPathWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
 if ($ConfigOnly) {
-    foreach ($setting in 'Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
+    foreach ($setting in 'AdditionalNoProxy','Proxy','AppPath','AllowRemoteProxy','ProxyTimeoutMilliseconds','DiscoveryMaxCandidates','ProxyProbeTarget','ChromiumBypassList','SkipAppCheck','IncludeDiscoveryReport') {
         if ($PSBoundParameters.ContainsKey($setting)) { throw "ConfigOnly checks file settings without -$setting." }
     }
     if ($NoConfig -and $configPathWasExplicit) { throw 'ConfigOnly cannot combine NoConfig with ConfigPath.' }
@@ -46,6 +47,7 @@ if (-not $PSBoundParameters.ContainsKey('Proxy')) { $Proxy = $config.Proxy }
 if (-not $PSBoundParameters.ContainsKey('AppPath')) { $AppPath = $config.AppPath }
 if (-not $PSBoundParameters.ContainsKey('ProxyTimeoutMilliseconds')) { $ProxyTimeoutMilliseconds = $config.ProxyTimeoutMilliseconds }
 if (-not $PSBoundParameters.ContainsKey('ProxyProbeTarget')) { $ProxyProbeTarget = $config.ProxyProbeTarget }
+if (-not $PSBoundParameters.ContainsKey('AdditionalNoProxy')) { $AdditionalNoProxy = $config.AdditionalNoProxy }
 if (-not $PSBoundParameters.ContainsKey('ChromiumBypassList')) { $ChromiumBypassList = $config.ChromiumBypassList }
 if (-not $PSBoundParameters.ContainsKey('AllowRemoteProxy')) { $AllowRemoteProxy = $config.AllowRemoteProxy }
 $proxyError = $null
@@ -54,7 +56,12 @@ catch {
     $proxyError = $_.Exception.Message
     $ChromiumBypassList = ''
 }
-$noProxySummary = Get-ProcessNoProxyValue -AsSummary -AdditionalNoProxy $config.AdditionalNoProxy
+try { $AdditionalNoProxy = ConvertTo-AdditionalNoProxy $AdditionalNoProxy }
+catch {
+    if (-not $proxyError) { $proxyError = $_.Exception.Message }
+    $AdditionalNoProxy = ''
+}
+$noProxySummary = Get-ProcessNoProxyValue -AsSummary -AdditionalNoProxy $AdditionalNoProxy
 $app = $null
 $appError = $null
 $appCheckSkipped = [bool]$SkipAppCheck
