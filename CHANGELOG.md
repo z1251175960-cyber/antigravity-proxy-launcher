@@ -8047,3 +8047,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 180.0.2 - 2026-12-22
 
 - [Regression / manifest-pin](docs/RELEASE-180.0.2.md): Distinguish an unpinned comparison from a trusted file digest check.
+
+## 180.0.3 - 2026-12-22
+
+- [Regression / manifest-pin](docs/RELEASE-180.0.3.md): Accept the lowercase hexadecimal spelling used in a checksum listing.

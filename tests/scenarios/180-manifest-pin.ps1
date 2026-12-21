@@ -20,3 +20,9 @@ Scenario 'Distinguish an unpinned comparison from a trusted file digest check' {
     Equal $r.valid $true
     Equal $r.pinned $false
 }
+
+Scenario 'Accept the lowercase hexadecimal spelling used in a checksum listing' {
+    $r = & $check $path -Root $dir -ExpectedSha256 $hash.ToLowerInvariant()
+    Equal $r.pinned $true
+    Equal $r.fileCount 1
+}
