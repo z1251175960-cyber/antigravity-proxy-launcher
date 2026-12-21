@@ -19,3 +19,7 @@ Scenario 'Expose a disposition for successful responses and proxy authentication
     Check-ConnectPolicy 407 'authentication_required'
     Equal (Get-ConnectDisposition $null) $null
 }
+
+Scenario 'Keep protocol upgrades distinct from a tunnel acknowledgement' {
+    Check-ConnectPolicy 101 'unexpected_upgrade'
+}

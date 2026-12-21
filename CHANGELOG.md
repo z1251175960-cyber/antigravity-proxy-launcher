@@ -5643,3 +5643,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 120.0.1 - 2026-12-22
 
 - [Change / connect-disposition](docs/RELEASE-120.0.1.md): Explain HTTP CONNECT outcomes without exposing gateway messages. Expose a disposition for successful responses and proxy authentication refusals.
+
+## 120.0.2 - 2026-12-22
+
+- [Change / connect-disposition](docs/RELEASE-120.0.2.md): Keep protocol upgrades distinct from a tunnel acknowledgement.
