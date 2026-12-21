@@ -5183,3 +5183,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 108.0.6 - 2026-12-22
 
 - [Regression / selection-cap](docs/RELEASE-108.0.6.md): Reuse an early success and visit the rest of a requested report only once.
+
+## 108.0.7 - 2026-12-22
+
+- [Regression / selection-cap](docs/RELEASE-108.0.7.md): Do not enumerate the rest of an allowed prefix after a success without a report.

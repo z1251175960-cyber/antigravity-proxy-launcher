@@ -58,3 +58,9 @@ Scenario 'Reuse an early success and visit the rest of a requested report only o
     Equal $s.Ports @(14001,14002)
     Equal @($s.Report.attempts.reusedValidation) @($true,$false)
 }
+
+Scenario 'Do not enumerate the rest of an allowed prefix after a success without a report' {
+    $s = Select-TestProxy -Good 14001 -Limit 10
+    Equal $s.Report $null
+    Equal $s.Ports @(14001)
+}
