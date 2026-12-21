@@ -4423,3 +4423,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 89.0.6 - 2026-12-22
 
 - [Regression / dns-labels](docs/RELEASE-89.0.6.md): Reject service-record underscores in a destination host.
+
+## 89.0.7 - 2026-12-22
+
+- [Regression / dns-labels](docs/RELEASE-89.0.7.md): Retain a final dot on an absolute DNS name.

@@ -27,3 +27,7 @@ Scenario 'Account for the full DNS name including separators' {
 Scenario 'Reject service-record underscores in a destination host' {
     Reject { ConvertTo-ProxyUri 'http://_service.test:80' -AllowRemote } 'valid ASCII hostname'
 }
+
+Scenario 'Retain a final dot on an absolute DNS name' {
+    Equal (ConvertTo-ProxyEndpointDisplay (ConvertTo-ProxyUri 'HTTP://EDGE.TEST.:81' -AllowRemote)) 'http://edge.test.:81'
+}
