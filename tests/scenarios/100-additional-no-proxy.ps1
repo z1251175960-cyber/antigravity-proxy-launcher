@@ -53,3 +53,11 @@ Scenario 'Limit the profile contribution before parsing large lists' {
     Reject { ConvertTo-AdditionalNoProxy ('a,' * 4097) } '8192'
     Equal (ConvertTo-AdditionalNoProxy ('a,' * 4096)) 'a'
 }
+
+Scenario 'Keep environment bypass settings out of the Chromium argument list' {
+    $old = [Environment]::GetEnvironmentVariable('NO_PROXY','Process')
+    $s = New-AntigravityStartInfo -AppPath 'C:\Fixture\Antigravity.exe' -ProxyUrl 'http://localhost:8888' -UseChromiumProxy -AdditionalNoProxy 'private-fixture.test'
+    Check ($s.Arguments -notmatch 'private-fixture')
+    Check ($s.EnvironmentVariables['NO_PROXY'] -split ',' -contains 'private-fixture.test')
+    Equal ([Environment]::GetEnvironmentVariable('NO_PROXY','Process')) $old
+}

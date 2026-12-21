@@ -4871,3 +4871,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 100.0.8 - 2026-12-22
 
 - [Regression / additional-no-proxy](docs/RELEASE-100.0.8.md): Limit the profile contribution before parsing large lists.
+
+## 100.0.9 - 2026-12-22
+
+- [Regression / additional-no-proxy](docs/RELEASE-100.0.9.md): Keep environment bypass settings out of the Chromium argument list.
