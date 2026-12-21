@@ -25,3 +25,8 @@ Scenario 'Do not render usernames, passwords or token-only URL authorities' {
         Equal (Mask $url) '[configured]'
     }
 }
+
+Scenario 'Suppress both query and fragment values without trying to parse secrets' {
+    Equal (Mask 'https://github.com/org/repo?code=private-fixture') '[configured]'
+    Equal (Mask 'https://github.com/org/repo#private-fixture') '[configured]'
+}
