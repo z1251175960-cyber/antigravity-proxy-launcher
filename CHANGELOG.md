@@ -7603,3 +7603,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 169.0.1 - 2026-12-22
 
 - [Change / install-profile](docs/RELEASE-169.0.1.md): Create independent Windows shortcuts for selected profiles. Create a verified profile-aware shortcut without embedding its endpoint or pinning its app.
+
+## 169.0.2 - 2026-12-22
+
+- [Regression / install-profile](docs/RELEASE-169.0.2.md): Preview the file-backed shortcut without writing it or checking application existence.

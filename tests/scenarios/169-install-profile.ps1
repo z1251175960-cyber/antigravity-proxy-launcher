@@ -24,3 +24,11 @@ Scenario 'Create a verified profile-aware shortcut without embedding its endpoin
     Check ($line -notmatch '43210|-Proxy Auto')
     Equal @(Split-WindowsArgumentText $line | Select-Object -Last 2) @('-ConfigPath',$file)
 }
+
+Scenario 'Preview the file-backed shortcut without writing it or checking application existence' {
+    $r = Profile-Shortcut 'plan.lnk' @{WhatIf=$true}
+    Equal $r.action 'would_create'
+    Equal $r.appChecked $false
+    Equal $r.configPathPinned $true
+    Check (-not [IO.File]::Exists($r.shortcutPath))
+}
