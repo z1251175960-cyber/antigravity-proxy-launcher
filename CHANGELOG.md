@@ -7503,3 +7503,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 166.0.6 - 2026-12-22
 
 - [Regression / plan-warnings](docs/RELEASE-166.0.6.md): Detect a file rule displaced by an explicit argument before the terminator.
+
+## 166.0.7 - 2026-12-22
+
+- [Regression / plan-warnings](docs/RELEASE-166.0.7.md): Do not flag a disabled file list when it was replaced on the command line.

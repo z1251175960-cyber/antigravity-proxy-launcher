@@ -45,3 +45,8 @@ Scenario 'Detect a file rule displaced by an explicit argument before the termin
     Equal $r.warningCodes @('file_bypass_overridden')
     Equal $r.arguments.injectBypass $false
 }
+
+Scenario 'Do not flag a disabled file list when it was replaced on the command line' {
+    $r = Review-Plan '{"ChromiumBypassList":"unused.test"}' @{ChromiumBypassList='working.test';NoChromiumProxy=$true}
+    Equal $r.warningCodes @()
+}
