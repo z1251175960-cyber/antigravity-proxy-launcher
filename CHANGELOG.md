@@ -6491,3 +6491,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 141.0.3 - 2026-12-22
 
 - [Regression / shareable-status](docs/RELEASE-141.0.3.md): Do not include explicit remote hostnames or bypass tokens in rejected status.
+
+## 141.0.4 - 2026-12-22
+
+- [Regression / shareable-status](docs/RELEASE-141.0.4.md): Exclude private check targets even if provided in a valid profile.

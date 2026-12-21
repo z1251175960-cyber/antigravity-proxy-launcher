@@ -27,3 +27,11 @@ Scenario 'Do not include explicit remote hostnames or bypass tokens in rejected 
     Equal $r.proxyErrorCode 'proxy_url_invalid'
     Check (-not $r.PSObject.Properties['chromiumBypassList'])
 }
+
+Scenario 'Exclude private check targets even if provided in a valid profile' {
+    $p = Join-Path $temp 'private-fixture.json'
+    [IO.File]::WriteAllText($p,'{"ProxyProbeTarget":"private-fixture.test:443","Arguments":"--private-fixture"}')
+    $r = Summary-Status @{ConfigPath=$p;Proxy='invalid';SkipAppCheck=$true}
+    Equal $r.configurationValid $true
+    Equal $r.healthScope 'proxy_only'
+}
