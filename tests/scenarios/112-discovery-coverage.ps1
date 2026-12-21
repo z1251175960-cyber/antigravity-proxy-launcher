@@ -17,3 +17,10 @@ Scenario 'Report full rejection only after visiting the whole inventory' {
     Equal $r.allDiscoveredCandidatesRejected $true
     Equal $r.unattemptedCount 0
 }
+
+Scenario 'Do not turn an empty inventory into a rejection' {
+    $r = Get-ProxyDiscoveryReport -Candidates @()
+    Equal $r.allCandidatesRejected $false
+    Equal $r.allDiscoveredCandidatesRejected $false
+    Equal $r.candidateCount 0
+}

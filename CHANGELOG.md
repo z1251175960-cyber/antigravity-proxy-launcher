@@ -5327,3 +5327,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 112.0.2 - 2026-12-22
 
 - [Regression / discovery-coverage](docs/RELEASE-112.0.2.md): Report full rejection only after visiting the whole inventory.
+
+## 112.0.3 - 2026-12-22
+
+- [Regression / discovery-coverage](docs/RELEASE-112.0.3.md): Do not turn an empty inventory into a rejection.
