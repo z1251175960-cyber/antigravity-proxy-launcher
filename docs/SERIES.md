@@ -78,3 +78,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 153 | [profile-diff](RELEASE-153.0.1.md) | Compare resolved configuration settings without returning their values | [tests](../tests/scenarios/153-profile-diff.ps1) |
 | 154 | [compare-cli](RELEASE-154.0.1.md) | Add offline profile comparison to the status command | [tests](../tests/scenarios/154-compare-cli.ps1) |
 | 155 | [warning-advice](RELEASE-155.0.1.md) | Pair offline warning codes with concrete remediation hints | [tests](../tests/scenarios/155-warning-advice.ps1) |
+| 156 | [config-exit](RELEASE-156.0.1.md) | Allow automation to fail on invalid settings, warnings or setting drift | [tests](../tests/scenarios/156-config-exit.ps1) |

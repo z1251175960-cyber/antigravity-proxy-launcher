@@ -19,6 +19,7 @@ param(
     [switch]$Shareable,
     [switch]$IncludeDiscoveryReport,
     [switch]$ConfigOnly,
+    [ValidateSet('Invalid','Warning','Change')] [string]$FailOn,
     [switch]$SkipAppCheck
 )
 
@@ -29,6 +30,15 @@ if ($AsJson -and $Compact) { throw 'Choose either -AsJson or -Compact, not both.
 
 $configPathWasExplicit = $PSBoundParameters.ContainsKey('ConfigPath')
 if (-not $configPathWasExplicit) { $ConfigPath = Join-Path $PSScriptRoot '..\launcher.local.json' }
+if ($PSBoundParameters.ContainsKey('FailOn')) {
+    if (-not $ConfigOnly) { throw 'FailOn requires -ConfigOnly.' }
+    if ($FailOn -eq 'Change' -and -not $PSBoundParameters.ContainsKey('CompareConfigPath')) {
+        throw 'FailOn Change requires -CompareConfigPath.'
+    }
+    if ($FailOn -eq 'Warning' -and $PSBoundParameters.ContainsKey('CompareConfigPath')) {
+        throw 'FailOn Warning only applies to a single profile.'
+    }
+}
 if ($PSBoundParameters.ContainsKey('CompareConfigPath') -and -not $ConfigOnly) {
     throw 'CompareConfigPath requires -ConfigOnly.'
 }
@@ -44,12 +54,22 @@ if ($ConfigOnly) {
         elseif ($Compact) {
             'valid={0}; sameSettings={1}; changed={2}; side={3}; context={4}' -f $comparison.valid,$comparison.sameSettings,($comparison.changedFields -join ','),$comparison.errorSide,$comparison.errorContext
         } else { $comparison | Format-List }
+        if ($FailOn) {
+            if (-not $comparison.valid) { exit 2 }
+            if ($FailOn -eq 'Change' -and -not $comparison.sameSettings) { exit 4 }
+            exit 0
+        }
         return
     }
     $check = Get-LauncherConfigCheck -Path $checkPath -Required:$configPathWasExplicit
     if ($AsJson) { $check | ConvertTo-Json -Depth 6 }
     elseif ($Compact) { 'valid={0}; source={1}; code={2}; context={3}' -f $check.valid,$check.source,$check.errorCode,$check.errorContext }
     else { $check | Format-List }
+    if ($FailOn) {
+        if (-not $check.valid) { exit 2 }
+        if ($FailOn -eq 'Warning' -and $check.warningCodes.Count) { exit 3 }
+        exit 0
+    }
     return
 }
 $config = $null
