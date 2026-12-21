@@ -18,7 +18,10 @@ static class LauncherProbe {
             output.WriteLine(Array.IndexOf(bypass, "localhost") >= 0 && Array.IndexOf(bypass, "::1") >= 0);
             foreach (var arg in args) output.WriteLine(Convert.ToBase64String(Encoding.UTF8.GetBytes(arg)));
         }
-        // Stay alive briefly so the launcher's immediate exit check can run.
-        Thread.Sleep(400);
+        // Wait for the parent to observe this PID; never depend on a fixed
+        // startup delay on a busy runner, and still self-exit if it crashes.
+        string signal = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
+                                     "observed-" + Process.GetCurrentProcess().Id);
+        for (int i = 0; i < 500 && !File.Exists(signal); i++) Thread.Sleep(10);
     }
 }

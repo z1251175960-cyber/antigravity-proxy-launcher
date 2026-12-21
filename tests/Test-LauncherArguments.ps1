@@ -33,6 +33,7 @@ function Invoke-LauncherChild([hashtable]$Options, [string[]]$Expected) {
     $result = $lines | ConvertFrom-Json
     if ($result.resultType -ne 'launcher') { throw "Launch fixture failed: $($result.message)" }
     Assert (-not $result.validateOnly -and $result.pid -gt 0 -and $result.appPath -eq $app) 'must really start the test executable'
+    [IO.File]::WriteAllText((Join-Path $temp "observed-$($result.pid)"), 'ok')
     $child = $null
     try {
         try { $child = [Diagnostics.Process]::GetProcessById($result.pid) } catch [ArgumentException] {}
