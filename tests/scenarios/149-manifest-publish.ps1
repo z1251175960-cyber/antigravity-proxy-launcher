@@ -30,3 +30,10 @@ Scenario 'Do not create paths inside Git bookkeeping directories' {
     Reject { Write-TestReport (Join-Path $dir '.git\report.json') } 'Reserved manifest'
     Check (-not [IO.Directory]::Exists((Join-Path $dir '.git')))
 }
+
+Scenario 'Reject unrelated JSON at the destination and preserve its original bytes' {
+    $report = Join-Path $temp 'existing.json'
+    [IO.File]::WriteAllText($report,'private-fixture')
+    Reject { Write-TestReport $report } 'Refusing to overwrite'
+    Equal ([IO.File]::ReadAllText($report)) 'private-fixture'
+}
