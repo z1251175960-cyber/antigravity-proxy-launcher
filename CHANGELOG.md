@@ -4819,3 +4819,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 99.0.5 - 2026-12-22
 
 - [Regression / bypass-summary](docs/RELEASE-99.0.5.md): Keep private addresses out of the summary serialization.
+
+## 99.0.6 - 2026-12-22
+
+- [Regression / bypass-summary](docs/RELEASE-99.0.6.md): Keep the merged text independent of source order and spelling.

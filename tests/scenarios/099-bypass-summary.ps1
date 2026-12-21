@@ -42,3 +42,10 @@ Scenario 'Keep private addresses out of the summary serialization' {
     Check (($r | ConvertTo-Json) -notmatch 'private-fixture')
     Equal $r.count 5
 }
+
+Scenario 'Keep the merged text independent of source order and spelling' {
+    $a = With-Bypass 'c.test,b.test;A.test' 'C.test;B.test' -Text
+    $b = With-Bypass 'B.test;C.test' 'A.test;b.test;c.test' -Text
+    Equal $a $b
+    Equal ($a -split ',').Count 6
+}
