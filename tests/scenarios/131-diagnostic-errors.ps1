@@ -44,3 +44,8 @@ Scenario 'Preserve non-JSON terminating errors for interactive callers' {
     Reject { & $cmd -Route Proxy -Proxy invalid -EndpointUrl 'invalid-private-fixture' } 'HTTPS'
     Reject { & $cmd -Route Proxy -Proxy invalid -RequestTimeoutSeconds -1 } 'RequestTimeoutSeconds'
 }
+
+Scenario 'Use the same sanitized envelope for shareable error reports' {
+    $raw = & $cmd -Shareable -EndpointUrl 'https://private-fixture.test:99999/a'
+    Check-InputError $raw $LASTEXITCODE endpoint_invalid
+}

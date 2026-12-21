@@ -6107,3 +6107,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 131.0.7 - 2026-12-22
 
 - [Regression / diagnostic-errors](docs/RELEASE-131.0.7.md): Preserve non-JSON terminating errors for interactive callers.
+
+## 131.0.8 - 2026-12-22
+
+- [Regression / diagnostic-errors](docs/RELEASE-131.0.8.md): Use the same sanitized envelope for shareable error reports.
