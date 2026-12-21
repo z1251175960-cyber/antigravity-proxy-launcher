@@ -84,3 +84,10 @@ Scenario 'Reject incompatible owner and protocol-only policies during preview' {
     Equal $r.errorCode 'owner_policy_conflict'
     Equal $r.message 'Cannot build the offline launch plan.'
 }
+
+Scenario 'Reject conflicting preview and validation modes before any runtime checks' {
+    $r = Plan @{ValidateOnly=$true}
+    Equal $r.resultType 'error'
+    Equal $r.errorCode 'mode_conflict'
+    Equal (Plan @{Arguments=('x'*32768)}).errorCode 'arguments_invalid'
+}

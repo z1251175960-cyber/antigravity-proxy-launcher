@@ -7195,3 +7195,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 158.0.9 - 2026-12-22
 
 - [Regression / offline-plan](docs/RELEASE-158.0.9.md): Reject incompatible owner and protocol-only policies during preview.
+
+## 158.0.10 - 2026-12-22
+
+- [Regression / offline-plan](docs/RELEASE-158.0.10.md): Reject conflicting preview and validation modes before any runtime checks.
