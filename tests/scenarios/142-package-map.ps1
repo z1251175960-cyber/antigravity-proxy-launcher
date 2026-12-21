@@ -41,3 +41,8 @@ Scenario 'Reject an empty package input before it can become a zero-byte ZIP ent
     Fake-Source LICENSE 0
     Reject { Get-LauncherPayloadFile $temp LICENSE } 'outside size limits'
 }
+
+Scenario 'Distinguish a directory named like a runtime file from a real file' {
+    $null = [IO.Directory]::CreateDirectory((Join-Path $temp 'launcher.example.json'))
+    Reject { Get-LauncherPayloadFile $temp launcher.example.json } 'regular package file'
+}

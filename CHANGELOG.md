@@ -6547,3 +6547,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 142.0.7 - 2026-12-22
 
 - [Regression / package-map](docs/RELEASE-142.0.7.md): Reject an empty package input before it can become a zero-byte ZIP entry.
+
+## 142.0.8 - 2026-12-22
+
+- [Regression / package-map](docs/RELEASE-142.0.8.md): Distinguish a directory named like a runtime file from a real file.
