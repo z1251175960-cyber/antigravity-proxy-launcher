@@ -7,3 +7,7 @@ Scenario 'Require four decimal components rather than a shortened pair' {
 Scenario 'Reject three-component network shorthand' {
     Equal (Test-CanonicalHostNumber '192.0.2') $false
 }
+
+Scenario 'Reject ambiguous padding in an address component' {
+    Equal (Test-CanonicalHostNumber '192.00.2.25') $false
+}

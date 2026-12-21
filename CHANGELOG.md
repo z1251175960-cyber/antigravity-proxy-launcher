@@ -4367,3 +4367,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 88.0.2 - 2026-12-22
 
 - [Regression / numeric-endpoints](docs/RELEASE-88.0.2.md): Reject three-component network shorthand.
+
+## 88.0.3 - 2026-12-22
+
+- [Regression / numeric-endpoints](docs/RELEASE-88.0.3.md): Reject ambiguous padding in an address component.
