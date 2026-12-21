@@ -33,3 +33,16 @@ Scenario 'Classify an existing directory as a configuration error rather than an
     Equal $m.errorContext 'not_a_file'
     Equal $m.loaded $false
 }
+
+Scenario 'Prove observed files are still required when the reader runs' {
+    $f = Join-Path $temp 'vanished.json'
+    [IO.File]::WriteAllText($f,'{}')
+    function Read-LauncherConfig([string]$Path,[switch]$Required,[switch]$AsSnapshot) {
+        if ($Required -and $AsSnapshot) { throw 'Launcher configuration not found.' }
+        throw 'incorrect optional fallback'
+    }
+    $m = Get-LauncherConfigMetadata $f
+    Equal $m.exists $true
+    Equal $m.loaded $false
+    Equal $m.errorContext 'missing_configuration'
+}

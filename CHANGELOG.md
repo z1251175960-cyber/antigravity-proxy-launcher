@@ -6931,3 +6931,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 152.0.3 - 2026-12-22
 
 - [Regression / profile-metadata](docs/RELEASE-152.0.3.md): Classify an existing directory as a configuration error rather than an absent file.
+
+## 152.0.4 - 2026-12-22
+
+- [Regression / profile-metadata](docs/RELEASE-152.0.4.md): Prove observed files are still required when the reader runs.
