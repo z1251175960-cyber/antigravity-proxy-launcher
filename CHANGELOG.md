@@ -7175,3 +7175,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 158.0.4 - 2026-12-22
 
 - [Regression / offline-plan](docs/RELEASE-158.0.4.md): Preview inherited list arguments and application settings without exposing values.
+
+## 158.0.5 - 2026-12-22
+
+- [Regression / offline-plan](docs/RELEASE-158.0.5.md): Preserve deliberately empty command-line lists over nonempty profile arguments.

@@ -49,3 +49,11 @@ Scenario 'Preview inherited list arguments and application settings without expo
     Equal $r.additionalNoProxyCount 1
     Equal $r.skipWindowCheck $true
 }
+
+Scenario 'Preserve deliberately empty command-line lists over nonempty profile arguments' {
+    $r = Plan @{ConfigPath=$profileFile;ArgumentsJson='[]';SkipWindowCheck=$false}
+    Equal $r.argumentSource 'command_line'
+    Equal $r.arguments.mode 'list'
+    Equal $r.arguments.count 0
+    Equal $r.skipWindowCheck $false
+}
