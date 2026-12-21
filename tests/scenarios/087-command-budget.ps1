@@ -32,3 +32,10 @@ Scenario 'Measure supplementary characters as two UTF-16 units' {
     Equal (Get-LauncherCommandLength $app $emoji) ($app.Length + 6)
     Reject { New-AntigravityStartInfo @base -Arguments (('a' * ($room-1)) + $emoji) } 'Arguments must fit'
 }
+
+Scenario 'Account for argument quoting and escaped trailing slashes' {
+    $data = ('a' * ($room - 3)) + ' \'
+    Reject { New-AntigravityStartInfo @base -ArgumentList @($data) } 'Arguments must fit'
+    $rendered = Join-WindowsCommandLineArguments @($data)
+    Equal $rendered.Length ($data.Length + 3)
+}

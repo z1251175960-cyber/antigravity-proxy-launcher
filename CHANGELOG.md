@@ -4339,3 +4339,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 87.0.5 - 2026-12-22
 
 - [Regression / command-budget](docs/RELEASE-87.0.5.md): Measure supplementary characters as two UTF-16 units.
+
+## 87.0.6 - 2026-12-22
+
+- [Regression / command-budget](docs/RELEASE-87.0.6.md): Account for argument quoting and escaped trailing slashes.
