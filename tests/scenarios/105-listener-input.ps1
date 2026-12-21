@@ -15,3 +15,10 @@ Scenario 'Skip malformed owner fields without coercing them to system PIDs' {
         Equal @(ConvertTo-LocalListenerRow (Row -Owner $id)) @()
     }
 }
+
+Scenario 'Filter each requested port only after parsing it as an integer' {
+    function Get-NetTCPConnection { Row -Port 1; Row -Port '65535'; Row -Port 65536 }
+    $r = @(Get-LocalTcpListeners -LocalPort 65535)
+    Equal $r.Count 1
+    Equal $r[0].LocalPort 65535
+}
