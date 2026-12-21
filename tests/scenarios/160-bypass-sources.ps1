@@ -63,3 +63,7 @@ Scenario 'Allow a narrow scope to skip an oversized unused source completely' {
     Equal (Get-ProcessNoProxyValue -NoProxySource All -AsSummary).withinLimit $false
     Equal (Get-ProcessNoProxyValue -NoProxySource Windows -AsSummary).withinLimit $true
 }
+
+Scenario 'Keep invalid explicit rules invalid even with all inheritance disabled' {
+    Reject { Get-ProcessNoProxyValue -NoProxySource None -AdditionalNoProxy 'private-fixture value' } 'AdditionalNoProxy'
+}

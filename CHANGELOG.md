@@ -7271,3 +7271,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 160.0.8 - 2026-12-22
 
 - [Regression / bypass-sources](docs/RELEASE-160.0.8.md): Allow a narrow scope to skip an oversized unused source completely.
+
+## 160.0.9 - 2026-12-22
+
+- [Regression / bypass-sources](docs/RELEASE-160.0.9.md): Keep invalid explicit rules invalid even with all inheritance disabled.
