@@ -6,9 +6,7 @@ $root = Split-Path $PSScriptRoot -Parent
 $common = Join-Path $root 'scripts\ProxyLauncher.Common.ps1'
 . $common
 
-function Assert([bool]$Condition, [string]$Message) {
-    if (-not $Condition) { throw "ASSERT FAILED: $Message" }
-}
+. (Join-Path $PSScriptRoot 'TestSupport.ps1')
 
 function Test-ProtocolFixture {
     param([ValidateSet('http', 'https', 'socks5')] [string]$Scheme, [switch]$Fragmented, [switch]$AuthRequired, [switch]$PassThru, [switch]$AllowFailure)
@@ -469,33 +467,7 @@ $launcherErrorLines = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Byp
 $launcherErrorExit = $LASTEXITCODE
 $launcherError = ($launcherErrorLines -join "`n") | ConvertFrom-Json
 Assert ($launcherErrorExit -ne 0 -and $launcherError.resultSchemaVersion -eq 1 -and $launcherError.resultType -eq 'error' -and $launcherError.errorCode -eq 'proxy_listener_invalid') 'launcher JSON errors should be structured'
-$manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
-$manifestJson = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript | ConvertFrom-Json
-Assert ($manifestJson.version -eq (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()) 'release manifest version'
-Assert (@($manifestJson.files).Count -gt 5) 'release manifest file inventory'
-Assert ($manifestJson.schemaVersion -eq 2 -and $manifestJson.deterministic -and $manifestJson.fileCount -eq @($manifestJson.files).Count -and $manifestJson.contentSha256 -match '^[0-9a-f]{64}$' -and $null -eq $manifestJson.generatedAtUtc) 'deterministic release manifest metadata'
-$timestampJson = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript -IncludeGeneratedAtUtc)
-$timestampManifest = ($timestampJson -join "`n") | ConvertFrom-Json
-Assert (-not $timestampManifest.deterministic -and $timestampManifest.generatedAtUtc -and ($timestampJson -join "`n") -match '"generatedAtUtc"\s*:\s*"[^" ]+Z"') 'timestamped release manifest opt-in contract'
-Assert (-not (@($manifestJson.files).path -contains 'launcher.local.json')) 'manifest must exclude local configuration'
-Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '(^|/)output(/|$)' })) 'manifest must exclude output artifacts'
-Assert (-not (@($manifestJson.files).path | Where-Object { $_ -match '^[A-Za-z]:' })) 'manifest paths must be relative'
-$manifestPaths = @($manifestJson.files | ForEach-Object { [string]$_.path })
-Assert (-not ($manifestPaths | Where-Object { $_ -notmatch '^[^/]+(?:/[^/]+)*$' -or $_ -match '(^|/)\.\.?(/|$)|[\r\n]|\\' })) 'manifest paths must be normalized slash-separated names'
-function Get-TestManifestSortKey([string]$Value) {
-    return (($Value.ToCharArray() | ForEach-Object { '{0:D5}' -f [int][char]$_ }) -join '')
-}
-$canonicalManifest = (($manifestJson.files | Sort-Object -Property @{ Expression = { Get-TestManifestSortKey ([string]$_.path) } } | ForEach-Object { '{0}|{1}|{2}' -f $_.path, $_.bytes, $_.sha256 }) -join "`n") + "`n"
-$manifestDigest = [BitConverter]::ToString(([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($canonicalManifest)))).Replace('-', '').ToLowerInvariant()
-Assert ($manifestDigest -eq $manifestJson.contentSha256) 'manifest content digest must use LF canonicalization'
-$manifestPathTest = Join-Path $root 'test-release-manifest.json'
-try {
-    $null = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript -OutputPath $manifestPathTest
-    $manifestRerun = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript -OutputPath $manifestPathTest | ConvertFrom-Json
-    Assert (-not (@($manifestRerun.files).path -contains 'test-release-manifest.json') -and $manifestRerun.contentSha256 -eq $manifestJson.contentSha256) 'manifest must exclude its output path and remain reproducible'
-} finally {
-    if (Test-Path -LiteralPath $manifestPathTest) { Remove-Item -LiteralPath $manifestPathTest -Force }
-}
+& (Join-Path $PSScriptRoot 'Test-ReleaseManifest.ps1')
 $diagnoseScript = Join-Path $root 'scripts\diagnose.ps1'
 $savedErrorActionPreference = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'

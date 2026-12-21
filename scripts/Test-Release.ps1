@@ -20,11 +20,15 @@ if ($actualVersion -notmatch '^\d+\.\d+\.\d+$') {
 }
 
 $git = Get-Command git.exe -ErrorAction SilentlyContinue
+if (-not $git -and ($RequireCleanTree -or $VerifyTag)) {
+    throw 'git.exe is required to check the working tree or verify a release tag.'
+}
 if ($git) {
     & $git.Source -C $root diff --check
     if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
     if ($RequireCleanTree) {
         $dirty = @(& $git.Source -C $root status --porcelain)
+        if ($LASTEXITCODE -ne 0) { throw 'git status failed.' }
         if ($dirty.Count -gt 0) { throw "Working tree is not clean: $($dirty -join '; ')" }
     }
     if ($VerifyTag) {
@@ -76,18 +80,25 @@ $documentation = $documentationJson | ConvertFrom-Json
 if (-not $documentation.valid) { throw 'Documentation consistency check returned invalid.' }
 
 $manifestScript = Join-Path $root 'scripts\New-ReleaseManifest.ps1'
-$manifestJson = & $hostExe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $manifestScript
-if ($LASTEXITCODE -ne 0) { throw "Manifest generation failed with exit code $LASTEXITCODE." }
+# Invoke in-process to avoid a lossy native console code-page round trip.
+# The generator owns both output exclusion and the exact bytes on disk.
+$manifestJson = & $manifestScript -OutputPath $ManifestPath
 $manifest = $manifestJson | ConvertFrom-Json
 if ($manifest.version -ne $actualVersion) { throw 'Generated manifest version does not match VERSION.' }
 if (@($manifest.files).Count -lt 5) { throw 'Generated manifest contains too few files.' }
 foreach ($file in @($manifest.files)) {
     if ($file.path -match '^[A-Za-z]:|^/') { throw "Manifest path is not repository-relative: $($file.path)" }
 }
+$manifestSha256 = $null
 if ($ManifestPath) {
-    $parent = Split-Path -Path $ManifestPath -Parent
-    if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
-    Set-Content -LiteralPath $ManifestPath -Value ($manifest | ConvertTo-Json -Depth 5) -Encoding UTF8
+    $manifestSha256 = (Get-FileHash -LiteralPath $ManifestPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $expected = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($manifestJson + "`n"))
+        if ($manifestSha256 -ne [BitConverter]::ToString($expected).Replace('-', '')) {
+            throw 'Release manifest bytes do not match canonical UTF-8 JSON.'
+        }
+    } finally { $sha.Dispose() }
 }
 
 [pscustomobject]@{
@@ -95,6 +106,8 @@ if ($ManifestPath) {
     tests = 'passed'
     testHosts = @($testedHosts)
     manifestFiles = @($manifest.files).Count
+    manifestSha256 = $manifestSha256
+    contentSha256 = $manifest.contentSha256
     manifestPath = if ($ManifestPath) { $ManifestPath } else { $null }
     jsonContract = if ($jsonContract) { 'passed' } else { $null }
     documentation = 'passed'
