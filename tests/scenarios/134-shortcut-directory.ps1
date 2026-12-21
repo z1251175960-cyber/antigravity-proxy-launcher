@@ -35,3 +35,8 @@ Scenario 'Reject a file or a non-filesystem provider in place of the destination
     Reject { Get-DesktopShortcutPath $leafName $file } 'ShortcutDirectory'
     Reject { Get-DesktopShortcutPath $leafName 'Env:PATH' } 'ShortcutDirectory'
 }
+
+Scenario 'Reject empty visible basenames and overlong Windows leaf names' {
+    foreach ($v in '...lnk',' . .lnk',(('x'*252)+'.lnk')) { Reject { Get-DesktopShortcutPath $v $folder } 'ShortcutName' }
+    Equal ([IO.Path]::GetFileName((Get-DesktopShortcutPath 'COM10.LNK' $folder))) 'COM10.LNK'
+}
