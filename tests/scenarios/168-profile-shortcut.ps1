@@ -34,3 +34,10 @@ Scenario 'Round-trip simultaneous executable and profile pins including spaces a
     Equal $r.reason 'launcher_match'
     Equal @(Split-WindowsArgumentText $line | Select-Object -Last 2) @('-AppPath',$appPath)
 }
+
+Scenario 'Keep the existing auto shortcut argument bytes and ownership flags' {
+    $legacy = Get-AutoShortcutArguments $launcher
+    Check ($legacy.EndsWith(' -Proxy Auto'))
+    Equal (Owner $legacy).configPathPinned $false
+    Equal (Owner $legacy).owned $true
+}
