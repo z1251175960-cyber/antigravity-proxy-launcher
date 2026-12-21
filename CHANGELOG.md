@@ -6183,3 +6183,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 133.0.6 - 2026-12-22
 
 - [Regression / app-discovery](docs/RELEASE-133.0.6.md): Do not follow registry-supplied network paths during automatic lookup.
+
+## 133.0.7 - 2026-12-22
+
+- [Regression / app-discovery](docs/RELEASE-133.0.7.md): Continue to the last registry view after missing earlier registrations.

@@ -45,3 +45,7 @@ Scenario 'Reject registry command lines and values pointing to a different appli
 Scenario 'Do not follow registry-supplied network paths during automatic lookup' {
     Equal @(Registry-Values @('\\server\share\Antigravity.exe','relative\Antigravity.exe',42)) @()
 }
+
+Scenario 'Continue to the last registry view after missing earlier registrations' {
+    Equal @(Registry-Values @($null,$null,'D:\Last\Antigravity.exe')) @('D:\Last\Antigravity.exe')
+}
