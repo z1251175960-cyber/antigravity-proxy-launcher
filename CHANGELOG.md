@@ -7875,3 +7875,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 175.0.9 - 2026-12-22
 
 - [Regression / offline-contract](docs/RELEASE-175.0.9.md): Reject a plan warning whose detail belongs to another warning.
+
+## 175.0.10 - 2026-12-22
+
+- [Regression / offline-contract](docs/RELEASE-175.0.10.md): Do not certify previews that report runtime checks or an invented exact size.

@@ -63,3 +63,12 @@ Scenario 'Reject a plan warning whose detail belongs to another warning' {
     $r.warningDetails[0].code = 'other'
     Equal (Test-OfflineContractValue $r 'launch_plan' $v) $false
 }
+
+Scenario 'Do not certify previews that report runtime checks or an invented exact size' {
+    $r = Offline-Plan
+    $r.networkChecked = $true
+    Equal (Test-OfflineContractValue $r 'launch_plan' $v) $false
+    $r.networkChecked = $false
+    $r.commandUnits = 0
+    Equal (Test-OfflineContractValue $r 'launch_plan' $v) $false
+}
