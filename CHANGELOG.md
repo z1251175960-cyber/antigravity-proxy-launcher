@@ -4435,3 +4435,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 89.0.9 - 2026-12-22
 
 - [Regression / dns-labels](docs/RELEASE-89.0.9.md): Allow a single enterprise DNS label with an internal hyphen.
+
+## 89.0.10 - 2026-12-22
+
+- [Regression / dns-labels](docs/RELEASE-89.0.10.md): Keep bracketed IPv6 outside the DNS label validator.

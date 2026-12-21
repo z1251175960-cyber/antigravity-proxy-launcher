@@ -40,3 +40,7 @@ Scenario 'Accept an internationalized name in ASCII form' {
 Scenario 'Allow a single enterprise DNS label with an internal hyphen' {
     Equal (Test-LauncherHostLabels 'gateway-02') $true
 }
+
+Scenario 'Keep bracketed IPv6 outside the DNS label validator' {
+    Equal (ConvertTo-ProxyEndpointDisplay (ConvertTo-ProxyUri '[::1]:1080')) 'http://[::1]:1080'
+}
