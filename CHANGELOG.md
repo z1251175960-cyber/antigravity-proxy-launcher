@@ -7307,3 +7307,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 161.0.7 - 2026-12-22
 
 - [Regression / inheritance-cli](docs/RELEASE-161.0.7.md): Share only the inheritance policy and fit indicator without revealing bypass values.
+
+## 161.0.8 - 2026-12-22
+
+- [Regression / inheritance-cli](docs/RELEASE-161.0.8.md): Keep runtime inheritance overrides out of file-only inspection.

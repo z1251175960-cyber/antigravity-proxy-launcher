@@ -54,3 +54,7 @@ Scenario 'Share only the inheritance policy and fit indicator without revealing 
     Equal $r.noProxySource 'None'
     Equal $r.noProxyWithinLimit $true
 }
+
+Scenario 'Keep runtime inheritance overrides out of file-only inspection' {
+    Reject { & $statusTool -ConfigOnly -NoConfig -NoProxySource Process } 'without -NoProxySource'
+}
