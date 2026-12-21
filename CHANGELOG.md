@@ -6243,3 +6243,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 135.0.1 - 2026-12-22
 
 - [Fix / backup-inventory](docs/RELEASE-135.0.1.md): Fix shortcut backup lists including unrelated files and missing previews. Treat brackets and regex punctuation in the shortcut name as literal characters.
+
+## 135.0.2 - 2026-12-22
+
+- [Regression / backup-inventory](docs/RELEASE-135.0.2.md): Sort numbered backup slots numerically and keep the unnumbered one first.

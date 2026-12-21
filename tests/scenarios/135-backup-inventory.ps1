@@ -11,3 +11,8 @@ Scenario 'Treat brackets and regex punctuation in the shortcut name as literal c
     $null = New-Inventory 'A1+.lnk' @('.bak')
     Equal @(Get-ShortcutBackupFiles $p) @(($p+'.bak'))
 }
+
+Scenario 'Sort numbered backup slots numerically and keep the unnumbered one first' {
+    $p = New-Inventory 'numeric.lnk' @('.bak.11','.bak.2','.bak','.bak.1')
+    Equal @(Get-ShortcutBackupFiles $p) @(($p+'.bak'),($p+'.bak.1'),($p+'.bak.2'),($p+'.bak.11'))
+}
