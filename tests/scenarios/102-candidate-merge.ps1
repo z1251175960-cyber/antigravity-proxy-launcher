@@ -1,0 +1,15 @@
+# Fix candidate metadata leaking across independent discovery calls
+
+function Endpoint([string]$Source, [string]$Value = 'http://localhost:80') {
+    New-ProxyCandidate -Value $Value -Source $Source
+}
+
+Scenario 'Merge evidence without rewriting a shared input candidate' {
+    $a = Endpoint 'a'
+    $b = Endpoint 'b'
+    $r = Merge-ProxyCandidates @($a,$b)
+    Equal $r.Sources @('a','b')
+    Equal $a.Sources @('a')
+    Equal $b.Sources @('b')
+    Check (-not [object]::ReferenceEquals($a,$r))
+}

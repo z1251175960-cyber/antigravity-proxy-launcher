@@ -4919,3 +4919,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 101.0.10 - 2026-12-22
 
 - [Regression / bypass-overrides](docs/RELEASE-101.0.10.md): Prove that transient changes do not rewrite the underlying JSON profile.
+
+## 102.0.1 - 2026-12-22
+
+- [Fix / candidate-merge](docs/RELEASE-102.0.1.md): Fix candidate metadata leaking across independent discovery calls. Merge evidence without rewriting a shared input candidate.

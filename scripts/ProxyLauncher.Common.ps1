@@ -1072,20 +1072,34 @@ function Merge-ProxyCandidates {
     [CmdletBinding()]
     param([AllowEmptyCollection()] [object[]]$Candidates = @())
 
-    $seen = @{}
-    $ordered = New-Object 'System.Collections.Generic.List[object]'
+    # Never append a source to the caller's object. A report and a subsequent
+    # selection can share candidate inputs without inheriting stale provenance.
+    $seen = [Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+    $ordered = [Collections.Generic.List[object]]::new()
     foreach ($candidate in $Candidates) {
+        if ($null -eq $candidate) { continue }
         $key = Get-ProxyCandidateIdentity -Candidate $candidate
-        if ($seen.ContainsKey($key)) {
-            $existing = $seen[$key]
-            $existing.Sources = @($existing.Sources + @($candidate.Sources) | Select-Object -Unique)
-            continue
+        if (-not $seen.ContainsKey($key)) {
+            $copy = $candidate.PSObject.Copy()
+            $entry = [pscustomobject]@{
+                candidate = $copy
+                sources = [Collections.Generic.List[string]]::new()
+                unique = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+            }
+            $seen.Add($key, $entry)
+            $ordered.Add($entry)
         }
-        $candidate.Sources = @($candidate.Sources | Select-Object -Unique)
-        $seen[$key] = $candidate
-        [void]$ordered.Add($candidate)
+        $entry = $seen[$key]
+        foreach ($label in (@($candidate.Source) + @($candidate.Sources))) {
+            if (-not [string]::IsNullOrWhiteSpace($label) -and $entry.unique.Add($label)) {
+                $entry.sources.Add($label)
+            }
+        }
     }
-    return $ordered.ToArray()
+    foreach ($entry in $ordered) {
+        $entry.candidate.Sources = $entry.sources.ToArray()
+        $entry.candidate
+    }
 }
 
 function Get-ProxyListenerValidation {
