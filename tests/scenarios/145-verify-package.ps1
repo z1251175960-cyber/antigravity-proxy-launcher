@@ -24,3 +24,9 @@ Scenario 'Accept an uppercase digest and produce one JSON document with per-memb
     Equal $report.fileCount 12
     foreach ($row in $report.files) { Check ($row.sha256 -cmatch '^[a-f0-9]{64}$' -and $row.bytes -gt 0) }
 }
+
+Scenario 'Reject a mismatched pin before trying to interpret the container' {
+    $bad = Join-Path $temp 'untrusted.zip'
+    [IO.File]::WriteAllText($bad, 'not a zip')
+    Reject { & $verify $bad -ExpectedSha256 ('0'*64) } 'SHA-256 mismatch'
+}
