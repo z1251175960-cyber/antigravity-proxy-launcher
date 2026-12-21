@@ -4795,3 +4795,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 98.0.9 - 2026-12-22
 
 - [Change / bypass-environment](docs/RELEASE-98.0.9.md): Keep inherited settings usable if the Windows registry cannot be read.
+
+## 98.0.10 - 2026-12-22
+
+- [Change / bypass-environment](docs/RELEASE-98.0.10.md): Reject a non-string registry override rather than joining arbitrary values.

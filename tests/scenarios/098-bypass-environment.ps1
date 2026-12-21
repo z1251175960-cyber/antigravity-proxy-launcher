@@ -38,3 +38,8 @@ Scenario 'Keep inherited settings usable if the Windows registry cannot be read'
     Equal @(Get-WindowsProxyBypassValue) @()
     Check ((Get-ProcessNoProxyValue) -split ',' -contains '127.0.0.1')
 }
+
+Scenario 'Reject a non-string registry override rather than joining arbitrary values' {
+    function Get-ItemProperty { [pscustomobject]@{ ProxyOverride = @('private-fixture','*') } }
+    Equal @(Get-WindowsProxyBypassValue) @()
+}
