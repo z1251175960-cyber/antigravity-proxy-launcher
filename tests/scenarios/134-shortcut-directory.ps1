@@ -28,3 +28,10 @@ Scenario 'Handle a missing shortcut directory without creating it or printing it
     Reject { Get-DesktopShortcutPath $leafName $missing } 'ShortcutDirectory'
     Check (-not [IO.Directory]::Exists($missing))
 }
+
+Scenario 'Reject a file or a non-filesystem provider in place of the destination folder' {
+    $file = Join-Path $temp 'file.txt'
+    [IO.File]::WriteAllText($file,'fixture')
+    Reject { Get-DesktopShortcutPath $leafName $file } 'ShortcutDirectory'
+    Reject { Get-DesktopShortcutPath $leafName 'Env:PATH' } 'ShortcutDirectory'
+}

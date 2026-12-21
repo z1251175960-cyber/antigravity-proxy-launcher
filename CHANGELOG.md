@@ -6215,3 +6215,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 134.0.4 - 2026-12-22
 
 - [Regression / shortcut-directory](docs/RELEASE-134.0.4.md): Handle a missing shortcut directory without creating it or printing its name.
+
+## 134.0.5 - 2026-12-22
+
+- [Regression / shortcut-directory](docs/RELEASE-134.0.5.md): Reject a file or a non-filesystem provider in place of the destination folder.
