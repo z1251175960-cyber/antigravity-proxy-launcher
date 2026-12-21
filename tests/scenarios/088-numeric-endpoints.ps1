@@ -31,3 +31,7 @@ Scenario 'Preserve addresses containing a boundary octet' {
 Scenario 'Leave ordinary hostnames that start with numbers to the DNS checker' {
     Equal (Test-CanonicalHostNumber '12.edge.test') $true
 }
+
+Scenario 'Keep an explicit port with leading decimal zeroes on a valid address' {
+    Equal (ConvertTo-ProxyEndpointDisplay (ConvertTo-ProxyUri '192.0.2.1:00080' -AllowRemote)) 'http://192.0.2.1:80'
+}

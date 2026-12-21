@@ -4391,3 +4391,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 88.0.8 - 2026-12-22
 
 - [Regression / numeric-endpoints](docs/RELEASE-88.0.8.md): Leave ordinary hostnames that start with numbers to the DNS checker.
+
+## 88.0.9 - 2026-12-22
+
+- [Regression / numeric-endpoints](docs/RELEASE-88.0.9.md): Keep an explicit port with leading decimal zeroes on a valid address.
