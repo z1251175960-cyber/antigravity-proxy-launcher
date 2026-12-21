@@ -5479,3 +5479,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 115.0.10 - 2026-12-22
 
 - [Change / http-interim](docs/RELEASE-115.0.10.md): Return the final authentication verdict from a real multi-response proxy exchange.
+
+## 116.0.1 - 2026-12-22
+
+- [Change / http-fields](docs/RELEASE-116.0.1.md): Validate response field boundaries without logging proxy headers. Reject whitespace before a field name separator.

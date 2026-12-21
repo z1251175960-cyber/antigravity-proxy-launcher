@@ -816,6 +816,9 @@ function Test-ProxyProtocol {
         } elseif ($phase -eq 'socks5' -and $cause -is [IO.EndOfStreamException]) {
             $result.Code = 'socks5_handshake_rejected'
             $result.Detail = 'SOCKS5 handshake was incomplete.'
+        } elseif ($phase -eq 'http' -and $cause -is [FormatException]) {
+            $result.Code = 'http_headers_invalid'
+            $result.Detail = 'Invalid or excessive HTTP response fields.'
         } elseif ($phase -eq 'http' -and $cause -is [IO.InvalidDataException]) {
             $result.Code = 'http_response_incomplete'
             $result.Detail = 'HTTP response head exceeded a size limit or was incomplete.'
@@ -845,6 +848,13 @@ function Read-ProxyExactBytes {
         $offset += $task.Result
     }
     return ,$buffer
+}
+
+function Test-ProxyHttpField {
+    param([string]$Line)
+    # HTTP field-name is an ASCII token. A colon and an empty value are
+    # valid; embedded CR, other controls and obsolete folding are not.
+    return $Line -cmatch '^[!#$%&''*+.^_`|~0-9A-Za-z-]+:[^\x00-\x08\x0a-\x1f\x7f]*\z'
 }
 
 function Read-ProxyHttpResponse {
@@ -895,6 +905,8 @@ function Read-ProxyHttpResponse {
                     return [pscustomobject]@{ StatusCode=$status; HeaderCount=$fields; HeadBytes=($end+1); InformationalCount=$info }
                 }
             } else {
+                $field = [Text.Encoding]::ASCII.GetString($buffer, $lineStart, $length)
+                if (-not (Test-ProxyHttpField $field)) { throw [FormatException]::new('Invalid HTTP header field.') }
                 $fields++
             }
             $cursor = $lineStart = $end + 1

@@ -1,0 +1,12 @@
+# Validate response field boundaries without logging proxy headers
+
+function Read-Field([string]$Line) {
+    $wire = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 200 OK`r`n$Line`r`n`r`n")
+    $s = [IO.MemoryStream]::new($wire)
+    try { Read-ProxyHttpResponse -Stream $s } finally { $s.Dispose() }
+}
+
+Scenario 'Reject whitespace before a field name separator' {
+    Equal (Test-ProxyHttpField 'Proxy-Agent : value') $false
+    Reject { Read-Field 'Proxy-Agent : value' } 'Invalid HTTP header'
+}
