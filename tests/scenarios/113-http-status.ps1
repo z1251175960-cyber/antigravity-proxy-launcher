@@ -50,3 +50,10 @@ Scenario 'Do not search for a success line inside another response' {
     Equal (ConvertFrom-ProxyStatusLine "HTTP/1.1 407 no`r`nHTTP/1.1 200 OK") $null
     Equal (ConvertFrom-ProxyStatusLine 'X: HTTP/1.1 200 OK') $null
 }
+
+Scenario 'Treat successful non-200 CONNECT replies as tunnel acknowledgements' {
+    $r = Connect-Status 204
+    Equal $r.Ok $true
+    Equal $r.StatusCode 204
+    Equal $r.Detail 'HTTP CONNECT succeeded (204).'
+}

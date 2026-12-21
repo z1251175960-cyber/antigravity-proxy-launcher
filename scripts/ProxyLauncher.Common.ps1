@@ -781,10 +781,11 @@ function Test-ProxyProtocol {
         Wait-ProxyTask -Task $stream.WriteAsync($bytes, 0, $bytes.Length) @budget
         $line = Read-ProxyStatusLine -Stream $stream -MaxBytes 4096 @budget
         $result.StatusCode = ConvertFrom-ProxyStatusLine $line
-        if ($result.StatusCode -eq 200) {
+        # RFC 9110 section 9.3.6: any 2xx CONNECT response establishes a tunnel.
+        if ($result.StatusCode -ge 200 -and $result.StatusCode -lt 300) {
             $result.Ok = $true
             $result.Code = 'ok'
-            $result.Detail = 'HTTP CONNECT succeeded (200).'
+            $result.Detail = "HTTP CONNECT succeeded ($($result.StatusCode))."
         } elseif ($result.StatusCode -eq 407) {
             $result.Code = 'http_auth_required'
             $result.Detail = 'HTTP proxy requires credentials (407).'
