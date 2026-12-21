@@ -6655,3 +6655,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 145.0.4 - 2026-12-22
 
 - [Regression / verify-package](docs/RELEASE-145.0.4.md): Do not treat blank or malformed explicit digest values as an unpinned check.
+
+## 145.0.5 - 2026-12-22
+
+- [Regression / verify-package](docs/RELEASE-145.0.5.md): Reject absent files without disclosing parent paths or private names.

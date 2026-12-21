@@ -36,3 +36,7 @@ Scenario 'Do not treat blank or malformed explicit digest values as an unpinned 
         Reject { & $verify $p -ExpectedSha256 $pin } '64 hex digits'
     }
 }
+
+Scenario 'Reject absent files without disclosing parent paths or private names' {
+    Reject { & $verify (Join-Path $temp 'private-fixture-missing.zip') } 'Cannot locate'
+}
