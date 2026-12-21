@@ -6867,3 +6867,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 150.0.7 - 2026-12-22
 
 - [Regression / manifest-delta](docs/RELEASE-150.0.7.md): Reject path traversal, host paths and separators that break digest framing.
+
+## 150.0.8 - 2026-12-22
+
+- [Regression / manifest-delta](docs/RELEASE-150.0.8.md): Forbid type coercion in byte metadata but accept large integer sizes.

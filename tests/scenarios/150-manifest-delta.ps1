@@ -54,3 +54,8 @@ Scenario 'Reject path traversal, host paths and separators that break digest fra
         Reject { Get-ManifestIndex @((Row $s)) } 'entry path'
     }
 }
+
+Scenario 'Forbid type coercion in byte metadata but accept large integer sizes' {
+    foreach ($bad in -1,'1',1.1,$false) { Reject { Get-ManifestIndex @((Row 'a' $bad)) } 'byte count' }
+    Equal (Get-ManifestIndex @((Row 'big' 4294967296)))['big'].bytes 4294967296
+}
