@@ -20,3 +20,9 @@ Scenario 'Keep the synthetic POST payload stable and free of user data' {
     Equal $t[([array]::IndexOf($t,'--data')+1)] 'x=1'
     Check ($t -notcontains '--head')
 }
+
+Scenario 'Pass an actual empty proxy argument for a direct request' {
+    $t = @(Curl-Tokens)
+    Equal $t[([array]::IndexOf($t,'--proxy')+1)] ''
+    Equal $t[([array]::IndexOf($t,'--noproxy')+1)] '*'
+}

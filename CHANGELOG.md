@@ -5927,3 +5927,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 127.0.2 - 2026-12-22
 
 - [Regression / diagnostic-request](docs/RELEASE-127.0.2.md): Keep the synthetic POST payload stable and free of user data.
+
+## 127.0.3 - 2026-12-22
+
+- [Regression / diagnostic-request](docs/RELEASE-127.0.3.md): Pass an actual empty proxy argument for a direct request.
