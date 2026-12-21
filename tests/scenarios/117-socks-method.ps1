@@ -16,3 +16,7 @@ function Probe-Method([byte[]]$Reply,[string]$Expected,[string]$Code,[string]$Sc
 Scenario 'Separate no acceptable method from a generic SOCKS refusal' {
     Probe-Method @(5, 255) 'no_acceptable_method' 'socks5_handshake_rejected'
 }
+
+Scenario 'Check the reply version before interpreting a method byte' {
+    Probe-Method @(4, 2) 'wrong_version' 'socks5_handshake_rejected'
+}

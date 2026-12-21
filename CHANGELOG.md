@@ -5523,3 +5523,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 117.0.1 - 2026-12-22
 
 - [Change / socks-method](docs/RELEASE-117.0.1.md): Explain SOCKS5 greeting results without attempting authentication. Separate no acceptable method from a generic SOCKS refusal.
+
+## 117.0.2 - 2026-12-22
+
+- [Regression / socks-method](docs/RELEASE-117.0.2.md): Check the reply version before interpreting a method byte.
