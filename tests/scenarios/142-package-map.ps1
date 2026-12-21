@@ -46,3 +46,10 @@ Scenario 'Distinguish a directory named like a runtime file from a real file' {
     $null = [IO.Directory]::CreateDirectory((Join-Path $temp 'launcher.example.json'))
     Reject { Get-LauncherPayloadFile $temp launcher.example.json } 'regular package file'
 }
+
+Scenario 'Enforce the per-entry byte ceiling exactly' {
+    Fake-Source VERSION 2097152
+    Equal (Get-LauncherPayloadFile $temp VERSION).Length 2097152
+    Fake-Source VERSION 2097153
+    Reject { Get-LauncherPayloadFile $temp VERSION } 'size limits'
+}
