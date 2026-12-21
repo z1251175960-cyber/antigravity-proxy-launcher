@@ -44,3 +44,8 @@ Scenario 'Apply the header limit to all interim and final bytes together' {
     Equal (Parse-Heads $wire $wire.Length).StatusCode 200
     Reject { Parse-Heads $wire ($wire.Length-1) } 'oversized'
 }
+
+Scenario 'Enforce a bounded interim response count independently of header sizes' {
+    Equal (Parse-Heads (($early*8)+$ok)).InformationalCount 8
+    Reject { Parse-Heads (($early*9)+$ok) } 'informational'
+}
