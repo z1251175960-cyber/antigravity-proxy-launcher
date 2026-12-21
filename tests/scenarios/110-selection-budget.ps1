@@ -79,3 +79,9 @@ Scenario 'Start a separate discovery budget after validating an explicit endpoin
     Equal $s.Report.attempts[0].reusedValidation $true
     Equal $s.Report.budgetExhausted $true
 }
+
+Scenario 'Avoid mislabeling a completed unsuccessful scan as a scheduling timeout' {
+    $s = Timed-Selection @(450,200,100)
+    Equal (Get-LauncherErrorCode $s.Result.Error) 'proxy_not_found'
+    Equal $s.Result.BudgetExhausted $false
+}
