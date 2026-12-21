@@ -7463,3 +7463,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 165.0.6 - 2026-12-22
 
 - [Regression / status-origin](docs/RELEASE-165.0.6.md): Return only explicitly set profile fields in canonical order.
+
+## 165.0.7 - 2026-12-22
+
+- [Regression / status-origin](docs/RELEASE-165.0.7.md): Count explicitly bound false and zero as real overrides.

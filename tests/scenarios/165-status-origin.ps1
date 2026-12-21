@@ -66,3 +66,11 @@ Scenario 'Return only explicitly set profile fields in canonical order' {
     Equal $r.configSuppliedFields @('Proxy','DiscoverySource','SkipWindowCheck')
     Equal $r.configOverriddenFields @('Proxy')
 }
+
+Scenario 'Count explicitly bound false and zero as real overrides' {
+    $p = Config-File '{"DiscoveryBudgetMilliseconds":500,"RequireOwnerPath":true}'
+    $r = Inspect-Origin $p @{DiscoveryBudgetMilliseconds=0;RequireOwnerPath=$false}
+    Equal $r.configOverriddenFields @('DiscoveryBudgetMilliseconds','RequireOwnerPath')
+    Equal $r.discoveryBudgetMilliseconds 0
+    Equal $r.requireOwnerPath $false
+}
