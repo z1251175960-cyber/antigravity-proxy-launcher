@@ -12,3 +12,11 @@ Scenario 'Describe exactly the known configuration keys in runtime order' {
     Equal $schemaDoc.additionalProperties $false
     Equal @($keys.PSObject.Properties.Name) @($builtIn.PSObject.Properties.Name)
 }
+
+Scenario 'Keep the distributed example equivalent to all built-in defaults' {
+    $r = Compare-LauncherConfigProfiles -ComparePath $sampleFile
+    Equal $r.valid $true
+    Equal $r.sameSettings $true
+    Equal $r.onlySuppliedInComparison.Count ($keys.PSObject.Properties.Name.Count - 1)
+    Equal (Get-LauncherConfigCheck $sampleFile).warningCodes @()
+}
