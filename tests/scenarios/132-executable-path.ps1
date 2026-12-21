@@ -29,3 +29,8 @@ Scenario 'Validate UNC structure without contacting a share' {
 Scenario 'Disable path traversal and ambiguous trailing dot or space segments' {
     foreach ($x in '..','.','app.','app ') { Equal (Test-AntigravityExecutableName "D:\$x\Antigravity.exe") $false }
 }
+
+Scenario 'Reject control characters before any provider call' {
+    function Get-Item { throw 'private-fixture' }
+    foreach ($c in 0,9,10,13,127) { Reject { Find-AntigravityPath ('D:\private-fixture'+[char]$c+'\Antigravity.exe') } 'absolute path' }
+}
