@@ -43,3 +43,11 @@ Scenario 'Leave an explicit bypass alone while proposing the missing server swit
     Equal $p.injectBypass $false
     Equal $p.injectServer $true
 }
+
+Scenario 'Stop switch detection at a quoted terminator but retain the full argv count' {
+    $p = Preview '{"Arguments":"--proxy-server=a \"--\" --proxy-bypass-list=x"}'
+    Equal $p.hasTerminator $true
+    Equal $p.count 3
+    Equal $p.injectBypass $true
+    Equal $p.injectServer $false
+}
