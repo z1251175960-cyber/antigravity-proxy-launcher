@@ -21,3 +21,8 @@ Scenario 'Compare a profile to built-in defaults with no implicit local settings
     Equal $r.changedFields @('UseChromiumProxy')
     Equal $r.valid $true
 }
+
+Scenario 'Keep the compact summary free of input paths and show changed field names' {
+    $line = & $tool -ConfigOnly -ConfigPath $a -CompareConfigPath $b -Compact
+    Equal $line 'valid=True; sameSettings=False; changed=SkipWindowCheck,UseChromiumProxy; side=; context='
+}
