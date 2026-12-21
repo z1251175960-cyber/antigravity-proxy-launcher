@@ -4135,3 +4135,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 82.0.4 - 2026-12-22
 
 - [Regression / windows-switches](docs/RELEASE-82.0.4.md): Recognize quoted bypass tokens without injecting a second copy.
+
+## 82.0.5 - 2026-12-22
+
+- [Change / windows-switches](docs/RELEASE-82.0.5.md): Treat arguments after the option terminator as data in raw mode.

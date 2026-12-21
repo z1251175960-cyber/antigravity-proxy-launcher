@@ -27,3 +27,8 @@ Scenario 'Recognize quoted bypass tokens without injecting a second copy' {
     $raw = '"--proxy-bypass-list" "localhost;app.test"'
     Equal (Inspect-Arguments $raw) "$server $raw"
 }
+
+Scenario 'Treat arguments after the option terminator as data in raw mode' {
+    $raw = '-- --proxy-server=after --proxy-bypass-list=after'
+    Equal (Inspect-Arguments $raw) "$bypass $server $raw"
+}

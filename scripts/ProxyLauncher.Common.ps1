@@ -1353,6 +1353,7 @@ function New-AntigravityStartInfo {
         $switchTokens = $ArgumentList
         if (-not $ArgumentList.Count) { $switchTokens = @(Split-WindowsArgumentText $Arguments) }
         foreach ($token in $switchTokens) {
+            if ($token -ceq '--') { break }
             if ($token -match '^--proxy-server(?:=|$)') { $hasServer = $true }
             if ($token -match '^--proxy-bypass-list(?:=|$)') { $hasBypass = $true }
         }
