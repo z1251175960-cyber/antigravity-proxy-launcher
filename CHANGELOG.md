@@ -7043,3 +7043,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 155.0.1 - 2026-12-22
 
 - [Change / warning-advice](docs/RELEASE-155.0.1.md): Pair offline warning codes with concrete remediation hints. Explain how to remove competing server assignments.
+
+## 155.0.2 - 2026-12-22
+
+- [Change / warning-advice](docs/RELEASE-155.0.2.md): Recommend consolidating repeated Chromium bypass options.

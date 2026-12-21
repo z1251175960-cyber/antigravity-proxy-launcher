@@ -528,6 +528,7 @@ function Get-LauncherWarningAdvice {
     param([string]$Code)
     switch ($Code) {
         'multiple_server_switches' { return 'Keep only one --proxy-server option or let the launcher add it.' }
+        'multiple_bypass_switches' { return 'Combine the bypass rules into one --proxy-bypass-list option.' }
         default { return 'Review the file settings and command-line arguments together.' }
     }
 }

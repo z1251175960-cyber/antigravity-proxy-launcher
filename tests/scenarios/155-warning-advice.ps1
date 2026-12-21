@@ -14,3 +14,10 @@ Scenario 'Explain how to remove competing server assignments' {
     Equal $r.warningDetails[0].code 'multiple_server_switches'
     Check ($r.warningDetails[0].hint.Contains('--proxy-server'))
 }
+
+Scenario 'Recommend consolidating repeated Chromium bypass options' {
+    $r = Advice '{"Arguments":"--proxy-bypass-list=one --proxy-bypass-list=two"}'
+    Equal $r.warningDetails.Count 1
+    Equal $r.warningDetails[0].code 'multiple_bypass_switches'
+    Check ($r.warningDetails[0].hint.Contains('Combine'))
+}
