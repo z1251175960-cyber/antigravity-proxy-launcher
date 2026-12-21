@@ -60,3 +60,10 @@ Scenario 'Require a complete value or fail with a stable environment error code'
     try { $null = Get-ProcessNoProxyValue } catch { $message = $_.Exception.Message }
     Equal (Get-LauncherErrorCode $message) 'no_proxy_too_long'
 }
+
+Scenario 'Stop process preparation without editing the parent when the merged rules are over budget' {
+    function Get-WindowsProxyBypassValue { Oversized-WindowsRules }
+    $before = [Environment]::GetEnvironmentVariable('NO_PROXY','Process')
+    Reject { New-AntigravityStartInfo -AppPath 'D:\Antigravity.exe' -ProxyUrl 'http://localhost:8080' } '^Merged NO_PROXY'
+    Equal ([Environment]::GetEnvironmentVariable('NO_PROXY','Process')) $before
+}
