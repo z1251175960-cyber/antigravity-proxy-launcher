@@ -4851,3 +4851,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 100.0.3 - 2026-12-22
 
 - [Regression / additional-no-proxy](docs/RELEASE-100.0.3.md): Normalize duplicate profile domains and mixed separators deterministically.
+
+## 100.0.4 - 2026-12-22
+
+- [Regression / additional-no-proxy](docs/RELEASE-100.0.4.md): Accept network notation and explicit IPv6 ports without URI conversion.

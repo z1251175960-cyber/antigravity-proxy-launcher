@@ -25,3 +25,8 @@ Scenario 'Normalize duplicate profile domains and mixed separators deterministic
     $c = Profile-With '{"AdditionalNoProxy":" api.test; APP.test,api.TEST ,app.test"}'
     Equal $c.AdditionalNoProxy 'api.TEST,APP.test'
 }
+
+Scenario 'Accept network notation and explicit IPv6 ports without URI conversion' {
+    $v = ConvertTo-AdditionalNoProxy '[::1]:943;192.0.2.0/24;*.test'
+    Equal ($v -split ',') @('*.test','192.0.2.0/24','[::1]:943')
+}
