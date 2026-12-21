@@ -35,3 +35,10 @@ Scenario 'Keep a caller-supplied bracketed path literal in a JSON build' {
     Equal $r.name 'release [1].ZIP'
     Equal $r.verified $true
 }
+
+Scenario 'Preserve a pre-existing unrelated file at the target even if it is empty' {
+    $p = Join-Path $temp 'reserved.zip'
+    [IO.File]::WriteAllText($p,'')
+    Reject { & $builder -OutputPath $p } 'Refusing to overwrite'
+    Equal (Get-Item -LiteralPath $p).Length 0
+}
