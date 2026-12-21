@@ -38,3 +38,9 @@ Scenario 'Do not lose proxy selection errors in a skipped route result' {
     Equal $r.selectedProxy $null
     Equal $r.endpointResults[1].state 'skipped'
 }
+
+Scenario 'Keep plain-text output explicit when neither endpoint request could run' {
+    $messages = @(& $cmd -Route Proxy -Proxy 'bad' -EndpointUrl 'https://localhost:1/' 6>&1 3>&1)
+    Check (("$messages" -match 'not requested') -and ("$messages" -match 'No endpoint requests were attempted'))
+    Check ("$messages" -notmatch 'FAIL HTTP')
+}
