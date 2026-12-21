@@ -67,3 +67,8 @@ Scenario 'Differentiate argument conflicts from malformed JSON list input' {
     Equal (Failed-Plan @{Arguments='private-fixture';ArgumentsJson='[]'}).errorContext 'argument_conflict'
     Equal (Failed-Plan @{ArgumentsJson='[private-fixture]'}).errorContext 'argument_input'
 }
+
+Scenario 'Keep individual timeout hints tied to the correct units' {
+    Equal (Failed-Plan @{StartupTimeoutSeconds=0}).errorContext 'startup_timeout_range'
+    Equal (Failed-Plan @{ProxyTimeoutMilliseconds=42}).errorContext 'proxy_timeout_range'
+}
