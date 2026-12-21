@@ -90,3 +90,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 165 | [status-origin](RELEASE-165.0.1.md) | Fix profile origin reporting when files change during validation | [tests](../tests/scenarios/165-status-origin.ps1) |
 | 166 | [plan-warnings](RELEASE-166.0.1.md) | Explain the effective launch settings after command-line overrides | [tests](../tests/scenarios/166-plan-warnings.ps1) |
 | 167 | [profile-schema](RELEASE-167.0.1.md) | Provide an editor schema and a complete copyable profile | [tests](../tests/scenarios/167-profile-schema.ps1) |
+| 168 | [profile-shortcut](RELEASE-168.0.1.md) | Encode an explicit profile in a canonical shortcut command | [tests](../tests/scenarios/168-profile-shortcut.ps1) |

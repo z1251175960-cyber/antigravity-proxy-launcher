@@ -7559,3 +7559,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 167.0.10 - 2026-12-22
 
 - [Regression / profile-schema](docs/RELEASE-167.0.10.md): Use case-sensitive canonical editor spelling without removing runtime compatibility.
+
+## 168.0.1 - 2026-12-22
+
+- [Change / profile-shortcut](docs/RELEASE-168.0.1.md): Encode an explicit profile in a canonical shortcut command. Let a profile choose its own proxy instead of silently forcing automatic discovery.

@@ -1,0 +1,20 @@
+# Encode an explicit profile in a canonical shortcut command
+
+$launcher = Join-Path $root 'scripts\Start-AntigravityWithCurrentProxy.ps1'
+$psHost = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$profilePath = 'D:\private-fixture files\team [1].json'
+$appPath = 'D:\private-fixture app\Antigravity.exe'
+function Owner([string]$Line) {
+    $result = Get-AutoShortcutOwnership ([pscustomobject]@{TargetPath=$psHost;Arguments=$Line}) $launcher
+    Check (($result | ConvertTo-Json) -notmatch 'private-fixture')
+    $result
+}
+
+Scenario 'Let a profile choose its own proxy instead of silently forcing automatic discovery' {
+    $line = Get-AutoShortcutArguments -Launcher $launcher -ConfigPath $profilePath
+    $tokens = @(Split-WindowsArgumentText $line)
+    Equal $tokens.Count 8
+    Equal $tokens[6] '-ConfigPath'
+    Equal $tokens[7] $profilePath
+    Check ($tokens -notcontains '-Proxy')
+}

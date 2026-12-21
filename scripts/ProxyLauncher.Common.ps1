@@ -2114,20 +2114,39 @@ function Get-DesktopShortcutPath {
     return [IO.Path]::Combine($directory,$ShortcutName)
 }
 
+function Test-ShortcutProfileName {
+    param([string]$Path)
+    # Only a normalized, drive-qualified JSON file can be pinned by the
+    # installer. Ownership checks must also work after it has been removed.
+    if (-not $Path -or $Path.Length -gt 32767 -or $Path -match '[\x00-\x1f\x7f"<>|?*/%]') { return $false }
+    if ($Path -notmatch '\A[A-Za-z]:\\(?:[^\\:]+\\)*[^\\:]+\.json\z') { return $false }
+    foreach ($part in $Path.Substring(3).Split('\')) {
+        if ($part.EndsWith('.') -or $part.EndsWith(' ')) { return $false }
+    }
+    return $true
+}
+
+
 function Get-AutoShortcutArguments {
     param(
         [Parameter(Mandatory)] [string]$Launcher,
-        [string]$AppPath = ''
+        [string]$AppPath = '',
+        [string]$ConfigPath = ''
     )
 
-    $tokens = @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $Launcher, '-Proxy', 'Auto')
+    $tokens = @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $Launcher)
+    if ($ConfigPath) {
+        if (-not (Test-ShortcutProfileName $ConfigPath)) { throw 'Shortcut profile must be a local absolute JSON path.' }
+        # Do not add -Proxy Auto: an explicitly selected profile controls it.
+        $tokens += @('-ConfigPath', $ConfigPath)
+    } else { $tokens += @('-Proxy', 'Auto') }
     if ($AppPath) { $tokens += @('-AppPath', $AppPath) }
     return Join-WindowsCommandLineArguments -ArgumentList $tokens
 }
 
 function Get-AutoShortcutOwnership {
     param([Parameter(Mandatory)]$Shortcut, [Parameter(Mandatory)][string]$Launcher)
-    $decision = [pscustomobject]@{ owned = $false; reason = 'unreadable'; appPathPinned = $false }
+    $decision = [pscustomobject]@{ owned = $false; reason = 'unreadable'; appPathPinned = $false; configPathPinned = $false }
     try {
         $targetPath = [string]$Shortcut.TargetPath
         $actual = [string]$Shortcut.Arguments
@@ -2135,6 +2154,24 @@ function Get-AutoShortcutOwnership {
     $expectedTarget = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
     $comparison = [StringComparison]::OrdinalIgnoreCase
     if (-not $expectedTarget.Equals($targetPath,$comparison)) { $decision.reason = 'different_target'; return $decision }
+    $tokens = @(Split-WindowsArgumentText $actual)
+    if ($tokens.Count -in 8,10 -and $tokens[6] -ieq '-ConfigPath') {
+        $decision.reason = 'different_arguments'
+        if (-not (Test-ShortcutProfileName $tokens[7])) { $decision.reason = 'invalid_profile_path'; return $decision }
+        $pin = ''
+        if ($tokens.Count -eq 10) {
+            if ($tokens[8] -ine '-AppPath') { return $decision }
+            $pin = $tokens[9]
+            if (-not (Test-AntigravityExecutableName $pin)) { $decision.reason = 'invalid_app_path'; return $decision }
+        }
+        $line = Get-AutoShortcutArguments -Launcher $Launcher -AppPath $pin -ConfigPath $tokens[7]
+        if (-not $actual.Equals($line,$comparison)) { return $decision }
+        $decision.configPathPinned = $true
+        $decision.appPathPinned = [bool]$pin
+        $decision.owned = $true
+        $decision.reason = 'launcher_match'
+        return $decision
+    }
     $expected = Get-AutoShortcutArguments -Launcher $Launcher
     if (-not $actual.Equals($expected,$comparison)) {
         $decision.reason = 'different_arguments'
