@@ -50,3 +50,9 @@ Scenario 'Canonicalize compressed and expanded IPv6 references into one entry' {
     Equal $r.Count 1
     Equal $r[0].Sources @('a','b')
 }
+
+Scenario 'Keep different transport schemes at one address distinct' {
+    $all = foreach ($s in 'https','http','socks5h','socks5') { Endpoint $s ($s+'://localhost:1080') }
+    $r = @(Merge-ProxyCandidates $all)
+    Equal @($r | ForEach-Object { $_.Uri.Scheme }) @('https','http','socks5h','socks5')
+}

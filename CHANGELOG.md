@@ -4943,3 +4943,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 102.0.6 - 2026-12-22
 
 - [Regression / candidate-merge](docs/RELEASE-102.0.6.md): Canonicalize compressed and expanded IPv6 references into one entry.
+
+## 102.0.7 - 2026-12-22
+
+- [Regression / candidate-merge](docs/RELEASE-102.0.7.md): Keep different transport schemes at one address distinct.
