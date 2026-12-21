@@ -7119,3 +7119,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 156.0.10 - 2026-12-22
 
 - [Regression / config-exit](docs/RELEASE-156.0.10.md): Propagate invalid-profile status to a separate PowerShell process with parseable stdout.
+
+## 157.0.1 - 2026-12-22
+
+- [Fix / render-command](docs/RELEASE-157.0.1.md): Fix meaningful whitespace loss and share the process argument renderer. Preserve Unicode whitespace that is not a Windows argument separator.

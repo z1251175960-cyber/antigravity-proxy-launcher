@@ -2204,6 +2204,56 @@ function Get-LauncherCommandLength {
     return $units
 }
 
+# Pure rendering step shared by offline previews and actual process startup.
+# The returned command line is private; only pass counts and flags to users.
+function New-LauncherCommandPlan {
+    param(
+        [string]$AppPath = '',
+        [string]$ProxyUrl = '',
+        [string]$Arguments = '',
+        [AllowEmptyCollection()] [string[]]$ArgumentList = @(),
+        [string]$ChromiumBypassList = 'localhost;127.0.0.1;::1',
+        [switch]$UseChromiumProxy
+    )
+
+    if ($null -eq $ArgumentList) { $ArgumentList = @() }
+    if ($Arguments -and $ArgumentList.Count) { throw 'Pass either Arguments or ArgumentList, not both.' }
+    $tooLong = 'Arguments must fit within the Windows command line limit of 32767 UTF-16 units.'
+    if ($Arguments.Length -gt 32767 -or $ArgumentList.Count -gt 16384) { throw $tooLong }
+    if ($ArgumentList.Count) {
+        $minimum = $ArgumentList.Count - 1
+        foreach ($part in $ArgumentList) {
+            $minimum += ([string]$part).Length
+            if ($minimum -gt 32767) { throw $tooLong }
+        }
+        $plan = Get-LauncherArgumentPlan -ArgumentList $ArgumentList -UseChromiumProxy $UseChromiumProxy
+        $Arguments = Join-WindowsCommandLineArguments -ArgumentList $ArgumentList
+    } else {
+        $plan = Get-LauncherArgumentPlan -Arguments $Arguments -UseChromiumProxy $UseChromiumProxy
+    }
+    if ($Arguments.IndexOf([char]0) -ge 0) { throw 'Arguments must not contain NUL characters.' }
+
+    # Preserve the raw tail. Trim() also strips Unicode whitespace that
+    # Windows treats as data, and spaces inside an unmatched final quote.
+    $parts = [Collections.Generic.List[string]]::new()
+    if ($plan.injectBypass) {
+        $parts.Add((ConvertTo-WindowsCommandLineArgument -Value "--proxy-bypass-list=$ChromiumBypassList"))
+    }
+    if ($plan.injectServer) {
+        $parts.Add((ConvertTo-WindowsCommandLineArgument -Value "--proxy-server=$ProxyUrl"))
+    }
+    if ($Arguments.Length) { $parts.Add($Arguments) }
+    $tail = $parts -join ' '
+    $length = Get-LauncherCommandLength $AppPath $tail
+    if ($length -gt 32767) { throw $tooLong }
+    [pscustomobject]@{
+        tail = $tail
+        options = $plan
+        minimumUnits = $length
+        complete = [bool]($AppPath -and ($ProxyUrl -or -not $plan.injectServer))
+    }
+}
+
 function New-AntigravityStartInfo {
     [CmdletBinding()]
     param(
@@ -2216,39 +2266,11 @@ function New-AntigravityStartInfo {
         [string]$AdditionalNoProxy = ''
     )
 
-    if ($null -eq $ArgumentList) { $ArgumentList = @() }
-    if ($Arguments -and $ArgumentList.Count) {
-        throw 'Pass either Arguments or ArgumentList, not both.'
-    }
-    if ($Arguments.Length -gt 32767) { throw 'Arguments must fit within the Windows command line limit.' }
-    if ($ArgumentList.Count) {
-        $plan = Get-LauncherArgumentPlan -ArgumentList $ArgumentList -UseChromiumProxy $UseChromiumProxy
-        $Arguments = Join-WindowsCommandLineArguments -ArgumentList $ArgumentList
-    } else {
-        $plan = Get-LauncherArgumentPlan -Arguments $Arguments -UseChromiumProxy $UseChromiumProxy
-    }
-    if ($Arguments.IndexOf([char]0) -ge 0) { throw 'Arguments must not contain NUL characters.' }
-
+    $command = New-LauncherCommandPlan -AppPath $AppPath -ProxyUrl $ProxyUrl -Arguments $Arguments -ArgumentList $ArgumentList -UseChromiumProxy:$UseChromiumProxy -ChromiumBypassList $ChromiumBypassList
     $psi = [System.Diagnostics.ProcessStartInfo]::new()
     $psi.FileName = $AppPath
-    # Windows PowerShell 5.1 has an ambiguous parameter set for
-    # Split-Path -LiteralPath -Parent; the path is already resolved here.
-    $psi.WorkingDirectory = Split-Path -Path $AppPath -Parent
-    $effectiveArguments = $Arguments.Trim()
-    if ($UseChromiumProxy) {
-        if ($plan.injectServer) {
-            $serverArgument = ConvertTo-WindowsCommandLineArgument -Value "--proxy-server=$ProxyUrl"
-            $effectiveArguments = "$serverArgument $effectiveArguments".Trim()
-        }
-        if ($plan.injectBypass) {
-            $bypassArgument = ConvertTo-WindowsCommandLineArgument -Value "--proxy-bypass-list=$ChromiumBypassList"
-            $effectiveArguments = "$bypassArgument $effectiveArguments".Trim()
-        }
-    }
-    if ((Get-LauncherCommandLength $AppPath $effectiveArguments) -gt 32767) {
-        throw 'Arguments must fit within the Windows command line limit of 32767 UTF-16 units.'
-    }
-    $psi.Arguments = $effectiveArguments
+    $psi.WorkingDirectory = [IO.Path]::GetDirectoryName($AppPath)
+    $psi.Arguments = $command.tail
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true
     foreach ($name in 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy') {

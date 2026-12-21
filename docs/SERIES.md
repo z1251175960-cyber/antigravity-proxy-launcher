@@ -79,3 +79,4 @@ Each series is a focused change set with ten independently versioned increments.
 | 154 | [compare-cli](RELEASE-154.0.1.md) | Add offline profile comparison to the status command | [tests](../tests/scenarios/154-compare-cli.ps1) |
 | 155 | [warning-advice](RELEASE-155.0.1.md) | Pair offline warning codes with concrete remediation hints | [tests](../tests/scenarios/155-warning-advice.ps1) |
 | 156 | [config-exit](RELEASE-156.0.1.md) | Allow automation to fail on invalid settings, warnings or setting drift | [tests](../tests/scenarios/156-config-exit.ps1) |
+| 157 | [render-command](RELEASE-157.0.1.md) | Fix meaningful whitespace loss and share the process argument renderer | [tests](../tests/scenarios/157-render-command.ps1) |
