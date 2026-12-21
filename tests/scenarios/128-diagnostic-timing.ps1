@@ -39,3 +39,9 @@ Scenario 'Distinguish a timed-out transfer from an unavailable client' {
     Equal $r.code 'client_timeout'
     Equal $r.state 'failed'
 }
+
+Scenario 'Avoid labeling two unavailable clients as two failed network connections' {
+    $a = Unavailable-Route
+    $b = Unavailable-Route 'localhost:8080'
+    Equal (Get-DiagnosticVerdict $a $b) 'no_route_attempted'
+}

@@ -5979,3 +5979,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 128.0.5 - 2026-12-22
 
 - [Regression / diagnostic-timing](docs/RELEASE-128.0.5.md): Distinguish a timed-out transfer from an unavailable client.
+
+## 128.0.6 - 2026-12-22
+
+- [Regression / diagnostic-timing](docs/RELEASE-128.0.6.md): Avoid labeling two unavailable clients as two failed network connections.
