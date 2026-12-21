@@ -4755,3 +4755,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 97.0.9 - 2026-12-22
 
 - [Change / configuration-guidance](docs/RELEASE-97.0.9.md): Distinguish endpoint syntax from a CONNECT target.
+
+## 97.0.10 - 2026-12-22
+
+- [Change / configuration-guidance](docs/RELEASE-97.0.10.md): Explain separator and character rules for a Chromium bypass list.

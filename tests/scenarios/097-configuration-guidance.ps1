@@ -62,3 +62,8 @@ Scenario 'Distinguish endpoint syntax from a CONNECT target' {
     Assert-Guide 'probe_target' 'host:port'
     Check ((Get-LauncherConfigurationHint 'proxy_value') -ne (Get-LauncherConfigurationHint other))
 }
+
+Scenario 'Explain separator and character rules for a Chromium bypass list' {
+    [IO.File]::WriteAllText($file,'{"ChromiumBypassList":"; ;"}')
+    Assert-Guide 'bypass_list' 'semicolons'
+}
