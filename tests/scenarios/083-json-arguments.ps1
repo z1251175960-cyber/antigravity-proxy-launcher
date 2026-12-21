@@ -25,3 +25,8 @@ Scenario 'Decode the JSON escape alphabet without interpreting a second escape l
     Equal @(ConvertFrom-LauncherArgumentsJson '["a\\b\"c\/d","\b\f\r\n\t","\\u0041"]') @('a\b"c/d', "`b`f`r`n`t", '\u0041')
     Reject-Arguments '["\v"]'
 }
+
+Scenario 'Reject isolated surrogate halves without echoing the original argument' {
+    Reject-Arguments '["private-fixture\udc00"]'
+    Reject-Arguments '["\ud800x"]'
+}
