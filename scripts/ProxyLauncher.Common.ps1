@@ -1366,8 +1366,11 @@ function Get-ProxyDiscoveryReport {
             validation = $validation
         })
     }
-    $acceptedCount = 0
-    foreach ($attempt in $attempts) { if ($attempt.accepted) { $acceptedCount++ } }
+    $acceptedCount = $reusedCount = 0
+    foreach ($attempt in $attempts) {
+        if ($attempt.accepted) { $acceptedCount++ }
+        if ($attempt.reusedValidation) { $reusedCount++ }
+    }
     $protocolCodeCounts = @{}
     foreach ($attempt in $attempts) {
         if ([string]::IsNullOrWhiteSpace([string]$attempt.protocolCode)) { continue }
@@ -1402,6 +1405,8 @@ function Get-ProxyDiscoveryReport {
         protocolCodeCounts = [pscustomobject]$orderedProtocolCodeCounts
         inventoryComplete = [bool](-not $sourceError -and $discoveredCandidateCount -eq $attemptArray.Length)
         stopReason = if ($sourceError) { 'source_error' } elseif ($budgetExhausted) { 'budget' } elseif ($candidatesTruncated) { 'candidate_limit' } else { 'complete' }
+        reusedCount = $reusedCount
+        newValidationCount = $attemptArray.Length - $reusedCount
         sourceError = $sourceError
         attempts = $attemptArray
     }

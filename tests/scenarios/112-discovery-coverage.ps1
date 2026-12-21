@@ -39,3 +39,12 @@ Scenario 'Separate provider failures from a successful empty query' {
     Equal $r.stopReason 'source_error'
     Equal (Get-ProxyDiscoveryReport -Candidates @()).stopReason 'complete'
 }
+
+Scenario 'Count already observed and newly checked endpoints independently' {
+    $known = @{}
+    $known[(Get-ProxyCandidateIdentity $inventory[0])] = Get-ProxyListenerValidation -Candidate $inventory[0]
+    $r = Get-ProxyDiscoveryReport -Candidates $inventory -Observed $known
+    Equal $r.reusedCount 1
+    Equal $r.newValidationCount 2
+    Equal ($r.reusedCount + $r.newValidationCount) $r.candidateCount
+}
