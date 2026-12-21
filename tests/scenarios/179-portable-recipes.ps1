@@ -34,3 +34,9 @@ Scenario 'Run the portable plan without any local file or installed application'
     Equal $r.configSource 'defaults'
     Equal $r.appChecked $false
 }
+
+Scenario 'Verify the example and built-in defaults do not drift after packaging' {
+    $r = & $checkTool -ConfigOnly -NoConfig -CompareConfigPath $example -FailOn Change -AsJson
+    Equal $LASTEXITCODE 0
+    Equal ($r | ConvertFrom-Json).sameSettings $true
+}
