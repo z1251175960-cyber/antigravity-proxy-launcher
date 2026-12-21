@@ -35,3 +35,8 @@ Scenario 'Preserve valid surrogate pairs together with non-ASCII BMP code points
     $emoji = [char]::ConvertFromUtf32(0x1f680)
     Equal @(ConvertFrom-LauncherArgumentsJson '["\ud83d\ude80","\u4e2d"]') @($emoji, [string][char]0x4e2d)
 }
+
+Scenario 'Reject unescaped controls but preserve escaped tabs in a string' {
+    Reject-Arguments ('["a' + [char]1 + 'b"]')
+    Equal @(ConvertFrom-LauncherArgumentsJson '["\t",""]') @("`t",'')
+}

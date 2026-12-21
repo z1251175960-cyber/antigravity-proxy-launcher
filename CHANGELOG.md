@@ -4187,3 +4187,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 83.0.7 - 2026-12-22
 
 - [Regression / json-arguments](docs/RELEASE-83.0.7.md): Preserve valid surrogate pairs together with non-ASCII BMP code points.
+
+## 83.0.8 - 2026-12-22
+
+- [Regression / json-arguments](docs/RELEASE-83.0.8.md): Reject unescaped controls but preserve escaped tabs in a string.
