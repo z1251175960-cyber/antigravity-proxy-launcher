@@ -7351,3 +7351,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 162.0.8 - 2026-12-22
 
 - [Regression / profile-inheritance](docs/RELEASE-162.0.8.md): Prefer an explicitly supplied default over the file on status as well as startup.
+
+## 162.0.9 - 2026-12-22
+
+- [Regression / profile-inheritance](docs/RELEASE-162.0.9.md): Do not hide an invalid profile by overriding the same field on the command line.

@@ -64,3 +64,10 @@ Scenario 'Prefer an explicitly supplied default over the file on status as well 
     $r = & $statusTool -ConfigPath $file -NoProxySource all -SkipAppCheck -Proxy invalid -Shareable | ConvertFrom-Json
     Equal $r.noProxySource 'All'
 }
+
+Scenario 'Do not hide an invalid profile by overriding the same field on the command line' {
+    $null = Select-Rules '{"NoProxySource":"private-fixture"}'
+    $r = & $statusTool -ConfigPath $file -NoProxySource None -SkipAppCheck -Shareable | ConvertFrom-Json
+    Equal $r.configErrorContext 'no_proxy_source'
+    Equal $r.selectionAttempts 0
+}
