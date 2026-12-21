@@ -23,3 +23,7 @@ Scenario 'Reject repeated evidence even if the records are identical' {
 Scenario 'Reject an evidence line containing malformed JSON without echoing its contents' {
     Reject { Read-ScenarioEvidence @('LAUNCHER_SCENARIOS=private-fixture') $idx 5 } 'Invalid or mismatched'
 }
+
+Scenario 'Reject an earlier version report that happens to have the expected counts' {
+    Reject { Read-ScenarioEvidence @($good.Replace('90.0.10','89.0.10')) $idx 5 } 'Invalid or mismatched'
+}

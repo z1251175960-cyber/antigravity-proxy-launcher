@@ -7935,3 +7935,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 177.0.4 - 2026-12-22
 
 - [Regression / scenario-evidence](docs/RELEASE-177.0.4.md): Reject an evidence line containing malformed JSON without echoing its contents.
+
+## 177.0.5 - 2026-12-22
+
+- [Regression / scenario-evidence](docs/RELEASE-177.0.5.md): Reject an earlier version report that happens to have the expected counts.
