@@ -66,3 +66,10 @@ Scenario 'Verify matching absolute executable paths with spaces and Windows casi
     Equal $e.ExecutablePath 'D:\Local Apps\MIHOMO.EXE'
     Equal $e.Reason 'name_and_path_match'
 }
+
+Scenario 'Omit unrelated program paths from rejected process evidence' {
+    $e = Evidence (Record -Name 'editor' -Path 'C:\private-fixture\editor.exe')
+    Equal $e.Reason 'process_name_not_allowed'
+    Equal $e.ExecutablePath $null
+    Equal (Evidence (Record -Name 'mihomo-windows/extra' -Path $null)).Recognized $false
+}

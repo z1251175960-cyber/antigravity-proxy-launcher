@@ -5115,3 +5115,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 106.0.9 - 2026-12-22
 
 - [Regression / owner-evidence](docs/RELEASE-106.0.9.md): Verify matching absolute executable paths with spaces and Windows casing.
+
+## 106.0.10 - 2026-12-22
+
+- [Regression / owner-evidence](docs/RELEASE-106.0.10.md): Omit unrelated program paths from rejected process evidence.
