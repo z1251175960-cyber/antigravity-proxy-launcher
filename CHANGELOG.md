@@ -7179,3 +7179,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 158.0.5 - 2026-12-22
 
 - [Regression / offline-plan](docs/RELEASE-158.0.5.md): Preserve deliberately empty command-line lists over nonempty profile arguments.
+
+## 158.0.6 - 2026-12-22
+
+- [Regression / offline-plan](docs/RELEASE-158.0.6.md): Calculate a full length when Chromium injection is disabled for auto selection.

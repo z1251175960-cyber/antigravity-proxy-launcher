@@ -57,3 +57,11 @@ Scenario 'Preserve deliberately empty command-line lists over nonempty profile a
     Equal $r.arguments.count 0
     Equal $r.skipWindowCheck $false
 }
+
+Scenario 'Calculate a full length when Chromium injection is disabled for auto selection' {
+    $app = 'D:\Antigravity.exe'
+    $r = Plan @{AppPath=$app;NoChromiumProxy=$true}
+    Equal $r.commandUnits ($app.Length + 3)
+    Equal $r.chromiumProxyEnabled $false
+    Equal $r.arguments.injectServer $false
+}
