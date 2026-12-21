@@ -33,3 +33,9 @@ Scenario 'Detect a flattened empty list in configuration output' {
     $r.warningCodes = $null
     Equal (Test-OfflineContractValue $r 'configuration' $v) $false
 }
+
+Scenario 'Refuse a string where a JSON boolean was expected' {
+    $r = Offline-Compare
+    $r.sameSettings = 'true'
+    Equal (Test-OfflineContractValue $r 'configuration_comparison' $v) $false
+}

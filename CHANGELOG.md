@@ -7855,3 +7855,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 175.0.4 - 2026-12-22
 
 - [Regression / offline-contract](docs/RELEASE-175.0.4.md): Detect a flattened empty list in configuration output.
+
+## 175.0.5 - 2026-12-22
+
+- [Regression / offline-contract](docs/RELEASE-175.0.5.md): Refuse a string where a JSON boolean was expected.
