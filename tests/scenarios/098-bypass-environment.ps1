@@ -32,3 +32,9 @@ Scenario 'Translate the Windows local marker only for registry data' {
     Equal @(ConvertFrom-WindowsProxyOverride '<LoCaL>,*.example.test') @('localhost','*.example.test')
     Equal @(ConvertFrom-NoProxyValue @('<local>')) @('<local>')
 }
+
+Scenario 'Keep inherited settings usable if the Windows registry cannot be read' {
+    function Get-ItemProperty { throw 'private-fixture access denied' }
+    Equal @(Get-WindowsProxyBypassValue) @()
+    Check ((Get-ProcessNoProxyValue) -split ',' -contains '127.0.0.1')
+}
