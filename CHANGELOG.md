@@ -4759,3 +4759,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 97.0.10 - 2026-12-22
 
 - [Change / configuration-guidance](docs/RELEASE-97.0.10.md): Explain separator and character rules for a Chromium bypass list.
+
+## 98.0.1 - 2026-12-22
+
+- [Fix / bypass-environment](docs/RELEASE-98.0.1.md): Fix unsafe control characters in inherited bypass entries. Do not turn a newline-terminated wildcard into an active bypass.

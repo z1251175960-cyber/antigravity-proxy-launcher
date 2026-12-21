@@ -1341,16 +1341,24 @@ function Resolve-LocalProxy {
     return $result.Candidate
 }
 
+function ConvertFrom-BypassTokens {
+    param([AllowEmptyCollection()] [string[]]$Values, [switch]$FromWindows)
+    foreach ($value in $Values) {
+        foreach ($part in ([string]$value -split '[,;]')) {
+            # Check before trimming: a newline after a token is not padding.
+            if ($part -match '[\x00-\x08\x0a-\x1f\x7f-\x9f\u2028\u2029]') { continue }
+            $token = $part.Trim()
+            if (-not $token -or $token.Contains([char]9)) { continue }
+            if ($FromWindows -and $token -ieq '<local>') { 'localhost'; continue }
+            $token
+        }
+    }
+}
+
 function ConvertFrom-WindowsProxyOverride {
     [CmdletBinding()]
     param([AllowEmptyString()] [string]$Value = '')
-
-    foreach ($item in ($Value -split '[;,]')) {
-        $clean = $item.Trim()
-        if (-not $clean -or $clean -match '[\r\n]') { continue }
-        if ($clean -ieq '<local>') { 'localhost'; continue }
-        $clean
-    }
+    ConvertFrom-BypassTokens -Values @($Value) -FromWindows
 }
 
 function Get-WindowsProxyBypassValue {
@@ -1368,12 +1376,7 @@ function ConvertFrom-NoProxyValue {
     [CmdletBinding()]
     param([AllowEmptyCollection()] [string[]]$Values = @())
 
-    foreach ($value in $Values) {
-        foreach ($item in ([string]$value -split '[,;]')) {
-            $clean = $item.Trim()
-            if ($clean -and $clean -notmatch '[\r\n]') { $clean }
-        }
-    }
+    ConvertFrom-BypassTokens -Values $Values
 }
 
 function ConvertTo-DeterministicNoProxyTokens {
