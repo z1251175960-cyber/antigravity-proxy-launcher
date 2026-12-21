@@ -6363,3 +6363,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 138.0.1 - 2026-12-22
 
 - [Change / staged-shortcut](docs/RELEASE-138.0.1.md): Verify a staged Windows shortcut before publishing it. Publish a new verified link with no leftover staging file.
+
+## 138.0.2 - 2026-12-22
+
+- [Regression / staged-shortcut](docs/RELEASE-138.0.2.md): Preserve the exact previous shortcut bytes under the reported backup path.

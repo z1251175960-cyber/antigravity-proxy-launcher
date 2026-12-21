@@ -22,3 +22,12 @@ Scenario 'Publish a new verified link with no leftover staging file' {
     Equal $r.verified $true
     Equal @([IO.Directory]::GetFiles($temp,'.launcher-*.lnk')) @()
 }
+
+Scenario 'Preserve the exact previous shortcut bytes under the reported backup path' {
+    $p = Old-Link replace.lnk
+    $before = (Get-FileHash -LiteralPath $p).Hash
+    $r = Install-Fresh replace.lnk -Replace
+    Equal $r.action 'replaced'
+    Equal (Get-FileHash -LiteralPath $r.backupPath).Hash $before
+    Check ((Get-FileHash -LiteralPath $p).Hash -ne $before)
+}
