@@ -4591,3 +4591,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 93.0.8 - 2026-12-22
 
 - [Regression / offline-check](docs/RELEASE-93.0.8.md): Make runtime-only overrides explicit errors in file inspection mode.
+
+## 93.0.9 - 2026-12-22
+
+- [Regression / offline-check](docs/RELEASE-93.0.9.md): Offer single-line compact failure output for a missing explicit profile.

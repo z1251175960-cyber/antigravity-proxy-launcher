@@ -64,3 +64,8 @@ Scenario 'Make runtime-only overrides explicit errors in file inspection mode' {
     Reject { & $tool -ConfigOnly -Proxy 'private-fixture' } 'without -Proxy'
     Reject { & $tool -ConfigOnly -IncludeDiscoveryReport } 'without -IncludeDiscoveryReport'
 }
+
+Scenario 'Offer single-line compact failure output for a missing explicit profile' {
+    $line = & $tool -ConfigOnly -ConfigPath (Join-Path $temp 'absent.json') -Compact
+    Equal $line 'valid=False; source=unavailable; code=configuration_invalid; context=missing_configuration'
+}
