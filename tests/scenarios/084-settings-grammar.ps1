@@ -25,3 +25,8 @@ Scenario 'Disallow a trailing comma after a configuration field' {
     Reject { Load-Settings '{"Arguments":"private-fixture",}' } 'malformed JSON'
     Equal (Load-Settings '{  }').SchemaVersion 1
 }
+
+Scenario 'Separate real JSON comments from comment-like text inside values' {
+    Reject { Load-Settings '{/*private-fixture*/"SkipWindowCheck":true}' } 'malformed JSON'
+    Equal (Load-Settings '{"Arguments":"/* data */"}').Arguments '/* data */'
+}
