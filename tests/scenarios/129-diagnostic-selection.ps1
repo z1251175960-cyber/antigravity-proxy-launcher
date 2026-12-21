@@ -19,3 +19,10 @@ Scenario 'Render implicit HTTPS ports and IPv6 authorities consistently' {
     Equal (Get-DiagnosticProbeTarget ([uri]'https://[::1]/test')) '[::1]:443'
     Equal (Get-DiagnosticProbeTarget ([uri]'https://EXAMPLE.TEST/')) 'example.test:443'
 }
+
+Scenario 'Reject conflicting probe target choices before a connection' {
+    $r = Compare-Connect @{UseEndpointAsProbe=$true;ProxyProbeTarget='example.test:8000'}
+    Equal $r.Wire @()
+    Equal $r.Json.proxyDiscoveryErrorCode 'probe_target_invalid'
+    Equal $r.Json.selectedProxy $null
+}
