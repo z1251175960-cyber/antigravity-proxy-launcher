@@ -951,23 +951,53 @@ function Get-ProxyOwnerEvidence {
     [CmdletBinding()]
     param([Parameter(Mandatory)] [int]$ProcessId)
 
-    $process = Get-Process -Id $ProcessId -ErrorAction SilentlyContinue
-    if (-not $process) {
-        return [pscustomobject]@{ ProcessId = $ProcessId; ProcessName = $null; ExecutablePath = $null; NameMatched = $false; PathMatched = $false; Recognized = $false; Reason = 'process_not_found' }
-    }
-    $path = $null
-    try { $path = $process.Path } catch { Write-Verbose "Cannot read executable path for PID ${ProcessId}: $($_.Exception.Message)" }
-    $nameMatched = $process.ProcessName -match $script:ProxyProcessNamePattern
-    $pathMatched = $path -and [IO.Path]::GetFileNameWithoutExtension($path) -ieq $process.ProcessName
-    [pscustomobject]@{
+    $result = [pscustomobject]@{
         ProcessId = $ProcessId
-        ProcessName = $process.ProcessName
-        ExecutablePath = $path
-        NameMatched = [bool]$nameMatched
-        PathMatched = [bool]$pathMatched
-        Recognized = [bool]($nameMatched -and (-not $path -or $pathMatched))
-        Reason = if (-not $nameMatched) { 'process_name_not_allowed' } elseif (-not $path) { 'name_allowed_path_unavailable' } elseif (-not $pathMatched) { 'executable_name_mismatch' } else { 'name_and_path_match' }
+        ProcessName = $null
+        ExecutablePath = $null
+        NameMatched = $false
+        PathMatched = $false
+        Recognized = $false
+        Reason = 'process_not_found'
     }
+    if ($ProcessId -le 0) { return $result }
+    try {
+        $items = @(Get-Process -Id $ProcessId -ErrorAction SilentlyContinue)
+        if ($items.Count -eq 0) { return $result }
+        if ($items.Count -ne 1) { $result.Reason = 'process_ambiguous'; return $result }
+        $process = $items[0]
+        if ($process.PSObject.Properties['Id'] -and $process.Id -ne $ProcessId) {
+            $result.Reason = 'process_id_mismatch'
+            return $result
+        }
+        $name = $process.ProcessName
+        if ($name -isnot [string] -or [string]::IsNullOrWhiteSpace($name)) { throw 'No process name.' }
+    } catch {
+        $result.Reason = 'process_query_failed'
+        return $result
+    }
+    $result.ProcessName = $name
+    $result.NameMatched = $name -match $script:ProxyProcessNamePattern -and $name -notmatch '[\x00-\x1f\\/]'
+    if (-not $result.NameMatched) { $result.Reason = 'process_name_not_allowed'; return $result }
+
+    $path = $null
+    try { $path = $process.Path } catch { Write-Verbose 'Process path is unavailable.' }
+    if ($null -eq $path -or ($path -is [string] -and $path.Length -eq 0)) {
+        # Preserve compatibility when access to the executable path is denied.
+        $result.Reason = 'name_allowed_path_unavailable'
+        $result.Recognized = $true
+        return $result
+    }
+    $result.Reason = 'executable_name_mismatch'
+    if ($path -isnot [string] -or $path -match '[\x00-\x1f]') { return $result }
+    try {
+        if ($path -notmatch '^(?:[a-z]:[\\/]|\\\\)' -or [IO.Path]::GetFileName($path) -ine "$name.exe") { return $result }
+    } catch { return $result }
+    $result.ExecutablePath = $path
+    $result.PathMatched = $true
+    $result.Recognized = $true
+    $result.Reason = 'name_and_path_match'
+    return $result
 }
 
 function ConvertFrom-WindowsProxyServerEntry {

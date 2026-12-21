@@ -5079,3 +5079,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 105.0.10 - 2026-12-22
 
 - [Change / listener-input](docs/RELEASE-105.0.10.md): Reject invalid port filters before querying Windows.
+
+## 106.0.1 - 2026-12-22
+
+- [Fix / owner-evidence](docs/RELEASE-106.0.1.md): Fix process lookup failures obscuring later candidates. Convert a failed process query to negative evidence rather than aborting discovery.
