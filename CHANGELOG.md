@@ -7703,3 +7703,7 @@ See [release notes](docs/RELEASE-81.1.0.md) for migration and test details.
 ## 171.0.6 - 2026-12-22
 
 - [Regression / restore-shortcut](docs/RELEASE-171.0.6.md): Reject wrong or malformed backup pins before creating any temporary link.
+
+## 171.0.7 - 2026-12-22
+
+- [Regression / restore-shortcut](docs/RELEASE-171.0.7.md): Refuse an unrelated Windows link even when its backup digest is correct.

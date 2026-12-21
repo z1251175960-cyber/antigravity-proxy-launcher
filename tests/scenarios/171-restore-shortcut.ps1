@@ -61,3 +61,16 @@ Scenario 'Reject wrong or malformed backup pins before creating any temporary li
     Reject { Restore 'digest.lnk' 0 @{ExpectedBackupSha256='private-fixture'} } '64 hex digits'
     Check (-not [IO.File]::Exists($a.shortcutPath))
 }
+
+Scenario 'Refuse an unrelated Windows link even when its backup digest is correct' {
+    $path = Join-Path $temp 'foreign.lnk'
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut($path)
+    $link.TargetPath = $exe
+    $link.Arguments = 'private-fixture'
+    $link.Save()
+    [IO.File]::Move($path,($path+'.bak'))
+    $pin = (Get-FileHash -LiteralPath ($path+'.bak')).Hash
+    Reject { Restore 'foreign.lnk' 0 @{ExpectedBackupSha256=$pin} } 'unrelated shortcut'
+    Check (-not [IO.File]::Exists($path))
+    Equal @([IO.Directory]::GetFiles($temp,'.launcher-*.lnk')) @()
+}
